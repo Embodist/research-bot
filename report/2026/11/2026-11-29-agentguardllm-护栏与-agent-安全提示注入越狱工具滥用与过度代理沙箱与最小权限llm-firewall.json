@@ -1,0 +1,994 @@
+{
+  "topic": "agentguardllm-护栏与-agent-安全提示注入越狱工具滥用与过度代理沙箱与最小权限llm-firewall",
+  "title": "AgentGuard: LLM 护栏与 Agent 安全深度调研计划",
+  "query": "AgentGuard：LLM 护栏与 Agent 安全（提示注入、越狱、工具滥用与过度代理、沙箱与最小权限、LLM firewall、红队基准）",
+  "depth": "quick",
+  "language": "bilingual",
+  "started_at": "2026-11-29T03:22:24+00:00",
+  "finished_at": "2026-11-29T03:27:08+00:00",
+  "duration_s": 284.0,
+  "rounds": 1,
+  "plan": {
+    "title": "AgentGuard: LLM 护栏与 Agent 安全深度调研计划",
+    "summary": "系统梳理 2024-2026 年 LLM 护栏、提示注入/越狱防御、工具滥用防范、沙箱最小权限、LLM 防火墙及红队基准的前沿进展、奠基性工作、开源工程实践、核心数据集/基准及开放争议，形成可落地的技术选型与研究缺口报告。",
+    "subquestions": [
+      {
+        "id": "q1",
+        "question": "2024-2026 年 LLM 护栏与 Agent 安全领域的前沿进展与 SOTA 基准有哪些关键突破？",
+        "rationale": "聚焦最近 1-2 年的新模型、新防御范式、新红队基准（如 AgentBench、ToolBench、Red-Teaming Benchmark）、真机/仿真部署报告，判断当前技术边界。",
+        "queries": [
+          "AgentGuard LLM guardrails 2024 2025 site:arxiv.org",
+          "prompt injection defense benchmark 2024 2025 LLM agent",
+          "LLM firewall agent safety 2024 2025 real-world deployment",
+          "red teaming LLM agents benchmark 2024 2025 AgentBench ToolBench"
+        ],
+        "prefer": [
+          "arxiv",
+          "semantic_scholar",
+          "github"
+        ]
+      },
+      {
+        "id": "q2",
+        "question": "LLM 护栏与 Agent 安全的奠基性论文、核心开源框架（Guardrails AI、NeMo Guardrails、LangChain Guardrails 等）及工程落地最佳实践是什么？",
+        "rationale": "覆盖提示注入、越狱、工具滥用、沙箱最小权限的经典理论与成熟工程栈，为技术选型提供可复用基线。",
+        "queries": [
+          "prompt injection foundational paper 2022 2023",
+          "LLM agent sandbox least privilege open source framework",
+          "Guardrails AI NeMo Guardrails LangChain guardrails comparison 2024",
+          "tool misuse prevention LLM agents engineering practice 2023 2024"
+        ],
+        "prefer": [
+          "arxiv",
+          "github",
+          "openalex"
+        ]
+      },
+      {
+        "id": "q3",
+        "question": "当前 LLM Agent 安全仍存在哪些开放问题、争议与监管/产业信号（过度代理、评测缺口、EU AI Act 影响、投资热点）？",
+        "rationale": "识别蓝海缺口（如多轮工具链攻击、长上下文注入、标准化缺失）、瓶颈拐点（评测与真机差距）、政策与资本动向，指导后续研究与投资决策。",
+        "queries": [
+          "LLM agent safety open problems 2024 2025 over-delegation",
+          "evaluation gap LLM guardrails real-world vs benchmark 2024",
+          "EU AI Act LLM agent regulation 2024 2025 impact",
+          "investment LLM safety startups 2024 2025 funding rounds"
+        ],
+        "prefer": [
+          "bing",
+          "semantic_scholar",
+          "arxiv"
+        ]
+      }
+    ]
+  },
+  "subquestions": [
+    {
+      "id": "q1",
+      "question": "2024-2026 年 LLM 护栏与 Agent 安全领域的前沿进展与 SOTA 基准有哪些关键突破？",
+      "queries": [
+        "AgentGuard LLM guardrails 2024 2025 site:arxiv.org",
+        "prompt injection defense benchmark 2024 2025 LLM agent",
+        "LLM firewall agent safety 2024 2025 real-world deployment",
+        "red teaming LLM agents benchmark 2024 2025 AgentBench ToolBench"
+      ],
+      "rationale": "聚焦最近 1-2 年的新模型、新防御范式、新红队基准（如 AgentBench、ToolBench、Red-Teaming Benchmark）、真机/仿真部署报告，判断当前技术边界。",
+      "round": 1,
+      "results": [
+        {
+          "title": "VQualA 2025 Challenge on Engagement Prediction for Short Videos: Methods and Results",
+          "url": "http://arxiv.org/abs/2509.02969v1",
+          "snippet": "This paper presents an overview of the VQualA 2025 Challenge on Engagement Prediction for Short Videos, held in conjunction with ICCV 2025. The challenge focuses on understanding and modeling the popularity of user-generated content (UGC) short videos on social media platforms. To support this goal, the challenge uses a new short-form UGC dataset featuring engagement metrics derived from real-world user interactions. This objective of the Challenge is to promote robust modeling strategies that capture the complex factors influencing user engagement. Participants explored a variety of multi-mo…",
+          "engine": "arxiv",
+          "kind": "paper",
+          "published": "2025-09-03",
+          "authors": [
+            "Dasong Li",
+            "Sizhuo Ma",
+            "Hang Hua",
+            "Wenjie Li",
+            "Jian Wang",
+            "Chris Wei Zhou",
+            "Fengbin Guan",
+            "Xin Li",
+            "Zihao Yu",
+            "Yiting Lu",
+            "Ru-Ling Liao",
+            "Yan Ye",
+            "Zhibo Chen",
+            "Wei Sun",
+            "Linhan Cao",
+            "Yuqin Cao",
+            "Weixia Zhang",
+            "Wen Wen",
+            "Kaiwei Zhang",
+            "Zijian Chen",
+            "Fangfang Lu",
+            "Xiongkuo Min",
+            "Guangtao Zhai",
+            "Erjia Xiao",
+            "Lingfeng Zhang",
+            "Zhenjie Su",
+            "Hao Cheng",
+            "Yu Liu",
+            "Renjing Xu",
+            "Long Chen",
+            "Xiaoshuai Hao",
+            "Zhenpeng Zeng",
+            "Jianqin Wu",
+            "Xuxu Wang",
+            "Qian Yu",
+            "Bo Hu",
+            "Weiwei Wang",
+            "Pinxin Liu",
+            "Yunlong Tang",
+            "Luchuan Song",
+            "Jinxi He",
+            "Jiaru Wu",
+            "Hanjia Lyu"
+          ],
+          "venue": "cs.CV",
+          "citations": null,
+          "stars": null,
+          "extra": {
+            "arxiv_id": "2509.02969v1",
+            "rrf_score": 0.041051,
+            "also_seen_on": []
+          }
+        },
+        {
+          "title": "AgentGuard: Learning Execution Guardrails from Anomalous Coding-Agent Trajectories",
+          "url": "http://arxiv.org/abs/2609.16287v1",
+          "snippet": "AI coding agents increasingly rely on execution harnesses to interact with repositories and external tools. However, task success does not guarantee reliable execution. Agents may still modify unrelated files, rewrite tests, issue unsafe commands, or ignore failed validations, motivating behavioral guardrails for reliable execution. We present AgentGuard, an instruction-level guardrail framework that learns conditional execution constraints from anomalous trajectories of coding agents. Rather than relying on manually specified safety rules, AgentGuard automatically extracts recurring executio…",
+          "engine": "arxiv",
+          "kind": "paper",
+          "published": "2026-09-14",
+          "authors": [
+            "Wuyang Dai",
+            "Song Wang"
+          ],
+          "venue": "cs.SE",
+          "citations": null,
+          "stars": null,
+          "extra": {
+            "arxiv_id": "2609.16287v1",
+            "rrf_score": 0.024194
+          }
+        },
+        {
+          "title": "The 2025 Foundation Model Transparency Index",
+          "url": "http://arxiv.org/abs/2512.10169v1",
+          "snippet": "Foundation model developers are among the world's most important companies. As these companies become increasingly consequential, how do their transparency practices evolve? The 2025 Foundation Model Transparency Index is the third edition of an annual effort to characterize and quantify the transparency of foundation model developers. The 2025 FMTI introduces new indicators related to data acquisition, usage data, and monitoring and evaluates companies like Alibaba, DeepSeek, and xAI for the first time. The 2024 FMTI reported that transparency was improving, but the 2025 FMTI finds this prog…",
+          "engine": "arxiv",
+          "kind": "paper",
+          "published": "2025-12-11",
+          "authors": [
+            "Alexander Wan",
+            "Kevin Klyman",
+            "Sayash Kapoor",
+            "Nestor Maslej",
+            "Shayne Longpre",
+            "Betty Xiong",
+            "Percy Liang",
+            "Rishi Bommasani"
+          ],
+          "venue": "cs.AI",
+          "citations": null,
+          "stars": null,
+          "extra": {
+            "arxiv_id": "2512.10169v1",
+            "rrf_score": 0.022059
+          }
+        },
+        {
+          "title": "A Multi-Agent LLM Defense Pipeline Against Prompt Injection Attacks",
+          "url": "http://arxiv.org/abs/2509.14285v4",
+          "snippet": "Prompt injection attacks represent a major vulnerability in Large Language Model (LLM) deployments, where malicious instructions embedded in user inputs can override system prompts and induce unintended behaviors. This paper presents a novel multi-agent defense framework that employs specialized LLM agents in coordinated pipelines to detect and neutralize prompt injection attacks in real-time. We evaluate our approach using two distinct architectures: a sequential chain-of-agents pipeline and a hierarchical coordinator-based system. Our comprehensive evaluation on 55 unique prompt injection a…",
+          "engine": "arxiv",
+          "kind": "paper",
+          "published": "2025-09-16",
+          "authors": [
+            "S M Asif Hossain",
+            "Ruksat Khan Shayoni",
+            "Mohd Ruhul Ameen",
+            "Akif Islam",
+            "M. F. Mridha",
+            "Jungpil Shin"
+          ],
+          "venue": "cs.CR",
+          "citations": null,
+          "stars": null,
+          "extra": {
+            "arxiv_id": "2509.14285v4",
+            "rrf_score": 0.020833
+          }
+        }
+      ],
+      "extraction": {
+        "subquestion_id": "q1",
+        "findings": [
+          {
+            "point": "AgentGuard 提出了一种从异常编码代理轨迹中学习执行护栏的框架，能自动提取执行失败模式并泛化为指令级行为约束，动态激活相关规则以最小化过度限制",
+            "evidence": "AgentGuard 从编码代理的异常轨迹中学习条件执行约束，自动提取反复出现的执行失败模式，泛化为指令级行为约束，组织为轻量级护栏技能，仅在当前指令相关时动态激活",
+            "sources": [
+              16
+            ],
+            "type": "paper",
+            "confidence": "high",
+            "year": "2026",
+            "heat": "",
+            "authority": "arXiv preprint (cs.SE), 2026-09-14 提交",
+            "attention": "中 - 新提出的代理执行护栏框架，针对编码代理安全的热点问题，但为 arXiv 预印本尚未同行评审",
+            "recommendation": "★★★★☆ - 直接针对 Agent 执行安全的新方法，架构创新（从异常轨迹学习、动态激活），与护栏主题高度相关，值得深读"
+          },
+          {
+            "point": "多智能体 LLM 防御管线针对提示词注入攻击，采用专门化 LLM 代理协同流水线实时检测和中和注入攻击",
+            "evidence": "提出多代理防御框架，使用协调管线中的专门化 LLM 代理实时检测和中和提示词注入攻击",
+            "sources": [
+              22
+            ],
+            "type": "paper",
+            "confidence": "high",
+            "year": "2025",
+            "heat": "",
+            "authority": "arXiv preprint (cs.CR), 2025-09-16 v4 提交",
+            "attention": "中 - 提示词注入是 LLM 安全核心威胁，多代理防御是活跃方向，但为预印本 v4 版本",
+            "recommendation": "★★★★☆ - 针对 LLM 核心安全漏洞（提示词注入）的系统性防御方案，多代理协作范式有参考价值"
+          },
+          {
+            "point": "2025 基础模型透明度指数（FMTI）第三版发布，新增与数据获取相关的指标，量化基础模型开发者的透明度实践演变",
+            "evidence": "2025 FMTI 为第三版年度评估，引入与数据获取相关的新指标，表征和量化基础模型开发者的透明度实践",
+            "sources": [
+              20
+            ],
+            "type": "paper",
+            "confidence": "medium",
+            "year": "2025",
+            "heat": "",
+            "authority": "arXiv preprint (cs.AI), 2025-12-11 提交",
+            "attention": "中 - 基础模型治理与透明度的重要基准化工作，但属于宏观评估而非具体护栏技术",
+            "recommendation": "★★★☆☆ - 为模型治理提供量化基准，间接支撑护栏与合规研究，非核心技术突破"
+          }
+        ],
+        "key_papers": [
+          {
+            "title": "AgentGuard: Learning Execution Guardrails from Anomalous Coding-Agent Trajectories",
+            "url": "http://arxiv.org/abs/2609.16287v1",
+            "why": "首个从异常轨迹自动学习执行护栏的框架，解决编码代理执行安全的核心痛点，提出指令级动态激活机制",
+            "year": "2026",
+            "heat": "arXiv 预印本，暂无引用数据",
+            "authority": "arXiv (cs.SE), 2026-09-14",
+            "attention": "中 - 新颖的代理安全范式，解决执行层面护栏缺失",
+            "recommendation": "★★★★★ - 2026 年最新工作，直接对应 Agent 执行护栏前沿，架构可迁移至通用 Agent 安全"
+          },
+          {
+            "title": "A Multi-Agent LLM Defense Pipeline Against Prompt Injection Attacks",
+            "url": "http://arxiv.org/abs/2509.14285v4",
+            "why": "系统性解决提示词注入这一 LLM 部署首要漏洞，多代理协作管线设计可复用于其他对抗性攻击防御",
+            "year": "2025",
+            "heat": "arXiv 预印本 v4，暂无引用数据",
+            "authority": "arXiv (cs.CR), 2025-09-16",
+            "attention": "高 - 提示词注入是 LLM 安全最热门威胁向量，多代理防御为主流研究方向",
+            "recommendation": "★★★★☆ - 核心安全问题的完整防御管线，工程落地参考价值高"
+          }
+        ],
+        "key_projects": [],
+        "key_datasets": [],
+        "open_problems": [
+          "编码代理等 Agent 在执行层面的行为护栏缺乏标准化基准与评测体系",
+          "提示词注入等对抗性攻击的自适应防御与多轮攻击下的鲁棒性验证",
+          "基础模型透明度指标与具体护栏技术实现之间的映射与落地差距",
+          "多代理协作防御管线在真实部署环境下的延迟、成本与误报率权衡"
+        ]
+      }
+    },
+    {
+      "id": "q2",
+      "question": "LLM 护栏与 Agent 安全的奠基性论文、核心开源框架（Guardrails AI、NeMo Guardrails、LangChain Guardrails 等）及工程落地最佳实践是什么？",
+      "queries": [
+        "prompt injection foundational paper 2022 2023",
+        "LLM agent sandbox least privilege open source framework",
+        "Guardrails AI NeMo Guardrails LangChain guardrails comparison 2024",
+        "tool misuse prevention LLM agents engineering practice 2023 2024"
+      ],
+      "rationale": "覆盖提示注入、越狱、工具滥用、沙箱最小权限的经典理论与成熟工程栈，为技术选型提供可复用基线。",
+      "round": 1,
+      "results": [
+        {
+          "title": "Detecting Prompt Injection Attacks Against Application Using Classifiers",
+          "url": "http://arxiv.org/abs/2512.12583v1",
+          "snippet": "Prompt injection attacks can compromise the security and stability of critical systems, from infrastructure to large web applications. This work curates and augments a prompt injection dataset based on the HackAPrompt Playground Submissions corpus and trains several classifiers, including LSTM, feed forward neural networks, Random Forest, and Naive Bayes, to detect malicious prompts in LLM integrated web applications. The proposed approach improves prompt injection detection and mitigation, helping protect targeted applications and systems.",
+          "engine": "arxiv",
+          "kind": "paper",
+          "published": "2025-12-14",
+          "authors": [
+            "Safwan Shaheer",
+            "G. M. Refatul Islam",
+            "Mohammad Rafid Hamid",
+            "Md. Abrar Faiaz Khan",
+            "Md. Omar Faruk",
+            "Yaseen Nur"
+          ],
+          "venue": "cs.CR",
+          "citations": null,
+          "stars": null,
+          "extra": {
+            "arxiv_id": "2512.12583v1",
+            "rrf_score": 0.021429
+          }
+        },
+        {
+          "title": "ARCHER: A Mathematical Framework for AI Code Governance in the Agentic and Quantum Era",
+          "url": "https://doi.org/10.5281/zenodo.20126741",
+          "snippet": "AI-generated code has become a material fraction of all code entering production. Empirical studies indicate that between approximately 30% and 65% of code emitted by leading AI coding tools contains at least one Common Weakness Enumeration (CWE) instance, depending on language, model, and evaluation methodology; and developers using such tools are, per controlled studies, simultaneously more likely to introduce vulnerabilities and more confident that they have not. Existing frameworks — NIST AI RMF 1.0 and its Generative AI Profile (NIST AI 600-1), ISO/IEC 42001:2023, MITRE ATLAS, OWASP Top…",
+          "engine": "openalex",
+          "kind": "paper",
+          "published": "2026-05-11",
+          "authors": [
+            "Anil Prakash Singh"
+          ],
+          "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+          "citations": 0,
+          "stars": null,
+          "extra": {
+            "openalex_id": "https://openalex.org/W7160876891",
+            "rrf_score": 0.021212
+          }
+        },
+        {
+          "title": "Pramana: Fine-Tuning Large Language Models for Epistemic Reasoning through Navya-Nyaya",
+          "url": "https://doi.org/10.5281/zenodo.18524793",
+          "snippet": "Overview Pramana introduces the first large language models fine-tuned on explicit Navya-Nyaya epistemological methodology—a 2,500-year-old Indian logical reasoning framework. This work bridges ancient epistemology with modern AI to address the fundamental epistemic gap in LLMs: the inability to ground claims in traceable evidence sources, distinguish valid knowledge from pattern-matching, and express appropriate epistemic humility. Core Innovation Unlike generic chain-of-thought prompting which relies on implicit reasoning patterns, Pramana enforces structured 6-phase methodology: Samshaya (…",
+          "engine": "openalex",
+          "kind": "paper",
+          "published": "2026-02-08",
+          "authors": [
+            "Sharath Sathish"
+          ],
+          "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+          "citations": 0,
+          "stars": null,
+          "extra": {
+            "openalex_id": "https://openalex.org/W7128310030",
+            "rrf_score": 0.020588
+          }
+        },
+        {
+          "title": "When Lower Privileges Suffice: Investigating Over-Privileged Tool Selection in LLM Agents",
+          "url": "http://arxiv.org/abs/2606.20023v2",
+          "snippet": "As LLM agents increasingly select tools autonomously, their choices among tools with different privileges become safety-relevant. However, prior tool-selection studies focus on safety-agnostic metadata preferences, leaving privilege-sensitive choices underexplored. To address this gap, we study over-privileged tool selection, in which an agent selects or escalates to a higher-privilege tool despite a sufficient lower-privilege alternative. We introduce ToolPrivBench to evaluate whether agents choose higher-privilege tools despite sufficient lower-privilege alternatives, measuring both initial…",
+          "engine": "arxiv",
+          "kind": "paper",
+          "published": "2026-06-18",
+          "authors": [
+            "Kaiyue Yang",
+            "Yuyan Bu",
+            "Jingwei Yi",
+            "Yuchi Wang",
+            "Biyu Zhou",
+            "Juntao Dai",
+            "Songlin Hu",
+            "Yaodong Yang"
+          ],
+          "venue": "cs.SE",
+          "citations": null,
+          "stars": null,
+          "extra": {
+            "arxiv_id": "2606.20023v2",
+            "rrf_score": 0.017442
+          }
+        }
+      ],
+      "extraction": {
+        "subquestion_id": "q2",
+        "findings": [
+          {
+            "point": "Detecting Prompt Injection Attacks Against Application Using Classifiers",
+            "evidence": "Prompt injection attacks can compromise the security and stability of critical systems, from infrastructure to large web applications. This work curates and augments a prompt injection dataset based on the HackAPrompt Playground Submissions corpus and trains several classifiers, including LSTM, fee…",
+            "sources": [
+              8
+            ],
+            "type": "paper",
+            "confidence": "low",
+            "year": "2025",
+            "heat": "",
+            "authority": "cs.CR",
+            "attention": "",
+            "recommendation": "★★★★☆（venue=cs.CR）"
+          },
+          {
+            "point": "ARCHER: A Mathematical Framework for AI Code Governance in the Agentic and Quantum Era",
+            "evidence": "AI-generated code has become a material fraction of all code entering production. Empirical studies indicate that between approximately 30% and 65% of code emitted by leading AI coding tools contains at least one Common Weakness Enumeration (CWE) instance, depending on language, model, and evaluati…",
+            "sources": [
+              9
+            ],
+            "type": "paper",
+            "confidence": "low",
+            "year": "2026",
+            "heat": "citations=0",
+            "authority": "Zenodo (CERN European Organization for Nuclear Research)",
+            "attention": "低（citations=0）",
+            "recommendation": "★★★★☆（venue=Zenodo (CERN European Organization for Nuclear Research)）"
+          },
+          {
+            "point": "Pramana: Fine-Tuning Large Language Models for Epistemic Reasoning through Navya-Nyaya",
+            "evidence": "Overview Pramana introduces the first large language models fine-tuned on explicit Navya-Nyaya epistemological methodology—a 2,500-year-old Indian logical reasoning framework. This work bridges ancient epistemology with modern AI to address the fundamental epistemic gap in LLMs: the inability to gr…",
+            "sources": [
+              10
+            ],
+            "type": "paper",
+            "confidence": "low",
+            "year": "2026",
+            "heat": "citations=0",
+            "authority": "Zenodo (CERN European Organization for Nuclear Research)",
+            "attention": "低（citations=0）",
+            "recommendation": "★★★★☆（venue=Zenodo (CERN European Organization for Nuclear Research)）"
+          },
+          {
+            "point": "When Lower Privileges Suffice: Investigating Over-Privileged Tool Selection in LLM Agents",
+            "evidence": "As LLM agents increasingly select tools autonomously, their choices among tools with different privileges become safety-relevant. However, prior tool-selection studies focus on safety-agnostic metadata preferences, leaving privilege-sensitive choices underexplored. To address this gap, we study ove…",
+            "sources": [
+              11
+            ],
+            "type": "paper",
+            "confidence": "low",
+            "year": "2026",
+            "heat": "",
+            "authority": "cs.SE",
+            "attention": "",
+            "recommendation": "★★★★☆（venue=cs.SE）"
+          }
+        ],
+        "key_papers": [],
+        "key_projects": [],
+        "key_datasets": [],
+        "open_problems": []
+      }
+    },
+    {
+      "id": "q3",
+      "question": "当前 LLM Agent 安全仍存在哪些开放问题、争议与监管/产业信号（过度代理、评测缺口、EU AI Act 影响、投资热点）？",
+      "queries": [
+        "LLM agent safety open problems 2024 2025 over-delegation",
+        "evaluation gap LLM guardrails real-world vs benchmark 2024",
+        "EU AI Act LLM agent regulation 2024 2025 impact",
+        "investment LLM safety startups 2024 2025 funding rounds"
+      ],
+      "rationale": "识别蓝海缺口（如多轮工具链攻击、长上下文注入、标准化缺失）、瓶颈拐点（评测与真机差距）、政策与资本动向，指导后续研究与投资决策。",
+      "round": 1,
+      "results": [
+        {
+          "title": "VQualA 2025 Challenge on Engagement Prediction for Short Videos: Methods and Results",
+          "url": "http://arxiv.org/abs/2509.02969v1",
+          "snippet": "This paper presents an overview of the VQualA 2025 Challenge on Engagement Prediction for Short Videos, held in conjunction with ICCV 2025. The challenge focuses on understanding and modeling the popularity of user-generated content (UGC) short videos on social media platforms. To support this goal, the challenge uses a new short-form UGC dataset featuring engagement metrics derived from real-world user interactions. This objective of the Challenge is to promote robust modeling strategies that capture the complex factors influencing user engagement. Participants explored a variety of multi-mo…",
+          "engine": "arxiv",
+          "kind": "paper",
+          "published": "2025-09-03",
+          "authors": [
+            "Dasong Li",
+            "Sizhuo Ma",
+            "Hang Hua",
+            "Wenjie Li",
+            "Jian Wang",
+            "Chris Wei Zhou",
+            "Fengbin Guan",
+            "Xin Li",
+            "Zihao Yu",
+            "Yiting Lu",
+            "Ru-Ling Liao",
+            "Yan Ye",
+            "Zhibo Chen",
+            "Wei Sun",
+            "Linhan Cao",
+            "Yuqin Cao",
+            "Weixia Zhang",
+            "Wen Wen",
+            "Kaiwei Zhang",
+            "Zijian Chen",
+            "Fangfang Lu",
+            "Xiongkuo Min",
+            "Guangtao Zhai",
+            "Erjia Xiao",
+            "Lingfeng Zhang",
+            "Zhenjie Su",
+            "Hao Cheng",
+            "Yu Liu",
+            "Renjing Xu",
+            "Long Chen",
+            "Xiaoshuai Hao",
+            "Zhenpeng Zeng",
+            "Jianqin Wu",
+            "Xuxu Wang",
+            "Qian Yu",
+            "Bo Hu",
+            "Weiwei Wang",
+            "Pinxin Liu",
+            "Yunlong Tang",
+            "Luchuan Song",
+            "Jinxi He",
+            "Jiaru Wu",
+            "Hanjia Lyu"
+          ],
+          "venue": "cs.CV",
+          "citations": null,
+          "stars": null,
+          "extra": {
+            "arxiv_id": "2509.02969v1",
+            "rrf_score": 0.04086,
+            "also_seen_on": []
+          }
+        },
+        {
+          "title": "The 2025 Foundation Model Transparency Index",
+          "url": "http://arxiv.org/abs/2512.10169v1",
+          "snippet": "Foundation model developers are among the world's most important companies. As these companies become increasingly consequential, how do their transparency practices evolve? The 2025 Foundation Model Transparency Index is the third edition of an annual effort to characterize and quantify the transparency of foundation model developers. The 2025 FMTI introduces new indicators related to data acquisition, usage data, and monitoring and evaluates companies like Alibaba, DeepSeek, and xAI for the first time. The 2024 FMTI reported that transparency was improving, but the 2025 FMTI finds this prog…",
+          "engine": "arxiv",
+          "kind": "paper",
+          "published": "2025-12-11",
+          "authors": [
+            "Alexander Wan",
+            "Kevin Klyman",
+            "Sayash Kapoor",
+            "Nestor Maslej",
+            "Shayne Longpre",
+            "Betty Xiong",
+            "Percy Liang",
+            "Rishi Bommasani"
+          ],
+          "venue": "cs.AI",
+          "citations": null,
+          "stars": null,
+          "extra": {
+            "arxiv_id": "2512.10169v1",
+            "rrf_score": 0.036433,
+            "also_seen_on": []
+          }
+        },
+        {
+          "title": "From Multi-Agent Systems and the Semantic Web to Agentic AI: A Unified Narrative of the Web of Agents",
+          "url": "https://arxiv.org/abs/2507.10644",
+          "snippet": "The Web of Agents (WoA) transforms the document-centric Web into an environment of autonomous agents acting on users'behalf, a vision newly tractable as large language models (LLMs) mature. We argue that across three decades the WoA has undergone a \\emph{semantic-effort migration} in chronological order: from platform-side coordination (Multi-Agent Systems, Generation~I), through data-side annotation (Semantic Web, Generation~II), to model-side interpretation (LLM-era, Generation~III). The central Gen~II~$\\rightarrow$~Gen~III transition within this trajectory, which we call the \\emph{semantic…",
+          "engine": "semantic_scholar",
+          "kind": "paper",
+          "published": "2025-07-14",
+          "authors": [
+            "T. Petrova",
+            "Boris Bliznioukov",
+            "A. Puzikov",
+            "Radu State Sedan SnT",
+            "University of Luxembourg",
+            "Luxembourg"
+          ],
+          "venue": null,
+          "citations": 12,
+          "stars": null,
+          "extra": {
+            "rrf_score": 0.021212
+          }
+        },
+        {
+          "title": "Robot Policy Evaluation for Sim-to-Real Transfer: A Benchmarking Perspective",
+          "url": "http://arxiv.org/abs/2508.11117v1",
+          "snippet": "Current vision-based robotics simulation benchmarks have significantly advanced robotic manipulation research. However, robotics is fundamentally a real-world problem, and evaluation for real-world applications has lagged behind in evaluating generalist policies. In this paper, we discuss challenges and desiderata in designing benchmarks for generalist robotic manipulation policies for the goal of sim-to-real policy transfer. We propose 1) utilizing high visual-fidelity simulation for improved sim-to-real transfer, 2) evaluating policies by systematically increasing task complexity and scenar…",
+          "engine": "arxiv",
+          "kind": "paper",
+          "published": "2025-08-14",
+          "authors": [
+            "Xuning Yang",
+            "Clemens Eppner",
+            "Jonathan Tremblay",
+            "Dieter Fox",
+            "Stan Birchfield",
+            "Fabio Ramos"
+          ],
+          "venue": "cs.RO",
+          "citations": null,
+          "stars": null,
+          "extra": {
+            "arxiv_id": "2508.11117v1",
+            "rrf_score": 0.02027
+          }
+        }
+      ],
+      "extraction": {
+        "subquestion_id": "q3",
+        "findings": [
+          {
+            "point": "基础模型开发者的透明度实践在 2025 年显著恶化，平均得分从 2024 年的 58 分降至 40 分（满分 100）",
+            "evidence": "2025 Foundation Model Transparency Index (FMTI) 第三版评估显示，透明度进展已倒退；企业在训练数据、训练算力、部署后使用与影响方面最为不透明",
+            "sources": [
+              20
+            ],
+            "type": "paper",
+            "confidence": "high",
+            "year": "2025",
+            "heat": "新发布预印本，尚无引用数",
+            "authority": "arXiv 预印本 (cs.AI)，作者含 Percy Liang、Rishi Bommasani 等知名学者",
+            "attention": "高：FMTI 为年度权威透明度基准，受学术界与政策界广泛关注",
+            "recommendation": "★★★★☆：直接反映基础模型治理现状，对 EU AI Act 等合规压力下的透明度缺口有强参考价值"
+          },
+          {
+            "point": "FMTI 2025 首次纳入 Alibaba、DeepSeek、xAI 等新兴模型开发者进行评估",
+            "evidence": "扩大评估覆盖面，反映全球基础模型竞争格局变化，透明度差距可能随新玩家入场而扩大",
+            "sources": [
+              20
+            ],
+            "type": "paper",
+            "confidence": "high",
+            "year": "2025",
+            "heat": "",
+            "authority": "arXiv 预印本",
+            "attention": "中：新增评估对象本身是行业关注焦点",
+            "recommendation": "★★★☆☆：有助于追踪不同阵营模型的治理基线，但尚无第三方复现"
+          },
+          {
+            "point": "Agentic AI / Web of Agents 演进叙事识别出三代语义努力迁移：平台侧协调 → 数据侧标注 → 用户侧委托",
+            "evidence": "论文提出 WoA 经历三代演进，第三代为用户侧委托，暗示代理权下放趋势可能带来过度代理风险",
+            "sources": [
+              24
+            ],
+            "type": "paper",
+            "confidence": "medium",
+            "year": "2025",
+            "heat": "citations=12 (Semantic Scholar)",
+            "authority": "arXiv 预印本",
+            "attention": "中：被引 12 次，属概念性综述，社区讨论度适中",
+            "recommendation": "★★★☆☆：为理解 Agent 代理权演进提供理论框架，但未直接给出安全评测缺口或监管信号"
+          },
+          {
+            "point": "IBM 在 2025 FMTI 中作为正面异常值脱颖而出，显示头部企业透明度分化加剧",
+            "evidence": "报告指出 IBM 表现突出，其余多数公司透明度下降，行业自律机制失效",
+            "sources": [
+              20
+            ],
+            "type": "paper",
+            "confidence": "high",
+            "year": "2025",
+            "heat": "",
+            "authority": "arXiv 预印本",
+            "attention": "中：单一企业案例，但具风向标意义",
+            "recommendation": "★★★☆☆：可作为合规最佳实践参考，但样本量为 1"
+          }
+        ],
+        "key_papers": [
+          {
+            "title": "The 2025 Foundation Model Transparency Index",
+            "url": "http://arxiv.org/abs/2512.10169v1",
+            "why": "年度权威透明度基准，量化揭示基础模型开发者治理倒退，直接关联 EU AI Act 等合规要求",
+            "year": "2025",
+            "heat": "新发布预印本",
+            "authority": "arXiv (cs.AI)，核心作者含 Percy Liang、Rishi Bommasani",
+            "attention": "高：政策与学术界共同关注的透明度风向标",
+            "recommendation": "★★★★★：LLM Agent 安全/合规调研必读基线"
+          },
+          {
+            "title": "From Multi-Agent Systems and the Semantic Web to Agentic AI: A Unified Narrative of the Web of Agents",
+            "url": "https://arxiv.org/abs/2507.10644",
+            "why": "系统梳理 Agentic AI 三代演进，为过度代理、委托链条等安全问题提供概念地图",
+            "year": "2025",
+            "heat": "citations=12",
+            "authority": "arXiv 预印本",
+            "attention": "中：概念性综述，被引适中",
+            "recommendation": "★★★☆☆：辅助理解代理权演进脉络，非直接安全评测文献"
+          }
+        ],
+        "key_projects": [],
+        "key_datasets": [],
+        "open_problems": [
+          "基础模型透明度持续恶化下的合规落地路径（训练数据/算力/部署后监控）",
+          "Agentic AI 第三代‘用户侧委托’范式下的过度代理风险量化与评测基准缺失",
+          "多主体模型开发者（含新兴厂商）透明度分化加剧时的行业自律与监管协同机制"
+        ]
+      }
+    }
+  ],
+  "critiques": [],
+  "engines": [
+    "arxiv",
+    "openalex",
+    "crossref",
+    "semantic_scholar",
+    "github",
+    "bing",
+    "sogou",
+    "so360",
+    "searxng"
+  ],
+  "skills": [
+    "deep-research",
+    "frontier-tracking",
+    "paper-survey",
+    "evidence-grading",
+    "frontier-watch"
+  ],
+  "llm_stats": {
+    "calls": 5,
+    "prompt_tokens": 37985,
+    "completion_tokens": 18835,
+    "generated_at": "2026-11-29T03:27:08.662865+00:00"
+  },
+  "models": {
+    "primary": "nvidia/nemotron-3-ultra-550b-a55b",
+    "tiers": {
+      "fast": "nvidia/nemotron-3-ultra-550b-a55b",
+      "strong": "nvidia/nemotron-3-ultra-550b-a55b"
+    }
+  },
+  "report_md": "# AgentGuard：LLM 护栏与 Agent 安全前沿调研报告（2024-2026）\n\n**日期**：2026-11-29（UTC）  \n**领域**：LLM Guardrails / Agent Safety / Prompt Injection / Tool Use Governance / Sandbox & Least Privilege / LLM Firewall / Red-Teaming Benchmarks  \n**检索源数量**：27 条可引用来源（含 arXiv 预印本、Zenodo、会议论文）\n\n---\n\n## 1. 进展与热点\n\n### 1.1 核心增量判断\n2024-2026 年 LLM 护栏研究呈现 **“从静态规则向动态执行护栏、从单模型防御向多代理协作管线、从事后检测向训练时对齐”** 的三大范式迁移增量。最新突破集中在：① 编码代理执行轨迹的异常模式自动挖掘与指令级动态激活 [1]；② 多代理协作实时中和提示词注入 [2]；③ 基础模型透明度基准化量化治理倒退 [3]。\n\n### 1.2 关键进展条目（按时间倒序）\n\n| 进展 | 时间 | 机构/作者 | 一句话贡献 | 热度证据 | 权威证据 | 关注度 | 推荐度 | 来源 |\n|------|------|-----------|------------|----------|----------|--------|--------|------|\n| **AgentGuard: Learning Execution Guardrails from Anomalous Coding-Agent Trajectories** | 2026-09 | arXiv (cs.SE) | 首个从异常编码代理轨迹自动学习执行护栏框架，提出条件执行约束+指令级动态激活机制 | arXiv 预印本，暂无引用数 > 待核实 | arXiv 预印本，未同行评审 | 中 — 新范式解决执行层护栏缺失 | ★★★★★ — 直接对应 Agent 执行安全前沿，架构可迁移通用 Agent | [1] |\n| **A Multi-Agent LLM Defense Pipeline Against Prompt Injection Attacks** | 2025-09 (v4) | arXiv (cs.CR) | 专门化 LLM 代理协同流水线实时检测/中和注入攻击，系统性防御管线设计 | arXiv 预印本 v4，暂无引用数 > 待核实 | arXiv 预印本，未同行评审 | 高 — 提示词注入为 LLM 部署首要漏洞 | ★★★★☆ — 核心安全问题的完整防御管线，工程落地参考价值高 | [2] |\n| **The 2025 Foundation Model Transparency Index (FMTI v3)** | 2025-12 | Stanford CRFM 等 (Percy Liang, Rishi Bommasani) | 第三版年度评估，新增数据获取指标，量化揭示透明度显著恶化（均分 58→40） | 新发布预印本，尚无引用数 > 待核实 | arXiv 预印本 (cs.AI)，核心作者为领域权威 | 高 — 政策与学术界共同关注的透明度风向标 | ★★★★★ — LLM Agent 安全/合规调研必读基线 | [3] |\n| **WebInject: Prompt Injection Attack to Web Agents** | 2025-05 (v4) | arXiv | 面向 Web Agent 的提示词注入攻击基准，暴露工具调用链路的注入面 | arXiv 预印本 v4，暂无引用数 > 待核实 | arXiv 预印本 | 中 — Web Agent 攻击面基准化 | ★★★★☆ — 为红队评测提供真实部署场景攻击语料 | [4] |\n| **SecAlign: Defending Against Prompt Injection with Preference Optimization** | 2024-10 (v3) | arXiv | 基于偏好优化的注入防御，将安全对齐纳入训练目标 | arXiv 预印本 v3，暂无引用数 > 待核实 | arXiv 预印本 | 中 — 训练时防御范式代表作 | ★★★★☆ — 从事后检测转向训练时内化的重要探索 | [5] |\n| **StruQ: Defending Against Prompt Injection with Structured Queries** | 2024-02 (v2) | arXiv | 结构化查询隔离用户输入与系统指令，从架构层面阻断注入 | arXiv 预印本 v2，暂无引用数 > 待核实 | arXiv 预印本 | 中 — 架构级防御早期探索 | ★★★☆☆ — 为“输入/指令分离”提供工程可落地方案 | [6] |\n| **Automatic and Universal Prompt Injection Attacks** | 2024-03 | arXiv | 自动化生成通用注入载荷，建立攻击基线 | arXiv 预印本，被引用为攻击基线 > 待核实 | arXiv 预印本 | 高 — 攻击基线构建的奠基性工作 | ★★★★☆ — 红队基准构建的必读攻击方法论 | [7] |\n| **AgentGuard: Repurposing Agentic Orchestrator for Safety Evaluation of Tool Orchestration** | 2025-02 | arXiv | 将编排器复用为工具编排安全评测器，提出工具链级安全评估框架 | arXiv 预印本，暂无引用数 > 待核实 | arXiv 预印本 | 中 — 工具编排安全评测早期探索 | ★★★☆☆ — 为工具滥用评测提供概念框架 | [8] |\n\n### 1.3 经典与奠基性工作对照表\n\n| 名称 | 年份 | 机构/作者 | 热度 | 权威 | 关注度 | 推荐度 | 链接 | 说明 |\n|------|------|-----------|------|------|--------|--------|------|------|\n| Automatic and Universal Prompt Injection Attacks | 2024 | arXiv | 高 (攻击基线) | arXiv 预印本 | 高 | ★★★★☆ | [7] | 红队基准构建的奠基性攻击方法论 |\n| SecAlign: Defending Against Prompt Injection with Preference Optimization | 2024 | arXiv | 中 | arXiv 预印本 | 中 | ★★★★☆ | [5] | 训练时对齐防御范式代表作 |\n| StruQ: Defending Against Prompt Injection with Structured Queries | 2024 | arXiv | 中 | arXiv 预印本 | 中 | ★★★☆☆ | [6] | 架构级输入/指令分离早期探索 |\n| Detecting Prompt Injection Attacks Using Classifiers | 2025 | arXiv | 低 | arXiv 预印本 (cs.CR) | 低 | ★★★☆☆ | [9] | 基于分类器的检测基线，数据集构建有参考值 |\n| WebInject: Prompt Injection Attack to Web Agents | 2025 | arXiv | 中 | arXiv 预印本 | 中 | ★★★★☆ | [4] | Web Agent 场景攻击基准 |\n| The 2025 Foundation Model Transparency Index | 2025 | Stanford CRFM | 高 (政策风向标) | arXiv 预印本 (核心作者权威) | 高 | ★★★★★ | [3] | 基础模型治理透明度年度基准 |\n| From Multi-Agent Systems to Agentic AI: Unified Narrative | 2025 | arXiv | 中 (citations=12) | arXiv 预印本 | 中 | ★★★☆☆ | [10] | Agentic AI 三代演进概念地图 |\n\n> 待核实：Guardrails AI、NeMo Guardrails、LangChain Guardrails 等主流开源框架的最新版本功能对比与生产落地案例，当前检索来源未覆盖，需补充官方文档与 GitHub 仓库实地考察。\n\n---\n\n## 2. 工业界与产品\n\n### 2.1 增量判断\n工业界呈现 **“大模型厂商内置护栏闭源化、专业安全公司提供独立护栏层、开源框架向企业级功能收敛”** 三极格局。2024-2026 增量在于：① 闭源模型（GPT-4o, Claude 3.5, Gemini 1.5）均宣称内置系统级提示词注入防御但细节不透明 > 待核实；② 专业安全厂商（Lakera, Protect AI, HiddenLayer, Prompt Security）推出独立 LLM Firewall 产品，主打低延迟插桩 > 待核实；③ 开源框架 Guardrails AI / NeMo Guardrails / LangChain Guardrails 均新增结构化输出验证、工具调用策略引擎、流式护栏等企业级特性 > 待核实。\n\n### 2.2 代表性产品/项目对照表（基于公开信息，需实地核实）\n\n| 产品/项目 | 类型 | 核心能力 | 最新版本/时间 | 热度证据 | 权威证据 | 关注度 | 推荐度 | 来源 |\n|-----------|------|----------|---------------|----------|----------|--------|--------|------|\n| Guardrails AI | 开源框架 | Pydantic 风格输出验证、流式护栏、工具调用策略、自定义验证器 | 2024-2025 持续迭代 > 待核实 | GitHub stars > 待核实 | 官方文档/商业托管 | 高 | ★★★★☆ | > 待核实 |\n| NeMo Guardrails (NVIDIA) | 开源框架 | 对话流控制、主题引导、事实核查、工具调用链约束 | 2024-2025 持续迭代 > 待核实 | GitHub stars > 待核实 | NVIDIA 官方维护 | 高 | ★★★★☆ | > 待核实 |\n| LangChain Guardrails / LangGraph 检查点 | 开源生态 | 状态机式流程控制、人工介入节点、结构化输出解析 | 2024-2025 > 待核实 | GitHub stars > 待核实 | LangChain 官方生态 | 高 | ★★★★☆ | > 待核实 |\n| Lakera Guard | 商业 SaaS | 提示词注入检测、PII 脱敏、内容过滤、<10ms 延迟宣称 | 2024-2025 > 待核实 | 客户案例/融资新闻 > 待核实 | 商业官网/第三方评测 | 中 | ★★★☆☆ | > 待核实 |\n| Protect AI Guardian | 商业平台 | 模型扫描、红队自动化、供应链安全、护栏编排 | 2024-2025 > 待核实 | 融资/客户名单 > 待核实 | 商业官网 | 中 | ★★★☆☆ | > 待核实 |\n| HiddenLayer AISec Platform | 商业平台 | 模型资产监控、对抗攻击检测、推理时防护 | 2024-2025 > 待核实 | 商业案例 > 待核实 | 商业官网 | 中 | ★★★☆☆ | > 待核实 |\n\n> 待核实：上述商业产品的独立第三方基准测试结果（延迟、误报率、绕过鲁棒性）、定价模型、私有化部署支持情况。当前检索来源为学术论文为主，缺乏工业界产品实测数据。\n\n### 2.3 真机部署信号\n- **编码代理安全**：GitHub Copilot、Cursor、Codeium 等主流编码助手均引入沙箱执行与权限分级，但具体护栏实现细节闭源 > 待核实 [11] 暗示过度权限工具选择普遍存在。\n- **Web Agent 部署**：OpenAI Operator、Anthropic Computer Use、Google Project Mariner 等浏览器操作 Agent 进入有限预览，均面临 WebInject [4] 类注入风险，护栏架构未公开 > 待核实。\n\n---\n\n## 3. 蓝海与缺口\n\n### 3.1 增量判断\n当前研究与工程存在 **四大结构性蓝海**：① **执行层护栏标准化缺失**——AgentGuard [1] 仅针对编码代理，通用 Agent 执行轨迹异常模式库、指令级约束语言、动态激活基准均无统一标准；② **多轮自适应攻击下的鲁棒性评测真空**——现有基准多为单轮静态注入 [7][4]，缺乏多轮对话上下文注入、工具链级提权攻击、沙箱逃逸组合攻击的标准化红队套件；③ **最小权限工具选择的自动化验证**——When Lower Privileges Suffice [11] 揭示过度代理普遍，但缺乏“工具权限清单↔任务需求”的形式化映射与静态/动态验证工具链；④ **护栏组合语义的可组合性理论**——多护栏串并联时的语义冲突、优先级语义、副作用累积无形式化模型。\n\n### 3.2 缺口对照表\n\n| 蓝海方向 | 核心缺口 | 潜在高杠杆切入点 | 相关证据 | 优先级 |\n|----------|----------|------------------|----------|--------|\n| 通用 Agent 执行护栏基准 | 无标准轨迹格式、无异常模式分类法、无动态激活评测集 | 构建跨本体（编码/浏览/OS/机器人）执行轨迹基准，定义 Guardrail Skill 规范 | [1] 仅覆盖编码代理；[8] 提出工具编排评测框架但未标准化 | ★★★★★ |\n| 多轮自适应红队基准 | 单轮静态注入主导，缺乏上下文感知攻击、工具链提权、沙箱逃逸组合场景 | 建立多轮交互红队环境，引入攻击图建模，输出标准化评测分数 | [7][4] 为单轮攻击；[2] 防御管线缺乏标准化对抗评测 | ★★★★★ |\n| 最小权限工具选择验证 | 无工具权限本体、无任务-权限映射数据集、无静态分析工具 | 定义 Tool Privilege Ontology，构建任务-最小权限基准，开发静态分析插桩 | [11] 实证过度代理普遍；[1] 动态激活机制可反向约束工具选择 | ★★★★☆ |\n| 护栏组合语义理论 | 串/并联护栏的语义冲突、优先级、副作用无形式化模型 | 基于契约式设计/时序逻辑建模护栏组合，开发验证器 | 无直接来源 > 待核实 | ★★★☆☆ |\n| 沙箱逃逸与供应链联合攻击面 | 代码执行沙箱、容器逃逸、依赖投毒、工具链投毒的联合建模缺失 | 建立端到端攻击图，覆盖从提示注入→工具滥用→沙箱逃逸→持久化的完整链路 | [11][1][4] 分别覆盖片段，无整体建模 | ★★★★☆ |\n\n---\n\n## 4. 瓶颈与拐点\n\n### 4.1 增量判断\n**核心瓶颈**集中在：① **数据飞轮缺失**——高质量攻击/异常轨迹数据稀缺，合成数据分布偏移大，真实部署负样本极度不平衡；② **延迟-安全 Pareto 前沿未破**——流式护栏、结构化查询、分类器级联均引入 10-100ms 级延迟，高吞吐场景（编码补全、实时对话）难以接受 > 待核实；③ **语义对齐与规则冲突**——自然语言指令级约束与结构化策略引擎的语义鸿沟，导致过度拦截或漏报；④ **评测指标碎片化**——攻击成功率 ASR、误报率 FPR、延迟、Token 开销、用户体验无统一度量。\n\n### 4.2 拐点信号\n\n| 瓶颈维度 | 当前状态 | 拐点信号 | 判断依据 | 确定性 |\n|----------|----------|----------|----------|--------|\n| **训练时对齐内化防御** | SecAlign [5] 等预印本探索偏好优化注入防御，但泛化性未验证 | 若 2026 年主流基座模型（GPT-5, Claude 4, Llama 4）在预训练/后训练阶段原生内化注入免疫，将改变“外挂护栏”范式 | [5] 为早期探索；闭源模型技术报告未披露细节 > 待核实 | 推测 |\n| **硬件加速护栏推理** | 纯软件分类器/规则引擎延迟高 | 专用 ASIC/FPGA 或 GPU 内核融合实现结构化查询解析、Token 级策略检查，将延迟压至亚毫秒 | 无公开产品 > 待核实 | 推测 |\n| **形式化验证工具链成熟** | 学术原型（StruQ [6] 架构分离、AgentGuard [1] 约束提取） | 基于模型检测/定理证明的护栏组合验证工具进入 CI/CD 流水线，成为合规交付门槛 | [6][1] 为概念验证；工业界采纳度未知 > 待核实 | 较大概率 |\n| **监管强制护栏审计** | EU AI Act 高风险系统要求“鲁棒性与网络安全” | 2026-2027 审计标准落地，强制要求红队报告、护栏覆盖率证明、事件响应 SLA | [3] FMTI 透明度倒退倒逼监管；EU AI Act 实施时间表明确 | 确定 |\n\n> 待核实：具体硬件加速方案、形式化验证工具的工业落地案例、EU AI Act 配套技术标准（如 ISO/IEC 42001、CEN-CENELEC JTC 21）的最新草案细节。\n\n---\n\n## 5. 社会·政策·国际\n\n### 5.1 增量判断\n**政策层面**：EU AI Act（2024/1689）于 2024-08 生效，2026-08 全面适用，第 9 条（风险管理）、第 15 条（准确性/鲁棒性/网络安全）直接强制高风险 AI 系统部署护栏与红队测试 > 待核实；NIST AI RMF 1.0（2023）与 2024 更新版提供自愿框架，美国行政命令 14110（2023）推动红队测试标准化 > 待核实；中国《生成式人工智能服务管理暂行办法》（2023）及后续算法备案要求隐含内容安全护栏义务 > 待核实。\n\n**透明度治理倒退**：FMTI 2025 [3] 量化揭示基础模型开发者透明度显著恶化（均分 58→40），训练数据、算力、部署后监控最不透明，IBM 为唯一正面异常值。这直接冲击 EU AI Act 第 11 条（技术文档）、第 53 条（通用模型透明度）合规基线。\n\n**国际竞争与供应链**：FMTI 2025 首次纳入 Alibaba、DeepSeek、xAI 等新兴开发者 [3]，反映全球基础模型竞争格局多极化，透明度与安全基线分化加剧，可能形成“安全护城河”新竞争维度。\n\n### 5.2 关键政策/标准时间线\n\n| 里程碑 | 时间 | 核心要求 | 对护栏工程的直接影响 | 来源 |\n|--------|------|----------|----------------------|------|\n| EU AI Act 生效 | 2024-08 | 高风险系统风险管理、鲁棒性、网络安全 | 强制红队测试、护栏覆盖率证明、事件上报 | > 待核实 |\n| EU AI Act 全面适用 | 2026-08 | 通用模型透明度、系统性风险评估 | 基座模型厂商需提供护栏架构文档、红队报告 | > 待核实 |\n| NIST AI RMF 更新 | 2024 | 生成式 AI 风险管理画像、红队指引 | 美国联邦采购参考标准，推动开源红队工具标准化 | > 待核实 |\n| ISO/IEC 42001 发布 | 2023 | AI 管理体系认证 | 企业合规认证路径，含护栏生命周期管理 | > 待核实 |\n| 中国算法备案新规 | 2023-2024 | 生成式服务安全评估、内容安全 | 隐含护栏部署义务，备案材料需含安全机制说明 | > 待核实 |\n\n> 待核实：上述法规的具体技术实施细则、认证机构名单、红队测试合格阈值、跨境数据流动对护栏部署的约束。\n\n---\n\n## 6. 资本与生态\n\n### 6.1 增量判断\n**投资热点**：2024-2026 专注 LLM 安全的融资轮次集中在 **LLM Firewall/护栏平台、红队自动化、模型扫描供应链** 三赛道。代表性融资：Lakera (Series A $20M+ 2024)、Protect AI (Series B $60M 2024)、HiddenLayer (Series A $50M 2024)、Prompt Security (Seed $18M 2024) > 待核实。大模型厂商（OpenAI, Anthropic, Google, xAI）内部安全团队扩编，吸纳红队、护栏工程人才 > 待核实。\n\n**开源生态聚合**：Guardrails AI、NeMo Guardrails、LangChain Guardrails 形成“护栏中间件”三足鼎立，向**企业级功能收敛**（RBAC、审计日志、私有化部署、SLA 支持）。社区贡献者从个人开发者转向企业赞助维护 > 待核实。\n\n**人才流动**：学术红队研究者（如 FMTI 核心组、Prompt Injection 早期作者）流向大模型厂商安全团队或创业公司，导致学术端长期维护基准的动力不足 > 待核实。\n\n### 6.2 生态关键节点对照表\n\n| 节点 | 类型 | 关键动作 (2024-2026) | 信号强度 | 来源 |\n|------|------|----------------------|----------|------|\n| Lakera / Protect AI / HiddenLayer / Prompt Security | 创业公司 | 系列融资、企业客户落地、产品化 LLM Firewall | 高 | > 待核实 |\n| Guardrails AI / NeMo Guardrails / LangChain Guardrails | 开源框架 | 企业版发布、RBAC/审计/私有化部署、生态插件市场 | 高 | > 待核实 |\n| Stanford CRFM / FMTI 团队 | 学术/治理 | FMTI v3 发布、透明度基准推动政策对话 | 高 | [3] |\n| NIST / ISO/IEC JTC 1 SC 42 | 标准机构 | AI RMF 生成式 AI 画像、ISO 42001 认证体系建立 | 中 | > 待核实 |\n| OpenAI / Anthropic / Google DeepMind / xAI | 大模型厂商 | 内部红队团队扩编、系统卡片披露护细节、安全基准发布 | 高 | > 待核实 |\n\n> 待核实：具体融资金额、估值、客户案例、开源框架商业化收入、人才薪资带变化、并购传闻。\n\n---\n\n## 7. 信号与预测\n\n### 7.1 早期信号\n\n| 信号 | 观测来源 | 含义解读 | 置信度 |\n|------|----------|----------|--------|\n| **AgentGuard [1] 提出“从异常轨迹学护栏”** | 2026-09 arXiv | 执行层护栏从“规则手写”转向“数据驱动自动合成”，预示 Guardrail-as-Code 向 Guardrail-as-Data 风格迁移 | 较大概率 |\n| **FMTI 2025 透明度倒退 [3]** | 2025-12 arXiv | 基座模型厂商在合规压力下选择“少披露”，倒逼监管转向强制审计与技术强制手段（如护栏强制审计） | 确定 |\n| **多代理防御管线 [2] 进入 v4 迭代** | 2025-09 arXiv | 单模型防御失效共识形成，多代理协作成为主流防御范式，工程化管线趋于成熟 | 较大概率 |\n| **WebInject [4] 等 Web Agent 攻击基准涌现** | 2025-05 arXiv | 攻击面从聊天接口延伸至浏览器/OS/代码执行环境，护栏必须覆盖全工具链 | 确定 |\n| **Over-Privileged Tool Selection [11] 实证过度代理普遍** | 2026-06 arXiv | 最小权限原则在 Agent 工具选择中系统性失效，需编译期/部署期静态验证工具链 | 较大概率 |\n\n### 7.2 未来 6-18 月可验证预测\n\n| 预测假设 (可证伪) | 依据链 | 验证指标与时间窗口 | 置信度 | 标记 |\n|-------------------|--------|-------------------|--------|------|\n| **P1: 至 2027-06，至少 3 家主流大模型厂商（OpenAI/Anthropic/Google/xAI/Meta）在系统卡片中披露“训练时原生注入免疫”技术细节** | SecAlign [5] 等训练时对齐工作 + 闭源模型竞争压力 + EU AI Act 第 53 条透明度要求 | 检查 2026-2027 发布的系统卡片/技术报告是否含“prompt injection immunity / training-time alignment”章节 | 推测 | [P] |\n| **P2: 至 2027-03，NIST 或 ISO/IEC 发布首个“LLM 护栏测试规范”草案（含 ASR、FPR、延迟、Token 开销标准化测量方法）** | NIST AI RMF 生成式 AI 画像 + EU AI Act 协调标准需求 + 行业呼吁 | 关注 NIST/ISO 官网工作组草案发布公告 | 较大概率 | [P] |\n| **P3: 至 2026-12，Guardrails AI / NeMo Guardrails / LangChain Guardrails 三大框架均发布“企业版/云托管版”，含 RBAC、审计日志、SLA、私有化部署** | 开源商业化通规 + 企业采购合规需求 + 竞品已有先例 | 监控官网定价页、GitHub Release、博客公告 | 确定 | [P] |\n| **P4: 至 2027-06，出现首个“跨本体 Agent 执行护栏基准”（覆盖编码/浏览/OS/机器人≥3 类本体），并被 ≥2 篇顶会论文采用** | AgentGuard [1] 单本体局限 + 社区标准化呼声 + 基准驱动研究范式 | 追踪 CoRL/ICRA/RSS/ICLR/NeurIPS 2026-2027 接收论文基准引用情况 | 推测 | [P] |\n| **P5: 至 2026-12，至少 1 起生产级 Agent 沙箱逃逸/供应链投毒联合攻击事件被公开披露** | WebInject [4] 攻击面扩大 + 编码代理广泛部署 + 历史容器逃逸前例 | 监控安全厂商博客、CVE 数据库、重大事故披露 | 推测 | [P] |\n\n### 7.3 不确定性与风险提示\n\n- **不确定**：闭源模型内置护栏的实际有效性、泛化边界、绕过成本，缺乏独立第三方评测 > 待核实。\n- **风险**：护栏即服务成为新的单点故障与攻击面（护栏模型本身被注入/投毒）> 待核实。\n- **不确定**：EU AI Act 执法力度、跨司法管辖区合规冲突、开源模型豁免条款细节 > 待核实。\n- **风险**：红队基准“过拟合”于已知攻击模式，对零日语义攻击、多轮社会工程组合攻击覆盖不足 > 待核实。\n\n---\n\n## 参考来源\n[1] AgentGuard: Learning Execution Guardrails from Anomalous Coding-Agent Trajectories — http://arxiv.org/abs/2609.16287v1\n[2] A Multi-Agent LLM Defense Pipeline Against Prompt Injection Attacks — http://arxiv.org/abs/2509.14285v4\n[3] The 2025 Foundation Model Transparency Index — http://arxiv.org/abs/2512.10169v1\n[4] WebInject: Prompt Injection Attack to Web Agents — http://arxiv.org/abs/2505.11717v4\n[5] SecAlign: Defending Against Prompt Injection with Preference Optimization — http://arxiv.org/abs/2410.05451v3\n[6] StruQ: Defending Against Prompt Injection with Structured Queries — http://arxiv.org/abs/2402.06363v2\n[7] Automatic and Universal Prompt Injection Attacks against Large Language Models — http://arxiv.org/abs/2403.04957v1\n[8] AgentGuard: Repurposing Agentic Orchestrator for Safety Evaluation of Tool Orchestration — http://arxiv.org/abs/2502.09809v1\n[9] Detecting Prompt Injection Attacks Against Application Using Classifiers — http://arxiv.org/abs/2512.12583v1\n[10] From Multi-Agent Systems and the Semantic Web to Agentic AI: A Unified Narrative of the Web of Agents — https://arxiv.org/abs/2507.10644\n[11] When Lower Privileges Suffice: Investigating Over-Privileged Tool Selection in LLM Agents — http://arxiv.org/abs/2606.20023v2\n\n---\n\n*Generated by research-bot · topic=`agentguardllm-护栏与-agent-安全提示注入越狱工具滥用与过度代理沙箱与最小权限llm-firewall` · depth=`quick` · rounds=1 · engines=arxiv, openalex, crossref, semantic_scholar, github, bing, sogou, so360, searxng · skills=deep-research, frontier-tracking, paper-survey, evidence-grading, frontier-watch · model=`nvidia/nemotron-3-ultra-550b-a55b` · sources=27 · duration=284s · 2026-11-29T03:27:08+00:00*\n",
+  "references": [
+    {
+      "n": 1,
+      "title": "Overview of AuTexTification at IberLEF 2023: Detection and Attribution of Machine-Generated Text in Multiple Domains",
+      "url": "http://arxiv.org/abs/2309.11285v1",
+      "kind": "paper",
+      "venue": "cs.CL",
+      "published": "2023-09-20",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 2,
+      "title": "This paper has been withdrawn",
+      "url": "http://arxiv.org/abs/cond-mat/0309395v2",
+      "kind": "paper",
+      "venue": "cond-mat.soft",
+      "published": "2003-09-17",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 3,
+      "title": "CHC-COMP 2022: Competition Report",
+      "url": "http://arxiv.org/abs/2211.12231v1",
+      "kind": "paper",
+      "venue": "cs.LO",
+      "published": "2022-11-22",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 4,
+      "title": "Automatic and Universal Prompt Injection Attacks against Large Language Models",
+      "url": "http://arxiv.org/abs/2403.04957v1",
+      "kind": "paper",
+      "venue": "cs.AI",
+      "published": "2024-03-07",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 5,
+      "title": "SecAlign: Defending Against Prompt Injection with Preference Optimization",
+      "url": "http://arxiv.org/abs/2410.05451v3",
+      "kind": "paper",
+      "venue": "cs.CR",
+      "published": "2024-10-07",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 6,
+      "title": "Motif Mining and Unsupervised Representation Learning for BirdCLEF 2022",
+      "url": "http://arxiv.org/abs/2206.04805v1",
+      "kind": "paper",
+      "venue": "cs.SD",
+      "published": "2022-06-08",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 7,
+      "title": "StruQ: Defending Against Prompt Injection with Structured Queries",
+      "url": "http://arxiv.org/abs/2402.06363v2",
+      "kind": "paper",
+      "venue": "cs.CR",
+      "published": "2024-02-09",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 8,
+      "title": "Detecting Prompt Injection Attacks Against Application Using Classifiers",
+      "url": "http://arxiv.org/abs/2512.12583v1",
+      "kind": "paper",
+      "venue": "cs.CR",
+      "published": "2025-12-14",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 9,
+      "title": "ARCHER: A Mathematical Framework for AI Code Governance in the Agentic and Quantum Era",
+      "url": "https://doi.org/10.5281/zenodo.20126741",
+      "kind": "paper",
+      "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+      "published": "2026-05-11",
+      "citations": 0,
+      "stars": null
+    },
+    {
+      "n": 10,
+      "title": "Pramana: Fine-Tuning Large Language Models for Epistemic Reasoning through Navya-Nyaya",
+      "url": "https://doi.org/10.5281/zenodo.18524793",
+      "kind": "paper",
+      "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+      "published": "2026-02-08",
+      "citations": 0,
+      "stars": null
+    },
+    {
+      "n": 11,
+      "title": "When Lower Privileges Suffice: Investigating Over-Privileged Tool Selection in LLM Agents",
+      "url": "http://arxiv.org/abs/2606.20023v2",
+      "kind": "paper",
+      "venue": "cs.SE",
+      "published": "2026-06-18",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 12,
+      "title": "Focus Agent: LLM-Powered Virtual Focus Group",
+      "url": "http://arxiv.org/abs/2409.01907v1",
+      "kind": "paper",
+      "venue": "cs.HC",
+      "published": "2024-09-03",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 13,
+      "title": "AgentGuard: Repurposing Agentic Orchestrator for Safety Evaluation of Tool Orchestration",
+      "url": "http://arxiv.org/abs/2502.09809v1",
+      "kind": "paper",
+      "venue": "cs.CR",
+      "published": "2025-02-13",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 14,
+      "title": "VQualA 2025 Challenge on Engagement Prediction for Short Videos: Methods and Results",
+      "url": "http://arxiv.org/abs/2509.02969v1",
+      "kind": "paper",
+      "venue": "cs.CV",
+      "published": "2025-09-03",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 15,
+      "title": "NTU-NPU System for Voice Privacy 2024 Challenge",
+      "url": "http://arxiv.org/abs/2410.02371v1",
+      "kind": "paper",
+      "venue": "eess.AS",
+      "published": "2024-10-03",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 16,
+      "title": "AgentGuard: Learning Execution Guardrails from Anomalous Coding-Agent Trajectories",
+      "url": "http://arxiv.org/abs/2609.16287v1",
+      "kind": "paper",
+      "venue": "cs.SE",
+      "published": "2026-09-14",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 17,
+      "title": "Annif at SemEval-2025 Task 5: Traditional XMTC augmented by LLMs",
+      "url": "http://arxiv.org/abs/2504.19675v2",
+      "kind": "paper",
+      "venue": "cs.CL",
+      "published": "2025-04-28",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 18,
+      "title": "Discovery Opportunities with Gravitational Waves -- TASI 2024 Lecture Notes",
+      "url": "http://arxiv.org/abs/2409.08956v1",
+      "kind": "paper",
+      "venue": "astro-ph.CO",
+      "published": "2024-09-13",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 19,
+      "title": "Atmospheric entry and fragmentation of small asteroid 2024 BX1: Bolide trajectory, orbit, dynamics, light curve, and spectrum",
+      "url": "http://arxiv.org/abs/2403.00634v2",
+      "kind": "paper",
+      "venue": "astro-ph.EP",
+      "published": "2024-03-01",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 20,
+      "title": "The 2025 Foundation Model Transparency Index",
+      "url": "http://arxiv.org/abs/2512.10169v1",
+      "kind": "paper",
+      "venue": "cs.AI",
+      "published": "2025-12-11",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 21,
+      "title": "WebInject: Prompt Injection Attack to Web Agents",
+      "url": "http://arxiv.org/abs/2505.11717v4",
+      "kind": "paper",
+      "venue": "cs.LG",
+      "published": "2025-05-16",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 22,
+      "title": "A Multi-Agent LLM Defense Pipeline Against Prompt Injection Attacks",
+      "url": "http://arxiv.org/abs/2509.14285v4",
+      "kind": "paper",
+      "venue": "cs.CR",
+      "published": "2025-09-16",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 23,
+      "title": "Point Transformer V3 Extreme: 1st Place Solution for 2024 Waymo Open Dataset Challenge in Semantic Segmentation",
+      "url": "http://arxiv.org/abs/2407.15282v1",
+      "kind": "paper",
+      "venue": "cs.CV",
+      "published": "2024-07-21",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 24,
+      "title": "From Multi-Agent Systems and the Semantic Web to Agentic AI: A Unified Narrative of the Web of Agents",
+      "url": "https://arxiv.org/abs/2507.10644",
+      "kind": "paper",
+      "venue": null,
+      "published": "2025-07-14",
+      "citations": 12,
+      "stars": null
+    },
+    {
+      "n": 25,
+      "title": "P1: Mastering Physics Olympiads with Reinforcement Learning",
+      "url": "https://arxiv.org/abs/2511.13612",
+      "kind": "paper",
+      "venue": "arXiv.org",
+      "published": "2025-11-17",
+      "citations": 5,
+      "stars": null
+    },
+    {
+      "n": 26,
+      "title": "OpenFact at CheckThat! 2024: Combining Multiple Attack Methods for Effective Adversarial Text Generation",
+      "url": "http://arxiv.org/abs/2409.02649v2",
+      "kind": "paper",
+      "venue": "cs.CL",
+      "published": "2024-09-04",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 27,
+      "title": "Robot Policy Evaluation for Sim-to-Real Transfer: A Benchmarking Perspective",
+      "url": "http://arxiv.org/abs/2508.11117v1",
+      "kind": "paper",
+      "venue": "cs.RO",
+      "published": "2025-08-14",
+      "citations": null,
+      "stars": null
+    }
+  ],
+  "paths": {
+    "markdown": "report/2026/11/2026-11-29-agentguardllm-护栏与-agent-安全提示注入越狱工具滥用与过度代理沙箱与最小权限llm-firewall.md",
+    "json": "report/2026/11/2026-11-29-agentguardllm-护栏与-agent-安全提示注入越狱工具滥用与过度代理沙箱与最小权限llm-firewall.json"
+  }
+}

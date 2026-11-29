@@ -1,66 +1,126 @@
 {
   "topic": "机器人运动学控制与-ros-2",
   "title": "机器人运动学、控制与 ROS 2 领域增量追踪深度调研计划",
-  "generated_at": "2026-11-28T03:51:52+00:00",
-  "run_url": "https://github.com/Embodist/research-bot/actions/runs/46103600916",
-  "report_path": "report/2026/11/2026-11-28-机器人运动学控制与-ros-2.md",
+  "generated_at": "2026-11-29T03:02:39+00:00",
+  "run_url": "https://github.com/Embodist/research-bot/actions/runs/46217055806",
+  "report_path": "report/2026/11/2026-11-29-机器人运动学控制与-ros-2.md",
   "increment": {
-    "new": 7,
+    "new": 23,
     "updated": 5,
     "known": 0,
-    "changed": 12
+    "changed": 28
   },
-  "new_works": [],
+  "new_works": [
+    {
+      "key": "physical-ai-world-model-synthetic-dataset",
+      "title": "Physical AI World Model Synthetic dataset",
+      "kind": "dataset",
+      "url": "",
+      "year": "",
+      "_year": 0,
+      "why": "用于 VLA 驾驶模型注意力引导实验的合成数据集，包含变道等安全关键场景",
+      "heat": "",
+      "authority": "论文实验数据集",
+      "attention": "低：单一论文使用，非公开基准",
+      "recommendation": "★★☆☆☆：仅作为该论文实验支撑，通用性未知"
+    },
+    {
+      "key": "behavior-challenge-2025",
+      "title": "BEHAVIOR Challenge (2025)",
+      "kind": "dataset",
+      "url": "",
+      "year": "",
+      "_year": 0,
+      "why": "大规模具身智能基准，包含 50 个长时程家庭任务，涵盖双臂操作、导航、上下文决策，用于评测 VLA 任务适应能力",
+      "heat": "",
+      "authority": "官方挑战赛基准",
+      "attention": "高：具身操作领域核心基准之一",
+      "recommendation": "★★★★☆：评估 VLA 在复杂长时程控制任务表现的标准基准"
+    }
+  ],
   "new_findings": [
     {
-      "key": "your-vision-language-action-model-already-has-attention-heads-for-path-deviation-detection",
-      "text": "Your Vision-Language-Action Model Already Has Attention Heads For Path Deviation Detection",
-      "evidence": "Vision-Language-Action (VLA) models have demonstrated strong potential for predicting semantic actions in navigation tasks, demonstrating the ability to reason over complex linguistic instructions and visual contexts. However, they are fundamentally hindered by visual-reasoning hallucinations that…"
+      "key": "vla-驾驶模型采用基于扩散的轨迹解码器推理时可通过注意力偏向机制在不重训练情况下重定向至安全关键目标",
+      "text": "VLA 驾驶模型采用基于扩散的轨迹解码器，推理时可通过注意力偏向机制在不重训练情况下重定向至安全关键目标",
+      "evidence": "在 Alpamayo-R1 的 Qwen3-VL 主干上应用有界加性 pre-softmax 注意力偏置，作为无权重变化的前向 pre-hook；在 Physical AI World Model Synthetic 数据集的 50 个变道场景中，轨迹解码器表现出单调剂量反应，平均横向位移约 17 cm，夹钳下最大侧向位移达 ~140 cm；层消融实验将动作相关信号定位在后期层"
     },
     {
-      "key": "自适应控制理论在机器人运动学与动力学不确定性下的任务空间轨迹跟踪中具有分离性质可不依赖保守增益选择实现性能改进",
-      "text": "自适应控制理论在机器人运动学与动力学不确定性下的任务空间轨迹跟踪中具有分离性质，可不依赖保守增益选择实现性能改进",
-      "evidence": "论文提出两种自适应控制方案，针对同时存在运动学与动力学不确定性的机械臂，实现任务空间轨迹跟踪；控制器具有分离性质，第一种控制器经修改可在不增加保守增益的情况下提升性能，通过数值仿真验证"
+      "key": "基于-pi05-架构的-vla-任务适应方法在-2025-behavior-challenge-中获得第一名完成-50-个长时程家庭任务",
+      "text": "基于 Pi0.5 架构的 VLA 任务适应方法在 2025 BEHAVIOR Challenge 中获得第一名，完成 50 个长时程家庭任务",
+      "evidence": "在照片级真实仿真环境中涵盖双臂操作、导航、上下文感知决策；核心创新包括用于流匹配的相关噪声等；展示了 VLA 在复杂长时程任务中的泛化能力"
     },
     {
-      "key": "弱硬实时控制系统的-l2-性能分析框架为反馈通道偶发丢包失效场景提供了建模与性能保证方法",
-      "text": "弱硬实时控制系统的 ℓ2 性能分析框架为反馈通道偶发丢包/失效场景提供了建模与性能保证方法",
-      "evidence": "论文考虑反馈通道故障导致控制输入信号丢失，采用基于窗口的弱硬实时约束（如每 s 个窗口中至少 r 次控制成功）建模，提出 ℓ2 性能分析框架"
+      "key": "vla-模型内部已存在可用于路径偏差检测的注意力头无需训练外部分类器",
+      "text": "VLA 模型内部已存在可用于路径偏差检测的注意力头，无需训练外部分类器",
+      "evidence": "发现 VLA 模型固有的注意力头能检测视觉推理幻觉导致的轨迹偏移；传统方法需训练外部分类器，该工作利用模型内部表征实现零样本偏差检测"
+    },
+    {
+      "key": "提供的候选证据中不包含任何关于-ros-2-生态运动学控制核心库ros2-controlmoveit-2pinocchiodrake-等的工程成熟度实时性能与迁移现状的相关信息",
+      "text": "提供的候选证据中不包含任何关于 ROS 2 生态运动学/控制核心库（ros2_control、MoveIt 2、Pinocchio、Drake 等）的工程成熟度、实时性能与迁移现状的相关信息。",
+      "evidence": "四篇候选论文分别涉及车辆边缘计算任务卸载 [13]、短视频互动预测挑战赛 [16]、基于 LabVIEW 的电机状态监测 [14]、散料搬运实时数据分析 [17]，均与 ROS 2 运动学/控制库无关。"
+    },
+    {
+      "key": "人形机器人在动态真实世界交互如高速运动物体交互上仍面临核心难题尽管在静态场景下的运动与操作已取得进展",
+      "text": "人形机器人在动态真实世界交互（如高速运动物体交互）上仍面临核心难题，尽管在静态场景下的运动与操作已取得进展。",
+      "evidence": "论文明确指出：\"Humanoid robots have demonstrated strong capabilities for interacting with static scenes across locomotion and manipulation, yet dynamic real-world interactions remain challenging.\""
+    },
+    {
+      "key": "现有工作鲜有支持人形机器人全身关节级遥操作限制了可完成任务的多样性阻碍大规模演示数据收集",
+      "text": "现有工作鲜有支持人形机器人全身关节级遥操作，限制了可完成任务的多样性，阻碍大规模演示数据收集。",
+      "evidence": "论文指出：\"existing works rarely support whole-body joint-level teleoperation for humanoid robots, limiting the diversity of tasks that can be accomplished.\""
+    },
+    {
+      "key": "开发无需运动先验或专家演示能统一协调足部移动与操作的全身控制器属于蓝海缺口",
+      "text": "开发无需运动先验或专家演示、能统一协调足部移动与操作的全身控制器属于蓝海缺口。",
+      "evidence": "论文提出：\"an RL training pipeline that yields a unified whole-body controller for humanoid badminton, coordinating footwork and striking without motion priors or expert demonstrations.\""
+    },
+    {
+      "key": "全身遥操作系统的紧凑性与可重构性是当前工程落地的关键缺口child系统尝试解决该问题",
+      "text": "全身遥操作系统的紧凑性与可重构性是当前工程落地的关键缺口，CHILD系统尝试解决该问题。",
+      "evidence": "论文介绍：\"Controller for Humanoid Imitation and Live Demonstration (CHILD), a compact reconfigurable teleoperation system that enables joint-level whole-body teleoperation.\""
     }
   ],
   "trending": [
     {
-      "key": "adaptive-control-of-robot-manipulators-with-uncertain-kinematics-and-dynamics",
-      "title": "Adaptive Control of Robot Manipulators With Uncertain Kinematics and Dynamics",
+      "key": "humanoid-whole-body-badminton-via-an-annealed-reinforcement-learning-curriculum",
+      "title": "Humanoid Whole-Body Badminton via an Annealed Reinforcement Learning Curriculum",
       "kind": "paper",
-      "url": "http://arxiv.org/abs/1403.5204v3",
-      "seen_count": 9,
-      "why": "经典自适应控制理论，解决运动学与动力学同时不确定时的任务空间跟踪，具有分离性质，为后续鲁棒/自适应机器人控制奠基"
+      "url": "http://arxiv.org/abs/2511.11218v4",
+      "seen_count": 20,
+      "why": "提出退火RL课程学习实现人形机器人全身羽毛球控制，无需运动先验与专家演示，直击动态交互难题"
     },
     {
-      "key": "robot-policy-evaluation-for-sim-to-real-transfer-a-benchmarking-perspective",
-      "title": "Robot Policy Evaluation for Sim-to-Real Transfer: A Benchmarking Perspective",
-      "kind": "finding",
-      "url": "",
-      "seen_count": 8,
-      "why": ""
+      "key": "child-controller-for-humanoid-imitation-and-live-demonstration-a-whole-body-humanoid-teleoperation-system",
+      "title": "CHILD (Controller for Humanoid Imitation and Live Demonstration): a Whole-Body Humanoid Teleoperation System",
+      "kind": "paper",
+      "url": "http://arxiv.org/abs/2508.00162v2",
+      "seen_count": 13,
+      "why": "提供紧凑可重构的全身关节级遥操作系统，填补人形机器人全身遥操作基础设施空白"
     },
     {
       "key": "inference-time-attention-steering-for-vision-language-action-driving-models",
       "title": "Inference-Time Attention Steering for Vision-Language-Action Driving Models",
-      "kind": "finding",
-      "url": "",
-      "seen_count": 4,
-      "why": ""
+      "kind": "paper",
+      "url": "http://arxiv.org/abs/2608.17095v1",
+      "seen_count": 5,
+      "why": "提出推理时注意力引导机制，在不修改权重情况下提升 VLA 驾驶模型对安全关键目标的关注，展示轨迹解码器的可控性"
     },
     {
-      "key": "on-l2-performance-of-weakly-hard-real-time-control-systems",
-      "title": "On ℓ2-performance of weakly-hard real-time control systems",
+      "key": "task-adaptation-of-vision-language-action-model-1st-place-solution-for-the-2025-behavior-challenge",
+      "title": "Task adaptation of Vision-Language-Action model: 1st Place Solution for the 2025 BEHAVIOR Challenge",
       "kind": "paper",
-      "url": "http://arxiv.org/abs/2305.07875v3",
+      "url": "http://arxiv.org/abs/2512.06951v2",
+      "seen_count": 3,
+      "why": "BEHAVIOR 2025 挑战赛冠军方案，在 50 个长时程家庭任务上验证 VLA 任务适应能力，展示双臂操作与导航的综合控制性能"
+    },
+    {
+      "key": "your-vision-language-action-model-already-has-attention-heads-for-path-deviation-detection",
+      "title": "Your Vision-Language-Action Model Already Has Attention Heads For Path Deviation Detection",
+      "kind": "paper",
+      "url": "http://arxiv.org/abs/2603.13782v1",
       "seen_count": 2,
-      "why": "弱硬实时约束下的 ℓ2 性能分析，直接关联实时控制中间件（如 ROS 2 实时执行器、DDS）的理论建模与保证"
+      "why": "发现 VLA 内部注意力头可直接用于路径偏差检测，无需外部分类器，为导航控制监控提供零样本方案"
     }
   ],
-  "sources": 34
+  "sources": 33
 }
