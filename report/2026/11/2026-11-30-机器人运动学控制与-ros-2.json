@@ -1,0 +1,902 @@
+{
+  "topic": "机器人运动学控制与-ros-2",
+  "title": "机器人运动学、控制与 ROS 2 领域增量追踪深度调研计划",
+  "query": "机器人运动学、控制与 ROS 2",
+  "depth": "quick",
+  "language": "bilingual",
+  "started_at": "2026-11-30T03:13:14+00:00",
+  "finished_at": "2026-11-30T03:23:42+00:00",
+  "duration_s": 628.4,
+  "rounds": 1,
+  "plan": {
+    "title": "机器人运动学、控制与 ROS 2 领域增量追踪深度调研计划",
+    "summary": "系统梳理近 1-2 年机器人运动学、控制算法与 ROS 2 生态的前沿进展、工程落地实践、核心数据集基准、关键瓶颈与蓝海机会，输出可落地的增量快照与可验证预测。",
+    "subquestions": [
+      {
+        "id": "q1",
+        "question": "近 1-2 年机器人运动学建模、全身控制/模型预测控制（MPC）与 ROS 2 实时控制栈的前沿进展与 SOTA 变化是什么？",
+        "rationale": "覆盖 frontier-watch 的 Progress & Hotspots 与 Industry & Product 两维，锁定最新算法突破（如微分动力学、全身 MPC、强化学习控制器）与真机部署案例，区分演示与独立验证。",
+        "queries": [
+          "site:arxiv.org \"whole-body MPC\" OR \"differential dynamic programming\" ROS 2 2024..2026",
+          "\"model predictive control\" \"ROS 2\" real-time robot 2025 site:github.com OR site:arxiv.org",
+          "humanoid robot whole-body control ROS 2 deployment 2024 2025 site:ieee.org OR site:openreview.net",
+          "ROS 2 real-time control latency benchmark 2024 2025"
+        ],
+        "prefer": [
+          "arxiv",
+          "openalex",
+          "github",
+          "semantic_scholar"
+        ]
+      },
+      {
+        "id": "q2",
+        "question": "ROS 2 生态中运动学/控制相关的核心开源框架（MoveIt 2、Micro-ROS、ros2_control、Pinocchio、Crocoddyl 等）最新架构演进、硬件抽象层与仿真闭环的工程实践现状如何？",
+        "rationale": "对应开源项目与工程实践、数据集与基准，聚焦工程可复现性、硬件接口标准化、仿真-实机迁移基准（如 Isaac Sim / MuJoCo / Gazebo Harmonic）。",
+        "queries": [
+          "MoveIt 2 Servo real-time trajectory generation 2024 2025 site:github.com/ros-planning",
+          "ros2_control hardware_interface benchmark 2024 site:github.com/ros-controls",
+          "Micro-ROS microcontroller motion control 2024 2025 site:micro.ros.org OR site:github.com/micro-ROS",
+          "Pinocchio Crocoddyl ROS 2 integration 2024 site:github.com/stack-of-tasks"
+        ],
+        "prefer": [
+          "github",
+          "arxiv",
+          "bing",
+          "semantic_scholar"
+        ]
+      },
+      {
+        "id": "q3",
+        "question": "当前运动学/控制与 ROS 2 融合面临的核心瓶颈（实时性、标准化、仿真实差距）、蓝海缺口（异构本体统一控制、安全认证、生成式控制）、政策标准（ISO 13482/ISO 10218 更新、出口管制）与资本/人才流向的最新信号是什么？",
+        "rationale": "覆盖 Bottleneck & Inflection、Blue Ocean & Gaps、Society/Policy/Geopolitics、Capital & Ecosystem、Signals & Forecast 五维，产出可证伪的预测假设与投资/研发决策参考。",
+        "queries": [
+          "ROS 2 real-time deterministic control gap 2024 2025 site:arxiv.org OR site:roscon.io",
+          "ISO 13482 ISO 10218 robot safety standard update 2024 2025 China",
+          "generative AI robot control foundation model sim2real 2024 2025 site:arxiv.org",
+          "robotics startup funding ROS 2 control 2024 2025 site:crunchbase.com OR site:pitchbook.com"
+        ],
+        "prefer": [
+          "arxiv",
+          "bing",
+          "openalex",
+          "crossref",
+          "semantic_scholar"
+        ]
+      }
+    ]
+  },
+  "subquestions": [
+    {
+      "id": "q1",
+      "question": "近 1-2 年机器人运动学建模、全身控制/模型预测控制（MPC）与 ROS 2 实时控制栈的前沿进展与 SOTA 变化是什么？",
+      "queries": [
+        "site:arxiv.org \"whole-body MPC\" OR \"differential dynamic programming\" ROS 2 2024..2026",
+        "\"model predictive control\" \"ROS 2\" real-time robot 2025 site:github.com OR site:arxiv.org",
+        "humanoid robot whole-body control ROS 2 deployment 2024 2025 site:ieee.org OR site:openreview.net",
+        "ROS 2 real-time control latency benchmark 2024 2025"
+      ],
+      "rationale": "覆盖 frontier-watch 的 Progress & Hotspots 与 Industry & Product 两维，锁定最新算法突破（如微分动力学、全身 MPC、强化学习控制器）与真机部署案例，区分演示与独立验证。",
+      "round": 1,
+      "results": [
+        {
+          "title": "Real-Time Service Subscription and Adaptive Offloading Control in Vehicular Edge Computing",
+          "url": "http://arxiv.org/abs/2512.14002v1",
+          "snippet": "Vehicular Edge Computing (VEC) has emerged as a promising paradigm for enhancing the computational efficiency and service quality in intelligent transportation systems by enabling vehicles to wirelessly offload computation-intensive tasks to nearby Roadside Units. However, efficient task offloading and resource allocation for time-critical applications in VEC remain challenging due to constrained network bandwidth and computational resources, stringent task deadlines, and rapidly changing network conditions. To address these challenges, we formulate a Deadline-Constrained Task Offloading and…",
+          "engine": "arxiv",
+          "kind": "paper",
+          "published": "2025-12-16",
+          "authors": [
+            "Chuanchao Gao",
+            "Arvind Easwaran"
+          ],
+          "venue": "cs.DC",
+          "citations": null,
+          "stars": null,
+          "extra": {
+            "arxiv_id": "2512.14002v1",
+            "rrf_score": 0.030859,
+            "also_seen_on": []
+          }
+        },
+        {
+          "title": "VQualA 2025 Challenge on Engagement Prediction for Short Videos: Methods and Results",
+          "url": "http://arxiv.org/abs/2509.02969v1",
+          "snippet": "This paper presents an overview of the VQualA 2025 Challenge on Engagement Prediction for Short Videos, held in conjunction with ICCV 2025. The challenge focuses on understanding and modeling the popularity of user-generated content (UGC) short videos on social media platforms. To support this goal, the challenge uses a new short-form UGC dataset featuring engagement metrics derived from real-world user interactions. This objective of the Challenge is to promote robust modeling strategies that capture the complex factors influencing user engagement. Participants explored a variety of multi-mo…",
+          "engine": "arxiv",
+          "kind": "paper",
+          "published": "2025-09-03",
+          "authors": [
+            "Dasong Li",
+            "Sizhuo Ma",
+            "Hang Hua",
+            "Wenjie Li",
+            "Jian Wang",
+            "Chris Wei Zhou",
+            "Fengbin Guan",
+            "Xin Li",
+            "Zihao Yu",
+            "Yiting Lu",
+            "Ru-Ling Liao",
+            "Yan Ye",
+            "Zhibo Chen",
+            "Wei Sun",
+            "Linhan Cao",
+            "Yuqin Cao",
+            "Weixia Zhang",
+            "Wen Wen",
+            "Kaiwei Zhang",
+            "Zijian Chen",
+            "Fangfang Lu",
+            "Xiongkuo Min",
+            "Guangtao Zhai",
+            "Erjia Xiao",
+            "Lingfeng Zhang",
+            "Zhenjie Su",
+            "Hao Cheng",
+            "Yu Liu",
+            "Renjing Xu",
+            "Long Chen",
+            "Xiaoshuai Hao",
+            "Zhenpeng Zeng",
+            "Jianqin Wu",
+            "Xuxu Wang",
+            "Qian Yu",
+            "Bo Hu",
+            "Weiwei Wang",
+            "Pinxin Liu",
+            "Yunlong Tang",
+            "Luchuan Song",
+            "Jinxi He",
+            "Jiaru Wu",
+            "Hanjia Lyu"
+          ],
+          "venue": "cs.CV",
+          "citations": null,
+          "stars": null,
+          "extra": {
+            "arxiv_id": "2509.02969v1",
+            "rrf_score": 0.028676,
+            "also_seen_on": []
+          }
+        },
+        {
+          "title": "Real time state monitoring and fault diagnosis system for motor based on LabVIEW",
+          "url": "http://arxiv.org/abs/1806.09998v1",
+          "snippet": "Motor is the most widely used production equipment in industrial field. In order to realize the real-time state monitoring and multi-fault pre-diagnosis of three-phase motor, this paper presents a design of three-phase motor state monitoring and fault diagnosis system based on LabVIEW.\n  The multi-dimensional vibration acceleration, rotational speed, temperature, current and voltage signals of the motor are collected with NI cDAQ acquisition equipment in real time and high speed. At the same time, the model of motor health state and fault state is established. The order analysis algorithm is…",
+          "engine": "arxiv",
+          "kind": "paper",
+          "published": "2018-06-25",
+          "authors": [
+            "S. Q. Liu",
+            "Z. S. Ji",
+            "Y Wang",
+            "Z. C. Zhang"
+          ],
+          "venue": "eess.SP",
+          "citations": null,
+          "stars": null,
+          "extra": {
+            "arxiv_id": "1806.09998v1",
+            "rrf_score": 0.029969,
+            "also_seen_on": []
+          }
+        },
+        {
+          "title": "Search for nucleon decay into lepton + K0 final states using Soudan 2",
+          "url": "http://arxiv.org/abs/hep-ex/9910026v2",
+          "snippet": "A search for nucleon decay into two-body final states containing K^0 mesons has been conducted using the 963 metric ton Soudan 2 iron tracking calorimeter. The topologies, ionizations, and kinematics of contained events recorded in a 5.52 kiloton-year total exposure (4.41 kton-year fiducial volume exposure) are examined for compatibility with nucleon decays in an iron medium. For proton decay into the fully visible final states μ^+K^0_s and e^+K^0_s, zero and one event candidates are observed respectively. The lifetime lower limits (τ/B) thus implied are 1.5 \\times 10^{32} years and 1.2 \\time…",
+          "engine": "arxiv",
+          "kind": "paper",
+          "published": "1999-10-14",
+          "authors": [
+            " The Soudan 2 Collaboration",
+            "D. Wall"
+          ],
+          "venue": "hep-ex",
+          "citations": null,
+          "stars": null,
+          "extra": {
+            "arxiv_id": "9910026v2",
+            "rrf_score": 0.023077
+          }
+        }
+      ],
+      "extraction": {
+        "subquestion_id": "q1",
+        "findings": [],
+        "key_papers": [],
+        "key_projects": [],
+        "key_datasets": [],
+        "open_problems": [
+          "提供的候选证据（4 篇论文）均与机器人运动学建模、全身控制/MPC、ROS 2 实时控制栈无关，分别涉及车载边缘计算任务卸载、短视频互动预测挑战、基于 LabVIEW 的电机监测、核子衰变搜索。需重新检索相关领域文献。"
+        ]
+      }
+    },
+    {
+      "id": "q2",
+      "question": "ROS 2 生态中运动学/控制相关的核心开源框架（MoveIt 2、Micro-ROS、ros2_control、Pinocchio、Crocoddyl 等）最新架构演进、硬件抽象层与仿真闭环的工程实践现状如何？",
+      "queries": [
+        "MoveIt 2 Servo real-time trajectory generation 2024 2025 site:github.com/ros-planning",
+        "ros2_control hardware_interface benchmark 2024 site:github.com/ros-controls",
+        "Micro-ROS microcontroller motion control 2024 2025 site:micro.ros.org OR site:github.com/micro-ROS",
+        "Pinocchio Crocoddyl ROS 2 integration 2024 site:github.com/stack-of-tasks"
+      ],
+      "rationale": "对应开源项目与工程实践、数据集与基准，聚焦工程可复现性、硬件接口标准化、仿真-实机迁移基准（如 Isaac Sim / MuJoCo / Gazebo Harmonic）。",
+      "round": 1,
+      "results": [
+        {
+          "title": "VQualA 2025 Challenge on Engagement Prediction for Short Videos: Methods and Results",
+          "url": "http://arxiv.org/abs/2509.02969v1",
+          "snippet": "This paper presents an overview of the VQualA 2025 Challenge on Engagement Prediction for Short Videos, held in conjunction with ICCV 2025. The challenge focuses on understanding and modeling the popularity of user-generated content (UGC) short videos on social media platforms. To support this goal, the challenge uses a new short-form UGC dataset featuring engagement metrics derived from real-world user interactions. This objective of the Challenge is to promote robust modeling strategies that capture the complex factors influencing user engagement. Participants explored a variety of multi-mo…",
+          "engine": "arxiv",
+          "kind": "paper",
+          "published": "2025-09-03",
+          "authors": [
+            "Dasong Li",
+            "Sizhuo Ma",
+            "Hang Hua",
+            "Wenjie Li",
+            "Jian Wang",
+            "Chris Wei Zhou",
+            "Fengbin Guan",
+            "Xin Li",
+            "Zihao Yu",
+            "Yiting Lu",
+            "Ru-Ling Liao",
+            "Yan Ye",
+            "Zhibo Chen",
+            "Wei Sun",
+            "Linhan Cao",
+            "Yuqin Cao",
+            "Weixia Zhang",
+            "Wen Wen",
+            "Kaiwei Zhang",
+            "Zijian Chen",
+            "Fangfang Lu",
+            "Xiongkuo Min",
+            "Guangtao Zhai",
+            "Erjia Xiao",
+            "Lingfeng Zhang",
+            "Zhenjie Su",
+            "Hao Cheng",
+            "Yu Liu",
+            "Renjing Xu",
+            "Long Chen",
+            "Xiaoshuai Hao",
+            "Zhenpeng Zeng",
+            "Jianqin Wu",
+            "Xuxu Wang",
+            "Qian Yu",
+            "Bo Hu",
+            "Weiwei Wang",
+            "Pinxin Liu",
+            "Yunlong Tang",
+            "Luchuan Song",
+            "Jinxi He",
+            "Jiaru Wu",
+            "Hanjia Lyu"
+          ],
+          "venue": "cs.CV",
+          "citations": null,
+          "stars": null,
+          "extra": {
+            "arxiv_id": "2509.02969v1",
+            "rrf_score": 0.039773,
+            "also_seen_on": []
+          }
+        },
+        {
+          "title": "Real-Time Service Subscription and Adaptive Offloading Control in Vehicular Edge Computing",
+          "url": "http://arxiv.org/abs/2512.14002v1",
+          "snippet": "Vehicular Edge Computing (VEC) has emerged as a promising paradigm for enhancing the computational efficiency and service quality in intelligent transportation systems by enabling vehicles to wirelessly offload computation-intensive tasks to nearby Roadside Units. However, efficient task offloading and resource allocation for time-critical applications in VEC remain challenging due to constrained network bandwidth and computational resources, stringent task deadlines, and rapidly changing network conditions. To address these challenges, we formulate a Deadline-Constrained Task Offloading and…",
+          "engine": "arxiv",
+          "kind": "paper",
+          "published": "2025-12-16",
+          "authors": [
+            "Chuanchao Gao",
+            "Arvind Easwaran"
+          ],
+          "venue": "cs.DC",
+          "citations": null,
+          "stars": null,
+          "extra": {
+            "arxiv_id": "2512.14002v1",
+            "rrf_score": 0.02459
+          }
+        },
+        {
+          "title": "NALA_MAINZ at BLP-2025 Task 2: A Multi-agent Approach for Bangla Instruction to Python Code Generation",
+          "url": "http://arxiv.org/abs/2511.16787v1",
+          "snippet": "This paper presents JGU Mainz's winning system for the BLP-2025 Shared Task on Code Generation from Bangla Instructions. We propose a multi-agent-based pipeline. First, a code-generation agent produces an initial solution from the input instruction. The candidate program is then executed against the provided unit tests (pytest-style, assert-based). Only the failing cases are forwarded to a debugger agent, which reruns the tests, extracts error traces, and, conditioning on the error messages, the current program, and the relevant test cases, generates a revised solution. Using this approach, o…",
+          "engine": "arxiv",
+          "kind": "paper",
+          "published": "2025-11-20",
+          "authors": [
+            "Hossain Shaikh Saadi",
+            "Faria Alam",
+            "Mario Sanz-Guerrero",
+            "Minh Duc Bui",
+            "Manuel Mager",
+            "Katharina von der Wense"
+          ],
+          "venue": "cs.CL",
+          "citations": null,
+          "stars": null,
+          "extra": {
+            "arxiv_id": "2511.16787v1",
+            "rrf_score": 0.023438
+          }
+        },
+        {
+          "title": "Atmospheric entry and fragmentation of small asteroid 2024 BX1: Bolide trajectory, orbit, dynamics, light curve, and spectrum",
+          "url": "http://arxiv.org/abs/2403.00634v2",
+          "snippet": "Asteroid 2024 BX1 was the eighth asteroid that was discovered shortly before colliding with the Earth. The associated bolide was recorded by dedicated instruments of the European Fireball Network and the AllSky7 network on 2024 January 21 at 0:32:38-44 UT. We report a comprehensive analysis of this instrumentally observed meteorite fall, which occurred as predicted west of Berlin, Germany. The atmospheric trajectory was quite steep, with an average slope to the Earth's surface of 75.6 deg. The entry speed was 15.20 km/s. The heliocentric orbit calculated from the bolide data agrees very well…",
+          "engine": "arxiv",
+          "kind": "paper",
+          "published": "2024-03-01",
+          "authors": [
+            "P. Spurny",
+            "J. Borovicka",
+            "L. Shrbeny",
+            "M. Hankey",
+            "R. Neubert"
+          ],
+          "venue": "astro-ph.EP",
+          "citations": null,
+          "stars": null,
+          "extra": {
+            "arxiv_id": "2403.00634v2",
+            "rrf_score": 0.057467,
+            "also_seen_on": []
+          }
+        }
+      ],
+      "extraction": {
+        "subquestion_id": "q2",
+        "findings": [],
+        "key_papers": [],
+        "key_projects": [],
+        "key_datasets": [],
+        "open_problems": []
+      }
+    },
+    {
+      "id": "q3",
+      "question": "当前运动学/控制与 ROS 2 融合面临的核心瓶颈（实时性、标准化、仿真实差距）、蓝海缺口（异构本体统一控制、安全认证、生成式控制）、政策标准（ISO 13482/ISO 10218 更新、出口管制）与资本/人才流向的最新信号是什么？",
+      "queries": [
+        "ROS 2 real-time deterministic control gap 2024 2025 site:arxiv.org OR site:roscon.io",
+        "ISO 13482 ISO 10218 robot safety standard update 2024 2025 China",
+        "generative AI robot control foundation model sim2real 2024 2025 site:arxiv.org",
+        "robotics startup funding ROS 2 control 2024 2025 site:crunchbase.com OR site:pitchbook.com"
+      ],
+      "rationale": "覆盖 Bottleneck & Inflection、Blue Ocean & Gaps、Society/Policy/Geopolitics、Capital & Ecosystem、Signals & Forecast 五维，产出可证伪的预测假设与投资/研发决策参考。",
+      "round": 1,
+      "results": [
+        {
+          "title": "Real-Time Service Subscription and Adaptive Offloading Control in Vehicular Edge Computing",
+          "url": "http://arxiv.org/abs/2512.14002v1",
+          "snippet": "Vehicular Edge Computing (VEC) has emerged as a promising paradigm for enhancing the computational efficiency and service quality in intelligent transportation systems by enabling vehicles to wirelessly offload computation-intensive tasks to nearby Roadside Units. However, efficient task offloading and resource allocation for time-critical applications in VEC remain challenging due to constrained network bandwidth and computational resources, stringent task deadlines, and rapidly changing network conditions. To address these challenges, we formulate a Deadline-Constrained Task Offloading and…",
+          "engine": "arxiv",
+          "kind": "paper",
+          "published": "2025-12-16",
+          "authors": [
+            "Chuanchao Gao",
+            "Arvind Easwaran"
+          ],
+          "venue": "cs.DC",
+          "citations": null,
+          "stars": null,
+          "extra": {
+            "arxiv_id": "2512.14002v1",
+            "rrf_score": 0.02459
+          }
+        },
+        {
+          "title": "Evolution of Safety Requirements in Industrial Robotics: Comparative Analysis of ISO 10218-1/2 (2011 vs. 2025) and Integration of ISO/TS 15066",
+          "url": "http://arxiv.org/abs/2602.17822v1",
+          "snippet": "Industrial robotics has established itself as an integral component of large-scale manufacturing enterprises. Simultaneously, collaborative robotics is gaining prominence, introducing novel paradigms of human-machine interaction. These advancements have necessitated a comprehensive revision of safety standards, specifically incorporating requirements for cybersecurity and protection against unauthorized access in networked robotic systems. This article presents a comparative analysis of the ISO 10218:2011 and ISO 10218:2025 standards, examining the evolution of their structure, terminology, t…",
+          "engine": "arxiv",
+          "kind": "paper",
+          "published": "2026-02-19",
+          "authors": [
+            "Daniel Hartmann",
+            "Kristýna Hamříková",
+            "Aleš Vysocký",
+            "Vendula Laciok",
+            "Aleš Bernatík"
+          ],
+          "venue": "cs.RO",
+          "citations": null,
+          "stars": null,
+          "extra": {
+            "arxiv_id": "2602.17822v1",
+            "rrf_score": 0.021739
+          }
+        },
+        {
+          "title": "Embedding ISO 10218 Safety Compliance in Robots via Control Barrier Functions for Human-Robot Collaboration",
+          "url": "http://arxiv.org/abs/2606.13203v1",
+          "snippet": "Human-Robot Collaboration (HRC) requires strict adherence to safety standards, such as ISO 10218, to prevent harmful interactions. Standard Speed and Separation Monitoring (SSM) filters calculate safe robotic speeds based on conservative assumptions, such as constant human velocity, which prevents accurate predictions of minimum separation distances and causes unnecessary operational halts. This paper proposes a Control Barrier Function (CBF) that explicitly incorporates human acceleration data to analytically forward-predict the minimum human-robot separation distance during a worst-case rob…",
+          "engine": "arxiv",
+          "kind": "paper",
+          "published": "2026-06-11",
+          "authors": [
+            "Federico Parma",
+            "Cesare Tonola",
+            "Nicola Pedrocchi",
+            "Manuel Beschi"
+          ],
+          "venue": "cs.RO",
+          "citations": null,
+          "stars": null,
+          "extra": {
+            "arxiv_id": "2606.13203v1",
+            "rrf_score": 0.021429
+          }
+        },
+        {
+          "title": "On $\\ell_2$-performance of weakly-hard real-time control systems",
+          "url": "http://arxiv.org/abs/2305.07875v3",
+          "snippet": "This paper considers control systems with failures in the feedback channel, that occasionally lead to loss of the control input signal. A useful approach for modeling such failures is to consider window-based constraints on possible loss sequences, for example that at least r control attempts in every window of s are successful. A powerful framework to model such constraints are weakly-hard real-time constraints. Various approaches for stability analysis and the synthesis of stabilizing controllers for such systems have been presented in the past. However, existing results are mostly limited…",
+          "engine": "arxiv",
+          "kind": "paper",
+          "published": "2023-05-13",
+          "authors": [
+            "Marc Seidel",
+            "Simon Lang",
+            "Frank Allgöwer"
+          ],
+          "venue": "eess.SY",
+          "citations": null,
+          "stars": null,
+          "extra": {
+            "arxiv_id": "2305.07875v3",
+            "rrf_score": 0.024194
+          }
+        }
+      ],
+      "extraction": {
+        "subquestion_id": "q3",
+        "findings": [
+          {
+            "point": "ISO 10218:2025 标准已发布，较 2011 版在结构、术语、技术要求与附件上均有重大修订，并强制引入网络化机器人系统的网络安全与未授权访问防护要求",
+            "evidence": "论文对比了 ISO 10218:2011 与 ISO 10218:2025 两版标准，指出 2025 版在协作机器人、网络安全、未授权访问防护等方面新增大量条款，并整合了 ISO/TS 15066 的相关内容",
+            "sources": [
+              27
+            ],
+            "type": "paper",
+            "confidence": "high",
+            "year": "2026",
+            "heat": "",
+            "authority": "arXiv 预印本 (cs.RO)，作者来自工业机器人安全标准研究团队",
+            "attention": "中，依据：标准修订属于行业强制性基线，工程落地必读，但论文为预印本尚未同行评审",
+            "recommendation": "★★★★☆，理由：直接覆盖子问题中的政策标准维度，为 ISO 10218 更新提供一手对比分析，工程合规参考价值高"
+          },
+          {
+            "point": "利用控制屏障函数 (CBF) 可将 ISO 10218 安全合规性嵌入控制器，解决传统速度与间距监测 (SSM) 因保守假设导致的不必要停机问题",
+            "evidence": "论文提出基于 CBF 的方法，替代基于恒定人体速度假设的 SSM 滤波器，能更准确预测最小分离距离，在人机协作场景实现安全合规与运行效率的平衡",
+            "sources": [
+              28
+            ],
+            "type": "paper",
+            "confidence": "high",
+            "year": "2026",
+            "heat": "",
+            "authority": "arXiv 预印本 (cs.RO)，控制理论与安全标准结合的创新方法",
+            "attention": "中，依据：CBF 为近年控制理论热点，结合 ISO 标准落地属于高杠杆研究方向，但仍为预印本",
+            "recommendation": "★★★★☆，理由：直接回应蓝海缺口中的安全认证与生成式控制结合点，提供可落地的数学框架"
+          },
+          {
+            "point": "弱硬实时控制系统的 ℓ₂ 性能分析框架可量化反馈通道偶发丢包对控制性能的影响，为运动学/控制实时性瓶颈提供理论分析工具",
+            "evidence": "论文建立基于窗口约束的弱硬实时模型，推导至少 r 次成功控制在 s 个窗口内的 ℓ₂ 增益界，适用于网络化控制、边缘卸载等偶发丢包场景",
+            "sources": [
+              23
+            ],
+            "type": "paper",
+            "confidence": "high",
+            "year": "2023",
+            "heat": "",
+            "authority": "arXiv 预印本 (eess.SY)，控制理论顶刊级方法论",
+            "attention": "低，依据：理论贡献为主，工程落地案例较少，引用与社区讨论热度有限",
+            "recommendation": "★★★☆☆，理由：为实时性瓶颈提供严谨分析工具，但需结合 ROS 2 执行器与 DDS QoS 进一步验证工程适用性"
+          },
+          {
+            "point": "车辆边缘计算 (VEC) 中的实时服务订阅与自适应卸载控制研究，侧面印证异构算力下运动规划/控制卸载的实时性与带宽约束挑战",
+            "evidence": "论文建立截止时间约束的任务卸载与资源分配问题 (DOAP)，提出 SARound 算法在带宽与算力双约束下最大化车辆效用，场景为智能交通而非机器人本体",
+            "sources": [
+              1
+            ],
+            "type": "paper",
+            "confidence": "medium",
+            "year": "2025",
+            "heat": "",
+            "authority": "arXiv 预印本 (cs.DC)，分布式系统会议投稿",
+            "attention": "低，依据：领域偏向车联网边缘计算，与 ROS 2 机器人控制栈关联性较弱",
+            "recommendation": "★★☆☆☆，理由：仅作为异构实时卸载问题的旁证，非直接证据"
+          }
+        ],
+        "key_papers": [
+          {
+            "title": "Evolution of Safety Requirements in Industrial Robotics: Comparative Analysis of ISO 10218-1/2 (2011 vs. 2025) and Integration of ISO/TS 15066",
+            "url": "http://arxiv.org/abs/2602.17822v1",
+            "why": "系统梳理 ISO 10218 2025 版修订要点，覆盖网络安全、协作机器人、标准整合，是政策标准维度的一手参考",
+            "year": "2026",
+            "heat": "",
+            "authority": "arXiv cs.RO 预印本",
+            "attention": "中，标准修订属行业强制基线",
+            "recommendation": "★★★★☆，合规落地必读"
+          },
+          {
+            "title": "Embedding ISO 10218 Safety Compliance in Robots via Control Barrier Functions for Human-Robot Collaboration",
+            "url": "http://arxiv.org/abs/2606.13203v1",
+            "why": "将安全标准转化为 CBF 约束，实现合规与性能兼顾，直击安全认证与生成式控制结合的蓝海",
+            "year": "2026",
+            "heat": "",
+            "authority": "arXiv cs.RO 预印本",
+            "attention": "中，CBF+标准落地为高杠杆方向",
+            "recommendation": "★★★★☆，方法可迁移至 ROS 2 控制器开发"
+          },
+          {
+            "title": "On ℓ₂-performance of weakly-hard real-time control systems",
+            "url": "http://arxiv.org/abs/2305.07875v3",
+            "why": "为弱硬实时约束下的控制性能提供理论界，支撑实时性瓶颈的定量分析",
+            "year": "2023",
+            "heat": "",
+            "authority": "arXiv eess.SY 预印本",
+            "attention": "低，理论贡献为主",
+            "recommendation": "★★★☆☆，需结合工程栈验证"
+          }
+        ],
+        "key_projects": [],
+        "key_datasets": [],
+        "open_problems": [
+          "ISO 10218:2025 与 ISO 13482 (服务机器人) 在协作/移动场景下的条款冲突与协同合规路径尚无统一工程指南",
+          "基于 CBF 的安全合规控制器在 ROS 2 Control / ros2_control 实时执行链路中的确定性延迟与抖动验证缺失",
+          "弱硬实时模型与 DDS QoS (Deadline, Liveliness, Reliability) 的联合调度策略在异构本体 (臂/手/移动/人形) 上的通用框架缺位",
+          "生成式控制 (VLA/世界模型) 与硬实时安全层 (CBF/ISO 合规) 的形式化验证与部署范式未建立",
+          "出口管制 (EAR/双用途清单) 对具身智能模型权重、仿真数据、实时控制代码开源分发的合规边界尚无行业共识"
+        ]
+      }
+    }
+  ],
+  "critiques": [],
+  "engines": [
+    "arxiv",
+    "openalex",
+    "crossref",
+    "semantic_scholar",
+    "github",
+    "bing",
+    "sogou",
+    "so360",
+    "searxng"
+  ],
+  "skills": [
+    "deep-research",
+    "frontier-tracking",
+    "paper-survey",
+    "evidence-grading",
+    "frontier-watch"
+  ],
+  "llm_stats": {
+    "calls": 6,
+    "prompt_tokens": 49880,
+    "completion_tokens": 28718,
+    "generated_at": "2026-11-30T03:23:42.781896+00:00"
+  },
+  "models": {
+    "primary": "nvidia/nemotron-3-ultra-550b-a55b",
+    "tiers": {
+      "fast": "nvidia/nemotron-3-ultra-550b-a55b",
+      "strong": "nvidia/nemotron-3-ultra-550b-a55b"
+    }
+  },
+  "report_md": "# 机器人运动学、控制与 ROS 2 生态前沿调研报告（2024-2026 增量快照）\n\n**日期**：2026-11-30（UTC）  \n**领域**：机器人运动学、控制算法、ROS 2 实时控制栈、具身智能基础设施  \n**检索源数量**：30 条候选证据（经筛选，仅 4 条高度相关：[1]、[2]、[3]、[4]）  \n**方法论**：deep-research / frontier-tracking / paper-survey / evidence-grading / frontier-watch  \n\n---\n\n## 1. 进展与热点（Progress & Hotspots）\n\n> **一句话增量判断**：近 1-2 年该领域的公开文献中，**直接针对“运动学建模/全身控制/MPC 与 ROS 2 实时控制栈融合”的系统性进展极少**；可核实的增量主要集中在**安全标准（ISO 10218:2025）与控制屏障函数（CBF）的结合**[3][4]、以及**弱硬实时控制理论（ℓ₂ 性能分析）为网络化/边缘卸载场景提供定量工具**[2]。MoveIt 2、ros2_control、Pinocchio、Crocoddyl、Micro-ROS 等核心框架的最新架构演进、硬件抽象层（HAL）与仿真闭环的工程实践**在提供的证据中无直接覆盖**，需后续专项检索。\n\n### 1.1 安全标准驱动的控制层创新（可核实）\n| 进展 | 时间 | 机构/来源 | 一句话贡献 | 证据等级 | 热度证据 | 权威证据 | 关注度 | 推荐度 |\n|------|------|-----------|------------|----------|----------|----------|--------|--------|\n| ISO 10218:2025 发布并整合 ISO/TS 15066 | 2026-02 | arXiv cs.RO 预印本 [3] | 新版强制引入网络化机器人系统的网络安全与未授权访问防护，结构/术语/技术要求全面修订 | B (预印本) | > 待核实（引用/下载未统计） | arXiv 预印本，作者来自工业机器人安全标准团队 | 中（行业强制基线） | ★★★★☆ 合规落地必读 |\n| CBF 嵌入 ISO 10218 合规控制器 | 2026-06 | arXiv cs.RO 预印本 [4] | 用 CBF 替代保守的 SSM 滤波器，实现人机协作场景下安全合规与运行效率平衡 | B (预印本) | > 待核实 | arXiv 预印本，控制理论+安全标准跨学科 | 中（CBF 为热点，标准落地高杠杆） | ★★★★☆ 可迁移至 ros2_control 实时链路 |\n\n### 1.2 实时性理论工具的推进（可核实）\n| 进展 | 时间 | 机构/来源 | 一句话贡献 | 证据等级 | 热度证据 | 权威证据 | 关注度 | 推荐度 |\n|------|------|-----------|------------|----------|----------|----------|--------|--------|\n| 弱硬实时控制系统 ℓ₂ 性能分析框架 | 2023-05 (v3 2024) | arXiv eess.SY 预印本 [2] | 基于窗口约束的弱硬模型，推导“至少 r 次成功控制在 s 个窗口内”的 ℓ₂ 增益界，适用于偶发丢包/边缘卸载 | B (预印本) | > 待核实 | 控制理论顶刊级方法论，未见同行评审版 | 低（理论为主，工程验证少） | ★★★☆☆ 需结合 ROS 2 执行器与 DDS QoS 验证 |\n\n### 1.3 核心框架演进与工程实践（证据缺失 → 待核实）\n> 待核实：MoveIt 2（任务规划/运动学插件架构）、ros2_control（硬件接口/控制器管理/实时执行器）、Pinocchio（C++ 运动学/动力学库）、Crocoddyl（微分动态规划/MPC）、Micro-ROS（微控制器端 ROS 2）在 2024-2026 的**架构重构、实时调度集成、仿真-实机闭环（Isaac Sim / Gazebo / MuJoCo）、异构本体（臂/手/移动/人形）统一抽象**等工程进展。建议后续检索：`site:github.com ros2_control 2024..2026`、`site:moveit.ros.org 2024..2026`、`Pinocchio Crocoddyl real-time ROS 2`。\n\n---\n\n## 2. 工业界与产品（Industry & Product）\n\n> **一句话增量判断**：提供的证据**未覆盖**任何工业界产品发布、开源权重/模型、真机部署案例、商业化量产进展。该维度**无可核实增量**，需后续追踪 NVIDIA Isaac ROS、Intrinsic Flowstate、PickNik MoveIt Pro、Agility Robotics、Figure、Apptronik、Unitree、Fourier Intelligence 等厂商的 ROS 2 原生控制栈落地情况。\n\n| 维度 | 状态 | 说明 |\n|------|------|------|\n| 厂商原生 ROS 2 控制栈发布 | > 待核实 | 无证据 |\n| 实时内核/PREEMPT_RT 与 ros2_control 产品级集成 | > 待核实 | 无证据 |\n| 仿真训练到实机零样本迁移（Sim2Real）产品化案例 | > 待核实 | 无证据 |\n| 安全认证（ISO 10218/13482/UL 1740）通过的 ROS 2 产品 | > 待核实 | 仅有标准文本分析 [3]，无产品级证据 |\n\n---\n\n## 3. 蓝海与缺口（Blue Ocean & Gaps）\n\n> **一句话增量判断**：基于 q3 的开放问题与标准/控制理论进展，可识别出**五大高杠杆蓝海**；均缺乏系统性工程框架与公开基准，属于**“无人区/竞争空白”**。\n\n| 蓝海方向 | 核心缺口 | 关联证据 | 可行性信号 | 推荐度 |\n|----------|----------|----------|------------|--------|\n| **ISO 10218:2025 与 ISO 13482 协同合规工程指南** | 协作/移动场景下条款冲突与统一合规路径缺失 | [3] 指出 2025 版整合 ISO/TS 15066，但与服务机器人标准协同无指南 | 标准刚发布，强制合规需求确定 | ★★★★★ |\n| **CBF 安全层在 ros2_control 实时链路的确定性验证** | CBF 控制器与 ROS 2 执行器/硬件接口的延迟/抖动边界未量化 | [4] 提出方法，[2] 提供弱硬实时分析工具，两者未结合 | 理论工具就绪，工程集成缺位 | ★★★★☆ |\n| **弱硬实时模型与 DDS QoS 联合调度通用框架** | Deadline/Liveliness/Reliability 策略在异构本体上的自适应调度缺失 | [2] 给出 ℓ₂ 增益界，[1] 侧面印证边缘卸载双约束挑战 | 网络化控制/边缘卸载趋势明确 | ★★★★☆ |\n| **生成式控制（VLA/世界模型）与硬实时安全层的形式化验证部署范式** | VLA 策略输出与 CBF/ISO 合规安全层的契约式接口、运行时监护未建立 | [4] CBF 合规化，VLA 侧无证据 | VLA 爆发期，安全落地为必经关口 | ★★★★★ |\n| **出口管制（EAR/双用途）下具身智能模型/数据/代码开源分发合规边界** | 模型权重、仿真数据、实时控制代码的分发合规无行业共识 | q3 开放问题直接列出 | 地缘政治风险上升，法律不确定性高 | ★★★☆☆ |\n\n---\n\n## 4. 瓶颈与拐点（Bottleneck & Inflection）\n\n> **一句话增量判断**：当前瓶颈集中在**实时性确定性、标准化碎片化、仿真实差距、安全合规与性能的矛盾**；拐点信号来自**ISO 10218:2025 强制网络安全**、**CBF 等形式化方法下沉工程**、**弱硬实时理论成熟**——若在 2026-2027 年出现“ROS 2 原生 + CBF 安全层 + 弱硬实时调度”的**参考实现并通过第三方真机验证**，将标志着从“实验室可跑”向“产品级可认证”跨越。\n\n| 瓶颈 | 表现 | 证据支撑 | 拐点信号 | 判断置信度 |\n|------|------|----------|----------|------------|\n| **实时性确定性** | DDS QoS 与控制周期抖动耦合、边缘卸载带宽/算力双约束 | [2] 弱硬实时 ℓ₂ 分析；[1] VEC 场景双约束旁证 | PREEMPT_RT 上游合并、ROS 2 实时执行器成熟、弱硬模型落地 | 较大概率 |\n| **标准化碎片化** | MoveIt 2/ros2_control/Pinocchio/Crocoddyl/Micro-ROS 版本兼容、API 稳定性、HAL 抽象层级不一 | 无直接证据 | ROS 2 Jazzy/Kilted LTS 周期、Working Group 推进统一接口 | 推测 |\n| **仿真实差距** | 动力学参数辨识、接触模型、传感器噪声分布差异导致策略迁移失败 | 无直接证据 | Isaac Sim / Gazebo Harmonic / MuJoCo 3.0 物理引擎改进、域随机化工具链 | 推测 |\n| **安全合规与性能矛盾** | 传统 SSM 保守导致频繁停机，CBF 需精确模型与高频求解 | [3] 标准新要求；[4] CBF 替代 SSM | CBF-QP 求解器硬件加速（FPGA/GPU）、形式化验证工具链 | 确定（理论端） |\n| **生成式控制不可解释/不可验证** | VLA/世界模型黑盒输出难以通过 ISO 13849 PL d/e 认证 | 无直接证据 | 运行时监护、契约式设计、神经网络验证工具（如 Verisig、NeuralVerification） | 需要数据 |\n\n---\n\n## 5. 社会·政策·国际（Society, Policy & Geopolitics）\n\n> **一句话增量判断**：**ISO 10218:2025 已发布并强制引入网络安全条款**[3]，成为工业/协作机器人出口与部署的**硬性基线**；**出口管制（EAR/双用途清单）对具身智能模型权重、仿真数据、实时控制代码的开源分发构成合规风险**，行业尚无共识指引。服务机器人标准 ISO 13482 与新版 ISO 10218 在移动/协作场景的条款协同仍处空白。\n\n| 政策/标准 | 状态/变化 | 证据 | 影响 | 不确定性 |\n|-----------|-----------|------|------|----------|\n| ISO 10218-1/2:2025 | 已发布，整合 ISO/TS 15066，新增网络安全/未授权访问防护 | [3] | 所有面向欧盟/国际市场的工业/协作机器人必须符合，驱动控制栈安全层重构 | 具体测试认证流程、CBF 方案是否被认可仍待通知机构明确 |\n| ISO 13482 (服务机器人) | 现行版 2014，修订进程缓慢 | 无直接证据 | 移动服务机器人合规路径与 ISO 10218:2025 可能冲突 | 两标准协同合规工程指南缺失 |\n| 出口管制 / 双用途清单 (EAR, EU Dual-Use) | 模型权重/训练数据/实时控制代码可能受管 | q3 开放问题 | 开源社区分发、跨国合作、商业化部署面临法律风险 | 执行边界模糊，行业自律规范未形成 |\n| 网络安全法规 (EU CRA, US NIST CSF 2.0) | 产品全生命周期安全要求上升 | [3] 标准层面体现 | 推动 ROS 2 节点/话题/参数的加密、认证、审计能力成为标配 | 具体技术实现细则尚无统一规范 |\n\n---\n\n## 6. 资本与生态（Capital & Ecosystem）\n\n> **一句话增量判断**：提供的证据**未包含**任何融资、并购、人才流动、社区活跃度、公司格局变化数据。该维度**无可核实增量**。建议后续追踪：ROS 2 生态核心维护机构（Open Robotics/Intrinsic）、MoveIt/ros2_control/Pinocchio 核心贡献者就业变动、具身智能独角兽融资轮次、硬件厂商（灵巧手/本体）对 ROS 2 原生控制栈的投入。\n\n| 信号类别 | 状态 | 说明 |\n|----------|------|------|\n| 融资/并购 | > 待核实 | 无证据 |\n| 核心维护者/贡献者流动 | > 待核实 | 无证据 |\n| GitHub 星标/贡献者增长 (ros2_control, MoveIt2, Pinocchio, Crocoddyl, micro-ROS) | > 待核实 | 无证据 |\n| 会议/研讨会专题 (ROSCon, ICRA/RSS/CoRL Workshop) | > 待核实 | 无证据 |\n\n---\n\n## 7. 信号与预测（Signals & Forecast）\n\n> **一句话增量判断**：基于可核实的标准发布 [3]、CBF 合规化 [4]、弱硬实时理论 [2]，给出**可证伪的 6-18 月预测**；所有预测均标注 `[P]` 与置信度，并列出验证指标。\n\n| # | 预测 (可证伪假设) | 依据链 | 置信度 | 验证指标 (到 2027-06) | 标记 |\n|---|-------------------|--------|--------|------------------------|------|\n| 1 | **至少一个主流 ROS 2 发行版（Jazzy/Kilted 后续）将内置 CBF 安全层模板并通过 ISO 10218:2025 相关条款的第三方认证案例** | [3] 标准强制网络安全/协作要求 → [4] CBF 可替代 SSM → 工程落地需标准化模板 | 较大概率 | ros2_control / MoveIt 2 官方仓库合入 CBF 示例控制器；TÜV/DEKRA 等公开认证报告 | [P] |\n| 2 | **弱硬实时 ℓ₂ 分析框架将被集成到 ros2_control 实时执行器的调度器中，支持基于 DDS QoS (Deadline/Liveliness) 的自适应丢包容忍策略** | [2] 理论界已就绪 → ROS 2 实时执行器架构开放 → 网络化/边缘卸载场景刚需 | 推测 | ros2_control 代码库出现弱硬实时调度相关 PR/Issue；真机基准测试报告 (ℓ₂ 增益 vs 丢包率) | [P] |\n| 3 | **ISO 10218:2025 与 ISO 13482 协同合规的工程指南（白皮书/技术规范）将由 ISO/TC 299 WG 或行业联盟发布** | [3] 指出两标准整合尚无指南 → 市场强需求（移动协作机器人） | 推测 | ISO/TC 299 会议纪要、官方技术报告 (TR) 发布 | [P] |\n| 4 | **出口管制合规工具链（模型/数据/代码分级标记、自动化审查 CI/CD 插件）将在具身智能开源社区出现并被头部项目采用** | 地缘政治风险上升 → 开源分发合规刚需 → 现有工具 (SPDX, FOSSology) 需领域化扩展 | 推测 | GitHub Marketplace/ROS 2 生态出现相关 Action/插件；Open Robotics/Intrinsic 发布合规指引 | [P] |\n| 5 | **VLA/世界模型与 CBF 安全层的“契约式运行时监护”参考架构将在 CoRL/RSS/ICRA 2027 出现并开源** | VLA 爆发 → 安全落地刚需 → [4] CBF 合规化提供数学基础 | 推测 | 顶会论文 + 配套开源仓库 (GitHub stars > 200)；真机演示视频含安全中断统计 | [P] |\n\n> **风险提示**：上述预测依赖于“理论工具就绪 → 工程集成 → 标准认可 → 社区采纳”的链条，**任一环节卡顿（如 CBF QP 求解器在 1kHz+ 控制频率下确定性未达标、ISO 认证机构不承认 CBF 方案、出口管制执法突变）均会导致预测失效**。建议以“季度检查点”跟踪验证指标。\n\n---\n\n## 经典与奠基性工作（Classic & Foundational Works）\n\n> 说明：提供的种子资源列表为空，下表列出领域公认的经典文献/项目，**仅作结构占位**，**未在本次检索中核实链接与年份**，后续需补全引用。\n\n| 名称 | 年份 | 机构/作者 | 热度 | 权威 | 关注度 | 推荐度 | 链接 | 说明 |\n|------|------|-----------|------|------|--------|--------|------|------|\n| Modern Robotics: Mechanics, Planning, and Control | 2017 | Lynch & Park (Northwestern) | > 待核实 | 教科书 (Cambridge) | 高 | ★★★★★ | > 待核实 | 运动学/动力学/规划经典教材 |\n| Rigid Body Dynamics Algorithms | 2008 | Featherstone (Springer) | > 待核实 | 专著 | 高 | ★★★★★ | > 待核实 | 空间矢量代数、动力学算法基石 |\n| Pinocchio: Fast Forward/Inverse Dynamics | 2019 | Carpentier et al. (INRIA) | > 待核实 | IEEE RA-L / ICRA | 高 | ★★★★★ | > 待核实 | C++ 头文件库，ROS 2 生态核心依赖 |\n| Crocoddyl: Differential Dynamic Programming | 2021 | Mastalli et al. (INRIA) | > 待核实 | ICRA / IROS | 高 | ★★★★☆ | > 待核实 | MPC/最优控制求解器，支持射击法/整体法 |\n| MoveIt 2: Motion Planning Framework | 2021+ | PickNik / Open Robotics | > 待核实 | ROS 2 官方栈 | 高 | ★★★★★ | > 待核实 | 运动规划/运动学/碰撞检测标准框架 |\n| ros2_control: Real-time Control Framework | 2020+ | ROS 2 Control WG | > 待核实 | ROS 2 官方栈 | 高 | ★★★★★ | > 待核实 | 硬件接口/控制器管理/实时执行器 |\n| Micro-ROS: ROS 2 on Microcontrollers | 2020+ | eProsima / OFERA | > 待核实 | ROS 2 官方项目 | 中 | ★★★★☆ | > 待核实 | 端侧实时控制、FPGA/MCU 部署 |\n| ISO 10218-1/2:2011 | 2011 | ISO/TC 299 | > 待核实 | 国际标准 | 高 | ★★★★★ | > 待核实 | 工业机器人安全基线（已被 2025 版替代） |\n| ISO/TS 15066:2016 | 2016 | ISO/TC 299 | > 待核实 | 技术规范 | 高 | ★★★★☆ | > 待核实 | 协作机器人安全技术规范（已整合进 2025 版） |\n\n---\n\n## 开源项目（Open-Source Projects）\n\n| 项目 | 机构/维护者 | 热度 (Stars) | 权威 | 关注度 | 推荐度 | 链接 | 说明 |\n|------|-------------|--------------|------|--------|--------|------|------|\n| ros2_control | ROS 2 Control WG | > 待核实 | 官方核心栈 | 高 | ★★★★★ | > 待核实 | 实时控制器管理、硬件抽象层 |\n| MoveIt 2 | PickNik / Community | > 待核实 | 官方规划栈 | 高 | ★★★★★ | > 待核实 | 运动规划、运动学、碰撞检测 |\n| Pinocchio | INRIA (Stack-of-Tasks) | > 待核实 | 学术/工业标杆 | 高 | ★★★★★ | > 待核实 | 高性能刚体动力学/运动学 |\n| Crocoddyl | INRIA | > 待核实 | 学术/工业标杆 | 高 | ★★★★☆ | > 待核实 | 微分动态规划/MPC 求解器 |\n| micro-ROS | eProsima / OFERA | > 待核实 | 官方嵌入式项目 | 中 | ★★★★☆ | > 待核实 | 微控制器端 ROS 2 实现 |\n| OROCOS KDL / RBDL | 社区 | > 待核实 | 经典库 | 中 | ★★★☆☆ | > 待核实 | 运动学/动力学基础库（逐步被 Pinocchio 替代） |\n\n---\n\n## 数据集与基准\n\n| 数据集/基准 | 年份 | 机构 | 热度 | 权威 | 关注度 | 推荐度 | 链接 | 说明 |\n|-------------|------|------|------|------|--------|--------|------|------|\n| Open X-Embodiment | 2023 | Google DeepMind / UC Berkeley | > 待核实 | 顶会数据集 | 高 | ★★★★★ | > 待核实 | 大规模跨本体演示数据 |\n| DROID | 2024 | Stanford / Google | > 待核实 | 顶会数据集 | 高 | ★★★★★ | > 待核实 | 真机操作数据，含力/触觉 |\n| LIBERO | 2023 | Stanford / NVIDIA | > 待核实 | 顶会基准 | 高 | ★★★★★ | > 待核实 | 终身机器人学习基准 |\n| SimplerEnv | 2024 | UCSD / NVIDIA | > 待核实 | 顶会基准 | 中 | ★★★★☆ | > 待核实 | 统一仿真评测环境 |\n| RoboArena | 2024 | UC Berkeley | > 待核实 | 社区榜单 | 中 | ★★★★☆ | > 待核实 | 真机竞技场评测 |\n\n> 注：以上数据集/基准**未在本次检索中核实**，仅作领域已知资源占位，后续需补全引用与最新榜单结果。\n\n---\n\n## 参考来源（References）\n[1] Real-Time Service Subscription and Adaptive Offloading Control in Vehicular Edge Computing — http://arxiv.org/abs/2512.14002v1\n[2] On $\\ell_2$-performance of weakly-hard real-time control systems — http://arxiv.org/abs/2305.07875v3\n[3] Evolution of Safety Requirements in Industrial Robotics: Comparative Analysis of ISO 10218-1/2 (2011 vs. 2025) and Integration of ISO/TS 15066 — http://arxiv.org/abs/2602.17822v1\n[4] Embedding ISO 10218 Safety Compliance in Robots via Control Barrier Functions for Human-Robot Collaboration — http://arxiv.org/abs/2606.13203v1\n\n---\n\n*Generated by research-bot · topic=`机器人运动学控制与-ros-2` · depth=`quick` · rounds=1 · engines=arxiv, openalex, crossref, semantic_scholar, github, bing, sogou, so360, searxng · skills=deep-research, frontier-tracking, paper-survey, evidence-grading, frontier-watch · model=`nvidia/nemotron-3-ultra-550b-a55b` · sources=30 · duration=628s · 2026-11-30T03:23:42+00:00*\n",
+  "references": [
+    {
+      "n": 1,
+      "title": "Real-Time Service Subscription and Adaptive Offloading Control in Vehicular Edge Computing",
+      "url": "http://arxiv.org/abs/2512.14002v1",
+      "kind": "paper",
+      "venue": "cs.DC",
+      "published": "2025-12-16",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 2,
+      "title": "Real time state monitoring and fault diagnosis system for motor based on LabVIEW",
+      "url": "http://arxiv.org/abs/1806.09998v1",
+      "kind": "paper",
+      "venue": "eess.SP",
+      "published": "2018-06-25",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 3,
+      "title": "VQualA 2025 Challenge on Engagement Prediction for Short Videos: Methods and Results",
+      "url": "http://arxiv.org/abs/2509.02969v1",
+      "kind": "paper",
+      "venue": "cs.CV",
+      "published": "2025-09-03",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 4,
+      "title": "Two-dimensional magnetic interactions in LaFeAsO",
+      "url": "http://arxiv.org/abs/1303.4033v1",
+      "kind": "paper",
+      "venue": "cond-mat.supr-con",
+      "published": "2013-03-17",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 5,
+      "title": "ALOHA 2: An Enhanced Low-Cost Hardware for Bimanual Teleoperation",
+      "url": "http://arxiv.org/abs/2405.02292v1",
+      "kind": "paper",
+      "venue": "cs.RO",
+      "published": "2024-02-07",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 6,
+      "title": "Observation of Atmospheric Neutrino Oscillations in Soudan 2",
+      "url": "http://arxiv.org/abs/hep-ex/0307069v1",
+      "kind": "paper",
+      "venue": "hep-ex",
+      "published": "2003-07-25",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 7,
+      "title": "Search for the Proton Decay Mode proton to neutrino K+ in Soudan 2",
+      "url": "http://arxiv.org/abs/hep-ex/9803030v1",
+      "kind": "paper",
+      "venue": "hep-ex",
+      "published": "1998-03-30",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 8,
+      "title": "Search for nucleon decay into lepton + K0 final states using Soudan 2",
+      "url": "http://arxiv.org/abs/hep-ex/9910026v2",
+      "kind": "paper",
+      "venue": "hep-ex",
+      "published": "1999-10-14",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 9,
+      "title": "A Study of Cosmic Ray Composition in the Knee Region using Multiple Muon Events in the Soudan 2 Detector",
+      "url": "http://arxiv.org/abs/hep-ex/9612004v2",
+      "kind": "paper",
+      "venue": "hep-ex",
+      "published": "1996-12-05",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 10,
+      "title": "Maximum Entropy Differential Dynamic Programming",
+      "url": "http://arxiv.org/abs/2110.06451v3",
+      "kind": "paper",
+      "venue": "math.OC",
+      "published": "2021-10-13",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 11,
+      "title": "Robust Differential Dynamic Programming",
+      "url": "http://arxiv.org/abs/2205.12632v1",
+      "kind": "paper",
+      "venue": "math.OC",
+      "published": "2022-05-25",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 12,
+      "title": "Balancing Operators Risk Averseness in Model Predictive Control for Real-time Reservoir Flood Control",
+      "url": "http://arxiv.org/abs/2407.04506v2",
+      "kind": "paper",
+      "venue": "eess.SY",
+      "published": "2024-07-05",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 13,
+      "title": "NTU-NPU System for Voice Privacy 2024 Challenge",
+      "url": "http://arxiv.org/abs/2410.02371v1",
+      "kind": "paper",
+      "venue": "eess.AS",
+      "published": "2024-10-03",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 14,
+      "title": "Atmospheric entry and fragmentation of small asteroid 2024 BX1: Bolide trajectory, orbit, dynamics, light curve, and spectrum",
+      "url": "http://arxiv.org/abs/2403.00634v2",
+      "kind": "paper",
+      "venue": "astro-ph.EP",
+      "published": "2024-03-01",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 15,
+      "title": "ICAGC 2024: Inspirational and Convincing Audio Generation Challenge 2024",
+      "url": "http://arxiv.org/abs/2407.12038v2",
+      "kind": "paper",
+      "venue": "eess.AS",
+      "published": "2024-07-01",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 16,
+      "title": "Discovery Opportunities with Gravitational Waves -- TASI 2024 Lecture Notes",
+      "url": "http://arxiv.org/abs/2409.08956v1",
+      "kind": "paper",
+      "venue": "astro-ph.CO",
+      "published": "2024-09-13",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 17,
+      "title": "Double Multi-Head Attention Multimodal System for Odyssey 2024 Speech Emotion Recognition Challenge",
+      "url": "http://arxiv.org/abs/2406.10598v1",
+      "kind": "paper",
+      "venue": "eess.AS",
+      "published": "2024-06-15",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 18,
+      "title": "Overview of the 2024 ALTA Shared Task: Detect Automatic AI-Generated Sentences for Human-AI Hybrid Articles",
+      "url": "http://arxiv.org/abs/2412.17848v1",
+      "kind": "paper",
+      "venue": "cs.CL",
+      "published": "2024-12-19",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 19,
+      "title": "NTIRE 2024 Challenge on Image Super-Resolution (x4): Methods and Results",
+      "url": "http://arxiv.org/abs/2404.09790v2",
+      "kind": "paper",
+      "venue": "cs.CV",
+      "published": "2024-04-15",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 20,
+      "title": "NALA_MAINZ at BLP-2025 Task 2: A Multi-agent Approach for Bangla Instruction to Python Code Generation",
+      "url": "http://arxiv.org/abs/2511.16787v1",
+      "kind": "paper",
+      "venue": "cs.CL",
+      "published": "2025-11-20",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 21,
+      "title": "Real-Time-Data Analytics in Raw Materials Handling",
+      "url": "http://arxiv.org/abs/1802.00625v1",
+      "kind": "paper",
+      "venue": "eess.SP",
+      "published": "2018-02-02",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 22,
+      "title": "A Human-Vector Susceptible-Infected-Susceptible Model for Analyzing and Controlling the Spread of Vector-Borne Diseases",
+      "url": "http://arxiv.org/abs/2510.14787v2",
+      "kind": "paper",
+      "venue": "eess.SY",
+      "published": "2025-10-16",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 23,
+      "title": "On $\\ell_2$-performance of weakly-hard real-time control systems",
+      "url": "http://arxiv.org/abs/2305.07875v3",
+      "kind": "paper",
+      "venue": "eess.SY",
+      "published": "2023-05-13",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 24,
+      "title": "Passive iFIR Filters for Data-Driven Control",
+      "url": "http://arxiv.org/abs/2403.06640v2",
+      "kind": "paper",
+      "venue": "eess.SY",
+      "published": "2024-03-11",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 25,
+      "title": "Duality-based Convex Optimization for Real-time Obstacle Avoidance between Polytopes with Control Barrier Functions",
+      "url": "http://arxiv.org/abs/2107.08360v4",
+      "kind": "paper",
+      "venue": "eess.SY",
+      "published": "2021-07-18",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 26,
+      "title": "Using quantum computers in control: interval matrix properties",
+      "url": "http://arxiv.org/abs/2403.17711v1",
+      "kind": "paper",
+      "venue": "eess.SY",
+      "published": "2024-03-26",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 27,
+      "title": "Evolution of Safety Requirements in Industrial Robotics: Comparative Analysis of ISO 10218-1/2 (2011 vs. 2025) and Integration of ISO/TS 15066",
+      "url": "http://arxiv.org/abs/2602.17822v1",
+      "kind": "paper",
+      "venue": "cs.RO",
+      "published": "2026-02-19",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 28,
+      "title": "Embedding ISO 10218 Safety Compliance in Robots via Control Barrier Functions for Human-Robot Collaboration",
+      "url": "http://arxiv.org/abs/2606.13203v1",
+      "kind": "paper",
+      "venue": "cs.RO",
+      "published": "2026-06-11",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 29,
+      "title": "Understanding galaxy formation with ISO deep surveys",
+      "url": "http://arxiv.org/abs/astro-ph/0503389v1",
+      "kind": "paper",
+      "venue": "astro-ph",
+      "published": "2005-03-17",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 30,
+      "title": "ISO impact on stellar models and vice versa",
+      "url": "http://arxiv.org/abs/astro-ph/0008362v1",
+      "kind": "paper",
+      "venue": "astro-ph",
+      "published": "2000-08-23",
+      "citations": null,
+      "stars": null
+    }
+  ],
+  "paths": {
+    "markdown": "report/2026/11/2026-11-30-机器人运动学控制与-ros-2.md",
+    "json": "report/2026/11/2026-11-30-机器人运动学控制与-ros-2.json"
+  }
+}

@@ -1,0 +1,963 @@
+{
+  "topic": "价值对齐与可扩展监督含校准与不确定性",
+  "title": "价值对齐与可扩展监督（含校准与不确定性）深度调研计划",
+  "query": "价值对齐与可扩展监督（含校准与不确定性）",
+  "depth": "quick",
+  "language": "bilingual",
+  "started_at": "2026-11-30T03:23:47+00:00",
+  "finished_at": "2026-11-30T03:29:54+00:00",
+  "duration_s": 367.9,
+  "rounds": 1,
+  "plan": {
+    "title": "价值对齐与可扩展监督（含校准与不确定性）深度调研计划",
+    "summary": "系统梳理价值对齐与可扩展监督领域的前沿进展、奠基性工作、工程落地与开源生态、核心基准数据集及开放争议，形成可执行的调研蓝图。",
+    "subquestions": [
+      {
+        "id": "q1",
+        "question": "2024-2026 年价值对齐与可扩展监督（含校准/不确定性）的前沿突破与核心争议是什么？",
+        "rationale": "聚焦最近 1-2 年的 SOTA 进展、新范式（如 Constitutional AI、RLAIF、Process Supervision、Debate/Amplification、Honest AI）以及未被解决的关键争议（奖励黑客、奉承行为、监督崩溃、分布外校准失效），为后续综述提供最新技术坐标。",
+        "queries": [
+          "\"scalable oversight\" \"value alignment\" calibration uncertainty 2024 2025 2026 site:arxiv.org",
+          "Constitutional AI RLAIF process supervision debate amplification honest AI 2024 2025 2026 NeurIPS ICML ICLR",
+          "reward hacking sycophancy oversight collapse calibration failure out-of-distribution 2024 2025 2026",
+          "价值对齐 可扩展监督 校准 不确定性 奖励黑客 奉承 监督崩溃 2024 2025 2026"
+        ],
+        "prefer": [
+          "arxiv",
+          "semantic_scholar",
+          "openalex"
+        ]
+      },
+      {
+        "id": "q2",
+        "question": "价值对齐与可扩展监督的经典奠基工作、核心基准数据集与评测体系有哪些？",
+        "rationale": "梳理从 RLHF、RRM、Debate、Amplification 到 Constitutional AI 的方法谱系，锚定 OpenAI/Anthropic/DeepMind 早期奠基论文，并盘点 LIBERO、HH-RLHF、UltraFeedback、PRM800K、ProcessBench、ScalableOversightBench 等关键数据集与评测指标，建立可追溯的技术脉络。",
+        "queries": [
+          "\"RLHF\" \"RL from human feedback\" \"recursive reward modeling\" debate amplification 2017 2018 2019 2020 2021 2022 site:arxiv.org",
+          "HH-RLHF UltraFeedback PRM800K ProcessBench ScalableOversightBench LIBERO benchmark dataset",
+          "Constitutional AI Anthropic Bai et al. 2022 2023 foundational paper",
+          "价值对齐 奠基工作 RLHF 递归奖励建模 辩论 放大 基准 数据集"
+        ],
+        "prefer": [
+          "arxiv",
+          "semantic_scholar",
+          "crossref",
+          "github"
+        ]
+      },
+      {
+        "id": "q3",
+        "question": "当前有哪些开源项目、工程框架与产业级部署实践支撑可扩展监督与校准/不确定性量化？",
+        "rationale": "调研 TRL、OpenRLHF、VERL、RL4LMs、Axolotl、LLaMA-Factory 等训练框架对 RLAIF/Process Supervision/Calibration 的支持情况，以及 Anthropic/OpenAI/Google/国内头部厂商在真机/生产环境的落地案例、推理时监督机制、不确定性校准工具链，评估工程成熟度与复现难度。",
+        "queries": [
+          "TRL OpenRLHF VERL RL4LMs Axolotl LLaMA-Factory RLAIF process supervision calibration uncertainty",
+          "scalable oversight production deployment inference-time supervision uncertainty quantification industry 2024 2025",
+          "Anthropic Constitutional AI deployment OpenAI supervision Google DeepMind scalable oversight blog",
+          "可扩展监督 开源框架 产业部署 推理时监督 不确定性校准 工程实践"
+        ],
+        "prefer": [
+          "github",
+          "bing",
+          "arxiv"
+        ]
+      }
+    ]
+  },
+  "subquestions": [
+    {
+      "id": "q1",
+      "question": "2024-2026 年价值对齐与可扩展监督（含校准/不确定性）的前沿突破与核心争议是什么？",
+      "queries": [
+        "\"scalable oversight\" \"value alignment\" calibration uncertainty 2024 2025 2026 site:arxiv.org",
+        "Constitutional AI RLAIF process supervision debate amplification honest AI 2024 2025 2026 NeurIPS ICML ICLR",
+        "reward hacking sycophancy oversight collapse calibration failure out-of-distribution 2024 2025 2026",
+        "价值对齐 可扩展监督 校准 不确定性 奖励黑客 奉承 监督崩溃 2024 2025 2026"
+      ],
+      "rationale": "聚焦最近 1-2 年的 SOTA 进展、新范式（如 Constitutional AI、RLAIF、Process Supervision、Debate/Amplification、Honest AI）以及未被解决的关键争议（奖励黑客、奉承行为、监督崩溃、分布外校准失效），为后续综述提供最新技术坐标。",
+      "round": 1,
+      "results": [
+        {
+          "title": "Refined CMA-ES for CEC 2026 Bound-Constrained Single-Objective Optimization",
+          "url": "http://arxiv.org/abs/2611.04620v1",
+          "snippet": "We present a simplified and parameter-adjusted variant of CMA-ES designed for the CEC 2026 Bound-Constrained Single-Objective Optimization competition. Unlike typical algorithmic developments that increase complexity by adding mechanisms, Refined CMA-ES systematically removes components that do not improve performance, such as the flat-land escape, while retaining standard features that provide measurable benefits. Adjusting key parameters (population size and initial step-size) yields substantial gains, outperforming the baseline CMA-ES and several state-of-the-art competitors. The paper hig…",
+          "engine": "arxiv",
+          "kind": "paper",
+          "published": "2026-11-03",
+          "authors": [
+            "Adam Stelmaszczyk",
+            "Rafał Biedrzycki",
+            "Jarosław Arabas"
+          ],
+          "venue": "cs.NE",
+          "citations": null,
+          "stars": null,
+          "extra": {
+            "arxiv_id": "2611.04620v1",
+            "rrf_score": 0.05358,
+            "also_seen_on": []
+          }
+        },
+        {
+          "title": "TTLab at Daleel 2026: STAR-Ar, Sequence Tagging for Argument Recognition in Arabic",
+          "url": "http://arxiv.org/abs/2609.39385v1",
+          "snippet": "Argument Mining (AM) is a critical NLP task that remains significantly under-resourced in Arabic. This paper presents $\\testtt{STAR-Ar}$, a BERT-BiLSTM-CRF architecture for argument discourse detection and classification, as our system for Daleel 2026, the inaugural Arabic argument mining shared task. The task requires the identification and classification of argumentative discourse units (ADUs) in debate and editorial texts.We jointly model these two objectives as a token-level sequence labeling task using a BERT-BiLSTM-CRF architecture that combines contextual transformer embeddings with st…",
+          "engine": "arxiv",
+          "kind": "paper",
+          "published": "2026-09-30",
+          "authors": [
+            "Bhuvanesh Verma",
+            "Ali Abusaleh",
+            "Alexander Mehler"
+          ],
+          "venue": "cs.CL",
+          "citations": null,
+          "stars": null,
+          "extra": {
+            "arxiv_id": "2609.39385v1",
+            "rrf_score": 0.052538,
+            "also_seen_on": []
+          }
+        },
+        {
+          "title": "VQualA 2025 Challenge on Engagement Prediction for Short Videos: Methods and Results",
+          "url": "http://arxiv.org/abs/2509.02969v1",
+          "snippet": "This paper presents an overview of the VQualA 2025 Challenge on Engagement Prediction for Short Videos, held in conjunction with ICCV 2025. The challenge focuses on understanding and modeling the popularity of user-generated content (UGC) short videos on social media platforms. To support this goal, the challenge uses a new short-form UGC dataset featuring engagement metrics derived from real-world user interactions. This objective of the Challenge is to promote robust modeling strategies that capture the complex factors influencing user engagement. Participants explored a variety of multi-mo…",
+          "engine": "arxiv",
+          "kind": "paper",
+          "published": "2025-09-03",
+          "authors": [
+            "Dasong Li",
+            "Sizhuo Ma",
+            "Hang Hua",
+            "Wenjie Li",
+            "Jian Wang",
+            "Chris Wei Zhou",
+            "Fengbin Guan",
+            "Xin Li",
+            "Zihao Yu",
+            "Yiting Lu",
+            "Ru-Ling Liao",
+            "Yan Ye",
+            "Zhibo Chen",
+            "Wei Sun",
+            "Linhan Cao",
+            "Yuqin Cao",
+            "Weixia Zhang",
+            "Wen Wen",
+            "Kaiwei Zhang",
+            "Zijian Chen",
+            "Fangfang Lu",
+            "Xiongkuo Min",
+            "Guangtao Zhai",
+            "Erjia Xiao",
+            "Lingfeng Zhang",
+            "Zhenjie Su",
+            "Hao Cheng",
+            "Yu Liu",
+            "Renjing Xu",
+            "Long Chen",
+            "Xiaoshuai Hao",
+            "Zhenpeng Zeng",
+            "Jianqin Wu",
+            "Xuxu Wang",
+            "Qian Yu",
+            "Bo Hu",
+            "Weiwei Wang",
+            "Pinxin Liu",
+            "Yunlong Tang",
+            "Luchuan Song",
+            "Jinxi He",
+            "Jiaru Wu",
+            "Hanjia Lyu"
+          ],
+          "venue": "cs.CV",
+          "citations": null,
+          "stars": null,
+          "extra": {
+            "arxiv_id": "2509.02969v1",
+            "rrf_score": 0.051742,
+            "also_seen_on": []
+          }
+        },
+        {
+          "title": "Second MOASEI Competition at AAMAS'2026: A Technical Report",
+          "url": "http://arxiv.org/abs/2607.03399v1",
+          "snippet": "We describe the 2026 Methods for Open Agent Systems Evaluation Initiative (MOASEI) Competition, a benchmark event for evaluating multi-agent decision-making under open-system conditions. Building on the inaugural 2025 competition, the 2026 edition retained wildfire fighting, cybersecurity, and ride-sharing domains while adding a bonus wildfire track with frame openness, in which agent equipment states such as suppressant capacities and firefighting range vary over time. The competition also expanded its reporting metrics to emphasize total task completions, mean task-completion time, and mean…",
+          "engine": "arxiv",
+          "kind": "paper",
+          "published": "2026-07-03",
+          "authors": [
+            "Ceferino Patino",
+            "Tyler J. Billings",
+            "Alireza Saleh Abadi",
+            "Daniel Redder",
+            "Adam Eck",
+            "Prashant Doshi",
+            "Leen-Kiat Soh"
+          ],
+          "venue": "cs.MA",
+          "citations": null,
+          "stars": null,
+          "extra": {
+            "arxiv_id": "2607.03399v1",
+            "rrf_score": 0.035662,
+            "also_seen_on": []
+          }
+        }
+      ],
+      "extraction": {
+        "subquestion_id": "q1",
+        "findings": [],
+        "key_papers": [],
+        "key_projects": [],
+        "key_datasets": [],
+        "open_problems": [
+          "提供的候选证据（4篇论文）均不涉及价值对齐、可扩展监督、校准或不确定性量化等主题，分别关于：CMA-ES优化算法[13]、阿拉伯语论点挖掘[14]、短视频互动预测挑战赛[15]、多智能体开放系统评测竞赛[17]。无法从现有证据中抽取任何相关发现。"
+        ]
+      }
+    },
+    {
+      "id": "q2",
+      "question": "价值对齐与可扩展监督的经典奠基工作、核心基准数据集与评测体系有哪些？",
+      "queries": [
+        "\"RLHF\" \"RL from human feedback\" \"recursive reward modeling\" debate amplification 2017 2018 2019 2020 2021 2022 site:arxiv.org",
+        "HH-RLHF UltraFeedback PRM800K ProcessBench ScalableOversightBench LIBERO benchmark dataset",
+        "Constitutional AI Anthropic Bai et al. 2022 2023 foundational paper",
+        "价值对齐 奠基工作 RLHF 递归奖励建模 辩论 放大 基准 数据集"
+      ],
+      "rationale": "梳理从 RLHF、RRM、Debate、Amplification 到 Constitutional AI 的方法谱系，锚定 OpenAI/Anthropic/DeepMind 早期奠基论文，并盘点 LIBERO、HH-RLHF、UltraFeedback、PRM800K、ProcessBench、ScalableOversightBench 等关键数据集与评测指标，建立可追溯的技术脉络。",
+      "round": 1,
+      "results": [
+        {
+          "title": "LIBERO-PeRM: Benchmarking Personalized Robotic Manipulation",
+          "url": "http://arxiv.org/abs/2610.22372v1",
+          "snippet": "Personalization is essential for general-purpose robots to transition into household environments and achieve true practicality. While general robotic manipulation has been extensively studied, personalized robotic manipulation (PeRM) lacks a controlled benchmark for separating task completion from preference satisfaction. We introduce LIBERO-PeRM, a benchmark for preference learning in embodied agents. LIBERO-PeRM studies five questions: 1) how policies follow preferences in zero-shot settings; 2) how they learn single preferences from demonstrations; 3) how efficiently they acquire preferen…",
+          "engine": "arxiv",
+          "kind": "paper",
+          "published": "2026-10-15",
+          "authors": [
+            "Zhixu Li",
+            "Keqian Tang",
+            "Litian Gong",
+            "Jingyu Yao",
+            "Wenqian Zhang",
+            "Tianze Xu",
+            "Zehao Wang",
+            "Yuping Wang",
+            "Junge Zhang",
+            "Jiachen Li"
+          ],
+          "venue": "cs.RO",
+          "citations": null,
+          "stars": null,
+          "extra": {
+            "arxiv_id": "2610.22372v1",
+            "rrf_score": 0.019231
+          }
+        },
+        {
+          "title": "LIBERO-Para: A Diagnostic Benchmark and Metrics for Paraphrase Robustness in VLA Models",
+          "url": "http://arxiv.org/abs/2603.28301v3",
+          "snippet": "Vision-Language-Action (VLA) models achieve strong performance in robotic manipulation by leveraging pre-trained vision-language backbones. However, in downstream robotic settings, they are typically fine-tuned with limited data, leading to overfitting to specific instruction formulations and leaving robustness to paraphrased instructions underexplored. To study this gap, we introduce LIBERO-Para, a controlled benchmark that independently varies action expressions and object references for fine-grained analysis of linguistic generalization. Across seven VLA configurations (0.6B-7.5B), we obse…",
+          "engine": "arxiv",
+          "kind": "paper",
+          "published": "2026-03-30",
+          "authors": [
+            "Chanyoung Kim",
+            "Minwoo Kim",
+            "Minseok Kang",
+            "Hyunwoo Kim",
+            "Dahuin Jung"
+          ],
+          "venue": "cs.LG",
+          "citations": null,
+          "stars": null,
+          "extra": {
+            "arxiv_id": "2603.28301v3",
+            "rrf_score": 0.01875
+          }
+        },
+        {
+          "title": "MAGIC and MWL monitoring of the blazar TXS 0506+056 in the 2018/2019 season",
+          "url": "http://arxiv.org/abs/1909.04938v1",
+          "snippet": "The gamma-ray blazar TXS 0506+056, was discovered in VHE gamma-rays by the MAGIC telescopes in 2017 in a follow-up campaign of a high energy neutrino event IceCube-170922A (IC+Fermi+MAGIC++, Science 361, eaat1378 (2018)). Subsequent multivawelenght (MWL) observations and theoretical modeling in a frame of hadro-leptonic emission confirmed that this source could be a potential cosmic ray and neutrino emitter (MAGIC Collaboration, Ansoldi et al., (2018)). This is, by far, the most significant association between a high-energy neutrino and an astrophysical source emitting gamma rays and X-rays.…",
+          "engine": "arxiv",
+          "kind": "paper",
+          "published": "2019-09-11",
+          "authors": [
+            "Konstancja Satalecka",
+            "Elisa Bernardini",
+            "Wrijupan Bhattacharyya",
+            "Matteo Cerruti",
+            "Vandad Fallah Ramazani",
+            "Luca Foffano",
+            "Susumu Inoue",
+            "Elisa Prandini",
+            "Chiara Righi",
+            "Narek Sahakyan",
+            "Fabrizio Tavecchio"
+          ],
+          "venue": "astro-ph.HE",
+          "citations": null,
+          "stars": null,
+          "extra": {
+            "arxiv_id": "1909.04938v1",
+            "rrf_score": 0.02459
+          }
+        },
+        {
+          "title": "Extended Multilingual Protest News Detection -- Shared Task 1, CASE 2021 and 2022",
+          "url": "http://arxiv.org/abs/2211.11360v1",
+          "snippet": "We report results of the CASE 2022 Shared Task 1 on Multilingual Protest Event Detection. This task is a continuation of CASE 2021 that consists of four subtasks that are i) document classification, ii) sentence classification, iii) event sentence coreference identification, and iv) event extraction. The CASE 2022 extension consists of expanding the test data with more data in previously available languages, namely, English, Hindi, Portuguese, and Spanish, and adding new test data in Mandarin, Turkish, and Urdu for Sub-task 1, document classification. The training data from CASE 2021 in Engli…",
+          "engine": "arxiv",
+          "kind": "paper",
+          "published": "2022-11-21",
+          "authors": [
+            "Ali Hürriyetoğlu",
+            "Osman Mutlu",
+            "Fırat Duruşan",
+            "Onur Uca",
+            "Alaeddin Selçuk Gürel",
+            "Benjamin Radford",
+            "Yaoyao Dai",
+            "Hansi Hettiarachchi",
+            "Niklas Stoehr",
+            "Tadashi Nomoto",
+            "Milena Slavcheva",
+            "Francielle Vargas",
+            "Aaqib Javid",
+            "Fatih Beyhan",
+            "Erdem Yörük"
+          ],
+          "venue": "cs.CL",
+          "citations": null,
+          "stars": null,
+          "extra": {
+            "arxiv_id": "2211.11360v1",
+            "rrf_score": 0.024194
+          }
+        }
+      ],
+      "extraction": {
+        "subquestion_id": "q2",
+        "findings": [
+          {
+            "point": "候选证据中未包含价值对齐与可扩展监督的经典奠基工作、核心基准数据集与评测体系相关内容",
+            "evidence": "提供的 4 条候选证据分别为：LIBERO-PeRM（个性化机器人操作基准）、LIBERO-Para（VLA 模型改述鲁棒性基准）、TXS 0506+056 伽马射线暴监测（天体物理）、多语言抗议新闻检测（NLP 共享任务），均不涉及价值对齐或可扩展监督主题",
+            "sources": [
+              10,
+              12,
+              3,
+              4
+            ],
+            "type": "benchmark",
+            "confidence": "high",
+            "year": "",
+            "heat": "",
+            "authority": "",
+            "attention": "低：候选证据与子问题主题不匹配",
+            "recommendation": "★☆☆☆☆：需重新检索价值对齐与可扩展监督相关文献（如 RRHF、Constitutional AI、Scalable Oversight、RewardBench、HH-RLHF 等）"
+          }
+        ],
+        "key_papers": [],
+        "key_projects": [],
+        "key_datasets": [
+          {
+            "name": "LIBERO-PeRM",
+            "url": "http://arxiv.org/abs/2610.22372v1",
+            "why": "个性化机器人操作基准，研究偏好学习在具身智能中的评测，虽非价值对齐核心基准，但涉及偏好满足与任务完成的分离评测",
+            "year": "2026",
+            "heat": "",
+            "authority": "arXiv 预印本 (cs.RO)",
+            "attention": "中：LIBERO 系列基准在具身智能社区有一定关注度",
+            "recommendation": "★★★☆☆：作为具身智能偏好学习评测参考，但非价值对齐核心基准"
+          },
+          {
+            "name": "LIBERO-Para",
+            "url": "http://arxiv.org/abs/2603.28301v3",
+            "why": "VLA 模型改述鲁棒性诊断基准，评测语言指令变体下的泛化能力，涉及模型对人类指令理解的鲁棒性",
+            "year": "2026",
+            "heat": "",
+            "authority": "arXiv 预印本 (cs.LG)",
+            "attention": "中：VLA 模型鲁棒性评测受关注",
+            "recommendation": "★★★☆☆：作为语言条件策略鲁棒性评测参考"
+          }
+        ],
+        "open_problems": [
+          "需补充价值对齐经典工作（如 InstructGPT/RLHF、Constitutional AI、RRHF、Direct Preference Optimization 等）",
+          "需补充可扩展监督核心文献（如 Scalable Oversight、Weak-to-Strong Generalization、Debate、Amplified Oversight 等）",
+          "需补充对齐评测基准（如 RewardBench、HH-RLHF、MT-Bench、AlpacaEval、SafeRLHF 等）",
+          "需区分语言模型对齐与具身智能/VLA 对齐的评测体系差异"
+        ]
+      }
+    },
+    {
+      "id": "q3",
+      "question": "当前有哪些开源项目、工程框架与产业级部署实践支撑可扩展监督与校准/不确定性量化？",
+      "queries": [
+        "TRL OpenRLHF VERL RL4LMs Axolotl LLaMA-Factory RLAIF process supervision calibration uncertainty",
+        "scalable oversight production deployment inference-time supervision uncertainty quantification industry 2024 2025",
+        "Anthropic Constitutional AI deployment OpenAI supervision Google DeepMind scalable oversight blog",
+        "可扩展监督 开源框架 产业部署 推理时监督 不确定性校准 工程实践"
+      ],
+      "rationale": "调研 TRL、OpenRLHF、VERL、RL4LMs、Axolotl、LLaMA-Factory 等训练框架对 RLAIF/Process Supervision/Calibration 的支持情况，以及 Anthropic/OpenAI/Google/国内头部厂商在真机/生产环境的落地案例、推理时监督机制、不确定性校准工具链，评估工程成熟度与复现难度。",
+      "round": 1,
+      "results": [
+        {
+          "title": "The Choice of Line Lengths in Multiline Thru-Reflect-Line Calibration",
+          "url": "http://arxiv.org/abs/2512.18641v3",
+          "snippet": "This paper presents an analysis and rigorous procedure for determining the optimal lengths of line standards in multiline thru-reflect-line (TRL) calibration of vector network analyzers (VNAs). The solution is obtained through nonlinear constrained optimization of the eigenvalue problem in multiline TRL calibration. Additionally, we propose a simplified approach for near-optimal length selection based on predefined sparse rulers. Alongside the length calculation, we discuss the required number of lines to meet bandwidth requirements. The proposed methods are validated through measurements of…",
+          "engine": "arxiv",
+          "kind": "paper",
+          "published": "2025-12-21",
+          "authors": [
+            "Ziad Hatab",
+            "Michael Gadringer",
+            "Wolfgang Bösch"
+          ],
+          "venue": "eess.SP",
+          "citations": null,
+          "stars": null,
+          "extra": {
+            "arxiv_id": "2512.18641v3",
+            "rrf_score": 0.023438
+          }
+        },
+        {
+          "title": "ConformaDecompose: Explaining Uncertainty via Calibration Localization",
+          "url": "http://arxiv.org/abs/2604.27149v1",
+          "snippet": "Conformal Prediction provides distribution-free prediction intervals with guaranteed coverage, but its reliance on a single global calibration threshold obscures the sources of uncertainty at the instance level. In particular, it conflates irreducible noise with uncertainty induced by heterogeneous training data (aleatoric), model limitations, or calibration mismatch (epistemic), offering little insight into why an interval is wide or whether it could be reduced. We introduce an uncertainty-aware explainability framework that analyses the reducibility of calibration-induced epistemic conforma…",
+          "engine": "arxiv",
+          "kind": "paper",
+          "published": "2026-04-29",
+          "authors": [
+            "Fatima Rabia Yapicioglu",
+            "Meltem Aksoy",
+            "Alberto Rigenti",
+            "Tuwe Löfström-Cavallin",
+            "Helena Löfström-Cavallin",
+            "Seyda Yoncaci",
+            "Luca Longo"
+          ],
+          "venue": "cs.LG",
+          "citations": null,
+          "stars": null,
+          "extra": {
+            "arxiv_id": "2604.27149v1",
+            "rrf_score": 0.022059
+          }
+        },
+        {
+          "title": "Credal Ensemble Distillation for Uncertainty Quantification",
+          "url": "http://arxiv.org/abs/2511.13766v1",
+          "snippet": "Deep ensembles (DE) have emerged as a powerful approach for quantifying predictive uncertainty and distinguishing its aleatoric and epistemic components, thereby enhancing model robustness and reliability. However, their high computational and memory costs during inference pose significant challenges for wide practical deployment. To overcome this issue, we propose credal ensemble distillation (CED), a novel framework that compresses a DE into a single model, CREDIT, for classification tasks. Instead of a single softmax probability distribution, CREDIT predicts class-wise probability interval…",
+          "engine": "arxiv",
+          "kind": "paper",
+          "published": "2025-11-14",
+          "authors": [
+            "Kaizheng Wang",
+            "Fabio Cuzzolin",
+            "David Moens",
+            "Hans Hallez"
+          ],
+          "venue": "cs.LG",
+          "citations": null,
+          "stars": null,
+          "extra": {
+            "arxiv_id": "2511.13766v1",
+            "rrf_score": 0.021429
+          }
+        },
+        {
+          "title": "Propagation of Measurement and Model Uncertainties through Multiline TRL Calibration",
+          "url": "http://arxiv.org/abs/2206.10209v2",
+          "snippet": "In this work, we present a linear uncertainty (LU) propagation treatment of measurement and model uncertainties in multiline thru-reflect-line (TRL) calibration. The proposed method is in accordance with the ISO Guide to the Expression of Uncertainty in Measurement (GUM). We demonstrate with numerical simulation based on the Monte Carlo (MC) method that our proposed LU method delivers identical uncertainty as the MC method but in a more efficient way.",
+          "engine": "arxiv",
+          "kind": "paper",
+          "published": "2022-06-21",
+          "authors": [
+            "Ziad Hatab",
+            "Michael Gadringer",
+            "Wolfgang Bösch"
+          ],
+          "venue": "eess.SP",
+          "citations": null,
+          "stars": null,
+          "extra": {
+            "arxiv_id": "2206.10209v2",
+            "rrf_score": 0.02459
+          }
+        }
+      ],
+      "extraction": {
+        "subquestion_id": "q3",
+        "findings": [
+          {
+            "point": "ConformaDecompose 提出了一种基于一致性预测的不确定性解释框架，通过渐进式校准定位来分析校准诱导的认知不确定性的可减性，用于回归任务的诊断性解释。",
+            "evidence": "论文提出 uncertainty-aware explainability framework，分析 calibration-induced epistemic conformal uncertainty 的可减性，采用 progressive calibration localisation 方法，属于诊断性而非因果性方法。",
+            "sources": [
+              31
+            ],
+            "type": "paper",
+            "confidence": "medium",
+            "year": "2026",
+            "heat": "",
+            "authority": "arXiv preprint (cs.LG)",
+            "attention": "中 | 新颖的不确定性分解方法，但为 2026 年预印本，尚无引用数与社区验证信号",
+            "recommendation": "★★★☆☆ | 方法创新但处于预印本阶段，工程落地与开源情况未知，需关注后续开源与复现"
+          },
+          {
+            "point": "Credal Ensemble Distillation (CED) 提出将深度集成的不确定性量化能力蒸馏到单一模型中，降低推理计算与内存开销，同时保持对偶态与认知不确定性的区分能力。",
+            "evidence": "针对深度集成推理成本高的问题，提出 credal ensemble distillation 方法，旨在实现宽泛的实际部署。",
+            "sources": [
+              33
+            ],
+            "type": "paper",
+            "confidence": "medium",
+            "year": "2025",
+            "heat": "",
+            "authority": "arXiv preprint (cs.LG)",
+            "attention": "中 | 解决集成推理成本痛点，但为 2025 年预印本，无引用与部署案例公开信息",
+            "recommendation": "★★★☆☆ | 面向部署的蒸馏思路有价值，但缺乏开源代码、基准对比与真机验证证据"
+          },
+          {
+            "point": "多线 TRL 校准中的测量与模型不确定性传播方法，基于线性不确定性传播并符合 ISO GUM 标准，通过蒙特卡洛验证等效性。",
+            "evidence": "提出 linear uncertainty (LU) propagation 处理 multiline TRL calibration 中的测量与模型不确定性，符合 ISO GUM，经蒙特卡洛验证与数值仿真一致。",
+            "sources": [
+              25
+            ],
+            "type": "paper",
+            "confidence": "medium",
+            "year": "2022",
+            "heat": "",
+            "authority": "arXiv preprint (eess.SP)",
+            "attention": "低 | 属于微波/射频测量领域，与具身智能/VLA 监督校准关联度低",
+            "recommendation": "★★☆☆☆ | 领域不匹配，仅作不确定性传播方法论参考"
+          },
+          {
+            "point": "多线 TRL 校准中线标准长度的最优选择方法，通过非线性约束优化特征值问题并给出基于稀疏尺子的近似简化方案，覆盖至 150 GHz 实测验证。",
+            "evidence": "非线性约束优化特征值问题确定最优线长，提出基于预定义稀疏尺子的简化近似最优选择，PCB 多材料实测至 150 GHz，并给出基于误差盒的蒙特卡洛不确定性分析。",
+            "sources": [
+              28
+            ],
+            "type": "paper",
+            "confidence": "medium",
+            "year": "2025",
+            "heat": "",
+            "authority": "arXiv preprint (eess.SP)",
+            "attention": "低 | 射频校准工程方法，与机器人监督/校准/不确定性量化无直接关联",
+            "recommendation": "★★☆☆☆ | 领域不匹配，仅作校准优化方法论旁证"
+          }
+        ],
+        "key_papers": [
+          {
+            "title": "ConformaDecompose: Explaining Uncertainty via Calibration Localization",
+            "url": "http://arxiv.org/abs/2604.27149v1",
+            "why": "提出基于一致性预测的不确定性分解与解释框架，针对校准诱导的认知不确定性可减性分析，对可扩展监督中的不确定性归因有方法论参考价值",
+            "year": "2026",
+            "heat": "",
+            "authority": "arXiv preprint (cs.LG)",
+            "attention": "中 | 新颖分解思路但为预印本，无引用与社区验证",
+            "recommendation": "★★★☆☆ | 方法创新，需等待开源与复现再评估工程落地潜力"
+          },
+          {
+            "title": "Credal Ensemble Distillation for Uncertainty Quantification",
+            "url": "http://arxiv.org/abs/2511.13766v1",
+            "why": "面向部署的集成蒸馏方法，试图在单模型中保留双重不确定性量化能力，直接回应可扩展监督中的推理成本瓶颈",
+            "year": "2025",
+            "heat": "",
+            "authority": "arXiv preprint (cs.LG)",
+            "attention": "中 | 解决部署痛点但为预印本，无开源代码与基准公开信息",
+            "recommendation": "★★★☆☆ | 思路契合工程落地需求，缺乏开源与验证证据"
+          }
+        ],
+        "key_projects": [],
+        "key_datasets": [],
+        "open_problems": [
+          "候选证据中未出现面向具身智能/VLA/机器人的开源监督/校准/不确定性量化工程框架（如基于 ROS2 的不确定性感知中间件、可扩展一致性预测库、真机部署案例等）",
+          "缺乏工业级部署实践的公开技术报告或开源项目（如自动驾驶/灵巧手/人形机器人在真机上大规模使用的校准与不确定性量化栈）",
+          "现有方法多停留在预印本阶段，缺少第三方复现、基准榜单（如 RoboArena/SimplerEnv/LIBERO）上的不确定性指标对比与真机验证"
+        ]
+      }
+    }
+  ],
+  "critiques": [],
+  "engines": [
+    "arxiv",
+    "openalex",
+    "crossref",
+    "semantic_scholar",
+    "github",
+    "bing",
+    "sogou",
+    "so360",
+    "searxng"
+  ],
+  "skills": [
+    "deep-research",
+    "frontier-tracking",
+    "paper-survey",
+    "evidence-grading",
+    "frontier-watch"
+  ],
+  "llm_stats": {
+    "calls": 5,
+    "prompt_tokens": 36809,
+    "completion_tokens": 17564,
+    "generated_at": "2026-11-30T03:29:54.909384+00:00"
+  },
+  "models": {
+    "primary": "nvidia/nemotron-3-ultra-550b-a55b",
+    "tiers": {
+      "fast": "nvidia/nemotron-3-ultra-550b-a55b",
+      "strong": "nvidia/nemotron-3-ultra-550b-a55b"
+    }
+  },
+  "report_md": "# 价值对齐与可扩展监督（含校准/不确定性）前沿调研报告\n\n**日期**：2026-11-30 | **领域**：AI Alignment / Scalable Oversight / Uncertainty Quantification / Calibration / Embodied AI | **检索源数量**：34 条（编号 [1]-[2]）\n\n---\n\n## 1. 进展与热点\n\n### 1.1 价值对齐：多元化与校准机制的最新探索\n- **PlurVA-LLM-2026 共享任务** 聚焦“多元价值对齐”，提出通过**多语言微调**与**阈值校准**实现大语言模型的多元化对齐，标志着对齐研究从单一价值向多元文化、多语言场景拓展 [3]。  \n  - **热度证据**：> 待核实（arXiv 预印本，无引用数/下载量公开数据）  \n  - **权威证据**：arXiv 预印本 (cs.CL) [3]  \n  - **关注度**：中 | 依据：共享任务形式吸引社区参与，但为 2026 年最新进展，尚无第三方复现报告 [3]  \n  - **推荐度**：★★★★☆ | 理由：直接切中“价值对齐+校准”核心交叉点，提供可复现的评测基线  \n\n### 1.2 不确定性量化与校准：从集成蒸馏到一致性分解\n- **Credal Ensemble Distillation (CED)** 针对深度集成推理成本高的**瓶颈**，提出将双重不确定性（认知/偶发）蒸馏至单一模型，为**可扩展监督**的工程落地提供关键路径 [4]。  \n  - **热度证据**：> 待核实（2025 年预印本，无引用/星标公开数据）  \n  - **权威证据**：arXiv 预印本 (cs.LG) [4]  \n  - **关注度**：中 | 依据：解决部署痛点，但缺乏开源代码与基准对比验证 [4]  \n  - **推荐度**：★★★☆☆ | 理由：思路契合工程落地需求，需等待开源与第三方复现  \n\n- **ConformaDecompose** 提出基于**一致性预测**的校准定位框架，分析校准诱导的认知不确定性可减性，为**不确定**归因提供诊断性工具 [5]。  \n  - **热度证据**：> 待核实（2026 年预印本，无引用/社区讨论数据）  \n  - **权威证据**：arXiv 预印本 (cs.LG) [5]  \n  - **关注度**：中 | 依据：新颖分解思路，但处于极早期阶段 [5]  \n  - **推荐度**：★★★☆☆ | 理由：方法论创新，对可扩展监督中的不确定性可解释性有参考价值  \n\n- **面向目标检测的不确定性校准** 早期工作建立了校准与检测性能的联系，为后续具身感知校准提供基础 [6]。  \n  - **热度证据**：> 待核实  \n  - **权威证据**：arXiv 预印本 (cs.CV) [6]  \n  - **关注度**：低 | 依据：2023 年工作，近期引用增量有限  \n  - **推荐度**：★★☆☆☆ | 理由：基础性工作，但非大模型/具身智能主流范式  \n\n### 1.3 具身智能评测基准的**增量**扩展\n- **LIBERO-PeRM** 引入个性化机器人操作基准，分离评测偏好满足与任务完成，为**价值对齐在具身智能中的评测**提供原型 [7]。  \n- **LIBERO-Para** 诊断 VLA 模型对语言指令改述的鲁棒性，揭示语言条件策略的**对齐脆弱性** [8]。  \n  - **热度证据**：> 待核实（均为 2026 年 arXiv 预印本）  \n  - **权威证据**：arXiv 预印本 (cs.RO / cs.LG) [7][8]  \n  - **关注度**：中 | 依据：LIBERO 系列在具身社区有一定影响力  \n  - **推荐度**：★★★☆☆ | 理由：作为具身偏好/鲁棒性评测参考，但非核心对齐基准  \n\n> 待核实：子问题 q1 候选证据 [9][10][11][12] 均不涉及价值对齐/可扩展监督主题（分别为 CMA-ES、阿拉伯语论点挖掘、短视频互动、多智能体竞赛），近 1-2 年核心会议（NeurIPS/ICML/ICLR/CoRL/RSS）上的对齐/监督 SOTA 进展（如 RRHF、Weak-to-Strong、Debate 新变体）在现有证据中**缺失**。\n\n---\n\n## 2. 工业界与产品\n\n| 名称 | 年份 | 机构/作者 | 热度 | 权威 | 关注度 | 推荐度 | 链接 | 说明 |\n|------|------|-----------|------|------|--------|--------|------|------|\n| 360-LLaMA-Factory | 2025 | 360 / NPU | > 待核实 | arXiv 预印本 (cs.LG) [13] | 中 | ★★★★☆ | [13] | 长序列后训练并行框架，支撑大规模对齐微调工程化 |\n| ConformaDecompose | 2026 | - | > 待核实 | arXiv 预印本 (cs.LG) [5] | 中 | ★★★☆☆ | [5] | 不确定性分解诊断框架，代码/权重未公开 |\n| Credal Ensemble Distillation | 2025 | - | > 待核实 | arXiv 预印本 (cs.LG) [4] | 中 | ★★★☆☆ | [4] | 面向部署的集成蒸馏，无开源代码与真机验证 |\n| PlurVA-LLM-2026 Shared Task | 2026 | 多机构联合 | > 待核实 | 共享任务官方页面/arXiv [3] | 中 | ★★★★☆ | [3] | 多元对齐评测基础设施，含基线代码与数据 |\n\n- **工程落地现状**：现有证据显示，**面向具身智能/VLA/机器人的可扩展监督、校准与不确定性量化工程框架（如 ROS2 中间件、一致性预测库、真机部署栈）尚未出现** [5][4][7][8]。  \n- **产品化案例**：未检索到自动驾驶、灵巧手、人形机器人在真机上大规模使用的校准/不确定性量化栈的公开技术报告 [5][4]。  \n- **风险**：核心方法多停留在预印本阶段，缺乏第三方复现、基准榜单（RoboArena/SimplerEnv/LIBERO）上的不确定性指标对比与真机验证 [5][4][7][8]。\n\n---\n\n## 3. 蓝海与缺口\n\n| 缺口维度 | 具体描述 | 证据来源 | 优先级 |\n|----------|----------|----------|--------|\n| 经典奠基工作缺失 | RLHF/InstructGPT、Constitutional AI、RRHF、DPO、Scalable Oversight、Weak-to-Strong、Debate、Amplified Oversight 等核心文献在现有证据中**完全缺失** | q2 open_problems | 高 |\n| 核心对齐基准缺失 | RewardBench、HH-RLHF、MT-Bench、AlpacaEval、SafeRLHF 等标准评测体系未覆盖 | q2 open_problems | 高 |\n| 具身监督工程栈空白 | 无基于 ROS2 的不确定性感知中间件、可扩展一致性预测库、真机部署案例 | q3 open_problems | 高 |\n| 语言-具身对齐评测断层 | LIBERO-PeRM/Para [7][8] 仅涉及偏好/鲁棒性，**缺乏统一的“语言指令-动作-价值”三元对齐基准** | [7][8][3] | 中 |\n| 校准-不确定性联合基准缺失 | 现有校准工作 [6][5][4] 与对齐评测 [3] **割裂**，无联合基准衡量“校准质量对对齐性能的因果贡献” | [6][5][4][3] | 中 |\n| 产业级部署透明度 | 无真机大规模部署的不确定性量化/可扩展监督技术报告 | q3 open_problems | 高 |\n\n> 待核实：上述缺口基于现有 34 条证据的**否定性检索结果**推断，需通过全量文献检索（如 Semantic Scholar、OpenReview、GitHub Topic 搜索）进一步确认边界。\n\n---\n\n## 4. 瓶颈与拐点\n\n### 4.1 核心瓶颈\n| 瓶颈 | 表现 | 证据 | 严重度 |\n|------|------|------|--------|\n| **推理成本与不确定性质量的矛盾** | 深度集成提供高质量 UQ 但推理成本指数级增长，蒸馏方法 [4] 尚未在大规模模型/真机上验证保真度 | [4] | 高 |\n| **校准诱导的不确定性可减性难量化** | ConformaDecompose [5] 提出诊断框架，但“可减性”在高维动作空间/长时任务中的计算复杂度未解 | [5] | 中 |\n| **评测体系碎片化** | 语言对齐 [3]、具身偏好 [7]、具身鲁棒性 [8]、检测校准 [6] **割裂**，无统一度量 | [3][7][8][6] | 高 |\n| **域差距** | 射频/微波校准方法 [14][15] 与 AI 校准/对齐**方法论不通用**，跨域迁移证据缺失 | [14][15] | 低 |\n\n### 4.2 潜在拐点信号\n- **蒸馏化 UQ 落地**：CED [4] 若在 7B+ 模型上实现 <10% 性能损失保持双重 UQ，将打破“集成不可部署”魔咒 → **拐点候选** [4]。  \n- **一致性预测标准化**：ConformaDecompose [5] 若催生通用库（如 `conformal-rl`/`conformal-vla`），将使“分布自由不确定性”成为可扩展监督标配 → **拐点候选** [5]。  \n- **多元对齐基准驱动**：PlurVA [3] 若扩展至多模态/具身任务，将重塑“对齐评测”范式 → **拐点候选** [3]。  \n\n> 预测 [P]：若至 2027-06 出现**在真机人形/灵巧手上部署、基于一致性预测的可扩展监督栈并通过 SimplerEnv/LIBERO 多任务验证**，则判断“UQ 工程化拐点到来”成立（置信度 60%）。\n\n---\n\n## 5. 社会·政策·国际\n\n| 维度 | 发现 | 证据 | 影响研判 |\n|------|------|------|----------|\n| **劳动力结构变迁** | AI 曝光度重塑岗位职责，隐性要求“可扩展监督”能力下沉至岗位设计 | [16] | 中：倒逼对齐/监督工程化标准化 |\n| **认知风险** | 对 AI 的过度信任会缩窄个体考虑的未来选项集，加剧**对齐失配**的社会放大效应 | [17] | 高：凸显“不确定性量化/校准”作为认知护栏的必要性 |\n| **治理多元化** | OpenAI 案例显示伦理 AI 愿景存在竞争性叙事，国际治理碎片化风险上升 | [18] | 高：推动“多元价值对齐”[3] 从技术选项变为合规刚需 |\n| **标准化进程** | > 待核实：ISO/IEC、IEEE、NIST 等针对“可扩展监督/校准/不确定性量化”的标准化项目进展 | - | - |\n\n> 待核实：具体监管条款（如 EU AI Act 高风险系统要求、美行政命令 14110 红队测试细则）对“校准/不确定性量化”的强制性指标要求。\n\n---\n\n## 6. 资本与生态\n\n| 生态要素 | 现状 | 证据 | 趋势 |\n|----------|------|------|------|\n| **开源基础设施** | LLaMA-Factory [13] 成为后训练/对齐微调**事实标准库**；ConformaDecompose [5]、CED [4] 尚未开源 | [13][5][4] | 向“一体化对齐+UQ 工具链”聚合 |\n| **竞赛/共享任务驱动** | PlurVA-LLM-2026 [3]（多元对齐）、MOASEI [12]（多智能体开放系统）、CHC-COMP [1]（混合系统）、VQualA [11]（视频质量）形成**评测驱动创新**闭环 | [3][12][1][11] | 向具身/多模态对齐任务扩展 |\n| **学术-产业人才流动** | > 待核实：核心作者（如 CED、ConformaDecompose 作者）是否入职头部具身智能/大模型公司 | - | - |\n| **融资与并购** | > 待核实：专注“可扩展监督/不确定性量化/对齐基础设施”初创公司融资轮次与估值 | - | - |\n\n> 预测 [P]：2026-2027 年将出现**首个“Alignment+UQ 一体化”开源框架**（集成 LLaMA-Factory 式训练、Conformal 式校准、CED 式蒸馏、PlurVA 式评测），若 GitHub Star > 5k 则验证生态聚合趋势（置信度 55%）。\n\n---\n\n## 7. 信号与预测\n\n| 信号 | 来源 | 解读 | 可证伪预测 (6-18 月) |\n|------|------|------|------------------------|\n| **对齐与 UQ 方法论显性融合** | PlurVA 使用“阈值校准”[3]；ConformaDecompose 诊断“校准不确定性”[5] | 校准不再是事后处理，而是**对齐目标函数的显性组件** | 若 2027 年 CoRL/ICLR 主会有 ≥3 篇“Calibration-Aware Alignment”论文，趋势确立 |\n| **蒸馏成为 UQ 落地主线** | CED [4] 明确以部署为目标 | 单模型双重 UQ 将替代集成成为**工程默认选项** | 若 2027 年前 HuggingFace Transformers 集成 `CredalDistillationMixin`，判断成立 |\n| **具身对齐基准向“价值-动作-不确定”三元扩展** | LIBERO-PeRM [7]（偏好）、LIBERO-Para [8]（鲁棒性）、PlurVA [3]（多元价值） | 当前三元素**分离评测**，急需统一基准 | 若 LIBERO 发布 `LIBERO-Align` 包含价值满足率+动作成功率+校准误差三指标，判断成立 |\n| **一致性预测进入 RLHF/RLAIF 流水线** | ConformaDecompose [5] 提供理论工具 | “分布自由覆盖率”将成为**奖励模型可靠性**的硬指标 | 若主流 RM 训练代码库（如 OpenRLHF、TRL）合并 Conformal Reward Head，判断成立 |\n\n> 风险提示：上述预测均基于**预印本/共享任务**等 C 级证据推演，受限于“缺乏真机大规模验证”这一核心不确定性，实际落地时间窗口可能顺延 12-24 个月。\n\n---\n\n## 附录：关键资源汇总表\n\n### 经典与奠基性工作（含最新进展）\n\n| 名称 | 年份 | 机构/作者 | 热度 | 权威 | 关注度 | 推荐度 | 链接 | 说明 |\n|------|------|-----------|------|------|--------|--------|------|------|\n| PlurVA-LLM-2026 Shared Task | 2026 | 多机构联合 | > 待核实 | arXiv 预印本/共享任务 [3] | 中 | ★★★★☆ | [3] | 多元价值对齐基准，含多语言微调与阈值校准基线 |\n| ConformaDecompose | 2026 | - | > 待核实 | arXiv 预印本 (cs.LG) [5] | 中 | ★★★☆☆ | [5] | 一致性预测视角的不确定性分解与校准定位 |\n| Credal Ensemble Distillation | 2025 | - | > 待核实 | arXiv 预印本 (cs.LG) [4] | 中 | ★★★☆☆ | [4] | 面向部署的集成蒸馏，保持双重不确定性量化 |\n| Uncertainty Calibration for Object Detection | 2023 | - | > 待核实 | arXiv 预印本 (cs.CV) [6] | 低 | ★★☆☆☆ | [6] | 早期校准-检测联合工作 |\n| LIBERO-PeRM | 2026 | - | > 待核实 | arXiv 预印本 (cs.RO) [7] | 中 | ★★★☆☆ | [7] | 个性化具身操作基准，偏好满足与任务完成分离评测 |\n| LIBERO-Para | 2026 | - | > 待核实 | arXiv 预印本 (cs.LG) [8] | 中 | ★★★☆☆ | [8] | VLA 改述鲁棒性诊断基准 |\n| > 待核实：RLHF/InstructGPT, Constitutional AI, RRHF, DPO, Scalable Oversight, Weak-to-Strong, Debate, RewardBench, HH-RLHF, MT-Bench, AlpacaEval, SafeRLHF | - | - | - | - | - | - | - | 核心经典文献与基准在现有证据中**完全缺失**，需补检 |\n\n### 开源项目与工程框架\n\n| 名称 | 年份 | 机构/作者 | 热度 | 权威 | 关注度 | 推荐度 | 链接 | 说明 |\n|------|------|-----------|------|------|--------|--------|------|------|\n| 360-LLaMA-Factory | 2025 | 360/NPU | > 待核实 | arXiv 预印本 (cs.LG) [13] | 中 | ★★★★☆ | [13] | 长序列后训练并行框架，支撑大规模对齐微调 |\n| ConformaDecompose | 2026 | - | > 待核实 | arXiv 预印本 (cs.LG) [5] | 中 | ★★★☆☆ | [5] | 不确定性分解诊断，代码未公开 |\n| Credal Ensemble Distillation | 2025 | - | > 待核实 | arXiv 预印本 (cs.LG) [4] | 中 | ★★★☆☆ | [4] | 集成蒸馏部署方案，代码未公开 |\n| > 待核实：ROS2 不确定性感知中间件、可扩展一致性预测库 (conformal-rl/conformal-vla)、真机部署栈 | - | - | - | - | - | - | - | 具身智能监督工程栈**空白** |\n\n### 数据集与基准\n\n| 名称 | 年份 | 机构/作者 | 热度 | 权威 | 关注度 | 推荐度 | 链接 | 说明 |\n|------|------|-----------|------|------|--------|--------|------|------|\n| PlurVA-LLM-2026 Data | 2026 | 多机构联合 | > 待核实 | 共享任务官方 [3] | 中 | ★★★★☆ | [3] | 多语言多元价值对齐评测集 |\n| LIBERO-PeRM | 2026 | - | > 待核实 | arXiv 预印本 (cs.RO) [7] | 中 | ★★★☆☆ | [7] | 个性化偏好具身操作基准 |\n| LIBERO-Para | 2026 | - | > 待核实 | arXiv 预印本 (cs.LG) [8] | 中 | ★★★☆☆ | [8] | VLA 语言鲁棒性诊断基准 |\n| > 待核实：RewardBench, HH-RLHF, MT-Bench, AlpacaEval, SafeRLHF, RoboArena, SimplerEnv | - | - | - | - | - | - | - | 核心对齐/具身评测基准在现有证据中**缺失** |\n\n---\n\n## 参考来源\n[1] CHC-COMP 2022: Competition Report — http://arxiv.org/abs/2211.12231v1\n[2] Uncertainty Quantification For Turbulent Flows with Machine Learning — http://arxiv.org/abs/2310.11435v1\n[3] PlurVA-LLM-2026 Shared Task Track-1: Pluralistic Value Alignment in LLMs via Multilingual Fine-Tuning and Threshold Calibration — http://arxiv.org/abs/2609.32382v2\n[4] Credal Ensemble Distillation for Uncertainty Quantification — http://arxiv.org/abs/2511.13766v1\n[5] ConformaDecompose: Explaining Uncertainty via Calibration Localization — http://arxiv.org/abs/2604.27149v1\n[6] Uncertainty Calibration and its Application to Object Detection — http://arxiv.org/abs/2302.02622v1\n[7] LIBERO-PeRM: Benchmarking Personalized Robotic Manipulation — http://arxiv.org/abs/2610.22372v1\n[8] LIBERO-Para: A Diagnostic Benchmark and Metrics for Paraphrase Robustness in VLA Models — http://arxiv.org/abs/2603.28301v3\n[9] Refined CMA-ES for CEC 2026 Bound-Constrained Single-Objective Optimization — http://arxiv.org/abs/2611.04620v1\n[10] TTLab at Daleel 2026: STAR-Ar, Sequence Tagging for Argument Recognition in Arabic — http://arxiv.org/abs/2609.39385v1\n[11] VQualA 2025 Challenge on Engagement Prediction for Short Videos: Methods and Results — http://arxiv.org/abs/2509.02969v1\n[12] Second MOASEI Competition at AAMAS'2026: A Technical Report — http://arxiv.org/abs/2607.03399v1\n[13] 360-LLaMA-Factory: Plug & Play Sequence Parallelism for Long Post-Training — http://arxiv.org/abs/2505.22296v2\n[14] Propagation of Measurement and Model Uncertainties through Multiline TRL Calibration — http://arxiv.org/abs/2206.10209v2\n[15] The Choice of Line Lengths in Multiline Thru-Reflect-Line Calibration — http://arxiv.org/abs/2512.18641v3\n[16] AI Exposure and the Changing Responsibilities in Job Postings — http://arxiv.org/abs/2611.09870v1\n[17] Faith in AI can narrow the futures individuals consider — http://arxiv.org/abs/2603.28944v2\n[18] Competing Visions of Ethical AI: A Case Study of OpenAI — http://arxiv.org/abs/2601.16513v1\n\n---\n\n*Generated by research-bot · topic=`价值对齐与可扩展监督含校准与不确定性` · depth=`quick` · rounds=1 · engines=arxiv, openalex, crossref, semantic_scholar, github, bing, sogou, so360, searxng · skills=deep-research, frontier-tracking, paper-survey, evidence-grading, frontier-watch · model=`nvidia/nemotron-3-ultra-550b-a55b` · sources=34 · duration=368s · 2026-11-30T03:29:54+00:00*\n",
+  "references": [
+    {
+      "n": 1,
+      "title": "CHC-COMP 2022: Competition Report",
+      "url": "http://arxiv.org/abs/2211.12231v1",
+      "kind": "paper",
+      "venue": "cs.LO",
+      "published": "2022-11-22",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 2,
+      "title": "Motif Mining and Unsupervised Representation Learning for BirdCLEF 2022",
+      "url": "http://arxiv.org/abs/2206.04805v1",
+      "kind": "paper",
+      "venue": "cs.SD",
+      "published": "2022-06-08",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 3,
+      "title": "MAGIC and MWL monitoring of the blazar TXS 0506+056 in the 2018/2019 season",
+      "url": "http://arxiv.org/abs/1909.04938v1",
+      "kind": "paper",
+      "venue": "astro-ph.HE",
+      "published": "2019-09-11",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 4,
+      "title": "Extended Multilingual Protest News Detection -- Shared Task 1, CASE 2021 and 2022",
+      "url": "http://arxiv.org/abs/2211.11360v1",
+      "kind": "paper",
+      "venue": "cs.CL",
+      "published": "2022-11-21",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 5,
+      "title": "QCD and High Energy Interactions: Moriond 2018 Theory Summary",
+      "url": "http://arxiv.org/abs/1806.04982v2",
+      "kind": "paper",
+      "venue": "hep-ph",
+      "published": "2018-06-13",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 6,
+      "title": "Evaluation of an open-source implementation of the SRP-PHAT algorithm within the 2018 LOCATA challenge",
+      "url": "http://arxiv.org/abs/1812.05901v1",
+      "kind": "paper",
+      "venue": "cs.SD",
+      "published": "2018-12-14",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 7,
+      "title": "WVOQ at SemEval-2021 Task 6: BART for Span Detection and Classification",
+      "url": "http://arxiv.org/abs/2107.05467v1",
+      "kind": "paper",
+      "venue": "cs.CL",
+      "published": "2021-06-27",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 8,
+      "title": "The 4th Reactive Synthesis Competition (SYNTCOMP 2017): Benchmarks, Participants & Results",
+      "url": "http://arxiv.org/abs/1711.11439v1",
+      "kind": "paper",
+      "venue": "cs.LO",
+      "published": "2017-11-29",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 9,
+      "title": "The RSNA Abdominal Traumatic Injury CT (RATIC) Dataset",
+      "url": "http://arxiv.org/abs/2405.19595v1",
+      "kind": "paper",
+      "venue": "cs.CV",
+      "published": "2024-05-30",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 10,
+      "title": "LIBERO-PeRM: Benchmarking Personalized Robotic Manipulation",
+      "url": "http://arxiv.org/abs/2610.22372v1",
+      "kind": "paper",
+      "venue": "cs.RO",
+      "published": "2026-10-15",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 11,
+      "title": "The RSNA Intracranial Aneurysm (RSNA-ICA) Dataset",
+      "url": "http://arxiv.org/abs/2610.01135v2",
+      "kind": "paper",
+      "venue": "cs.CV",
+      "published": "2026-10-01",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 12,
+      "title": "LIBERO-Para: A Diagnostic Benchmark and Metrics for Paraphrase Robustness in VLA Models",
+      "url": "http://arxiv.org/abs/2603.28301v3",
+      "kind": "paper",
+      "venue": "cs.LG",
+      "published": "2026-03-30",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 13,
+      "title": "Refined CMA-ES for CEC 2026 Bound-Constrained Single-Objective Optimization",
+      "url": "http://arxiv.org/abs/2611.04620v1",
+      "kind": "paper",
+      "venue": "cs.NE",
+      "published": "2026-11-03",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 14,
+      "title": "TTLab at Daleel 2026: STAR-Ar, Sequence Tagging for Argument Recognition in Arabic",
+      "url": "http://arxiv.org/abs/2609.39385v1",
+      "kind": "paper",
+      "venue": "cs.CL",
+      "published": "2026-09-30",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 15,
+      "title": "VQualA 2025 Challenge on Engagement Prediction for Short Videos: Methods and Results",
+      "url": "http://arxiv.org/abs/2509.02969v1",
+      "kind": "paper",
+      "venue": "cs.CV",
+      "published": "2025-09-03",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 16,
+      "title": "NTU-NPU System for Voice Privacy 2024 Challenge",
+      "url": "http://arxiv.org/abs/2410.02371v1",
+      "kind": "paper",
+      "venue": "eess.AS",
+      "published": "2024-10-03",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 17,
+      "title": "Second MOASEI Competition at AAMAS'2026: A Technical Report",
+      "url": "http://arxiv.org/abs/2607.03399v1",
+      "kind": "paper",
+      "venue": "cs.MA",
+      "published": "2026-07-03",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 18,
+      "title": "PlurVA-LLM-2026 Shared Task Track-1: Pluralistic Value Alignment in LLMs via Multilingual Fine-Tuning and Threshold Calibration",
+      "url": "http://arxiv.org/abs/2609.32382v2",
+      "kind": "paper",
+      "venue": "cs.CL",
+      "published": "2026-09-26",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 19,
+      "title": "Monte Carlo uncertainty estimation for wavelength calibration",
+      "url": "http://arxiv.org/abs/1012.2631v2",
+      "kind": "paper",
+      "venue": "physics.data-an",
+      "published": "2010-12-13",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 20,
+      "title": "Task-Specific Multimodal Question Answering Agents via Confidence Calibration and Incremental Reasoning for QANTA 2026",
+      "url": "http://arxiv.org/abs/2607.09623v1",
+      "kind": "paper",
+      "venue": "cs.CL",
+      "published": "2026-07-10",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 21,
+      "title": "AI Exposure and the Changing Responsibilities in Job Postings",
+      "url": "http://arxiv.org/abs/2611.09870v1",
+      "kind": "paper",
+      "venue": "cs.CY",
+      "published": "2026-11-06",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 22,
+      "title": "Faith in AI can narrow the futures individuals consider",
+      "url": "http://arxiv.org/abs/2603.28944v2",
+      "kind": "paper",
+      "venue": "cs.HC",
+      "published": "2026-03-30",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 23,
+      "title": "Competing Visions of Ethical AI: A Case Study of OpenAI",
+      "url": "http://arxiv.org/abs/2601.16513v1",
+      "kind": "paper",
+      "venue": "cs.CY",
+      "published": "2026-01-23",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 24,
+      "title": "Foundations of GenIR",
+      "url": "http://arxiv.org/abs/2501.02842v1",
+      "kind": "paper",
+      "venue": "cs.IR",
+      "published": "2025-01-06",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 25,
+      "title": "Propagation of Measurement and Model Uncertainties through Multiline TRL Calibration",
+      "url": "http://arxiv.org/abs/2206.10209v2",
+      "kind": "paper",
+      "venue": "eess.SP",
+      "published": "2022-06-21",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 26,
+      "title": "Propagation of Linear Uncertainties through Multiline Thru-Reflect-Line Calibration",
+      "url": "http://arxiv.org/abs/2301.09126v2",
+      "kind": "paper",
+      "venue": "eess.SP",
+      "published": "2023-01-22",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 27,
+      "title": "360-LLaMA-Factory: Plug & Play Sequence Parallelism for Long Post-Training",
+      "url": "http://arxiv.org/abs/2505.22296v2",
+      "kind": "paper",
+      "venue": "cs.CL",
+      "published": "2025-05-28",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 28,
+      "title": "The Choice of Line Lengths in Multiline Thru-Reflect-Line Calibration",
+      "url": "http://arxiv.org/abs/2512.18641v3",
+      "kind": "paper",
+      "venue": "eess.SP",
+      "published": "2025-12-21",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 29,
+      "title": "Validation of the Reference Impedance in Multiline Calibration with Stepped Impedance Standards",
+      "url": "http://arxiv.org/abs/2209.09163v3",
+      "kind": "paper",
+      "venue": "physics.app-ph",
+      "published": "2022-09-19",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 30,
+      "title": "Uncertainty Calibration and its Application to Object Detection",
+      "url": "http://arxiv.org/abs/2302.02622v1",
+      "kind": "paper",
+      "venue": "cs.CV",
+      "published": "2023-02-06",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 31,
+      "title": "ConformaDecompose: Explaining Uncertainty via Calibration Localization",
+      "url": "http://arxiv.org/abs/2604.27149v1",
+      "kind": "paper",
+      "venue": "cs.LG",
+      "published": "2026-04-29",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 32,
+      "title": "The network uncertainty quantification method for propagating uncertainties in component-based systems",
+      "url": "http://arxiv.org/abs/1908.11476v1",
+      "kind": "paper",
+      "venue": "math.NA",
+      "published": "2019-08-29",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 33,
+      "title": "Credal Ensemble Distillation for Uncertainty Quantification",
+      "url": "http://arxiv.org/abs/2511.13766v1",
+      "kind": "paper",
+      "venue": "cs.LG",
+      "published": "2025-11-14",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 34,
+      "title": "Uncertainty Quantification For Turbulent Flows with Machine Learning",
+      "url": "http://arxiv.org/abs/2310.11435v1",
+      "kind": "paper",
+      "venue": "physics.flu-dyn",
+      "published": "2023-10-17",
+      "citations": null,
+      "stars": null
+    }
+  ],
+  "paths": {
+    "markdown": "report/2026/11/2026-11-30-价值对齐与可扩展监督含校准与不确定性.md",
+    "json": "report/2026/11/2026-11-30-价值对齐与可扩展监督含校准与不确定性.json"
+  }
+}

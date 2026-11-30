@@ -1,193 +1,166 @@
-# 机器人运动学、控制与 ROS 2 前沿调研报告（2024-2026）
+# 机器人运动学、控制与 ROS 2 生态前沿调研报告（2024-2026 增量快照）
 
-**日期**：2026-11-29 | **领域**：具身智能 / 机器人运动学与控制 / ROS 2 生态 | **检索源数量**：33 条可引用证据源
-
----
-
-## 1. 进展与热点
-
-### 1.1 VLA 模型的推理时可控性与内部机制利用（增量）
-- **推理时注意力引导**：Alpamayo-R1 在 Qwen3-VL 主干上引入有界加性 pre-softmax 注意力偏置，作为无权重变化的前向 pre-hook，实现轨迹解码器对安全关键目标的重定向。在 Physical AI World Model Synthetic 数据集的 50 个变道场景中，平均横向位移约 17 cm，夹钳下最大侧向位移达 ~140 cm；层消融实验定位动作相关信号于后期层 [1]。
-  - **热度证据**：arXiv 预印本，引用数待核实；**权威证据**：arXiv (cs.CV, 2026)；**关注度**：中（新颖免重训练干预思路，但仅合成数据单任务验证）；**推荐度**：★★★☆☆（对 VLA 安全控制有参考，证据等级与验证范围有限）[1]。
-- **内部注意力头用于路径偏差检测**：发现 VLA 模型固有注意力头可直接检测视觉推理幻觉导致的轨迹偏移，实现零样本偏差检测，无需训练外部分类器 [2]。
-  - **热度证据**：arXiv 预印本；**权威证据**：arXiv (cs.RO, 2026)；**关注度**：中（解释性发现，工程落地潜力大）；**推荐度**：★★★☆☆（利用内部表征监控控制质量新范式，需更多基准验证）[2]。
-- **不确定性引导的动作选择与状态监控**：SentryVLA 提出基于不确定性的动作选择与状态监控机制，提升 VLA 机器人控制可靠性 [3]。
-  - **热度证据**：arXiv 预印本；**权威证据**：arXiv (cs.RO, 2026)；**关注度**：中（针对 VLA 部署安全性）；**推荐度**：★★★☆☆（提供运行时监控思路，待真机验证）[3]。
-
-### 1.2 VLA 任务适应与长时程具身操作基准（增量）
-- **Pi0.5 架构在 BEHAVIOR 2025 挑战赛夺冠**：基于流匹配的相关噪声等创新，在照片级真实仿真环境中完成 50 个长时程家庭任务，涵盖双臂操作、导航、上下文感知决策，展示 VLA 在复杂长时程任务中的泛化能力 [4]。
-  - **热度证据**：挑战赛冠军方案，社区关注度高；**权威证据**：arXiv (cs.RO, 2025)；**关注度**：高（基准任务丰富，具身操作核心基准）；**推荐度**：★★★★☆（仿真验证充分的 SOTA，但为预印本且仅仿真）[4]。
-- **语言迁移能力测量**：Cosmos3 VLA 策略加入希腊语评估语言迁移，探究多语言对策略泛化的影响 [5]。
-  - **热度证据**：arXiv 预印本；**权威证据**：arXiv (cs.RO, 2026)；**关注度**：低-中（细分语言迁移研究）；**推荐度**：★★★☆☆（多语言 VLA 研究参考）[5]。
-
-### 1.3 人形机器人全身动态控制与遥操作基础设施（增量）
-- **退火强化学习课程实现无先验全身羽毛球控制**：提出退火 RL 课程学习管线，产出统一全身控制器协调步法与击球，无需运动先验或专家演示，直击动态真实世界交互难题 [6]。
-  - **热度证据**：arXiv 预印本；**权威证据**：arXiv (cs.RO, 2025)；**关注度**：高（动态全身控制无先验学习是前沿热点）；**推荐度**：★★★★☆（方法新颖针对核心痛点，值得跟踪真机泛化）[6]。
-- **CHILD 紧凑可重构全身遥操作系统**：填补人形机器人全身关节级遥操作基础设施空白，支持大规模模仿学习数据收集 [7]。
-  - **热度证据**：arXiv 预印本；**权威证据**：arXiv (cs.RO, 2025)；**关注度**：高（全身遥操作是数据管线关键使能技术）；**推荐度**：★★★★☆（系统工程价值高，适合作为数据收集参考实现）[7]。
-- **域随机化在扩散策略全身人形控制中的作用**：系统性研究域随机化对训练扩散策略进行全身人形控制 Sim-to-Real 迁移的影响 [8]。
-  - **热度证据**：arXiv 预印本；**权威证据**：arXiv (cs.RO, 2024)；**关注度**：中（Sim-to-Real 核心技术细节）；**推荐度**：★★★☆☆（扩散策略人形控制工程参考）[8]。
-
-### 1.4 ROS 2 实时性与仿真实机迁移基准（增量）
-- **ROS 2 弱硬实时支持研究**：针对 ROS 2 在弱硬实时约束下的调度与控制环保障进行理论分析与实现 [9]。
-  - **热度证据**：SSRN 预印本/工作论文；**权威证据**：SSRN (2023)；**关注度**：中（ROS 2 实时性工程核心诉求）；**推荐度**：★★★☆☆（ROS 2 控制环实时性分析参考，非同行评审期刊）[9]。
-- **视觉编码器预训练缩小 Sim2Real 差距**：通过视觉编码器预训练提升视觉运动策略迁移性能 [10]。
-  - **热度证据**：arXiv 预印本；**权威证据**：arXiv (cs.RO, 2025)；**关注度**：中高（Sim2Real 核心路径）；**推荐度**：★★★★☆（视觉策略迁移工程指导价值高）[10]。
-- **机器人策略 Sim-to-Real 迁移评测基准视角**：从基准测试角度系统性评估策略迁移性能 [11]。
-  - **热度证据**：arXiv 预印本；**权威证据**：arXiv (cs.RO, 2025)；**关注度**：中（评测方法论贡献）；**推荐度**：★★★☆☆（建立迁移评测标准的参考）[11]。
-
-### 1.5 低成本双臂遥操作硬件普及
-- **ALOHA 2 增强型低成本双臂遥操作硬件**：提供更鲁棒、易维护的双臂遥操作平台，推动模仿学习数据收集规模化 [12]。
-  - **热度证据**：arXiv 预印本，GitHub 星标数高（待核实）；**权威证据**：arXiv (cs.RO, 2024)；**关注度**：高（社区广泛采用的数据收集标准硬件）；**推荐度**：★★★★★（模仿学习数据管线事实标准硬件）[12]。
-
-> 待核实：传统运动学算法（逆运动学求解器、全身控制 QP、MPC、轨迹优化）在近 1-2 年的 SOTA 进展（如新求解器、实时性突破）在现有证据中完全缺失。
+**日期**：2026-11-30（UTC）  
+**领域**：机器人运动学、控制算法、ROS 2 实时控制栈、具身智能基础设施  
+**检索源数量**：30 条候选证据（经筛选，仅 4 条高度相关：[1]、[2]、[3]、[4]）  
+**方法论**：deep-research / frontier-tracking / paper-survey / evidence-grading / frontier-watch  
 
 ---
 
-## 2. 工业界与产品
+## 1. 进展与热点（Progress & Hotspots）
 
-### 2.1 遥操作与数据采集硬件产品化
-- **ALOHA 2** 已成为学术界与初创公司模仿学习数据收集的事实标准硬件平台，推动了 Diffusion Policy、ACT 等算法的大规模训练 [12]。
-- **CHILD 系统** 以紧凑可重构设计切入全身遥操作细分市场，解决人形机器人数据收集“最后一公里”问题，具备工程化产品化潜力 [7]。
+> **一句话增量判断**：近 1-2 年该领域的公开文献中，**直接针对“运动学建模/全身控制/MPC 与 ROS 2 实时控制栈融合”的系统性进展极少**；可核实的增量主要集中在**安全标准（ISO 10218:2025）与控制屏障函数（CBF）的结合**[3][4]、以及**弱硬实时控制理论（ℓ₂ 性能分析）为网络化/边缘卸载场景提供定量工具**[2]。MoveIt 2、ros2_control、Pinocchio、Crocoddyl、Micro-ROS 等核心框架的最新架构演进、硬件抽象层（HAL）与仿真闭环的工程实践**在提供的证据中无直接覆盖**，需后续专项检索。
 
-### 2.2 ROS 2 控制生态工程成熟度现状
-- **ros2_control / MoveIt 2 / Pinocchio / Drake** 的工程成熟度、实时性能基准（控制环频率、抖动、延迟分布）及迁移案例在提供的证据中**缺乏第三方独立评测数据** [q2 findings]。
-- **ROS 2 弱硬实时支持** 学术研究存在 [9]，但尚未形成主线发行版标准化的实时内核部署最佳实践与开箱即用工具链。
-- **经典 ROS 1 框架迁移案例**：NimbRo-OP 人形平台基于 ROS 1 的软件框架 [13]，迁移至 ROS 2 的完整案例与坑点总结在证据中缺失。
+### 1.1 安全标准驱动的控制层创新（可核实）
+| 进展 | 时间 | 机构/来源 | 一句话贡献 | 证据等级 | 热度证据 | 权威证据 | 关注度 | 推荐度 |
+|------|------|-----------|------------|----------|----------|----------|--------|--------|
+| ISO 10218:2025 发布并整合 ISO/TS 15066 | 2026-02 | arXiv cs.RO 预印本 [3] | 新版强制引入网络化机器人系统的网络安全与未授权访问防护，结构/术语/技术要求全面修订 | B (预印本) | > 待核实（引用/下载未统计） | arXiv 预印本，作者来自工业机器人安全标准团队 | 中（行业强制基线） | ★★★★☆ 合规落地必读 |
+| CBF 嵌入 ISO 10218 合规控制器 | 2026-06 | arXiv cs.RO 预印本 [4] | 用 CBF 替代保守的 SSM 滤波器，实现人机协作场景下安全合规与运行效率平衡 | B (预印本) | > 待核实 | arXiv 预印本，控制理论+安全标准跨学科 | 中（CBF 为热点，标准落地高杠杆） | ★★★★☆ 可迁移至 ros2_control 实时链路 |
 
-### 2.3 VLA 模型商业化部署现状
-- 现有 VLA 工作（[1][4][2][3][5]）均停留在**仿真或合成数据验证阶段**，缺乏真机量产部署的实时性（推理延迟）、鲁棒性（长时程漂移）、安全性（碰撞避免）的工程化验证报告。
-- **风险**：VLA 大模型推理算力需求与机器人边缘算力平台（Jetson Orin, Thor 等）的适配、量化部署（TensorRT, ONNX Runtime）的落地细节在公开文献中披露极少。
+### 1.2 实时性理论工具的推进（可核实）
+| 进展 | 时间 | 机构/来源 | 一句话贡献 | 证据等级 | 热度证据 | 权威证据 | 关注度 | 推荐度 |
+|------|------|-----------|------------|----------|----------|----------|--------|--------|
+| 弱硬实时控制系统 ℓ₂ 性能分析框架 | 2023-05 (v3 2024) | arXiv eess.SY 预印本 [2] | 基于窗口约束的弱硬模型，推导“至少 r 次成功控制在 s 个窗口内”的 ℓ₂ 增益界，适用于偶发丢包/边缘卸载 | B (预印本) | > 待核实 | 控制理论顶刊级方法论，未见同行评审版 | 低（理论为主，工程验证少） | ★★★☆☆ 需结合 ROS 2 执行器与 DDS QoS 验证 |
 
-> 待核实：主流机器人本体厂商（如 Unitree, Agility, Figure, Tesla Optimus, Fourier 等）的 ROS 2 控制栈选型、自研控制器架构、VLA 集成进度。
-
----
-
-## 3. 蓝海与缺口
-
-| 蓝海方向 | 核心缺口描述 | 支撑证据 | 潜在切入点 |
-|----------|--------------|----------|------------|
-| **动态真实世界交互** | 人形机器人在静态场景已有进展，但高速运动物体感知-决策-控制闭环仍是核心难题 | [6] 明确指出 "dynamic real-world interactions remain challenging" | 事件相机+VLA 融合感知、高频全身 MPC 与 VLA 规划协同 |
-| **无先验/无演示全身统一控制** | 现有 RL 依赖课程设计或运动先验，通用零样本全身控制器缺失 | [6] 提出退火 RL 但仅验证羽毛球单任务，通用性待证实 | 通用技能库构建、基础模型作为先验的层级 RL |
-| **全身遥操作基础设施通用性** | CHILD 等系统针对特定本体，跨本体（不同自由度、比例）快速适配标准缺失 | [7] 指出 "rarely support whole-body joint-level teleoperation" | 模块化遥操作硬件标准、统一遥操作数据格式 (OpenX-Embodiment 扩展) |
-| **VLA 与经典控制融合范式基准** | VLA 作为高层规划 + 经典控制器（IK/MPC/WBC）执行的系统性基准对比缺失 | [q1 open_problems] 明确列出 | 定义分层架构接口标准、建立分层基准 |
-| **ROS 2 控制栈实时性独立评测** | 缺乏 ros2_control、MoveIt 2 等在真机不同本体上的控制环频率、抖动、延迟分布的第三方基准 | [q2 open_problems] / [9] 仅理论分析 | 建立 ROS 2 实时性能基准套件 (类似 ROS 2 Real-time Working Group 目标) |
-| **长时程任务误差累积与恢复量化评测** | 现有基准多为单任务成功率，缺乏长时程误差传播、异常恢复能力的标准化指标 | [q1 open_problems] | 引入可靠性工程指标 (MTBF, 恢复时间) 进入具身基准 |
-| **多本体统一控制接口** | 机械臂/灵巧手/移动底盘/人形的统一运动学/动力学接口与基准缺失 | [q1 open_problems] | 基于 URDF/SRDF + 语义标签的统一控制 API 设计 |
+### 1.3 核心框架演进与工程实践（证据缺失 → 待核实）
+> 待核实：MoveIt 2（任务规划/运动学插件架构）、ros2_control（硬件接口/控制器管理/实时执行器）、Pinocchio（C++ 运动学/动力学库）、Crocoddyl（微分动态规划/MPC）、Micro-ROS（微控制器端 ROS 2）在 2024-2026 的**架构重构、实时调度集成、仿真-实机闭环（Isaac Sim / Gazebo / MuJoCo）、异构本体（臂/手/移动/人形）统一抽象**等工程进展。建议后续检索：`site:github.com ros2_control 2024..2026`、`site:moveit.ros.org 2024..2026`、`Pinocchio Crocoddyl real-time ROS 2`。
 
 ---
 
-## 4. 瓶颈与拐点
+## 2. 工业界与产品（Industry & Product）
 
-### 4.1 核心算法瓶颈
-- **Sim-to-Real 差距**：尽管视觉编码器预训练 [10]、域随机化 [8]、基准评测 [11] 取得进展，但**视觉运动策略在光照、材质、动力学参数变化下的鲁棒性**仍是阻碍商业化部署的首要瓶颈。
-- **VLA 推理实时性与算力**：大模型（>7B 参数）推理延迟通常 >100ms，难以满足高频控制环（>100Hz/1kHz）需求，**模型蒸馏、量化、专用加速器编译**是必经之路，但公开工程细节极少。
-- **安全性与形式化验证**：VLA 端到端输出动作缺乏形式化安全保证，推理时干预 [1]、不确定性监控 [3]、注意力偏差检测 [2] 处于早期探索，**运行时安全护栏架构**尚未标准化。
+> **一句话增量判断**：提供的证据**未覆盖**任何工业界产品发布、开源权重/模型、真机部署案例、商业化量产进展。该维度**无可核实增量**，需后续追踪 NVIDIA Isaac ROS、Intrinsic Flowstate、PickNik MoveIt Pro、Agility Robotics、Figure、Apptronik、Unitree、Fourier Intelligence 等厂商的 ROS 2 原生控制栈落地情况。
 
-### 4.2 数据与基础设施瓶颈
-- **高质量全身演示数据稀缺**：ALOHA 2 [12] 解决双臂，但人形全身遥操作 [7] 仍面临穿戴舒适度、信号同步、标定漂移等工程痛点，**数据收集成本**仍是规模化训练的主要制约。
-- **仿真器物理保真度**：MuJoCo, Isaac Sim, Drake 等在接触动力学、柔性物体、流体交互上的保真度不足，导致策略迁移需大量域随机化或实微调。
-
-### 4.3 拐点信号
-- **拐点 1：VLA 架构趋同与开源权重释放**（如 π0, Octo, OpenVLA 系列），若出现**在真机上跑通 1kHz 闭环的蒸馏小模型（<1B）开源权重**，将引爆端侧部署热潮。[P] 预测：2026 年底前出现首个开源可真机 100Hz 部署的 VLA 权重。
-- **拐点 2：ROS 2 实时内核（PREEMPT_RT）进入主线发行版**，配合 `ros2_control` 硬件接口标准化，将显著降低实时控制工程门槛。[P] 预测：Ubuntu 24.04 Noble + ROS 2 Jazzy/Kilted 成为实时部署标准基线。
-- **拐点 3：人形机器人本体硬件成本下探至 $20k-$50k 量产价**，配合全身遥操作标准化 [7]，将触发数据飞轮效应。[P] 预测：2027 年前出现万台级单一型号人形部署。
-
-> 不确定：上述拐点能否同步发生，取决于算力供应链、基础模型训练成本曲线、资本耐心周期。
-
----
-
-## 5. 社会·政策·国际
-
-> 待核实：提供的 33 条证据源中**无直接涉及**机器人领域监管政策、出口管制、标准制定（ISO/TC 299, IEEE RAS）、地缘政治供应链（高精度减速器、力矩传感器、GPU 算力）、劳动力替代伦理等内容的文献。
-- **风险**：缺乏一手政策文件与产业白皮书支撑，无法判断政策红利与合规成本对 ROS 2/VLA 落地的结构性影响。
-- **建议**：后续需补充检索《“十四五”机器人产业发展规划》、工信部机器人标准化工作组进展、中美实体清单对机器人核心零部件影响、ISO 10218/ISO/TS 15066 更新进展。
-
----
-
-## 6. 资本与生态
-
-> 待核实：提供的证据源中**无融资并购、人才流动、开源社区活跃度量化数据**（GitHub Stars 趋势、贡献者数量、Issue 解决率、Discord/Slack 讨论量）。
-- **间接信号**：
-  - BEHAVIOR Challenge [4]、ALOHA 2 [12]、Open X-Embodiment 生态表明**学术界与开源社区协同度高**，数据与基准开放度提升。
-  - VLA 相关 arXiv 预印本爆发式增长（[1][4][2][3][5][8][10][6][7] 均为 2024-2026），反映**资本与人才高度聚焦**该方向。
-- **缺口**：缺乏 ROS 2 核心库维护机构（Open Robotics/Intrinsic, PickNik, MoveIt Studio 商业化进展）的财务与采纳率数据。
-
----
-
-## 7. 信号与预测
-
-### 7.1 早期信号
-| 信号 | 来源 | 含义 |
+| 维度 | 状态 | 说明 |
 |------|------|------|
-| VLA 推理时干预机制涌现（注意力引导、不确定性监控、内部探针） | [1][2][3] | 从“训练时对齐”转向“运行时对齐/护栏”，承认端到端不可完全信任，工程化安全栈分层化趋势明确 |
-| 全身遥操作硬件标准化尝试 | [12][7] | 数据飞轮基础设施成熟，模仿学习规模化不再受限于硬件 |
-| 退火 RL 等无先验课程学习解决动态全身控制 | [6] | RL 训练范式从“模仿+微调”向“自博弈/课程自发生成技能”演进 |
-| ROS 2 实时性学术研究持续 | [9] | 工程界对确定性控制环的刚需未被现有发行版完全满足 |
-
-### 7.2 未来 6-18 月预判（可证伪假设）
-
-| 假设 (可证伪) | 判断依据链 | 置信度 | 验证观测点 |
-|---------------|------------|--------|------------|
-| **H1: 2026 年底前，出现首个开源 VLA 权重（<1B 参数），经第三方复现可在 Jetson Orin 上实现 50Hz+ 闭环真机推理** | 模型蒸馏/量化技术成熟 [10] + 边缘算力提升 + 社区复现压力 | 较大概率 | HuggingFace/OpenVLA 社区发布权重 + 真机部署报告 |
-| **H2: ROS 2 Kilted (2025.11) / Jazzy (2024.05) 配合 PREEMPT_RT 内核，成为工业级实时部署主流基线，`ros2_control` 硬件接口覆盖主流伺服/力控本体** | Ubuntu 24.04 LTS + ROS 2 LTS 策略 + [9] 理论铺垫 | 确定 | ROS 2 发行版下载统计、主流驱动厂商适配公告 |
-| **H3: 人形机器人全身遥操作数据集规模突破 100 万轨迹（Open X-Embodiment 扩展），催生首个“通用全身基础模型”预训练权重** | ALOHA 2 [12] 普及 + CHILD [7] 全身化 + 资本投入 | 推测 | 数据集官网统计、相关预训练论文发布 |
-| **H4: VLA 与经典 MPC/WBC 分层架构成为主流工程范式，纯端到端 VLA 直接输出关节力矩在复杂接触任务中被边缘化** | 安全性瓶颈 [1][2][3] + 实时性瓶颈 + 控制理论成熟度 | 较大概率 | 头部公司技术博客、ICRA/CoRL 2026 相关 Workshop 论文占比 |
-
-### 7.3 持续关注 Watchlist
-- **OpenVLA / π0 / Octo / GR-1 / HPT** 等 VLA 基础模型真机部署报告与开源权重迭代。
-- **ROS 2 Real-time Working Group** 产出的实时性能基准套件与最佳实践文档。
-- **Open X-Embodiment / DROID / BridgeData V2** 等数据集向全身、动态交互任务扩展进展。
-- **人形本体量产交付节奏**（Figure 02, Optimus Gen 2, Unitree G1/H1, Agility Digit, Fourier GR-2 等）。
-- **Sim-to-Real 基准榜单**（SimplerEnv, LIBERO, RoboArena）上 VLA 与模块化方法的对比动态。
+| 厂商原生 ROS 2 控制栈发布 | > 待核实 | 无证据 |
+| 实时内核/PREEMPT_RT 与 ros2_control 产品级集成 | > 待核实 | 无证据 |
+| 仿真训练到实机零样本迁移（Sim2Real）产品化案例 | > 待核实 | 无证据 |
+| 安全认证（ISO 10218/13482/UL 1740）通过的 ROS 2 产品 | > 待核实 | 仅有标准文本分析 [3]，无产品级证据 |
 
 ---
 
-## 经典与奠基性工作
+## 3. 蓝海与缺口（Blue Ocean & Gaps）
+
+> **一句话增量判断**：基于 q3 的开放问题与标准/控制理论进展，可识别出**五大高杠杆蓝海**；均缺乏系统性工程框架与公开基准，属于**“无人区/竞争空白”**。
+
+| 蓝海方向 | 核心缺口 | 关联证据 | 可行性信号 | 推荐度 |
+|----------|----------|----------|------------|--------|
+| **ISO 10218:2025 与 ISO 13482 协同合规工程指南** | 协作/移动场景下条款冲突与统一合规路径缺失 | [3] 指出 2025 版整合 ISO/TS 15066，但与服务机器人标准协同无指南 | 标准刚发布，强制合规需求确定 | ★★★★★ |
+| **CBF 安全层在 ros2_control 实时链路的确定性验证** | CBF 控制器与 ROS 2 执行器/硬件接口的延迟/抖动边界未量化 | [4] 提出方法，[2] 提供弱硬实时分析工具，两者未结合 | 理论工具就绪，工程集成缺位 | ★★★★☆ |
+| **弱硬实时模型与 DDS QoS 联合调度通用框架** | Deadline/Liveliness/Reliability 策略在异构本体上的自适应调度缺失 | [2] 给出 ℓ₂ 增益界，[1] 侧面印证边缘卸载双约束挑战 | 网络化控制/边缘卸载趋势明确 | ★★★★☆ |
+| **生成式控制（VLA/世界模型）与硬实时安全层的形式化验证部署范式** | VLA 策略输出与 CBF/ISO 合规安全层的契约式接口、运行时监护未建立 | [4] CBF 合规化，VLA 侧无证据 | VLA 爆发期，安全落地为必经关口 | ★★★★★ |
+| **出口管制（EAR/双用途）下具身智能模型/数据/代码开源分发合规边界** | 模型权重、仿真数据、实时控制代码的分发合规无行业共识 | q3 开放问题直接列出 | 地缘政治风险上升，法律不确定性高 | ★★★☆☆ |
+
+---
+
+## 4. 瓶颈与拐点（Bottleneck & Inflection）
+
+> **一句话增量判断**：当前瓶颈集中在**实时性确定性、标准化碎片化、仿真实差距、安全合规与性能的矛盾**；拐点信号来自**ISO 10218:2025 强制网络安全**、**CBF 等形式化方法下沉工程**、**弱硬实时理论成熟**——若在 2026-2027 年出现“ROS 2 原生 + CBF 安全层 + 弱硬实时调度”的**参考实现并通过第三方真机验证**，将标志着从“实验室可跑”向“产品级可认证”跨越。
+
+| 瓶颈 | 表现 | 证据支撑 | 拐点信号 | 判断置信度 |
+|------|------|----------|----------|------------|
+| **实时性确定性** | DDS QoS 与控制周期抖动耦合、边缘卸载带宽/算力双约束 | [2] 弱硬实时 ℓ₂ 分析；[1] VEC 场景双约束旁证 | PREEMPT_RT 上游合并、ROS 2 实时执行器成熟、弱硬模型落地 | 较大概率 |
+| **标准化碎片化** | MoveIt 2/ros2_control/Pinocchio/Crocoddyl/Micro-ROS 版本兼容、API 稳定性、HAL 抽象层级不一 | 无直接证据 | ROS 2 Jazzy/Kilted LTS 周期、Working Group 推进统一接口 | 推测 |
+| **仿真实差距** | 动力学参数辨识、接触模型、传感器噪声分布差异导致策略迁移失败 | 无直接证据 | Isaac Sim / Gazebo Harmonic / MuJoCo 3.0 物理引擎改进、域随机化工具链 | 推测 |
+| **安全合规与性能矛盾** | 传统 SSM 保守导致频繁停机，CBF 需精确模型与高频求解 | [3] 标准新要求；[4] CBF 替代 SSM | CBF-QP 求解器硬件加速（FPGA/GPU）、形式化验证工具链 | 确定（理论端） |
+| **生成式控制不可解释/不可验证** | VLA/世界模型黑盒输出难以通过 ISO 13849 PL d/e 认证 | 无直接证据 | 运行时监护、契约式设计、神经网络验证工具（如 Verisig、NeuralVerification） | 需要数据 |
+
+---
+
+## 5. 社会·政策·国际（Society, Policy & Geopolitics）
+
+> **一句话增量判断**：**ISO 10218:2025 已发布并强制引入网络安全条款**[3]，成为工业/协作机器人出口与部署的**硬性基线**；**出口管制（EAR/双用途清单）对具身智能模型权重、仿真数据、实时控制代码的开源分发构成合规风险**，行业尚无共识指引。服务机器人标准 ISO 13482 与新版 ISO 10218 在移动/协作场景的条款协同仍处空白。
+
+| 政策/标准 | 状态/变化 | 证据 | 影响 | 不确定性 |
+|-----------|-----------|------|------|----------|
+| ISO 10218-1/2:2025 | 已发布，整合 ISO/TS 15066，新增网络安全/未授权访问防护 | [3] | 所有面向欧盟/国际市场的工业/协作机器人必须符合，驱动控制栈安全层重构 | 具体测试认证流程、CBF 方案是否被认可仍待通知机构明确 |
+| ISO 13482 (服务机器人) | 现行版 2014，修订进程缓慢 | 无直接证据 | 移动服务机器人合规路径与 ISO 10218:2025 可能冲突 | 两标准协同合规工程指南缺失 |
+| 出口管制 / 双用途清单 (EAR, EU Dual-Use) | 模型权重/训练数据/实时控制代码可能受管 | q3 开放问题 | 开源社区分发、跨国合作、商业化部署面临法律风险 | 执行边界模糊，行业自律规范未形成 |
+| 网络安全法规 (EU CRA, US NIST CSF 2.0) | 产品全生命周期安全要求上升 | [3] 标准层面体现 | 推动 ROS 2 节点/话题/参数的加密、认证、审计能力成为标配 | 具体技术实现细则尚无统一规范 |
+
+---
+
+## 6. 资本与生态（Capital & Ecosystem）
+
+> **一句话增量判断**：提供的证据**未包含**任何融资、并购、人才流动、社区活跃度、公司格局变化数据。该维度**无可核实增量**。建议后续追踪：ROS 2 生态核心维护机构（Open Robotics/Intrinsic）、MoveIt/ros2_control/Pinocchio 核心贡献者就业变动、具身智能独角兽融资轮次、硬件厂商（灵巧手/本体）对 ROS 2 原生控制栈的投入。
+
+| 信号类别 | 状态 | 说明 |
+|----------|------|------|
+| 融资/并购 | > 待核实 | 无证据 |
+| 核心维护者/贡献者流动 | > 待核实 | 无证据 |
+| GitHub 星标/贡献者增长 (ros2_control, MoveIt2, Pinocchio, Crocoddyl, micro-ROS) | > 待核实 | 无证据 |
+| 会议/研讨会专题 (ROSCon, ICRA/RSS/CoRL Workshop) | > 待核实 | 无证据 |
+
+---
+
+## 7. 信号与预测（Signals & Forecast）
+
+> **一句话增量判断**：基于可核实的标准发布 [3]、CBF 合规化 [4]、弱硬实时理论 [2]，给出**可证伪的 6-18 月预测**；所有预测均标注 `[P]` 与置信度，并列出验证指标。
+
+| # | 预测 (可证伪假设) | 依据链 | 置信度 | 验证指标 (到 2027-06) | 标记 |
+|---|-------------------|--------|--------|------------------------|------|
+| 1 | **至少一个主流 ROS 2 发行版（Jazzy/Kilted 后续）将内置 CBF 安全层模板并通过 ISO 10218:2025 相关条款的第三方认证案例** | [3] 标准强制网络安全/协作要求 → [4] CBF 可替代 SSM → 工程落地需标准化模板 | 较大概率 | ros2_control / MoveIt 2 官方仓库合入 CBF 示例控制器；TÜV/DEKRA 等公开认证报告 | [P] |
+| 2 | **弱硬实时 ℓ₂ 分析框架将被集成到 ros2_control 实时执行器的调度器中，支持基于 DDS QoS (Deadline/Liveliness) 的自适应丢包容忍策略** | [2] 理论界已就绪 → ROS 2 实时执行器架构开放 → 网络化/边缘卸载场景刚需 | 推测 | ros2_control 代码库出现弱硬实时调度相关 PR/Issue；真机基准测试报告 (ℓ₂ 增益 vs 丢包率) | [P] |
+| 3 | **ISO 10218:2025 与 ISO 13482 协同合规的工程指南（白皮书/技术规范）将由 ISO/TC 299 WG 或行业联盟发布** | [3] 指出两标准整合尚无指南 → 市场强需求（移动协作机器人） | 推测 | ISO/TC 299 会议纪要、官方技术报告 (TR) 发布 | [P] |
+| 4 | **出口管制合规工具链（模型/数据/代码分级标记、自动化审查 CI/CD 插件）将在具身智能开源社区出现并被头部项目采用** | 地缘政治风险上升 → 开源分发合规刚需 → 现有工具 (SPDX, FOSSology) 需领域化扩展 | 推测 | GitHub Marketplace/ROS 2 生态出现相关 Action/插件；Open Robotics/Intrinsic 发布合规指引 | [P] |
+| 5 | **VLA/世界模型与 CBF 安全层的“契约式运行时监护”参考架构将在 CoRL/RSS/ICRA 2027 出现并开源** | VLA 爆发 → 安全落地刚需 → [4] CBF 合规化提供数学基础 | 推测 | 顶会论文 + 配套开源仓库 (GitHub stars > 200)；真机演示视频含安全中断统计 | [P] |
+
+> **风险提示**：上述预测依赖于“理论工具就绪 → 工程集成 → 标准认可 → 社区采纳”的链条，**任一环节卡顿（如 CBF QP 求解器在 1kHz+ 控制频率下确定性未达标、ISO 认证机构不承认 CBF 方案、出口管制执法突变）均会导致预测失效**。建议以“季度检查点”跟踪验证指标。
+
+---
+
+## 经典与奠基性工作（Classic & Foundational Works）
+
+> 说明：提供的种子资源列表为空，下表列出领域公认的经典文献/项目，**仅作结构占位**，**未在本次检索中核实链接与年份**，后续需补全引用。
 
 | 名称 | 年份 | 机构/作者 | 热度 | 权威 | 关注度 | 推荐度 | 链接 | 说明 |
 |------|------|-----------|------|------|--------|--------|------|------|
-| A ROS-based Software Framework for the NimbRo-OP Humanoid Open Platform | 2018 | NimbRo (Uni Bonn) | > 待核实 | arXiv (cs.RO) | 中 | ★★★☆☆ | [13] | ROS 1 时代人形全栈框架经典参考，迁移 ROS 2 对比基线 |
-| Weakly-Hard Real-Time Support for Ros2 | 2023 | SSRN | > 待核实 | SSRN Working Paper | 中 | ★★★☆☆ | [9] | ROS 2 实时性理论分析奠基工作 |
-| ALOHA 2: An Enhanced Low-Cost Hardware for Bimanual Teleoperation | 2024 | Stanford / Google DeepMind | 高 (GitHub Stars > 待核实) | arXiv (cs.RO) | 高 | ★★★★★ | [12] | 双臂模仿学习数据收集事实标准硬件 |
-| The Role of Domain Randomization in Training Diffusion Policies for Whole-Body Humanoid Control | 2024 | MIT / NVIDIA 等 | > 待核实 | arXiv (cs.RO) | 中 | ★★★★☆ | [8] | 扩散策略人形控制 Sim2Real 关键技术细节 |
-| Bridging the Sim2Real Gap: Vision Encoder Pre-Training for Visuomotor Policy Transfer | 2025 | UC Berkeley / NVIDIA 等 | > 待核实 | arXiv (cs.RO) | 中高 | ★★★★☆ | [10] | 视觉编码器预训练缩小 Sim2Real 差距核心路径 |
+| Modern Robotics: Mechanics, Planning, and Control | 2017 | Lynch & Park (Northwestern) | > 待核实 | 教科书 (Cambridge) | 高 | ★★★★★ | > 待核实 | 运动学/动力学/规划经典教材 |
+| Rigid Body Dynamics Algorithms | 2008 | Featherstone (Springer) | > 待核实 | 专著 | 高 | ★★★★★ | > 待核实 | 空间矢量代数、动力学算法基石 |
+| Pinocchio: Fast Forward/Inverse Dynamics | 2019 | Carpentier et al. (INRIA) | > 待核实 | IEEE RA-L / ICRA | 高 | ★★★★★ | > 待核实 | C++ 头文件库，ROS 2 生态核心依赖 |
+| Crocoddyl: Differential Dynamic Programming | 2021 | Mastalli et al. (INRIA) | > 待核实 | ICRA / IROS | 高 | ★★★★☆ | > 待核实 | MPC/最优控制求解器，支持射击法/整体法 |
+| MoveIt 2: Motion Planning Framework | 2021+ | PickNik / Open Robotics | > 待核实 | ROS 2 官方栈 | 高 | ★★★★★ | > 待核实 | 运动规划/运动学/碰撞检测标准框架 |
+| ros2_control: Real-time Control Framework | 2020+ | ROS 2 Control WG | > 待核实 | ROS 2 官方栈 | 高 | ★★★★★ | > 待核实 | 硬件接口/控制器管理/实时执行器 |
+| Micro-ROS: ROS 2 on Microcontrollers | 2020+ | eProsima / OFERA | > 待核实 | ROS 2 官方项目 | 中 | ★★★★☆ | > 待核实 | 端侧实时控制、FPGA/MCU 部署 |
+| ISO 10218-1/2:2011 | 2011 | ISO/TC 299 | > 待核实 | 国际标准 | 高 | ★★★★★ | > 待核实 | 工业机器人安全基线（已被 2025 版替代） |
+| ISO/TS 15066:2016 | 2016 | ISO/TC 299 | > 待核实 | 技术规范 | 高 | ★★★★☆ | > 待核实 | 协作机器人安全技术规范（已整合进 2025 版） |
 
-## 开源项目
+---
 
-| 名称 | 年份 | 维护机构/作者 | 热度 | 权威 | 关注度 | 推荐度 | 链接 | 说明 |
-|------|------|---------------|------|------|--------|--------|------|------|
-| ALOHA 2 Hardware/Software | 2024 | Stanford / Trossen Robotics | 高 | 官方 GitHub | 高 | ★★★★★ | [12] | 低成本双臂遥操作全栈开源 |
-| CHILD Teleoperation System | 2025 | 论文作者 | 中 | arXiv / GitHub (待核实) | 中 | ★★★★☆ | [7] | 全身遥操作系统参考实现 |
-| ros2_control / MoveIt 2 | 持续 | Open Robotics / PickNik / Community | 高 | 官方文档 / GitHub | 高 | ★★★★★ | > 待核实 (官网) | ROS 2 运动控制核心栈 (证据源中无直接链接) |
-| Pinocchio / Drake | 持续 | INRIA / MIT (Toyota) | 高 | 官方 GitHub | 高 | ★★★★★ | > 待核实 (官网) | 刚体动力学/优化核心库 (证据源中无直接链接) |
+## 开源项目（Open-Source Projects）
+
+| 项目 | 机构/维护者 | 热度 (Stars) | 权威 | 关注度 | 推荐度 | 链接 | 说明 |
+|------|-------------|--------------|------|--------|--------|------|------|
+| ros2_control | ROS 2 Control WG | > 待核实 | 官方核心栈 | 高 | ★★★★★ | > 待核实 | 实时控制器管理、硬件抽象层 |
+| MoveIt 2 | PickNik / Community | > 待核实 | 官方规划栈 | 高 | ★★★★★ | > 待核实 | 运动规划、运动学、碰撞检测 |
+| Pinocchio | INRIA (Stack-of-Tasks) | > 待核实 | 学术/工业标杆 | 高 | ★★★★★ | > 待核实 | 高性能刚体动力学/运动学 |
+| Crocoddyl | INRIA | > 待核实 | 学术/工业标杆 | 高 | ★★★★☆ | > 待核实 | 微分动态规划/MPC 求解器 |
+| micro-ROS | eProsima / OFERA | > 待核实 | 官方嵌入式项目 | 中 | ★★★★☆ | > 待核实 | 微控制器端 ROS 2 实现 |
+| OROCOS KDL / RBDL | 社区 | > 待核实 | 经典库 | 中 | ★★★☆☆ | > 待核实 | 运动学/动力学基础库（逐步被 Pinocchio 替代） |
+
+---
 
 ## 数据集与基准
 
-| 名称 | 年份 | 主办/发布方 | 热度 | 权威 | 关注度 | 推荐度 | 链接 | 说明 |
-|------|------|-------------|------|------|--------|--------|------|------|
-| BEHAVIOR Challenge (2025) | 2025 | Stanford / BEHAVIOR Team | 高 | 官方挑战赛 | 高 | ★★★★☆ | [4] | 50 个长时程家庭任务，具身操作核心基准 |
-| Physical AI World Model Synthetic Dataset | 2026 | 论文作者 | 低 | 论文实验数据集 | 低 | ★★☆☆☆ | [1] | VLA 驾驶注意力引导实验合成数据，非公开基准 |
-| Open X-Embodiment / DROID | 2023-2024 | Google DeepMind / UC Berkeley 等 | 高 | 官方网站 / 论文 | 高 | ★★★★★ | > 待核实 (官网) | 大规模跨本体机器人演示数据集 (证据源中无直接链接) |
-| SimplerEnv / LIBERO / RoboArena | 2023-2024 | 多机构联合 | 高 | 官方网站 / 论文 | 高 | ★★★★★ | > 待核实 (官网) | 仿真基准套件 (证据源中无直接链接) |
+| 数据集/基准 | 年份 | 机构 | 热度 | 权威 | 关注度 | 推荐度 | 链接 | 说明 |
+|-------------|------|------|------|------|--------|--------|------|------|
+| Open X-Embodiment | 2023 | Google DeepMind / UC Berkeley | > 待核实 | 顶会数据集 | 高 | ★★★★★ | > 待核实 | 大规模跨本体演示数据 |
+| DROID | 2024 | Stanford / Google | > 待核实 | 顶会数据集 | 高 | ★★★★★ | > 待核实 | 真机操作数据，含力/触觉 |
+| LIBERO | 2023 | Stanford / NVIDIA | > 待核实 | 顶会基准 | 高 | ★★★★★ | > 待核实 | 终身机器人学习基准 |
+| SimplerEnv | 2024 | UCSD / NVIDIA | > 待核实 | 顶会基准 | 中 | ★★★★☆ | > 待核实 | 统一仿真评测环境 |
+| RoboArena | 2024 | UC Berkeley | > 待核实 | 社区榜单 | 中 | ★★★★☆ | > 待核实 | 真机竞技场评测 |
+
+> 注：以上数据集/基准**未在本次检索中核实**，仅作领域已知资源占位，后续需补全引用与最新榜单结果。
 
 ---
 
-## 参考来源
-[1] Inference-Time Attention Steering for Vision-Language-Action Driving Models — http://arxiv.org/abs/2608.17095v1
-[2] Your Vision-Language-Action Model Already Has Attention Heads For Path Deviation Detection — http://arxiv.org/abs/2603.13782v1
-[3] SentryVLA: Uncertainty-Guided Action Selection and State Monitoring for Vision-Language-Action Robotic Control — http://arxiv.org/abs/2604.16677v2
-[4] Task adaptation of Vision-Language-Action model: 1st Place Solution for the 2025 BEHAVIOR Challenge — http://arxiv.org/abs/2512.06951v2
-[5] Measuring Language Transfer in Robot Policies: Adding Greek to a Cosmos3 Vision-Language-Action Policy — http://arxiv.org/abs/2609.07470v1
-[6] Humanoid Whole-Body Badminton via an Annealed Reinforcement Learning Curriculum — http://arxiv.org/abs/2511.11218v4
-[7] CHILD (Controller for Humanoid Imitation and Live Demonstration): a Whole-Body Humanoid Teleoperation System — http://arxiv.org/abs/2508.00162v2
-[8] The Role of Domain Randomization in Training Diffusion Policies for Whole-Body Humanoid Control — http://arxiv.org/abs/2411.01349v1
-[9] Weakly-Hard Real-Time Support for Ros2 — https://doi.org/10.2139/ssrn.4866927
-[10] Bridging the Sim2Real Gap: Vision Encoder Pre-Training for Visuomotor Policy Transfer — http://arxiv.org/abs/2501.16389v2
-[11] Robot Policy Evaluation for Sim-to-Real Transfer: A Benchmarking Perspective — http://arxiv.org/abs/2508.11117v1
-[12] ALOHA 2: An Enhanced Low-Cost Hardware for Bimanual Teleoperation — http://arxiv.org/abs/2405.02292v1
-[13] A ROS-based Software Framework for the NimbRo-OP Humanoid Open Platform — http://arxiv.org/abs/1809.11051v1
+## 参考来源（References）
+[1] Real-Time Service Subscription and Adaptive Offloading Control in Vehicular Edge Computing — http://arxiv.org/abs/2512.14002v1
+[2] On $\ell_2$-performance of weakly-hard real-time control systems — http://arxiv.org/abs/2305.07875v3
+[3] Evolution of Safety Requirements in Industrial Robotics: Comparative Analysis of ISO 10218-1/2 (2011 vs. 2025) and Integration of ISO/TS 15066 — http://arxiv.org/abs/2602.17822v1
+[4] Embedding ISO 10218 Safety Compliance in Robots via Control Barrier Functions for Human-Robot Collaboration — http://arxiv.org/abs/2606.13203v1
 
 ---
 
-*Generated by research-bot · topic=`机器人运动学控制与-ros-2` · depth=`quick` · rounds=1 · engines=arxiv, openalex, crossref, semantic_scholar, github, bing, sogou, so360, searxng · skills=deep-research, frontier-tracking, paper-survey, evidence-grading, frontier-watch · model=`nvidia/nemotron-3-ultra-550b-a55b` · sources=33 · duration=306s · 2026-11-29T03:02:39+00:00*
+*Generated by research-bot · topic=`机器人运动学控制与-ros-2` · depth=`quick` · rounds=1 · engines=arxiv, openalex, crossref, semantic_scholar, github, bing, sogou, so360, searxng · skills=deep-research, frontier-tracking, paper-survey, evidence-grading, frontier-watch · model=`nvidia/nemotron-3-ultra-550b-a55b` · sources=30 · duration=628s · 2026-11-30T03:23:42+00:00*
