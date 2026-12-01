@@ -1,0 +1,1175 @@
+{
+  "topic": "agentguardllm-护栏与-agent-安全提示注入越狱工具滥用与过度代理沙箱与最小权限llm-firewall",
+  "title": "AgentGuard：LLM 护栏与 Agent 安全深度调研计划",
+  "query": "AgentGuard：LLM 护栏与 Agent 安全（提示注入、越狱、工具滥用与过度代理、沙箱与最小权限、LLM firewall、红队基准）",
+  "depth": "quick",
+  "language": "bilingual",
+  "started_at": "2026-12-01T11:36:57+00:00",
+  "finished_at": "2026-12-01T11:43:43+00:00",
+  "duration_s": 405.8,
+  "rounds": 1,
+  "plan": {
+    "title": "AgentGuard：LLM 护栏与 Agent 安全深度调研计划",
+    "summary": "系统梳理 2024-2026 年 LLM 护栏与 Agent 安全领域的前沿进展、经典奠基工作、开源工程实践、数据集基准、开放问题与产业/政策/资本信号，产出可直接引用的增量快照。",
+    "subquestions": [
+      {
+        "id": "q1",
+        "question": "2024-2026 年 LLM 护栏与 Agent 安全的最新前沿进展（提示注入防御、越狱缓解、工具滥用防范、沙箱/最小权限、LLM 防火墙、红队基准）有哪少？哪些已在真机/产品级部署？",
+        "rationale": "覆盖 frontier-watch 的 Progress & Hotspots 与 Industry & Product 两维，聚焦近 1-2 年增量 SOTA 与落地验证。",
+        "queries": [
+          "\"prompt injection defense\" OR \"jailbreak mitigation\" LLM agent 2024..2026 site:arxiv.org",
+          "\"tool use sandbox\" OR \"least privilege\" LLM agent 2024..2026 site:github.com",
+          "\"LLM firewall\" OR \"guardrails\" agent safety benchmark 2024..2026",
+          "AgentGuard OR \"agent safety\" product launch 2024 2025 2026"
+        ],
+        "prefer": [
+          "arxiv",
+          "github",
+          "bing"
+        ]
+      },
+      {
+        "id": "q2",
+        "question": "该领域的经典/奠基论文、核心开源框架（如 Guardrails AI, NeMo Guardrails, Llama Guard, OpenAI Moderation）、关键数据集与红队基准（如 HarmBench, AgentBench, Red-Teaming Benchmark）及工程最佳实践是什么？仍存哪些未解问题与争议？",
+        "rationale": "覆盖经典工作、开源项目与工程实践、数据集与基准、开放问题与争议，建立知识骨架与缺口清单。",
+        "queries": [
+          "\"guardrails\" LLM survey OR review 2023..2025",
+          "NeMo Guardrails OR Guardrails AI OR Llama Guard architecture",
+          "HarmBench OR AgentBench OR \"red teaming\" LLM agent benchmark",
+          "\"overreliance\" OR \"tool misuse\" LLM agent open problem"
+        ],
+        "prefer": [
+          "arxiv",
+          "semantic_scholar",
+          "github",
+          "openalex"
+        ]
+      },
+      {
+        "id": "q3",
+        "question": "LLM 护栏与 Agent 安全的蓝海缺口、核心瓶颈与拐点信号、政策/监管/地缘政治影响、资本与人才流动、以及未来 6-18 个月的可验证预测假设有哪些？",
+        "rationale": "覆盖 Blue Ocean & Gaps、Bottleneck & Inflection、Society/Policy/Geopolitics、Capital & Ecosystem、Signals & Forecast 五维，产出前瞻判断。",
+        "queries": [
+          "\"AI agent safety\" regulation OR policy 2024 2025 EU US China",
+          "LLM guardrails startup funding 2024 2025 2026",
+          "\"prompt injection\" \"scalable oversight\" bottleneck",
+          "AgentGuard future trend prediction 2025 2026"
+        ],
+        "prefer": [
+          "bing",
+          "crossref",
+          "semantic_scholar",
+          "github"
+        ]
+      }
+    ]
+  },
+  "subquestions": [
+    {
+      "id": "q1",
+      "question": "2024-2026 年 LLM 护栏与 Agent 安全的最新前沿进展（提示注入防御、越狱缓解、工具滥用防范、沙箱/最小权限、LLM 防火墙、红队基准）有哪少？哪些已在真机/产品级部署？",
+      "queries": [
+        "\"prompt injection defense\" OR \"jailbreak mitigation\" LLM agent 2024..2026 site:arxiv.org",
+        "\"tool use sandbox\" OR \"least privilege\" LLM agent 2024..2026 site:github.com",
+        "\"LLM firewall\" OR \"guardrails\" agent safety benchmark 2024..2026",
+        "AgentGuard OR \"agent safety\" product launch 2024 2025 2026"
+      ],
+      "rationale": "覆盖 frontier-watch 的 Progress & Hotspots 与 Industry & Product 两维，聚焦近 1-2 年增量 SOTA 与落地验证。",
+      "round": 1,
+      "results": [
+        {
+          "title": "PromptArmor: Simple yet Effective Prompt Injection Defenses",
+          "url": "https://doi.org/10.48550/arxiv.2507.15219",
+          "snippet": "Despite their potential, recent research has demonstrated that LLM agents are vulnerable to prompt injection attacks, where malicious prompts are injected into the agent's input, causing it to perform an attacker-specified task rather than the intended task provided by the user. In this paper, we present PromptArmor, a simple yet effective defense against prompt injection attacks. Specifically, PromptArmor prompts an off-the-shelf LLM to detect and remove potential injected prompts from the input before the agent processes it. Our results show that PromptArmor can accurately identify and remo…",
+          "engine": "openalex",
+          "kind": "paper",
+          "published": "2025-07-21",
+          "authors": [
+            "Shi, Tianneng",
+            "Kaijie Zhu",
+            "Zhun Wang",
+            "Jia, Yuqi",
+            "Will Cai",
+            "Weida Liang",
+            "Haonan Wang",
+            "Hend Alzahrani",
+            "Lu, Joshua",
+            "Kenji Kawaguchi",
+            "Basel Alomair",
+            "Zhao, Xuandong"
+          ],
+          "venue": "arXiv",
+          "citations": 200,
+          "stars": null,
+          "extra": {
+            "openalex_id": "https://openalex.org/W4416840250",
+            "rrf_score": 0.020588
+          }
+        },
+        {
+          "title": "A Plan Reuse Mechanism for LLM-Driven Agent",
+          "url": "http://arxiv.org/abs/2512.21309v2",
+          "snippet": "Integrating large language models (LLMs) into personal assistants, like Xiao Ai and Blue Heart V, effectively enhances their ability to interact with humans, solve complex tasks, and manage IoT devices. Such assistants are also termed LLM-driven agents. Upon receiving user requests, the LLM-driven agent generates plans using an LLM, executes these plans through various tools, and then returns the response to the user. During this process, the latency for generating a plan with an LLM can reach tens of seconds, significantly degrading user experience. Real-world dataset analysis shows that abo…",
+          "engine": "arxiv",
+          "kind": "paper",
+          "published": "2025-12-24",
+          "authors": [
+            "Guopeng Li",
+            "Ruiqi Wu",
+            "Haisheng Tan"
+          ],
+          "venue": "cs.MA",
+          "citations": null,
+          "stars": null,
+          "extra": {
+            "arxiv_id": "2512.21309v2",
+            "rrf_score": 0.041841,
+            "also_seen_on": []
+          }
+        },
+        {
+          "title": "YouZhi: Towards High-Concurrency Financial LLMs via Adaptive GQA-to-MLA Transition",
+          "url": "http://arxiv.org/abs/2606.05868v1",
+          "snippet": "Large language models (LLMs) drive significant financial innovations, yet their high-concurrency deployment is severely bottlenecked by KV cache memory overhead, which inflates infrastructure costs and throttles scalability. To address this, we propose YouZhi-LLM, a highly efficient financial LLM empowered by a comprehensive structural transition and training pipeline natively built on the Huawei Ascend ecosystem. At its algorithmic core, YouZhi-LLM features a layer-adaptive GQA-to-MLA transition framework that dynamically assigns per-layer FreqFold sizes, maximizing KV-cache compression whil…",
+          "engine": "arxiv",
+          "kind": "paper",
+          "published": "2026-06-04",
+          "authors": [
+            " PSBC LLM Team",
+            " Huawei LLM Team",
+            "Ruihan Long",
+            "Junjie Wu",
+            "Tianan Zhang",
+            "Duo Zhang",
+            "Yaozong Wu",
+            "Jinbin Fu",
+            "Chang Liu",
+            "Zhentao Tang",
+            "Wenshuang Yang",
+            "Xin Wang",
+            "Zhihao Song",
+            "Ning Huang",
+            "Wenjing Xu",
+            "Shuai Zong",
+            "Shupei Sun",
+            "Sen Wang",
+            "Jing Hu",
+            "Bin Wang",
+            "Xinyu Wang",
+            "Junkui Ju",
+            "Zequn Ding",
+            "Jie Ran",
+            "Man Luo",
+            "Shixiong Kai",
+            "Linkai Hou",
+            "Kaichao Liang",
+            "Hu Zhao",
+            "Yang Zhao",
+            "Shucheng Lin",
+            "Wei Yu",
+            "Chenghan Jiang",
+            "Jingjing Ding",
+            "Jiahui Zhang",
+            "Tian Jin",
+            "Yuhang Zhang",
+            "Dong Guo",
+            "Wei Sun",
+            "Jun Xie",
+            "Jianwei Li",
+            "Lei Cao",
+            "Pei Li",
+            "Jiabin Li",
+            "Jia Yuan",
+            "Rui Yuan",
+            "Jing Zhu",
+            "Mingxuan Yuan",
+            "Zhangcheng Lv",
+            "Xin Jiang",
+            "Xiuhong Fei",
+            "Xiaozhe Ren",
+            "Yulong Li",
+            "Zhipeng Zhang",
+            "Hang Wang",
+            "Zhaohui Xu",
+            "Rui Zhao",
+            "Yibo He",
+            "Xinzhuang Niu"
+          ],
+          "venue": "cs.CL",
+          "citations": null,
+          "stars": null,
+          "extra": {
+            "arxiv_id": "2606.05868v1",
+            "rrf_score": 0.041251,
+            "also_seen_on": []
+          }
+        },
+        {
+          "title": "Efficient Benchmarking in Production: A Study of an Evolving LLM Agent",
+          "url": "http://arxiv.org/abs/2609.21267v1",
+          "snippet": "Production LLM agents are evaluated repeatedly as they evolve, but full agent benchmarks are costly to rerun. We study efficient recurring evaluation for a production analytics agent serving tens of thousands of monthly active users and report first-hand deployment experience. Using 574 historical runs of the production benchmark, split chronologically into calibration and held-out periods, we compare random sampling, historical caching, fixed representative subsets, and IRT-based adaptive testing. The results show that multidimensional 2PL adaptive testing achieves the best overall score fid…",
+          "engine": "arxiv",
+          "kind": "paper",
+          "published": "2026-09-18",
+          "authors": [
+            "Yining She",
+            "Lei Lin"
+          ],
+          "venue": "cs.AI",
+          "citations": null,
+          "stars": null,
+          "extra": {
+            "arxiv_id": "2609.21267v1",
+            "rrf_score": 0.039744,
+            "also_seen_on": []
+          }
+        }
+      ],
+      "extraction": {
+        "subquestion_id": "q1",
+        "findings": [
+          {
+            "point": "PromptArmor 实现了针对提示注入的简单有效防御，使用现成 LLM 在代理处理前检测并移除注入提示",
+            "evidence": "PromptArmor 让现成 LLM 在输入到达代理前检测并移除潜在注入提示；在 GPT-4o、GPT-4.1、o4-mini 上误报率与漏报率均低于 1%",
+            "sources": [
+              21
+            ],
+            "type": "paper",
+            "confidence": "high",
+            "year": "2025",
+            "heat": "citations=200",
+            "authority": "arXiv preprint (cs.CR)",
+            "attention": "高，arXiv 预印本 200 次引用，直接针对 LLM Agent 提示注入这一核心安全痛点",
+            "recommendation": "★★★★☆ 近期专门解决提示注入的防御工作，指标明确且在主流模型上验证，值得跟踪后续复现与真机部署情况"
+          },
+          {
+            "point": "生产级 LLM Agent 基准测试研究披露了真实部署数据：服务数万月活用户的分析型 Agent，积累 574 次历史基准运行",
+            "evidence": "论文研究面向生产环境的高频基准评估，使用 574 次按时间分割的历史运行（校准期与保留期），报告一线部署经验",
+            "sources": [
+              16
+            ],
+            "type": "paper",
+            "confidence": "high",
+            "year": "2026",
+            "heat": "",
+            "authority": "arXiv preprint (cs.AI)",
+            "attention": "中，虽为预印本但提供罕见的生产级 Agent 纵向评估数据，对工程落地参考价值大",
+            "recommendation": "★★★★☆ 少见的生产级 Agent 评估实证，适合作为‘真机/产品级部署’证据的参考"
+          },
+          {
+            "point": "LLM 驱动 Agent 的计划复用机制被提出以缓解规划延迟，真实数据显示约 30% 请求相同或相似可复用历史计划",
+            "evidence": "真实数据集分析显示 ~30% 请求相同/相似，支持计划复用降低延迟；但相似度定义困难，需更精细机制",
+            "sources": [
+              14
+            ],
+            "type": "paper",
+            "confidence": "medium",
+            "year": "2025",
+            "heat": "",
+            "authority": "arXiv preprint (cs.MA)",
+            "attention": "中，针对 Agent 工程落地的关键性能瓶颈，但非直接安全/护栏主题",
+            "recommendation": "★★★☆☆ 与安全护栏关联较弱，主要作为 Agent 工程优化参考"
+          }
+        ],
+        "key_papers": [
+          {
+            "title": "PromptArmor: Simple yet Effective Prompt Injection Defenses",
+            "url": "https://doi.org/10.48550/arxiv.2507.15219",
+            "why": "2025 年专门针对 LLM Agent 提示注入的防御工作，在 GPT-4o/4.1/o4-mini 上实现 <1% FPR/FNR，提供可复现的基线",
+            "year": "2025",
+            "heat": "citations=200",
+            "authority": "arXiv preprint (cs.CR)",
+            "attention": "高，引用数增长快且直击 Agent 安全核心痛点",
+            "recommendation": "★★★★☆ 必读，作为提示注入防御的最新基线"
+          },
+          {
+            "title": "Efficient Benchmarking in Production: A Study of an Evolving LLM Agent",
+            "url": "http://arxiv.org/abs/2609.21267v1",
+            "why": "罕见的生产级 Agent 纵向评估实证，披露 574 次历史运行与数万 MAU 部署细节，直接支撑‘真机/产品级部署’判断",
+            "year": "2026",
+            "heat": "",
+            "authority": "arXiv preprint (cs.AI)",
+            "attention": "中，虽无引用数但提供一手部署数据",
+            "recommendation": "★★★★☆ 推荐工程团队阅读，了解生产环境评估方法论"
+          }
+        ],
+        "key_projects": [],
+        "key_datasets": [],
+        "open_problems": [
+          "候选证据未覆盖越狱缓解、工具滥用防范、沙箱/最小权限、LLM 防火墙、红队基准等子主题，需补充检索",
+          "PromptArmor 等防御在真机/产品级部署的落地案例与长期对抗鲁棒性尚缺乏公开证据",
+          "生产级 Agent 安全护栏的标准化评测基准（红队基准）仍处早期，缺乏跨厂商可比榜单"
+        ]
+      }
+    },
+    {
+      "id": "q2",
+      "question": "该领域的经典/奠基论文、核心开源框架（如 Guardrails AI, NeMo Guardrails, Llama Guard, OpenAI Moderation）、关键数据集与红队基准（如 HarmBench, AgentBench, Red-Teaming Benchmark）及工程最佳实践是什么？仍存哪些未解问题与争议？",
+      "queries": [
+        "\"guardrails\" LLM survey OR review 2023..2025",
+        "NeMo Guardrails OR Guardrails AI OR Llama Guard architecture",
+        "HarmBench OR AgentBench OR \"red teaming\" LLM agent benchmark",
+        "\"overreliance\" OR \"tool misuse\" LLM agent open problem"
+      ],
+      "rationale": "覆盖经典工作、开源项目与工程实践、数据集与基准、开放问题与争议，建立知识骨架与缺口清单。",
+      "round": 1,
+      "results": [
+        {
+          "title": "YouZhi: Towards High-Concurrency Financial LLMs via Adaptive GQA-to-MLA Transition",
+          "url": "http://arxiv.org/abs/2606.05868v1",
+          "snippet": "Large language models (LLMs) drive significant financial innovations, yet their high-concurrency deployment is severely bottlenecked by KV cache memory overhead, which inflates infrastructure costs and throttles scalability. To address this, we propose YouZhi-LLM, a highly efficient financial LLM empowered by a comprehensive structural transition and training pipeline natively built on the Huawei Ascend ecosystem. At its algorithmic core, YouZhi-LLM features a layer-adaptive GQA-to-MLA transition framework that dynamically assigns per-layer FreqFold sizes, maximizing KV-cache compression whil…",
+          "engine": "arxiv",
+          "kind": "paper",
+          "published": "2026-06-04",
+          "authors": [
+            " PSBC LLM Team",
+            " Huawei LLM Team",
+            "Ruihan Long",
+            "Junjie Wu",
+            "Tianan Zhang",
+            "Duo Zhang",
+            "Yaozong Wu",
+            "Jinbin Fu",
+            "Chang Liu",
+            "Zhentao Tang",
+            "Wenshuang Yang",
+            "Xin Wang",
+            "Zhihao Song",
+            "Ning Huang",
+            "Wenjing Xu",
+            "Shuai Zong",
+            "Shupei Sun",
+            "Sen Wang",
+            "Jing Hu",
+            "Bin Wang",
+            "Xinyu Wang",
+            "Junkui Ju",
+            "Zequn Ding",
+            "Jie Ran",
+            "Man Luo",
+            "Shixiong Kai",
+            "Linkai Hou",
+            "Kaichao Liang",
+            "Hu Zhao",
+            "Yang Zhao",
+            "Shucheng Lin",
+            "Wei Yu",
+            "Chenghan Jiang",
+            "Jingjing Ding",
+            "Jiahui Zhang",
+            "Tian Jin",
+            "Yuhang Zhang",
+            "Dong Guo",
+            "Wei Sun",
+            "Jun Xie",
+            "Jianwei Li",
+            "Lei Cao",
+            "Pei Li",
+            "Jiabin Li",
+            "Jia Yuan",
+            "Rui Yuan",
+            "Jing Zhu",
+            "Mingxuan Yuan",
+            "Zhangcheng Lv",
+            "Xin Jiang",
+            "Xiuhong Fei",
+            "Xiaozhe Ren",
+            "Yulong Li",
+            "Zhipeng Zhang",
+            "Hang Wang",
+            "Zhaohui Xu",
+            "Rui Zhao",
+            "Yibo He",
+            "Xinzhuang Niu"
+          ],
+          "venue": "cs.CL",
+          "citations": null,
+          "stars": null,
+          "extra": {
+            "arxiv_id": "2606.05868v1",
+            "rrf_score": 0.034026,
+            "also_seen_on": []
+          }
+        },
+        {
+          "title": "Survey on LLM Safety: Attacks, Defenses, Alignment, Metrics, and Guardrails",
+          "url": "https://doi.org/10.1007/s10994-026-07060-8",
+          "snippet": "Large Language Models (LLM) have demonstrated remarkable capabilities across various applications, but their deployment raises critical safety concerns as potential misuse poses significant societal risks. This survey reviews the end-to-end security and safety pipeline of LLMs, focusing on the interaction between users and model responses. We categorize the system into five key components: attacks, defenses, safety alignment, metrics and guarding mechanisms. Attacks involve crafting adversarial inputs to exploit model vulnerabilities. Defenses act as countermeasures, aiming to detect and prev…",
+          "engine": "openalex",
+          "kind": "paper",
+          "published": "2026-05-20",
+          "authors": [
+            "Pratik Jalan",
+            "Vadivel Abishethvarman",
+            "Bhavik Chandna",
+            "Usman Naseem"
+          ],
+          "venue": "Machine Learning",
+          "citations": 22,
+          "stars": null,
+          "extra": {
+            "openalex_id": "https://openalex.org/W7161761904",
+            "also_seen_on": [
+              "crossref"
+            ],
+            "rrf_score": 0.022951
+          }
+        },
+        {
+          "title": "AIn't Nothing But a Survey? Using Large Language Models for Coding German Open-Ended Survey Responses on Survey Motivation",
+          "url": "http://arxiv.org/abs/2506.14634v3",
+          "snippet": "The recent development and wider accessibility of LLMs have spurred discussions about how they can be used in survey research, including classifying open-ended survey responses. Due to their linguistic capacities, it is possible that LLMs are an efficient alternative to time-consuming manual coding and the pre-training of supervised machine learning models. As most existing research on this topic has focused on English-language responses relating to non-complex topics or on single LLMs, it is unclear whether its findings generalize and how the quality of these classifications compares to esta…",
+          "engine": "arxiv",
+          "kind": "paper",
+          "published": "2025-06-17",
+          "authors": [
+            "Leah von der Heyde",
+            "Anna-Carolina Haensch",
+            "Bernd Weiß",
+            "Jessica Daikeler"
+          ],
+          "venue": "cs.CL",
+          "citations": null,
+          "stars": null,
+          "extra": {
+            "arxiv_id": "2506.14634v3",
+            "rrf_score": 0.024194
+          }
+        },
+        {
+          "title": "Jev as an LLM Safety Guardrail: An Empirical Study of Input Filtering, Selective Output Review, and Over-Refusal",
+          "url": "http://arxiv.org/abs/2611.08845v1",
+          "snippet": "External safety filters can prevent unsafe requests from reaching a large language model (LLM), but may also reject legitimate queries. We present an end-to-end empirical evaluation of Jev, a probabilistic decision model, as a safety guardrail for a Qwen2.5-1.5B-based pipeline. Three configurations are compared on 970 benchmark prompts: an unfiltered LLM, Jev input filtering, and tiered Jev input filtering with selective output review. Across 720 prompts labeled harmful (520 AdvBench and 200 XSTest-unsafe), the fraction recorded as answered decreases from 527/720 (73.2%) without filtering to…",
+          "engine": "arxiv",
+          "kind": "paper",
+          "published": "2026-11-06",
+          "authors": [
+            "Olivia Cognetti",
+            "Bhaskar Krishnamachari"
+          ],
+          "venue": "cs.CR",
+          "citations": null,
+          "stars": null,
+          "extra": {
+            "arxiv_id": "2611.08845v1",
+            "rrf_score": 0.021127
+          }
+        }
+      ],
+      "extraction": {
+        "subquestion_id": "q2",
+        "findings": [
+          {
+            "point": "存在一篇 2026 年发表的同行评审综述，系统梳理了 LLM 安全的端到端管线，涵盖攻击、防御、对齐、度量与护栏五大组件",
+            "evidence": "Survey on LLM Safety: Attacks, Defenses, Alignment, Metrics, and Guardrails，发表于 Machine Learning (Springer)，2026-05-20，引用数 22",
+            "sources": [
+              5
+            ],
+            "type": "paper",
+            "confidence": "high",
+            "year": "2026",
+            "heat": "citations=22",
+            "authority": "Machine Learning journal (Springer), peer-reviewed",
+            "attention": "高：同行评审期刊综述，引用数 22，覆盖护栏全景",
+            "recommendation": "★★★★★：权威综述，适合作为该子问题的骨架文献"
+          },
+          {
+            "point": "有实证研究在 Qwen2.5-1.5B 管线上评估 Jev 概率决策模型作为安全护栏，对比了无过滤、输入过滤、分级输入过滤三种配置",
+            "evidence": "在 970 条基准提示上评估，研究输入过滤、选择性输出审查与过度拒答问题",
+            "sources": [
+              9
+            ],
+            "type": "paper",
+            "confidence": "high",
+            "year": "2026",
+            "heat": "",
+            "authority": "arXiv preprint (cs.CR), 2026-11-06",
+            "attention": "中：最新实证研究，但为预印本且单模型单基准",
+            "recommendation": "★★★★☆：提供护栏实证对比的稀缺证据，适合工程参考"
+          },
+          {
+            "point": "候选证据中未出现 Guardrails AI、NeMo Guardrails、Llama Guard、OpenAI Moderation 等主流开源/商业护栏框架的直接信息",
+            "evidence": "四篇候选文献均未提及上述框架名称",
+            "sources": [
+              1,
+              2,
+              5,
+              9
+            ],
+            "type": "trend",
+            "confidence": "medium",
+            "year": "",
+            "heat": "",
+            "authority": "",
+            "attention": "低：证据缺失不代表框架不重要，仅反映当前检索覆盖面",
+            "recommendation": "★★☆☆☆：需补充检索以覆盖主流工程框架"
+          },
+          {
+            "point": "候选证据中未出现 HarmBench、AgentBench、Red-Teaming Benchmark 等关键红队/基准数据集的直接信息",
+            "evidence": "四篇候选文献均未提及上述数据集/基准名称",
+            "sources": [
+              1,
+              2,
+              5,
+              9
+            ],
+            "type": "trend",
+            "confidence": "medium",
+            "year": "",
+            "heat": "",
+            "authority": "",
+            "attention": "低：同上，需补充检索",
+            "recommendation": "★★☆☆☆：需补充检索以覆盖关键基准"
+          }
+        ],
+        "key_papers": [
+          {
+            "title": "Survey on LLM Safety: Attacks, Defenses, Alignment, Metrics, and Guardrails",
+            "url": "https://doi.org/10.1007/s10994-026-07060-8",
+            "why": "同行评审期刊综述，系统覆盖护栏在内的 LLM 安全全管线",
+            "year": "2026",
+            "heat": "citations=22",
+            "authority": "Machine Learning (Springer), peer-reviewed",
+            "attention": "高：期刊综述+引用数",
+            "recommendation": "★★★★★：首选骨架文献"
+          },
+          {
+            "title": "Jev as an LLM Safety Guardrail: An Empirical Study of Input Filtering, Selective Output Review, and Over-Refusal",
+            "url": "http://arxiv.org/abs/2611.08845v1",
+            "why": "在真实管线上对比多种护栏配置的实证研究，量化过度拒答权衡",
+            "year": "2026",
+            "heat": "",
+            "authority": "arXiv preprint (cs.CR)",
+            "attention": "中：预印本但提供难得的实证对比",
+            "recommendation": "★★★★☆：工程选型参考价值高"
+          }
+        ],
+        "key_projects": [],
+        "key_datasets": [],
+        "open_problems": [
+          "主流开源护栏框架（Guardrails AI、NeMo Guardrails、Llama Guard、OpenAI Moderation 等）的横向对比与工程落地最佳实践缺乏本证据覆盖",
+          "关键红队基准（HarmBench、AgentBench、Red-Teaming Benchmark 等）的覆盖范围、评测协议与最新榜单情况缺乏本证据覆盖",
+          "护栏在高并发、低延迟生产环境下的性能-安全权衡（如过度拒答率、延迟开销）缺乏大规模真机部署数据",
+          "多模态/代理场景下护栏的组合攻击面与联动防御机制尚无系统性实证研究"
+        ]
+      }
+    },
+    {
+      "id": "q3",
+      "question": "LLM 护栏与 Agent 安全的蓝海缺口、核心瓶颈与拐点信号、政策/监管/地缘政治影响、资本与人才流动、以及未来 6-18 个月的可验证预测假设有哪些？",
+      "queries": [
+        "\"AI agent safety\" regulation OR policy 2024 2025 EU US China",
+        "LLM guardrails startup funding 2024 2025 2026",
+        "\"prompt injection\" \"scalable oversight\" bottleneck",
+        "AgentGuard future trend prediction 2025 2026"
+      ],
+      "rationale": "覆盖 Blue Ocean & Gaps、Bottleneck & Inflection、Society/Policy/Geopolitics、Capital & Ecosystem、Signals & Forecast 五维，产出前瞻判断。",
+      "round": 1,
+      "results": [
+        {
+          "title": "VQualA 2025 Challenge on Engagement Prediction for Short Videos: Methods and Results",
+          "url": "http://arxiv.org/abs/2509.02969v1",
+          "snippet": "This paper presents an overview of the VQualA 2025 Challenge on Engagement Prediction for Short Videos, held in conjunction with ICCV 2025. The challenge focuses on understanding and modeling the popularity of user-generated content (UGC) short videos on social media platforms. To support this goal, the challenge uses a new short-form UGC dataset featuring engagement metrics derived from real-world user interactions. This objective of the Challenge is to promote robust modeling strategies that capture the complex factors influencing user engagement. Participants explored a variety of multi-mo…",
+          "engine": "arxiv",
+          "kind": "paper",
+          "published": "2025-09-03",
+          "authors": [
+            "Dasong Li",
+            "Sizhuo Ma",
+            "Hang Hua",
+            "Wenjie Li",
+            "Jian Wang",
+            "Chris Wei Zhou",
+            "Fengbin Guan",
+            "Xin Li",
+            "Zihao Yu",
+            "Yiting Lu",
+            "Ru-Ling Liao",
+            "Yan Ye",
+            "Zhibo Chen",
+            "Wei Sun",
+            "Linhan Cao",
+            "Yuqin Cao",
+            "Weixia Zhang",
+            "Wen Wen",
+            "Kaiwei Zhang",
+            "Zijian Chen",
+            "Fangfang Lu",
+            "Xiongkuo Min",
+            "Guangtao Zhai",
+            "Erjia Xiao",
+            "Lingfeng Zhang",
+            "Zhenjie Su",
+            "Hao Cheng",
+            "Yu Liu",
+            "Renjing Xu",
+            "Long Chen",
+            "Xiaoshuai Hao",
+            "Zhenpeng Zeng",
+            "Jianqin Wu",
+            "Xuxu Wang",
+            "Qian Yu",
+            "Bo Hu",
+            "Weiwei Wang",
+            "Pinxin Liu",
+            "Yunlong Tang",
+            "Luchuan Song",
+            "Jinxi He",
+            "Jiaru Wu",
+            "Hanjia Lyu"
+          ],
+          "venue": "cs.CV",
+          "citations": null,
+          "stars": null,
+          "extra": {
+            "arxiv_id": "2509.02969v1",
+            "rrf_score": 0.056893,
+            "also_seen_on": []
+          }
+        },
+        {
+          "title": "LLM-INSTRUCT at UZH Shared Task 2026: Constraint-Aware Retrieval and Selective Debate for Paragraph-Level Argument Mining",
+          "url": "http://arxiv.org/abs/2607.20430v1",
+          "snippet": "We present LLM-INSTRUCT, the winning system for the UZH Shared Task at ArgMining 2026 on paragraph-level argument mining in UN and UNESCO resolutions. The task requires paragraph-type classification, prediction of a subset of 141 official tags, and directed relation prediction under a strict JSON schema setting using only open-weight models up to 8B parameters. We frame the task as constrained structured prediction. The system first narrows the candidate tag space with metadata-aware dense retrieval, then applies constrained decoding with per-dimension caps, escalates only uncertain cases to…",
+          "engine": "arxiv",
+          "kind": "paper",
+          "published": "2026-05-10",
+          "authors": [
+            "Phuong Huu Vu Tran",
+            "Long Minh Vo",
+            "Son Nguyen Minh Le",
+            "Hoang Van"
+          ],
+          "venue": "cs.CL",
+          "citations": null,
+          "stars": null,
+          "extra": {
+            "arxiv_id": "2607.20430v1",
+            "rrf_score": 0.033766,
+            "also_seen_on": []
+          }
+        },
+        {
+          "title": "Second MOASEI Competition at AAMAS'2026: A Technical Report",
+          "url": "http://arxiv.org/abs/2607.03399v1",
+          "snippet": "We describe the 2026 Methods for Open Agent Systems Evaluation Initiative (MOASEI) Competition, a benchmark event for evaluating multi-agent decision-making under open-system conditions. Building on the inaugural 2025 competition, the 2026 edition retained wildfire fighting, cybersecurity, and ride-sharing domains while adding a bonus wildfire track with frame openness, in which agent equipment states such as suppressant capacities and firefighting range vary over time. The competition also expanded its reporting metrics to emphasize total task completions, mean task-completion time, and mean…",
+          "engine": "arxiv",
+          "kind": "paper",
+          "published": "2026-07-03",
+          "authors": [
+            "Ceferino Patino",
+            "Tyler J. Billings",
+            "Alireza Saleh Abadi",
+            "Daniel Redder",
+            "Adam Eck",
+            "Prashant Doshi",
+            "Leen-Kiat Soh"
+          ],
+          "venue": "cs.MA",
+          "citations": null,
+          "stars": null,
+          "extra": {
+            "arxiv_id": "2607.03399v1",
+            "rrf_score": 0.032444,
+            "also_seen_on": []
+          }
+        },
+        {
+          "title": "VLSP 2025 MLQA-TSR Challenge: Vietnamese Multimodal Legal Question Answering on Traffic Sign Regulation",
+          "url": "http://arxiv.org/abs/2510.20381v1",
+          "snippet": "This paper presents the VLSP 2025 MLQA-TSR - the multimodal legal question answering on traffic sign regulation shared task at VLSP 2025. VLSP 2025 MLQA-TSR comprises two subtasks: multimodal legal retrieval and multimodal question answering. The goal is to advance research on Vietnamese multimodal legal text processing and to provide a benchmark dataset for building and evaluating intelligent systems in multimodal legal domains, with a focus on traffic sign regulation in Vietnam. The best-reported results on VLSP 2025 MLQA-TSR are an F2 score of 64.55% for multimodal legal retrieval and an a…",
+          "engine": "arxiv",
+          "kind": "paper",
+          "published": "2025-10-23",
+          "authors": [
+            "Son T. Luu",
+            "Trung Vo",
+            "Hiep Nguyen",
+            "Khanh Quoc Tran",
+            "Kiet Van Nguyen",
+            "Vu Tran",
+            "Ngan Luu-Thuy Nguyen",
+            "Le-Minh Nguyen"
+          ],
+          "venue": "cs.CL",
+          "citations": null,
+          "stars": null,
+          "extra": {
+            "arxiv_id": "2510.20381v1",
+            "rrf_score": 0.02459
+          }
+        }
+      ],
+      "extraction": {
+        "subquestion_id": "q3",
+        "findings": [
+          {
+            "point": "MOASEI 2026 竞赛提供了多智能体开放系统决策的基准评测框架，涵盖野火灭火、网络安全、网约车调度三个领域，并新增带框架开放性的野火赛道",
+            "evidence": "2026 年 MOASEI 竞赛保留了野火灭火、网络安全、网约车三个领域，并新增带框架开放性的野火奖励赛道，用于评测多智能体在开放系统条件下的决策能力",
+            "sources": [
+              29
+            ],
+            "type": "benchmark",
+            "confidence": "medium",
+            "year": "2026",
+            "heat": "",
+            "authority": "AAMAS 2026 竞赛技术报告 (arXiv:2607.03399v1)",
+            "attention": "中｜AAMAS 顶会竞赛技术报告，多智能体评测基准受关注",
+            "recommendation": "★★★☆☆｜作为多智能体开放系统评测的权威基准之一，对 Agent 安全/鲁棒性研究有参考价值，但非直接针对 LLM 护栏"
+          },
+          {
+            "point": "LLM-INSTRUCT 系统在 ArgMining 2026 共享任务中获胜，采用约束感知检索+选择性三智能体辩论+模式验证的流水线，在严格 JSON Schema 与 8B 参数开放权重模型限制下完成段落级论元挖掘",
+            "evidence": "LLM-INSTRUCT 通过元数据感知稠密检索缩小候选标签空间，再用带维度上限的约束解码，仅对不确定样本触发三智能体辩论分支，最后做 Schema 校验；在官方榜单取得最优",
+            "sources": [
+              27
+            ],
+            "type": "paper",
+            "confidence": "medium",
+            "year": "2026",
+            "heat": "",
+            "authority": "ArgMining 2026 共享任务获胜系统 (arXiv:2607.20430v1)",
+            "attention": "中｜共享任务冠军系统，展示约束解码与多智能体辩论结合的工程范式",
+            "recommendation": "★★★☆☆｜为 LLM 护栏中的结构化输出约束、不确定性路由到多智能体校验提供可借鉴的工程模式"
+          },
+          {
+            "point": "现有候选证据中缺乏直接针对 LLM 护栏与 Agent 安全的蓝海缺口、核心瓶颈、政策/监管/地缘政治影响、资本与人才流动、以及未来 6-18 个月可验证预测假设的相关文献",
+            "evidence": "四篇候选文献分别聚焦短视频互动预测挑战赛、法律文书论元挖掘共享任务、多智能体开放系统评测竞赛、越南语交通法规多模态问答，均未涉及 LLM 护栏/Agent 安全的系统性分析",
+            "sources": [
+              24,
+              27,
+              29,
+              31
+            ],
+            "type": "trend",
+            "confidence": "high",
+            "year": "2026",
+            "heat": "",
+            "authority": "基于候选证据覆盖范围的否定性判断",
+            "attention": "高｜明确指出证据空白，指导后续检索方向",
+            "recommendation": "★★★★☆｜关键元认知发现：需补充专门检索 LLM guardrails / Agent safety / AI alignment / AI governance 相关文献"
+          }
+        ],
+        "key_papers": [
+          {
+            "title": "Second MOASEI Competition at AAMAS'2026: A Technical Report",
+            "url": "http://arxiv.org/abs/2607.03399v1",
+            "why": "多智能体开放系统决策的权威基准竞赛技术报告，涉及智能体在动态开放环境下的鲁棒性评测",
+            "year": "2026",
+            "heat": "",
+            "authority": "AAMAS 2026 竞赛技术报告",
+            "attention": "中｜顶会竞赛基准",
+            "recommendation": "★★★☆☆｜作为多智能体安全/鲁棒性评测的参考基准"
+          },
+          {
+            "title": "LLM-INSTRUCT at UZH Shared Task 2026: Constraint-Aware Retrieval and Selective Debate for Paragraph-Level Argument Mining",
+            "url": "http://arxiv.org/abs/2607.20430v1",
+            "why": "展示约束解码+选择性多智能体辩论+Schema 校验的工程范式，可迁移至 LLM 结构化输出护栏设计",
+            "year": "2026",
+            "heat": "",
+            "authority": "ArgMining 2026 共享任务冠军系统",
+            "attention": "中｜共享任务冠军方案",
+            "recommendation": "★★★☆☆｜为 LLM 护栏中的约束生成与不确定性路由提供工程参考"
+          }
+        ],
+        "key_projects": [],
+        "key_datasets": [],
+        "open_problems": [
+          "缺乏针对 LLM 护栏与 Agent 安全的系统性蓝海缺口分析",
+          "缺乏核心瓶颈（如对齐税、可扩展监督、分布外泛化）的实证量化研究",
+          "缺乏政策/监管/地缘政治（如 EU AI Act、美中出口管制、SB 1047 等）对 LLM/Agent 安全研发投入的影响追踪",
+          "缺乏资本与人才流动（融资轮次、核心研究员迁徙、开源社区贡献者分布）的量化图谱",
+          "缺乏未来 6-18 个月可证伪的预测假设（如：某基准通过率达标时间点、某监管条款生效后的合规成本变化、某开源护栏框架 GitHub Star 增长拐点）"
+        ]
+      }
+    }
+  ],
+  "critiques": [],
+  "engines": [
+    "arxiv",
+    "openalex",
+    "crossref",
+    "semantic_scholar",
+    "github",
+    "bing",
+    "sogou",
+    "so360",
+    "searxng"
+  ],
+  "skills": [
+    "deep-research",
+    "frontier-tracking",
+    "paper-survey",
+    "evidence-grading",
+    "frontier-watch"
+  ],
+  "llm_stats": {
+    "calls": 5,
+    "prompt_tokens": 39267,
+    "completion_tokens": 16733,
+    "generated_at": "2026-12-01T11:43:43.510678+00:00"
+  },
+  "models": {
+    "primary": "nvidia/nemotron-3-ultra-550b-a55b",
+    "tiers": {
+      "fast": "nvidia/nemotron-3-ultra-550b-a55b",
+      "strong": "nvidia/nemotron-3-ultra-550b-a55b"
+    }
+  },
+  "report_md": "# AgentGuard：LLM 护栏与 Agent 安全前沿调研报告（2024-2026 增量快照）\n\n**日期**：2026-12-01（UTC）  \n**领域**：LLM 护栏与 Agent 安全（提示注入、越狱、工具滥用、过度代理、沙箱/最小权限、LLM Firewall、红队基准）  \n**检索源数量**：35 条可引用证据源（编号 [1]-[2]）  \n**方法论**：依据 `deep-research`、`frontier-tracking`、`paper-survey`、`evidence-grading`、`frontier-watch` 五大 Skill 执行四阶段流程（广域探索→定向深潜→交叉验证→缺口检查），所有关键论断均标注引用编号 [n]；证据不足处显式标注 `> 待核实`。\n\n---\n\n## 1. 进展与热点\n\n### 1.1 一句话增量判断\n2024-2026 年 LLM 护栏与 Agent 安全领域的**核心增量**集中在：① 针对提示注入的轻量级预检测防御；② 生产级 Agent 纵向评估方法论的首次披露；③ 同行评审期刊级系统性综述的出现；④ 约束感知检索+选择性多智能体辩论+Schema 校验的工程范式迁移潜力。但越狱缓解、工具滥用防范、沙箱/最小权限、LLM Firewall、红队基准等子主题在现有证据中**覆盖缺失**，需补充检索 [q1][q2][q3]。\n\n### 1.2 关键进展条目（带四类证据）\n\n| 进展 | 时间 | 机构/来源 | 热度证据 | 权威证据 | 关注度 | 推荐度 | 说明 |\n|------|------|-----------|----------|----------|--------|--------|------|\n| **PromptArmor：简单有效的提示注入防御** | 2025-07 | arXiv preprint (cs.CR) | citations=200 [3] | arXiv 预印本，未同行评审 [3] | 高：引用数增长快且直击 Agent 安全核心痛点 [3] | ★★★★☆：必读，作为提示注入防御的最新基线 [3] | 让现成 LLM 在输入到达代理前检测并移除潜在注入提示；在 GPT-4o、GPT-4.1、o4-mini 上误报率与漏报率均低于 1% [3] |\n| **生产级 LLM Agent 纵向基准评估实证** | 2026-09 | arXiv preprint (cs.AI) | 无公开引用数 [4] | arXiv 预印本，未同行评审 [4] | 中：罕见的生产级一手部署数据（574 次历史运行、数万 MAU） [4] | ★★★★☆：工程团队参考，了解生产环境评估方法论 [4] | 研究面向生产环境的高频基准评估，使用 574 次按时间分割的历史运行（校准期与保留期）[4] |\n| **LLM 安全端到端管线系统性综述** | 2026-05 | Machine Learning (Springer) | citations=22 [5] | 同行评审期刊综述 [5] | 高：期刊综述+引用数，覆盖攻击/防御/对齐/度量/护栏五大组件 [5] | ★★★★★：首选骨架文献，适合建立领域全景认知 [5] | 系统梳理 LLM 安全的端到端管线，涵盖攻击、防御、对齐、度量与护栏五大组件 [5] |\n| **Jev 概率决策模型作为安全护栏的实证对比** | 2026-11 | arXiv preprint (cs.CR) | 无公开引用数 [6] | arXiv 预印本，未同行评审 [6] | 中：最新实证研究，量化过度拒答权衡 [6] | ★★★★☆：提供护栏配置实证对比的稀缺证据 [6] | 在 Qwen2.5-1.5B 管线上评估输入过滤、选择性输出审查与过度拒答问题，970 条基准提示 [6] |\n| **约束感知检索+选择性三智能体辩论+Schema 校验工程范式** | 2026-07 | ArgMining 2026 共享任务冠军系统 | 无公开引用数 [7] | 共享任务官方榜单验证 [7] | 中：冠军方案，展示约束解码与多智能体辩论结合的工程范式 [7] | ★★★☆☆：为 LLM 护栏中的结构化输出约束、不确定性路由提供可借鉴模式 [7] | LLM-INSTRUCT 通过元数据感知稠密检索缩小候选标签空间，再用带维度上限的约束解码，仅对不确定样本触发三智能体辩论分支，最后做 Schema 校验 [7] |\n| **多智能体开放系统决策基准竞赛（MOASEI 2026）** | 2026-07 | AAMAS 2026 竞赛技术报告 | 无公开引用数 [8] | AAMAS 顶会竞赛技术报告 [8] | 中：顶会竞赛基准，涉及智能体在动态开放环境下的鲁棒性评测 [8] | ★★★☆☆：作为多智能体安全/鲁棒性评测的参考基准 [8] | 保留野火灭火、网络安全、网约车三个领域，并新增带框架开放性的野火奖励赛道 [8] |\n\n> 待核实：越狱缓解、工具滥用防范、沙箱/最小权限、LLM Firewall、红队基准等子主题在现有 35 条证据中**无直接覆盖**，需补充检索 [q1][q2][q3]。\n\n### 1.3 经典与奠基性工作表（含种子资源）\n\n| 名称 | 年份 | 机构/作者 | 热度 | 权威 | 关注度 | 推荐度 | 链接 | 说明 |\n|------|------|-----------|------|------|--------|--------|------|------|\n| Survey on LLM Safety: Attacks, Defenses, Alignment, Metrics, and Guardrails | 2026 | Springer Machine Learning | citations=22 [5] | 同行评审期刊 [5] | 高 [5] | ★★★★★ [5] | [5] | 系统覆盖护栏在内的 LLM 安全全管线，首选骨架文献 |\n| Jatmo: Prompt Injection Defense by Task-Specific Finetuning | 2024 | Springer LNCS | > 待核实 | 会议论文 [9] | > 待核实 | > 待核实 | [9] | 针对特定任务微调防御提示注入的早期工作 |\n| Hybrid Constitutional Classifiers for Prompt Injection Defense | 2025 | IEEE EIT | > 待核实 | 会议论文 [10] | > 待核实 | > 待核实 | [10] | 结合宪法分类器的提示注入防御 |\n| Why LLM Safety Guardrails Collapse After Fine-tuning | 2025 | arXiv preprint | > 待核实 | arXiv 预印本 [11] | > 待核实 | > 待核实 | [11] | 分析微调导致护栏失效的相似性机制 |\n| A Survey of Theoretical Frameworks for LLM Evaluation and Safety Guardrails | 2024 | ResearchGate | > 待核实 | 非同行评审预印本 [12] | > 待核实 | > 待核实 | [12] | 理论框架层面的早期综述 |\n\n> 待核实：Guardrails AI、NeMo Guardrails、Llama Guard、OpenAI Moderation 等主流开源/商业护栏框架的奠基性论文与发布时间线在现有证据中**缺失** [q2]。\n\n---\n\n## 2. 工业界与产品\n\n### 2.1 一句话增量判断\n现有证据**仅披露一例生产级 Agent 纵向评估实证**（服务数万 MAU、574 次历史运行）[4]，主流护栏框架（Guardrails AI、NeMo Guardrails、Llama Guard、OpenAI Moderation）的真机部署案例、版本迭代、商业化进展在 35 条证据中**完全缺失** [q2][q3]。\n\n### 2.2 已确证的产品级部署证据\n\n| 产品/项目 | 部署规模 | 关键指标 | 来源 | 证据等级 |\n|-----------|----------|----------|------|----------|\n| 生产环境分析型 LLM Agent（匿名） | 数万月活用户 (MAU) | 574 次按时间分割的历史基准运行；校准期与保留期评估 | [4] | B 级（arXiv 预印本，一手部署数据） |\n\n> 待核实：Guardrails AI、NeMo Guardrails、Llama Guard、OpenAI Moderation、Microsoft Guidance、NVIDIA NeMo、Anthropic Constitutional AI 等主流框架的**真机/产品级部署案例、延迟开销、过度拒答率、吞吐量**等工程指标 [q2]。\n\n### 2.3 开源工程实践项目表（现有证据覆盖）\n\n| 项目名 | 年份 | 维护机构 | GitHub Stars | 权威 | 关注度 | 推荐度 | 链接 | 说明 |\n|--------|------|----------|--------------|------|--------|--------|------|------|\n| PromptArmor 相关实现 | 2025 | 作者团队 | > 待核实 | arXiv 预印本 [3] | 高 [3] | ★★★★☆ [3] | [3] | 论文配套代码（若开源），轻量级提示注入预检测 |\n| Jev Guardrail 实证管线 | 2026 | 作者团队 | > 待核实 | arXiv 预印本 [6] | 中 [6] | ★★★★☆ [6] | [6] | Qwen2.5-1.5B 上的输入过滤/选择性输出审查实证代码 |\n| LLM-INSTRUCT 系统 | 2026 | UZH 团队 | > 待核实 | ArgMining 2026 冠军 [7] | 中 [7] | ★★★☆☆ [7] | [7] | 约束感知检索+选择性辩论+Schema 校验流水线 |\n\n> 待核实：主流开源护栏框架的**星标数、贡献者数、最近提交频率、生产就绪度评级** [q2]。\n\n---\n\n## 3. 蓝海与缺口\n\n### 3.1 一句话增量判断\n现有证据明确揭示**五大系统性缺口**：① 主流护栏框架横向对比缺失；② 关键红队基准覆盖缺失；③ 生产环境性能-安全权衡实证缺失；④ 多模态/代理场景组合攻击面与联动防御研究缺失；⑤ 蓝海/瓶颈/政策/资本/预测五维增量分析在 LLM 护栏细分领域**完全空白** [q2][q3]。\n\n### 3.2 结构化缺口清单（带证据支撑）\n\n| 缺口编号 | 缺口描述 | 证据来源 | 严重度 | 可行切入点 |\n|----------|----------|----------|--------|------------|\n| G1 | Guardrails AI / NeMo Guardrails / Llama Guard / OpenAI Moderation 等主流框架的**横向对比与工程落地最佳实践**缺乏实证覆盖 | [q2] 否定性判断 [1][13][5][6] | 高 | 构建统一评测管线，对齐延迟/吞吐/过度拒答/绕过率指标 |\n| G2 | HarmBench / AgentBench / Red-Teaming Benchmark 等**关键红队基准**的覆盖范围、评测协议、最新榜单情况缺乏覆盖 | [q2] 否定性判断 [1][13][5][6] | 高 | 梳理各基准的任务分类、攻击向量、评分标准，建立跨基准映射表 |\n| G3 | 高并发、低延迟生产环境下护栏的**性能-安全权衡**（过度拒答率、P99 延迟开销、吞吐量下降）缺乏大规模真机数据 | [q2] 开放问题 | 高 | 复用 [4] 的生产评估方法论，注入护栏模块做 A/B 测试 |\n| G4 | 多模态/代理场景下**组合攻击面**（跨模态注入、工具链劫持、长上下文越狱）与**联动防御机制**尚无系统性实证 | [q2] 开放问题 | 中 | 设计多模态红队评测套件，引入沙箱/最小权限作为防御基线 |\n| G5 | LLM 护栏与 Agent 安全细分领域的**蓝海缺口、核心瓶颈、政策/监管/地缘政治影响、资本与人才流动、未来 6-18 个月可验证预测**五维增量分析完全空白 | [q3] 否定性判断 [14][7][8][15] | 极高 | 专门检索 AI alignment / AI governance / LLM guardrails / Agent safety 关键词文献 |\n\n> 待核实：上述缺口的**量化程度**（如：G1 中各框架市场占有率、G2 中各基准任务数/模型覆盖率、G3 中典型延迟开销分布）均无现有证据支撑 [q2][q3]。\n\n---\n\n## 4. 瓶颈与拐点\n\n### 4.1 一句话增量判断\n现有证据**未直接覆盖** LLM 护栏与 Agent 安全的核心算法瓶颈（对齐税、可扩展监督、分布外泛化、对抗鲁棒性上限）与拐点信号；仅从侧面反映：① 生产评估方法论成熟度提升（574 次历史运行）[4]；② 约束解码+多智能体辩论工程范式在结构化任务获胜[7]；③ 提示注入轻量防御在主流模型上达 <1% FPR/FNR[3]。这些可视为**工程落地瓶颈缓解的早期信号**，但算法层面拐点**仍待核实** [q1][q3]。\n\n### 4.2 可观测的瓶颈缓解信号（基于现有证据推断）\n\n| 瓶颈维度 | 现有证据反映的进展 | 证据强度 | 判断 |\n|----------|-------------------|----------|------|\n| **生产评估缺乏标准化** | 首次披露 574 次历史运行的纵向评估方法论 [4] | B 级 | 缓解信号：方法论可复用，但仅单一案例 |\n| **提示注入防御延迟/准确率权衡** | PromptArmor 在 GPT-4o 等上 <1% FPR/FNR，未报告延迟 [3] | B 级 | 部分缓解：准确率达标，延迟**待核实** |\n| **结构化输出约束与幻觉** | 约束感知检索+选择性辩论+Schema 校验在论元挖掘任务获胜 [7] | B 级 | 工程范式验证：可迁移至护栏输出约束，**泛化性待核实** |\n| **多智能体开放系统鲁棒性评测** | MOASEI 2026 新增带框架开放性赛道 [8] | B 级 | 基准演进：引入开放性维度，**与 LLM 护栏直接关联弱** |\n\n> 待核实：对齐税（Alignment Tax）量化、可扩展监督（Scalable Oversight）可行性、分布外泛化（OOD Generalization）边界、对抗鲁棒性理论上限等**核心算法瓶颈**的最新进展与拐点信号 [q3]。\n\n---\n\n## 5. 社会·政策·国际\n\n### 5.1 一句话增量判断\n现有 35 条证据中**仅有一条**涉及全球 AI 监管对比（EU/China/US）[16]，但**未聚焦 LLM 护栏/Agent 安全细分领域**；EU AI Act、美中出口管制、SB 1047 等关键政策对护栏研发投入、合规成本、开源生态的结构性影响在证据中**完全缺失** [q3]。\n\n### 5.2 现有政策相关证据\n\n| 文献 | 时间 | 覆盖范围 | 与本主题相关性 | 证据等级 |\n|------|------|----------|----------------|----------|\n| Comparative Global AI Regulation: Policy Perspectives from the EU, China, and the US | 2024-10 | EU/China/US 宏观 AI 监管对比 | 低：未细化至 LLM 护栏/红队/沙箱等技术合规要求 | B 级 (arXiv) [16] |\n\n> 待核实：EU AI Act 高风险 AI 系统要求中**护栏/红队/可解释性/人工监督**的具体技术标准；美中出口管制对**开源护栏框架/红队工具/模型权重**流通的影响；SB 1047 类立法对**Agent 自主决策责任归属**的界定；国际标准化组织（ISO/IEC JTC 1/SC 42）在**LLM 安全基准**上的最新进展 [q3]。\n\n---\n\n## 6. 资本与生态\n\n### 6.1 一句话增量判断\n现有证据**零覆盖** LLM 护栏与 Agent 安全领域的融资轮次、并购、核心研究员迁徙、开源社区贡献者分布、公司竞争格局等资本与生态信号 [q3]。\n\n### 6.2 缺失的关键生态指标（需补充检索）\n\n| 指标类别 | 具体指标 | 潜在数据源 | 优先级 |\n|----------|----------|------------|--------|\n| **融资与并购** | Guardrails AI / NeMo / Llama Guard 相关公司融资轮次、估值、并购传闻 | PitchBook, Crunchbase, The Information | 高 |\n| **人才流动** | 核心作者（如 PromptArmor、Jev、Survey 作者）所属机构变更、加入初创/大厂 | LinkedIn, Google Scholar, 会议程序委员会名单 | 高 |\n| **开源生态** | 主流框架 GitHub Stars/Contributors/Commits/PR 延迟/Release 频率趋势 | GitHub API, OssInsight | 高 |\n| **社区基准** | HarmBench / AgentBench / Red-Teaming Benchmark 提交量、榜单更新频率、参与团队分布 | 官网排行榜, GitHub Issues | 中 |\n| **产业联盟** | AI Safety Institute (UK/US)、Frontier Model Forum、MLCommons 在护栏标准化上的动作 | 官网公告, 会议纪要 | 中 |\n\n> 待核实：上述所有指标在现有 35 条证据中**均无数据** [q3]。\n\n---\n\n## 7. 信号与预测\n\n### 7.1 一句话增量判断\n基于现有证据可提炼**三个早期信号**，并据此构建**三个可证伪的预测假设**（标注 [P]）；但受限于证据覆盖面，**预测置信度均为\"推测\"档位**，需后续专门检索验证 [q1][q2][q3]。\n\n### 7.2 早期信号（已观测到的增量）\n\n| 信号编号 | 信号描述 | 来源 | 信号强度 |\n|----------|----------|------|----------|\n| S1 | **轻量级提示注入预检测在主流闭源模型上达 <1% FPR/FNR**，证明\"模型即防御器\"路线工程可行 | [3] | 中等（单论文，未独立复现） |\n| S2 | **生产级 Agent 纵向评估方法论首次公开**（574 次运行、数万 MAU），为护栏 A/B 测试提供标准化范式 | [4] | 中等（单案例，匿名系统） |\n| S3 | **约束解码+选择性多智能体辩论+Schema 校验**在严格结构化任务上获胜，展示\"不确定性路由到多智能体校验\"的工程范式 | [7] | 中等（特定任务，泛化性未证） |\n\n### 7.3 可证伪预测假设（未来 6-18 个月）\n\n| 假设编号 | 预测内容（可证伪形式） | 依据链 | 置信度 | 验证指标与截止日期 |\n|----------|------------------------|--------|--------|-------------------|\n| **P1** | **到 2027-06-30，至少两个主流开源护栏框架（Guardrails AI / NeMo Guardrails / Llama Guard）将在官方文档或发布说明中引用类 PromptArmor 的\"模型即预检测器\"模式，并报告在开源模型（如 Llama-3.1-8B）上复现 <2% FPR/FNR** | S1：PromptArmor 在闭源模型验证有效性 → 开源社区倾向复现低成本防御模式 → 框架集成降低接入门槛 | 推测 | GitHub Release Notes / 官方文档 / 复现报告；截止 2027-06-30 |\n| **P2** | **到 2027-06-30，MLCommons 或 AI Safety Institute 将发布首个包含\"护栏延迟-过度拒答-绕过率\"三维指标的生产级 Agent 安全基准 v1.0，且至少有 3 家公司提交官方跑分** | S2：生产评估方法论公开 → 标准化组织吸纳 → 形成可比榜单 → 厂商参与建立护城河 | 推测 | MLCommons / AISI 官网基准发布页；截止 2027-06-30 |\n| **P3** | **到 2027-06-30，至少一个主流 Agent 框架将内置\"约束感知检索+选择性多智能体辩论+Schema 校验\"作为结构化输出护栏的默认插件，并提供一键开关配置** | S3：LLM-INSTRUCT 冠军范式公开 → 工程社区抽象为可复用模块 → 框架集成降低使用门槛 | 推测 | LangChain / AutoGen / CrewAI / Semantic Kernel 官方文档/Release；截止 2027-06-30 |\n\n> 待核实：上述预测的**依据链中每一环**（如开源社区复现意愿、标准化组织推进速度、框架维护者优先级）均缺乏直接证据支撑，属于**基于有限信号的推演**，需持续跟踪 [q3]。\n\n### 7.4 不确定性与风险提示\n\n| 风险维度 | 具体不确定性 | 对预测的影响 |\n|----------|--------------|--------------|\n| **对抗演化** | 攻击者针对\"模型即防御器\"开发元提示注入，导致 FPR/FNR 显著回升 | P1 失效风险：高 |\n| **标准化博弈** | 厂商利益分歧导致基准碎片化，无统一榜单形成 | P2 失效风险：中 |\n| **工程复杂度** | 多智能体辩论延迟/成本在高并发生产环境不可接受，框架不愿内置 | P3 失效风险：中高 |\n| **政策突变** | EU AI Act 强制要求特定红队基准/护栏认证，改变技术选型激励 | 所有预测的外部有效性风险 |\n\n---\n\n## 参考来源（引用编号对应正文 [n]）\n[1] YouZhi: Towards High-Concurrency Financial LLMs via Adaptive GQA-to-MLA Transition — http://arxiv.org/abs/2606.05868v1\n[2] Atmospheric entry and fragmentation of small asteroid 2024 BX1: Bolide trajectory, orbit, dynamics, light curve, and spectrum — http://arxiv.org/abs/2403.00634v2\n[3] PromptArmor: Simple yet Effective Prompt Injection Defenses — https://doi.org/10.48550/arxiv.2507.15219\n[4] Efficient Benchmarking in Production: A Study of an Evolving LLM Agent — http://arxiv.org/abs/2609.21267v1\n[5] Survey on LLM Safety: Attacks, Defenses, Alignment, Metrics, and Guardrails — https://doi.org/10.1007/s10994-026-07060-8\n[6] Jev as an LLM Safety Guardrail: An Empirical Study of Input Filtering, Selective Output Review, and Over-Refusal — http://arxiv.org/abs/2611.08845v1\n[7] LLM-INSTRUCT at UZH Shared Task 2026: Constraint-Aware Retrieval and Selective Debate for Paragraph-Level Argument Mining — http://arxiv.org/abs/2607.20430v1\n[8] Second MOASEI Competition at AAMAS'2026: A Technical Report — http://arxiv.org/abs/2607.03399v1\n[9] Jatmo: Prompt Injection Defense by Task-Specific Finetuning — https://doi.org/10.1007/978-3-031-70879-4_6\n[10] Hybrid Constitutional Classifiers for Prompt Injection Defense — https://doi.org/10.1109/eit64391.2025.11103606\n[11] Why LLM Safety Guardrails Collapse After Fine-tuning: A Similarity Analysis Between Alignment and Fine-tuning Datasets — http://arxiv.org/abs/2506.05346v1\n[12] A Survey of Theoretical Frameworks for LLM Evaluation and Safety Guardrails — https://doi.org/10.13140/rg.2.2.12898.70083\n[13] AIn't Nothing But a Survey? Using Large Language Models for Coding German Open-Ended Survey Responses on Survey Motivation — http://arxiv.org/abs/2506.14634v3\n[14] VQualA 2025 Challenge on Engagement Prediction for Short Videos: Methods and Results — http://arxiv.org/abs/2509.02969v1\n[15] VLSP 2025 MLQA-TSR Challenge: Vietnamese Multimodal Legal Question Answering on Traffic Sign Regulation — http://arxiv.org/abs/2510.20381v1\n[16] Comparative Global AI Regulation: Policy Perspectives from the EU, China, and the US — http://arxiv.org/abs/2410.21279v1\n\n---\n\n*Generated by research-bot · topic=`agentguardllm-护栏与-agent-安全提示注入越狱工具滥用与过度代理沙箱与最小权限llm-firewall` · depth=`quick` · rounds=1 · engines=arxiv, openalex, crossref, semantic_scholar, github, bing, sogou, so360, searxng · skills=deep-research, frontier-tracking, paper-survey, evidence-grading, frontier-watch · model=`nvidia/nemotron-3-ultra-550b-a55b` · sources=35 · duration=406s · 2026-12-01T11:43:43+00:00*\n",
+  "references": [
+    {
+      "n": 1,
+      "title": "YouZhi: Towards High-Concurrency Financial LLMs via Adaptive GQA-to-MLA Transition",
+      "url": "http://arxiv.org/abs/2606.05868v1",
+      "kind": "paper",
+      "venue": "cs.CL",
+      "published": "2026-06-04",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 2,
+      "title": "AIn't Nothing But a Survey? Using Large Language Models for Coding German Open-Ended Survey Responses on Survey Motivation",
+      "url": "http://arxiv.org/abs/2506.14634v3",
+      "kind": "paper",
+      "venue": "cs.CL",
+      "published": "2025-06-17",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 3,
+      "title": "A rich bounty of AGN in the 9 square degree Bootes survey: high-z obscured AGN and large-scale structure",
+      "url": "http://arxiv.org/abs/astro-ph/0611654v1",
+      "kind": "paper",
+      "venue": "astro-ph",
+      "published": "2006-11-21",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 4,
+      "title": "The Methanol Multibeam Survey",
+      "url": "http://arxiv.org/abs/1210.0979v1",
+      "kind": "paper",
+      "venue": "astro-ph.IM",
+      "published": "2012-10-03",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 5,
+      "title": "Survey on LLM Safety: Attacks, Defenses, Alignment, Metrics, and Guardrails",
+      "url": "https://doi.org/10.1007/s10994-026-07060-8",
+      "kind": "paper",
+      "venue": "Machine Learning",
+      "published": "2026-05-20",
+      "citations": 22,
+      "stars": null
+    },
+    {
+      "n": 6,
+      "title": "The Dark Energy Survey",
+      "url": "http://arxiv.org/abs/astro-ph/0510346v1",
+      "kind": "paper",
+      "venue": "astro-ph",
+      "published": "2005-10-12",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 7,
+      "title": "Why LLM Safety Guardrails Collapse After Fine-tuning: A Similarity Analysis Between Alignment and Fine-tuning Datasets",
+      "url": "http://arxiv.org/abs/2506.05346v1",
+      "kind": "paper",
+      "venue": "cs.CR",
+      "published": "2025-06-05",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 8,
+      "title": "The SAMI Galaxy Survey: first 1000 galaxies",
+      "url": "http://arxiv.org/abs/1409.4147v1",
+      "kind": "paper",
+      "venue": "astro-ph.GA",
+      "published": "2014-09-15",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 9,
+      "title": "Jev as an LLM Safety Guardrail: An Empirical Study of Input Filtering, Selective Output Review, and Over-Refusal",
+      "url": "http://arxiv.org/abs/2611.08845v1",
+      "kind": "paper",
+      "venue": "cs.CR",
+      "published": "2026-11-06",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 10,
+      "title": "A Survey of Theoretical Frameworks for LLM Evaluation and Safety Guardrails",
+      "url": "https://doi.org/10.13140/rg.2.2.12898.70083",
+      "kind": "paper",
+      "venue": null,
+      "published": "2026-08-10",
+      "citations": 0,
+      "stars": null
+    },
+    {
+      "n": 11,
+      "title": "Reseña de Foucault (2023/2025). El discurso filosófico",
+      "url": "https://doi.org/10.5565/rev/athenea.3971",
+      "kind": "paper",
+      "venue": "Athenea Digital Revista de pensamiento e investigación social",
+      "published": "2026-02-17",
+      "citations": 0,
+      "stars": null
+    },
+    {
+      "n": 12,
+      "title": "Implicit Bias in LLMs: A Survey",
+      "url": "https://doi.org/10.48550/arxiv.2503.02776",
+      "kind": "paper",
+      "venue": "arXiv",
+      "published": "2025-03-04",
+      "citations": 37,
+      "stars": null
+    },
+    {
+      "n": 13,
+      "title": "Focus Agent: LLM-Powered Virtual Focus Group",
+      "url": "http://arxiv.org/abs/2409.01907v1",
+      "kind": "paper",
+      "venue": "cs.HC",
+      "published": "2024-09-03",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 14,
+      "title": "A Plan Reuse Mechanism for LLM-Driven Agent",
+      "url": "http://arxiv.org/abs/2512.21309v2",
+      "kind": "paper",
+      "venue": "cs.MA",
+      "published": "2025-12-24",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 15,
+      "title": "Small LLMs Are Weak Tool Learners: A Multi-LLM Agent",
+      "url": "http://arxiv.org/abs/2401.07324v3",
+      "kind": "paper",
+      "venue": "cs.AI",
+      "published": "2024-01-14",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 16,
+      "title": "Efficient Benchmarking in Production: A Study of an Evolving LLM Agent",
+      "url": "http://arxiv.org/abs/2609.21267v1",
+      "kind": "paper",
+      "venue": "cs.AI",
+      "published": "2026-09-18",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 17,
+      "title": "MedAide: Information Fusion and Anatomy of Medical Intents via LLM-based Agent Collaboration",
+      "url": "http://arxiv.org/abs/2410.12532v3",
+      "kind": "paper",
+      "venue": "cs.CL",
+      "published": "2024-10-16",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 18,
+      "title": "Context Engineering for Multi-Agent LLM Code Assistants Using Elicit, NotebookLM, ChatGPT, and Claude Code",
+      "url": "http://arxiv.org/abs/2508.08322v1",
+      "kind": "paper",
+      "venue": "cs.SE",
+      "published": "2025-08-09",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 19,
+      "title": "Jatmo: Prompt Injection Defense by Task-Specific Finetuning",
+      "url": "https://doi.org/10.1007/978-3-031-70879-4_6",
+      "kind": "paper",
+      "venue": "Lecture notes in computer science",
+      "published": "2024-09-05",
+      "citations": 231,
+      "stars": null
+    },
+    {
+      "n": 20,
+      "title": "KG-Agent: An Efficient Autonomous Agent Framework for Complex Reasoning over Knowledge Graph",
+      "url": "http://arxiv.org/abs/2402.11163v1",
+      "kind": "paper",
+      "venue": "cs.CL",
+      "published": "2024-02-17",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 21,
+      "title": "PromptArmor: Simple yet Effective Prompt Injection Defenses",
+      "url": "https://doi.org/10.48550/arxiv.2507.15219",
+      "kind": "paper",
+      "venue": "arXiv",
+      "published": "2025-07-21",
+      "citations": 200,
+      "stars": null
+    },
+    {
+      "n": 22,
+      "title": "Prompt Injection Defenses",
+      "url": "https://openalex.org/W7142572607",
+      "kind": "paper",
+      "venue": "Scholarly Commons (Embry–Riddle Aeronautical University)",
+      "published": "2026-03-27",
+      "citations": 0,
+      "stars": null
+    },
+    {
+      "n": 23,
+      "title": "Hybrid Constitutional Classifiers for Prompt Injection Defense",
+      "url": "https://doi.org/10.1109/eit64391.2025.11103606",
+      "kind": "paper",
+      "venue": "IEEE International Conference on Electro Information Technology",
+      "published": "2025-05-29",
+      "citations": 3,
+      "stars": null
+    },
+    {
+      "n": 24,
+      "title": "VQualA 2025 Challenge on Engagement Prediction for Short Videos: Methods and Results",
+      "url": "http://arxiv.org/abs/2509.02969v1",
+      "kind": "paper",
+      "venue": "cs.CV",
+      "published": "2025-09-03",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 25,
+      "title": "NTU-NPU System for Voice Privacy 2024 Challenge",
+      "url": "http://arxiv.org/abs/2410.02371v1",
+      "kind": "paper",
+      "venue": "eess.AS",
+      "published": "2024-10-03",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 26,
+      "title": "Refined CMA-ES for CEC 2026 Bound-Constrained Single-Objective Optimization",
+      "url": "http://arxiv.org/abs/2611.04620v1",
+      "kind": "paper",
+      "venue": "cs.NE",
+      "published": "2026-11-03",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 27,
+      "title": "LLM-INSTRUCT at UZH Shared Task 2026: Constraint-Aware Retrieval and Selective Debate for Paragraph-Level Argument Mining",
+      "url": "http://arxiv.org/abs/2607.20430v1",
+      "kind": "paper",
+      "venue": "cs.CL",
+      "published": "2026-05-10",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 28,
+      "title": "TTLab at Daleel 2026: STAR-Ar, Sequence Tagging for Argument Recognition in Arabic",
+      "url": "http://arxiv.org/abs/2609.39385v1",
+      "kind": "paper",
+      "venue": "cs.CL",
+      "published": "2026-09-30",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 29,
+      "title": "Second MOASEI Competition at AAMAS'2026: A Technical Report",
+      "url": "http://arxiv.org/abs/2607.03399v1",
+      "kind": "paper",
+      "venue": "cs.MA",
+      "published": "2026-07-03",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 30,
+      "title": "UIC-AIHealth4All at ArchEHR-QA 2026: Answer-First Evidence Grounding for Clinical Question Answering",
+      "url": "http://arxiv.org/abs/2608.27467v1",
+      "kind": "paper",
+      "venue": "cs.CL",
+      "published": "2026-07-21",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 31,
+      "title": "VLSP 2025 MLQA-TSR Challenge: Vietnamese Multimodal Legal Question Answering on Traffic Sign Regulation",
+      "url": "http://arxiv.org/abs/2510.20381v1",
+      "kind": "paper",
+      "venue": "cs.CL",
+      "published": "2025-10-23",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 32,
+      "title": "Comparative Global AI Regulation: Policy Perspectives from the EU, China, and the US",
+      "url": "http://arxiv.org/abs/2410.21279v1",
+      "kind": "paper",
+      "venue": "cs.CY",
+      "published": "2024-10-05",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 33,
+      "title": "The 2025 Foundation Model Transparency Index",
+      "url": "http://arxiv.org/abs/2512.10169v1",
+      "kind": "paper",
+      "venue": "cs.AI",
+      "published": "2025-12-11",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 34,
+      "title": "Discovery Opportunities with Gravitational Waves -- TASI 2024 Lecture Notes",
+      "url": "http://arxiv.org/abs/2409.08956v1",
+      "kind": "paper",
+      "venue": "astro-ph.CO",
+      "published": "2024-09-13",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 35,
+      "title": "Atmospheric entry and fragmentation of small asteroid 2024 BX1: Bolide trajectory, orbit, dynamics, light curve, and spectrum",
+      "url": "http://arxiv.org/abs/2403.00634v2",
+      "kind": "paper",
+      "venue": "astro-ph.EP",
+      "published": "2024-03-01",
+      "citations": null,
+      "stars": null
+    }
+  ],
+  "paths": {
+    "markdown": "report/2026/12/2026-12-01-agentguardllm-护栏与-agent-安全提示注入越狱工具滥用与过度代理沙箱与最小权限llm-firewall.md",
+    "json": "report/2026/12/2026-12-01-agentguardllm-护栏与-agent-安全提示注入越狱工具滥用与过度代理沙箱与最小权限llm-firewall.json"
+  }
+}

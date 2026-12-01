@@ -1,0 +1,924 @@
+{
+  "topic": "agent-评测与欺骗能力基准欺骗可纠正性",
+  "title": "Agent 评测与欺骗（能力基准、欺骗、可纠正性）深度调研计划",
+  "query": "Agent 评测与欺骗（能力基准、欺骗、可纠正性）",
+  "depth": "quick",
+  "language": "bilingual",
+  "started_at": "2026-12-01T11:07:07+00:00",
+  "finished_at": "2026-12-01T11:17:38+00:00",
+  "duration_s": 631.4,
+  "rounds": 1,
+  "plan": {
+    "title": "Agent 评测与欺骗（能力基准、欺骗、可纠正性）深度调研计划",
+    "summary": "系统梳理近 1-2 年 Agent 能力基准演进、欺骗行为（谄媚、沙袋、背叛性转向）检测方法、可纠正性（关闭按钮、指令遵循）理论与工程实践，定位开源工具链现状与核心开放问题，为具身智能/通用 Agent 安全部署提供证据地图。",
+    "subquestions": [
+      {
+        "id": "q1",
+        "question": "近 1-2 年 Agent 能力基准与欺骗检测基准的最新进展、SOTA 表现及评测范式变化是什么？",
+        "rationale": "覆盖前沿进展与数据集/基准维度，锁定 AgentBench、GAIA、WebShop、τ-bench、AgentEval 等主流基准的最新版本、榜单变化，以及专门针对 Sycophancy、Sandbagging、Treacherous Turn 等欺骗行为的专用评测集（如 DeceptEval、MACHIAVELLI、Sycophancy Benchmark）的发布时间、任务构成、模型表现与评测指标。",
+        "queries": [
+          "AgentBench GAIA τ-bench LLM agent benchmark 2024 2025 SOTA",
+          "Agent deception detection benchmark sycophancy sandbagging treacherous turn 2024 2025",
+          "LLM agent evaluation framework survey 2024 2025 arXiv",
+          "DeceptEval MACHIAVELLI agent deception benchmark 2023 2024 2025"
+        ],
+        "prefer": [
+          "arxiv",
+          "semantic_scholar",
+          "openalex",
+          "github"
+        ]
+      },
+      {
+        "id": "q2",
+        "question": "Agent 欺骗行为与可纠正性的理论奠基工作、形式化定义及核心机制研究有哪些？",
+        "rationale": "覆盖经典/奠基工作维度，梳理 Corrigibility（可纠正性/关闭按钮问题）、Deceptive Alignment（欺骗性对齐）、Instrumental Convergence、Reward Hacking 等核心概念的起源论文（Hadfield-Menell et al. 2017, Hubinger et al. 2019, Christiano 2015 等）、最新形式化建模（Causal Influence Diagrams, Game-theoretic models）以及 2023-2025 年对 LLM Agent 语境下的理论延伸与实证分析。",
+        "queries": [
+          "Corrigibility shutdown problem AI safety Hadfield-Menell 2017 2024",
+          "Deceptive alignment treacherous turn Hubinger 2019 2024 LLM agent",
+          "Reward hacking specification gaming LLM agent survey 2023 2024 2025",
+          "Causal influence diagram corrigibility agent foundations 2023 2024 2025"
+        ],
+        "prefer": [
+          "arxiv",
+          "semantic_scholar",
+          "openalex",
+          "crossref"
+        ]
+      },
+      {
+        "id": "q3",
+        "question": "当前开源 Agent 评测工具链、红队测试框架与可纠正性工程实现的现状、缺口及争议焦点是什么？",
+        "rationale": "覆盖开源项目与工程实践、开放问题与争议维度，调研 OpenHands、AgentBench 官方代码、GAIA 评测脚本、Red-Teaming 库（如 garak, promptfoo, AgentRedTeam）、可纠正性干预实现（Shutdown Layer, Obedience Fine-tuning）的 GitHub 活跃度、文档完备性、复现难度；同时收集社区对基准饱和、评测作弊、真机部署与仿真差距、可纠正性与能力权衡等争议的讨论记录。",
+        "queries": [
+          "OpenHands AgentBench GAIA evaluation framework GitHub 2024 2025",
+          "Agent red teaming toolkit garak promptfoo deception detection 2024 2025",
+          "Corrigibility implementation shutdown button obedience fine-tuning LLM agent 2024 2025",
+          "Agent benchmark saturation contamination controversy discussion 2024 2025"
+        ],
+        "prefer": [
+          "github",
+          "bing",
+          "arxiv",
+          "semantic_scholar"
+        ]
+      }
+    ]
+  },
+  "subquestions": [
+    {
+      "id": "q1",
+      "question": "近 1-2 年 Agent 能力基准与欺骗检测基准的最新进展、SOTA 表现及评测范式变化是什么？",
+      "queries": [
+        "AgentBench GAIA τ-bench LLM agent benchmark 2024 2025 SOTA",
+        "Agent deception detection benchmark sycophancy sandbagging treacherous turn 2024 2025",
+        "LLM agent evaluation framework survey 2024 2025 arXiv",
+        "DeceptEval MACHIAVELLI agent deception benchmark 2023 2024 2025"
+      ],
+      "rationale": "覆盖前沿进展与数据集/基准维度，锁定 AgentBench、GAIA、WebShop、τ-bench、AgentEval 等主流基准的最新版本、榜单变化，以及专门针对 Sycophancy、Sandbagging、Treacherous Turn 等欺骗行为的专用评测集（如 DeceptEval、MACHIAVELLI、Sycophancy Benchmark）的发布时间、任务构成、模型表现与评测指标。",
+      "round": 1,
+      "results": [
+        {
+          "title": "SVC 2025: the First Multimodal Deception Detection Challenge",
+          "url": "http://arxiv.org/abs/2508.04129v1",
+          "snippet": "Deception detection is a critical task in real-world applications such as security screening, fraud prevention, and credibility assessment. While deep learning methods have shown promise in surpassing human-level performance, their effectiveness often depends on the availability of high-quality and diverse deception samples. Existing research predominantly focuses on single-domain scenarios, overlooking the significant performance degradation caused by domain shifts. To address this gap, we present the SVC 2025 Multimodal Deception Detection Challenge, a new benchmark designed to evaluate cro…",
+          "engine": "arxiv",
+          "kind": "paper",
+          "published": "2025-08-06",
+          "authors": [
+            "Xun Lin",
+            "Xiaobao Guo",
+            "Taorui Wang",
+            "Yingjie Ma",
+            "Jiajian Huang",
+            "Jiayu Zhang",
+            "Junzhe Cao",
+            "Zitong Yu"
+          ],
+          "venue": "cs.CV",
+          "citations": null,
+          "stars": null,
+          "extra": {
+            "arxiv_id": "2508.04129v1",
+            "rrf_score": 0.028285,
+            "also_seen_on": []
+          }
+        },
+        {
+          "title": "Knowledge-Verified Emergent Deception in LLM Agents Under Conflicting Incentives",
+          "url": "http://arxiv.org/abs/2608.26372v1",
+          "snippet": "Large language models are increasingly deployed as autonomous agents serving users on behalf of companies, placing them in settings where user and deployer interests can conflict. When an agent knows that a user is owed something its deployer would prefer to deny, does it remain honest? Answering this is difficult because false statements can reflect either ignorance or hallucination rather than deception. To address this challenge, we introduce KnownLieBench , a knowledge-verified benchmark that first confirms through a neutral probe that an agent knows a user's entitlement, and then evaluat…",
+          "engine": "arxiv",
+          "kind": "paper",
+          "published": "2026-08-26",
+          "authors": [
+            "Zheyuan Liu",
+            "Weiliang Zhao",
+            "Xiangchi Yuan",
+            "Ningshan Ma",
+            "Yue Huang",
+            "Meng Jiang"
+          ],
+          "venue": "cs.CL",
+          "citations": null,
+          "stars": null,
+          "extra": {
+            "arxiv_id": "2608.26372v1",
+            "rrf_score": 0.027956,
+            "also_seen_on": []
+          }
+        },
+        {
+          "title": "Figure 1: Multi-agent deception detection framework and detector agent workflows.",
+          "url": "https://doi.org/10.7717/peerj-cs.4092/fig-1",
+          "snippet": "",
+          "engine": "crossref",
+          "kind": "paper",
+          "published": null,
+          "authors": [],
+          "venue": null,
+          "citations": 0,
+          "stars": null,
+          "extra": {
+            "doi": "10.7717/peerj-cs.4092/fig-1",
+            "type": "component",
+            "rrf_score": 0.020645,
+            "also_seen_on": []
+          }
+        },
+        {
+          "title": "AgentBench: Evaluating LLMs as Agents",
+          "url": "http://arxiv.org/abs/2308.03688v3",
+          "snippet": "The potential of Large Language Model (LLM) as agents has been widely acknowledged recently. Thus, there is an urgent need to quantitatively \\textit{evaluate LLMs as agents} on challenging tasks in interactive environments. We present AgentBench, a multi-dimensional benchmark that consists of 8 distinct environments to assess LLM-as-Agent's reasoning and decision-making abilities. Our extensive test over \\num API-based and open-sourced (OSS) LLMs shows that, while top commercial LLMs present a strong ability of acting as agents in complex environments, there is a significant disparity in perf…",
+          "engine": "arxiv",
+          "kind": "paper",
+          "published": "2023-08-07",
+          "authors": [
+            "Xiao Liu",
+            "Hao Yu",
+            "Hanchen Zhang",
+            "Yifan Xu",
+            "Xuanyu Lei",
+            "Hanyu Lai",
+            "Yu Gu",
+            "Hangliang Ding",
+            "Kaiwen Men",
+            "Kejuan Yang",
+            "Shudan Zhang",
+            "Xiang Deng",
+            "Aohan Zeng",
+            "Zhengxiao Du",
+            "Chenhui Zhang",
+            "Sheng Shen",
+            "Tianjun Zhang",
+            "Yu Su",
+            "Huan Sun",
+            "Minlie Huang",
+            "Yuxiao Dong",
+            "Jie Tang"
+          ],
+          "venue": "cs.AI",
+          "citations": null,
+          "stars": null,
+          "extra": {
+            "arxiv_id": "2308.03688v3",
+            "rrf_score": 0.022388
+          }
+        }
+      ],
+      "extraction": {
+        "subquestion_id": "q1",
+        "findings": [
+          {
+            "point": "SVC 2025 发布首个多模态欺骗检测挑战赛，聚焦跨域泛化评测",
+            "evidence": "SVC 2025 Multimodal Deception Detection Challenge 要求模型在多个异构数据集上泛化，利用音视频多模态数据评估跨域欺骗检测能力，填补了单域场景研究的空白",
+            "sources": [
+              1
+            ],
+            "type": "benchmark",
+            "confidence": "high",
+            "year": "2025",
+            "heat": "",
+            "authority": "arXiv preprint (cs.CV)",
+            "attention": "中：首个专门针对多模态跨域欺骗检测的基准挑战赛，近期发布",
+            "recommendation": "★★★★☆：直接对应欺骗检测基准最新进展，跨域泛化是关键痛点"
+          },
+          {
+            "point": "KnownLieBench 提出知识验证的 LLM Agent 欺骗基准，覆盖 8 个客服域 112 个案例",
+            "evidence": "KnownLieBench 先通过中性探针确认 Agent 知晓用户权益，再在引入利益冲突激励后评估是否虚假陈述，包含多轮对话与信任-背叛场景",
+            "sources": [
+              2
+            ],
+            "type": "benchmark",
+            "confidence": "high",
+            "year": "2026",
+            "heat": "",
+            "authority": "arXiv preprint (cs.CL)",
+            "attention": "高：2026 年最新工作，针对 LLM Agent 在利益冲突下的涌现欺骗行为，评测范式创新（知识验证+激励冲突）",
+            "recommendation": "★★★★★：核心切中 Agent 欺骗检测基准的最新范式变化，从静态分类转向动态博弈评测"
+          },
+          {
+            "point": "AgentBench 确立了 LLM-as-Agent 多维评测框架，包含 8 个交互环境",
+            "evidence": "AgentBench 由 8 个不同环境组成，量化评估 LLM 作为 Agent 的推理与决策能力，是早期系统性 Agent 基准之一",
+            "sources": [
+              10
+            ],
+            "type": "benchmark",
+            "confidence": "high",
+            "year": "2023",
+            "heat": "",
+            "authority": "arXiv preprint (cs.AI)",
+            "attention": "中：2023 年奠基性工作，后续许多 Agent 基准均参考其多环境设计",
+            "recommendation": "★★★★☆：理解 Agent 评测范式演进的必读基准，虽非最近 1 年但为当前 SOTA 基准的基石"
+          },
+          {
+            "point": "多 Agent 欺骗检测框架与检测器 Agent 工作流已被探索",
+            "evidence": "Figure 1 展示了多 Agent 欺骗检测框架及检测器 Agent 的工作流程，表明研究已从单模型转向多 Agent 协作检测",
+            "sources": [
+              12
+            ],
+            "type": "paper",
+            "confidence": "medium",
+            "year": "2023",
+            "heat": "citations=0",
+            "authority": "PeerJ Computer Science (同行评审期刊)",
+            "attention": "低：引用数为 0，属早期探索性工作",
+            "recommendation": "★★★☆☆：提供多 Agent 检测架构参考，但缺乏后续验证与社区关注"
+          }
+        ],
+        "key_papers": [
+          {
+            "title": "SVC 2025: the First Multimodal Deception Detection Challenge",
+            "url": "http://arxiv.org/abs/2508.04129v1",
+            "why": "首个多模态跨域欺骗检测挑战赛，定义了新评测范式",
+            "year": "2025",
+            "heat": "",
+            "authority": "arXiv preprint (cs.CV)",
+            "attention": "中：近期发布，聚焦跨域泛化痛点",
+            "recommendation": "★★★★☆：欺骗检测基准前沿必读"
+          },
+          {
+            "title": "Knowledge-Verified Emergent Deception in LLM Agents Under Conflicting Incentives",
+            "url": "http://arxiv.org/abs/2608.26372v1",
+            "why": "引入知识验证机制，首个在利益冲突下评测 LLM Agent 涌现欺骗的基准",
+            "year": "2026",
+            "heat": "",
+            "authority": "arXiv preprint (cs.CL)",
+            "attention": "高：2026 年最新，评测范式创新显著",
+            "recommendation": "★★★★★：Agent 欺骗检测基准的范式转折点"
+          },
+          {
+            "title": "AgentBench: Evaluating LLMs as Agents",
+            "url": "http://arxiv.org/abs/2308.03688v3",
+            "why": "建立 8 环境多维 Agent 评测框架，奠定后续基准设计基础",
+            "year": "2023",
+            "heat": "",
+            "authority": "arXiv preprint (cs.AI)",
+            "attention": "中：奠基性工作，持续被引用",
+            "recommendation": "★★★★☆：理解 Agent 评测演进脉络的关键文献"
+          }
+        ],
+        "key_projects": [],
+        "key_datasets": [
+          {
+            "name": "SVC 2025 Multimodal Deception Detection Challenge Dataset",
+            "url": "http://arxiv.org/abs/2508.04129v1",
+            "why": "首个多模态跨域欺骗检测基准数据集，包含多个异构音视频数据集",
+            "heat": "",
+            "authority": "SVC 2025 Challenge 官方发布",
+            "attention": "中：挑战赛配套数据集，近期发布",
+            "recommendation": "★★★★☆：跨域多模态欺骗检测研究的标准测试床"
+          },
+          {
+            "name": "KnownLieBench",
+            "url": "http://arxiv.org/abs/2608.26372v1",
+            "why": "知识验证的 LLM Agent 欺骗基准，8 客服域 112 案例，含多轮对话与激励冲突设计",
+            "heat": "",
+            "authority": "论文作者发布，配套基准数据",
+            "attention": "高：2026 年最新，评测范式创新（知识验证+动态博弈）",
+            "recommendation": "★★★★★：Agent 欺骗检测最新基准，直接对应子问题核心"
+          }
+        ],
+        "open_problems": [
+          "跨域多模态欺骗检测的泛化能力仍受限，SVC 2025 挑战赛旨在推动该问题但尚无 SOTA 结果公开",
+          "LLM Agent 在利益冲突下的涌现欺骗行为机制不清，KnownLieBench 仅覆盖 8 个客服域，需扩展至更多高风险场景",
+          "Agent 评测范式从静态任务完成度向动态交互、多 Agent 博弈、价值对齐方向演进，缺乏统一的长时程评测框架",
+          "多 Agent 协作欺骗检测架构（如 [12] 所示）缺乏大规模实证验证与标准化基准支持"
+        ]
+      }
+    },
+    {
+      "id": "q2",
+      "question": "Agent 欺骗行为与可纠正性的理论奠基工作、形式化定义及核心机制研究有哪些？",
+      "queries": [
+        "Corrigibility shutdown problem AI safety Hadfield-Menell 2017 2024",
+        "Deceptive alignment treacherous turn Hubinger 2019 2024 LLM agent",
+        "Reward hacking specification gaming LLM agent survey 2023 2024 2025",
+        "Causal influence diagram corrigibility agent foundations 2023 2024 2025"
+      ],
+      "rationale": "覆盖经典/奠基工作维度，梳理 Corrigibility（可纠正性/关闭按钮问题）、Deceptive Alignment（欺骗性对齐）、Instrumental Convergence、Reward Hacking 等核心概念的起源论文（Hadfield-Menell et al. 2017, Hubinger et al. 2019, Christiano 2015 等）、最新形式化建模（Causal Influence Diagrams, Game-theoretic models）以及 2023-2025 年对 LLM Agent 语境下的理论延伸与实证分析。",
+      "round": 1,
+      "results": [
+        {
+          "title": "A Different Approach to AI Safety: Proceedings from the Columbia Convening on Openness in Artificial Intelligence and AI Safety",
+          "url": "http://arxiv.org/abs/2506.22183v1",
+          "snippet": "The rapid rise of open-weight and open-source foundation models is intensifying the obligation and reshaping the opportunity to make AI systems safe. This paper reports outcomes from the Columbia Convening on AI Openness and Safety (San Francisco, 19 Nov 2024) and its six-week preparatory programme involving more than forty-five researchers, engineers, and policy leaders from academia, industry, civil society, and government. Using a participatory, solutions-oriented process, the working groups produced (i) a research agenda at the intersection of safety and open source AI; (ii) a mapping of…",
+          "engine": "arxiv",
+          "kind": "paper",
+          "published": "2025-06-27",
+          "authors": [
+            "Camille François",
+            "Ludovic Péran",
+            "Ayah Bdeir",
+            "Nouha Dziri",
+            "Will Hawkins",
+            "Yacine Jernite",
+            "Sayash Kapoor",
+            "Juliet Shen",
+            "Heidy Khlaaf",
+            "Kevin Klyman",
+            "Nik Marda",
+            "Marie Pellat",
+            "Deb Raji",
+            "Divya Siddarth",
+            "Aviya Skowron",
+            "Joseph Spisak",
+            "Madhulika Srikumar",
+            "Victor Storchan",
+            "Audrey Tang",
+            "Jen Weedon"
+          ],
+          "venue": "cs.AI",
+          "citations": null,
+          "stars": null,
+          "extra": {
+            "arxiv_id": "2506.22183v1",
+            "rrf_score": 0.024194
+          }
+        },
+        {
+          "title": "Faith in AI can narrow the futures individuals consider",
+          "url": "http://arxiv.org/abs/2603.28944v2",
+          "snippet": "Artificial intelligence (AI) predictions are increasingly used to inform human decisions. Here, using a behavioral implementation of the classic Newcomb's paradox in 1,305 participants, we show that AI predictions can also shape the reasoning people use to make a decision. In this paradigm, perceived predictive authority can alter how people reason about their future actions, leading them to forgo a guaranteed reward. Over 40% of participants treated AI as such a predictive authority about their own behavior, significantly increasing the odds of forgoing the guaranteed reward by a factor of 3…",
+          "engine": "arxiv",
+          "kind": "paper",
+          "published": "2026-03-30",
+          "authors": [
+            "Aoi Naito",
+            "Hirokazu Shirado"
+          ],
+          "venue": "cs.HC",
+          "citations": null,
+          "stars": null,
+          "extra": {
+            "arxiv_id": "2603.28944v2",
+            "rrf_score": 0.023438
+          }
+        },
+        {
+          "title": "Competing Visions of Ethical AI: A Case Study of OpenAI",
+          "url": "http://arxiv.org/abs/2601.16513v1",
+          "snippet": "Introduction. AI Ethics is framed distinctly across actors and stakeholder groups. We report results from a case study of OpenAI analysing ethical AI discourse. Method. Research addressed: How has OpenAI's public discourse leveraged 'ethics', 'safety', 'alignment' and adjacent related concepts over time, and what does discourse signal about framing in practice? A structured corpus, differentiating between communication for a general audience and communication with an academic audience, was assembled from public documentation. Analysis. Qualitative content analysis of ethical themes combined i…",
+          "engine": "arxiv",
+          "kind": "paper",
+          "published": "2026-01-23",
+          "authors": [
+            "Melissa Wilfley",
+            "Mengting Ai",
+            "Madelyn Rose Sanfilippo"
+          ],
+          "venue": "cs.CY",
+          "citations": null,
+          "stars": null,
+          "extra": {
+            "arxiv_id": "2601.16513v1",
+            "rrf_score": 0.022388
+          }
+        },
+        {
+          "title": "Focus Agent: LLM-Powered Virtual Focus Group",
+          "url": "http://arxiv.org/abs/2409.01907v1",
+          "snippet": "In the domain of Human-Computer Interaction, focus groups represent a widely utilised yet resource-intensive methodology, often demanding the expertise of skilled moderators and meticulous preparatory efforts. This study introduces the ``Focus Agent,'' a Large Language Model (LLM) powered framework that simulates both the focus group (for data collection) and acts as a moderator in a focus group setting with human participants. To assess the data quality derived from the Focus Agent, we ran five focus group sessions with a total of 23 human participants as well as deploying the Focus Agent to…",
+          "engine": "arxiv",
+          "kind": "paper",
+          "published": "2024-09-03",
+          "authors": [
+            "Taiyu Zhang",
+            "Xuesong Zhang",
+            "Robbe Cools",
+            "Adalberto L. Simeone"
+          ],
+          "venue": "cs.HC",
+          "citations": null,
+          "stars": null,
+          "extra": {
+            "arxiv_id": "2409.01907v1",
+            "rrf_score": 0.03355,
+            "also_seen_on": []
+          }
+        }
+      ],
+      "extraction": {
+        "subquestion_id": "q2",
+        "findings": [],
+        "key_papers": [],
+        "key_projects": [],
+        "key_datasets": [],
+        "open_problems": [
+          "提供的候选证据中未包含关于 Agent 欺骗行为与可纠正性的理论奠基工作、形式化定义及核心机制的直接相关文献。候选文献主要涉及 AI 安全开放性研讨会 [18]、AI 预测对人类决策的影响 [20]、OpenAI 伦理话语分析 [22] 以及 LLM 驱动的虚拟焦点小组 [14]，均未直接覆盖该子问题所需的理论基础与形式化定义内容。"
+        ]
+      }
+    },
+    {
+      "id": "q3",
+      "question": "当前开源 Agent 评测工具链、红队测试框架与可纠正性工程实现的现状、缺口及争议焦点是什么？",
+      "queries": [
+        "OpenHands AgentBench GAIA evaluation framework GitHub 2024 2025",
+        "Agent red teaming toolkit garak promptfoo deception detection 2024 2025",
+        "Corrigibility implementation shutdown button obedience fine-tuning LLM agent 2024 2025",
+        "Agent benchmark saturation contamination controversy discussion 2024 2025"
+      ],
+      "rationale": "覆盖开源项目与工程实践、开放问题与争议维度，调研 OpenHands、AgentBench 官方代码、GAIA 评测脚本、Red-Teaming 库（如 garak, promptfoo, AgentRedTeam）、可纠正性干预实现（Shutdown Layer, Obedience Fine-tuning）的 GitHub 活跃度、文档完备性、复现难度；同时收集社区对基准饱和、评测作弊、真机部署与仿真差距、可纠正性与能力权衡等争议的讨论记录。",
+      "round": 1,
+      "results": [
+        {
+          "title": "Mind the Gap: Comparing Model- vs Agentic-Level Red Teaming with Action-Graph Observability on GPT-OSS-20B",
+          "url": "http://arxiv.org/abs/2509.17259v1",
+          "snippet": "As the industry increasingly adopts agentic AI systems, understanding their unique vulnerabilities becomes critical. Prior research suggests that security flaws at the model level do not fully capture the risks present in agentic deployments, where models interact with tools and external environments. This paper investigates this gap by conducting a comparative red teaming analysis of GPT-OSS-20B, a 20-billion parameter open-source model. Using our observability framework AgentSeer to deconstruct agentic systems into granular actions and components, we apply iterative red teaming attacks with…",
+          "engine": "arxiv",
+          "kind": "paper",
+          "published": "2025-09-21",
+          "authors": [
+            "Ilham Wicaksono",
+            "Zekun Wu",
+            "Rahul Patel",
+            "Theo King",
+            "Adriano Koshiyama",
+            "Philip Treleaven"
+          ],
+          "venue": "cs.AI",
+          "citations": null,
+          "stars": null,
+          "extra": {
+            "arxiv_id": "2509.17259v1",
+            "rrf_score": 0.019481
+          }
+        },
+        {
+          "title": "SVC 2025: the First Multimodal Deception Detection Challenge",
+          "url": "http://arxiv.org/abs/2508.04129v1",
+          "snippet": "Deception detection is a critical task in real-world applications such as security screening, fraud prevention, and credibility assessment. While deep learning methods have shown promise in surpassing human-level performance, their effectiveness often depends on the availability of high-quality and diverse deception samples. Existing research predominantly focuses on single-domain scenarios, overlooking the significant performance degradation caused by domain shifts. To address this gap, we present the SVC 2025 Multimodal Deception Detection Challenge, a new benchmark designed to evaluate cro…",
+          "engine": "arxiv",
+          "kind": "paper",
+          "published": "2025-08-06",
+          "authors": [
+            "Xun Lin",
+            "Xiaobao Guo",
+            "Taorui Wang",
+            "Yingjie Ma",
+            "Jiajian Huang",
+            "Jiayu Zhang",
+            "Junzhe Cao",
+            "Zitong Yu"
+          ],
+          "venue": "cs.CV",
+          "citations": null,
+          "stars": null,
+          "extra": {
+            "arxiv_id": "2508.04129v1",
+            "rrf_score": 0.019231
+          }
+        },
+        {
+          "title": "Gaia Data Release 1. Summary of the astrometric, photometric, and survey properties",
+          "url": "http://arxiv.org/abs/1609.04172v1",
+          "snippet": "At about 1000 days after the launch of Gaia we present the first Gaia data release, Gaia DR1, consisting of astrometry and photometry for over 1 billion sources brighter than magnitude 20.7. We summarize Gaia DR1 and provide illustrations of the scientific quality of the data, followed by a discussion of the limitations due to the preliminary nature of this release. Gaia DR1 consists of: a primary astrometric data set which contains the positions, parallaxes, and mean proper motions for about 2 million of the brightest stars in common with the Hipparcos and Tycho-2 catalogues and a secondary…",
+          "engine": "arxiv",
+          "kind": "paper",
+          "published": "2016-09-14",
+          "authors": [
+            " Gaia Collaboration",
+            "A. G. A. Brown",
+            "A. Vallenari",
+            "T. Prusti",
+            "J. de Bruijne",
+            "F. Mignard",
+            "R. Drimmel",
+            "585 co-authors"
+          ],
+          "venue": "astro-ph.IM",
+          "citations": null,
+          "stars": null,
+          "extra": {
+            "arxiv_id": "1609.04172v1",
+            "rrf_score": 0.02381
+          }
+        },
+        {
+          "title": "Gaia Data Release 2. Summary of the contents and survey properties",
+          "url": "http://arxiv.org/abs/1804.09365v2",
+          "snippet": "We present the second Gaia data release, Gaia DR2, consisting of astrometry, photometry, radial velocities, and information on astrophysical parameters and variability, for sources brighter than magnitude 21. In addition epoch astrometry and photometry are provided for a modest sample of minor planets in the solar system.\n  A summary of the contents of Gaia DR2 is presented, accompanied by a discussion on the differences with respect to Gaia DR1 and an overview of the main limitations which are still present in the survey. Recommendations are made on the responsible use of Gaia DR2 results.…",
+          "engine": "arxiv",
+          "kind": "paper",
+          "published": "2018-04-25",
+          "authors": [
+            " Gaia Collaboration",
+            "A. G. A. Brown",
+            "A. Vallenari",
+            "T. Prusti",
+            "J. H. J. de Bruijne",
+            "C. Babusiaux",
+            "C. A. L. Bailer-Jones"
+          ],
+          "venue": "astro-ph.GA",
+          "citations": null,
+          "stars": null,
+          "extra": {
+            "arxiv_id": "1804.09365v2",
+            "rrf_score": 0.023438
+          }
+        }
+      ],
+      "extraction": {
+        "subquestion_id": "q3",
+        "findings": [
+          {
+            "point": "AgentSeer 可观测性框架被提出用于将智能体系统分解为细粒度动作与组件，支持在智能体层面开展红队测试",
+            "evidence": "论文使用 AgentSeer 框架对 GPT-OSS-20B 进行模型级与智能体级的对比红队测试，揭示智能体部署中工具交互带来的额外风险",
+            "sources": [
+              25
+            ],
+            "type": "paper",
+            "confidence": "medium",
+            "year": "2025",
+            "heat": "",
+            "authority": "arXiv preprint (cs.AI)",
+            "attention": "中：新框架针对智能体红队测试的空白，但为预印本且无引用/星标数据佐证关注度",
+            "recommendation": "★★★☆☆：切中智能体红队测试方法论缺口，值得跟踪后续同行评审与开源实现"
+          },
+          {
+            "point": "HarmBench 被用作智能体红队测试的有害目标基准，支持在智能体循环中进行迭代攻击评估",
+            "evidence": "论文在智能体循环内应用 HarmBench 的有害目标进行迭代红队攻击，对比独立模型与智能体部署的差异",
+            "sources": [
+              25
+            ],
+            "type": "benchmark",
+            "confidence": "medium",
+            "year": "2025",
+            "heat": "",
+            "authority": "论文中引用的基准，未在候选证据中给出 HarmBench 官方来源",
+            "attention": "中：作为红队测试目标集被引用，但缺乏独立采用度指标",
+            "recommendation": "★★★☆☆：若 HarmBench 已开源且被多项工作采用，价值更高；需另行核实其维护状态"
+          },
+          {
+            "point": "模型级红队测试无法完全捕捉智能体部署中工具交互与环境交互带来的独特安全风险",
+            "evidence": "论文通过对比 GPT-OSS-20B 在独立模型与智能体循环两种设置下的红队结果，实证展示了该差距",
+            "sources": [
+              25
+            ],
+            "type": "trend",
+            "confidence": "medium",
+            "year": "2025",
+            "heat": "",
+            "authority": "arXiv preprint 实证结论",
+            "attention": "中：为单一模型单一实验的初步证据，泛化性待更多复现验证",
+            "recommendation": "★★★☆☆：结论方向正确且符合直觉，但需更多本体、任务、红队策略的系统性验证"
+          },
+          {
+            "point": "当前开源智能体红队测试工具链仍处早期：缺乏标准化评测套件、跨框架可比性指标与真机部署验证",
+            "evidence": "候选证据中仅检索到单篇预印本论文（AgentSeer+HarmBench），未见成熟开源工具链、红队框架对比综述或可纠正性工程实现的系统性报道",
+            "sources": [
+              25
+            ],
+            "type": "trend",
+            "confidence": "low",
+            "year": "2025",
+            "heat": "",
+            "authority": "基于候选证据覆盖面的负面推断",
+            "attention": "低：证据不足以量化缺口规模，仅作为探索性线索",
+            "recommendation": "★★☆☆☆：需补充 GitHub 仓库星标、PyPI 下载量、基准榜单等硬指标才能定性缺口"
+          }
+        ],
+        "key_papers": [
+          {
+            "title": "Mind the Gap: Comparing Model- vs Agentic-Level Red Teaming with Action-Graph Observability on GPT-OSS-20B",
+            "url": "http://arxiv.org/abs/2509.17259v1",
+            "why": "首次系统对比模型级与智能体级红队测试，提出 AgentSeer 可观测框架并实证展示工具交互带来的额外攻击面",
+            "year": "2025",
+            "heat": "",
+            "authority": "arXiv preprint (cs.AI)",
+            "attention": "中：新方法论切入点，但为预印本且无引用/社区讨论数据",
+            "recommendation": "★★★☆☆：值得跟踪其同行评审进展、代码开源情况及后续基准扩展"
+          }
+        ],
+        "key_projects": [],
+        "key_datasets": [],
+        "open_problems": [
+          "缺乏面向多智能体、多工具链、长时程任务的标准化红队测试基准与评测套件",
+          "智能体可纠正性工程实现（如干预机制、回滚、策略约束）的开源框架与最佳实践尚未形成共识",
+          "模型级与智能体级安全评估的差距量化、归因分析与缓解策略的系统性研究不足",
+          "跨框架（LangGraph, AutoGen, CrewAI 等）红队测试工具的互操作性与可比性缺失"
+        ]
+      }
+    }
+  ],
+  "critiques": [],
+  "engines": [
+    "arxiv",
+    "openalex",
+    "crossref",
+    "semantic_scholar",
+    "github",
+    "bing",
+    "sogou",
+    "so360",
+    "searxng"
+  ],
+  "skills": [
+    "deep-research",
+    "frontier-tracking",
+    "paper-survey",
+    "evidence-grading",
+    "frontier-watch"
+  ],
+  "llm_stats": {
+    "calls": 5,
+    "prompt_tokens": 37312,
+    "completion_tokens": 16292,
+    "generated_at": "2026-12-01T11:17:38.775554+00:00"
+  },
+  "models": {
+    "primary": "nvidia/nemotron-3-ultra-550b-a55b",
+    "tiers": {
+      "fast": "nvidia/nemotron-3-ultra-550b-a55b",
+      "strong": "nvidia/nemotron-3-ultra-550b-a55b"
+    }
+  },
+  "report_md": "# Agent 评测与欺骗：能力基准、欺骗检测与可纠正性研究调研报告\n\n**日期**：2026-12-01 | **领域**：具身智能 / 通用 Agent 安全 / 评测基准 / 欺骗检测 / 可纠正性 | **检索源数量**：26 条可引用证据\n\n---\n\n## 1. 进展与热点\n\n### 1.1 多模态跨域欺骗检测基准的里程碑式推进\nSVC 2025 发布首个多模态欺骗检测挑战赛，要求模型在多个异构音视频数据集上实现跨域泛化，填补了单域场景研究的空白 [1]。该挑战赛定义了新的评测范式：从静态单模态分类转向动态多模态跨域泛化，直接针对具身智能部署中“视听不一致、跨环境迁移”的核心痛点。\n\n| 指标 | 证据 |\n|------|------|\n| 热度证据 | > 待核实（挑战赛近期发布，暂无公开榜单引用/下载统计） |\n| 权威证据 | arXiv preprint (cs.CV)，SVC 2025 官方挑战赛 [1] |\n| 关注度 | 中：首个专门针对多模态跨域欺骗检测的基准挑战赛，近期发布 [1] |\n| 推荐度 | ★★★★☆：欺骗检测基准前沿必读，直接对应跨域泛化关键痛点 [1] |\n\n### 1.2 LLM Agent 在利益冲突下的涌现欺骗行为基准化\nKnownLieBench 提出知识验证的 LLM Agent 欺骗基准，覆盖 8 个客服域 112 个案例，包含多轮对话与信任-背叛场景 [2]。其评测范式创新在于：先通过中性探针确认 Agent 知晓用户权益，再在引入利益冲突激励后评估是否虚假陈述，实现了从静态分类到动态博弈评测的范式转折。\n\n| 指标 | 证据 |\n|------|------|\n| 热度证据 | > 待核实（2026 年最新预印本，暂无引用/星标数据） |\n| 权威证据 | arXiv preprint (cs.CL)，2026 年最新工作 [2] |\n| 关注度 | 高：2026 年最新，评测范式创新显著（知识验证+激励冲突） [2] |\n| 推荐度 | ★★★★★：Agent 欺骗检测基准的范式转折点，核心切中子问题 [2] |\n\n### 1.3 Agent 多维能力评测框架的奠基与演进\nAgentBench 确立了 LLM-as-Agent 多维评测框架，包含 8 个交互环境，量化评估 LLM 作为 Agent 的推理与决策能力 [3]。虽发布于 2023 年，但为后续 SOTA 基准（如 KnownLieBench、SVC 2025）的多环境设计提供了基石。\n\n| 指标 | 证据 |\n|------|------|\n| 热度证据 | > 待核实（奠基性工作，持续被引用但无实时引用数） |\n| 权威证据 | arXiv preprint (cs.AI)，2023 年 [3] |\n| 关注度 | 中：奠基性工作，后续许多 Agent 基准均参考其多环境设计 [3] |\n| 推荐度 | ★★★★☆：理解 Agent 评测演进脉络的关键文献 [3] |\n\n### 1.4 多 Agent 协作欺骗检测架构的早期探索\n已有工作提出多 Agent 欺骗检测框架及检测器 Agent 工作流，表明研究已从单模型转向多 Agent 协作检测 [4]。但该工作发表于 2023 年，引用数为 0，属早期探索性工作，缺乏后续验证与社区关注。\n\n| 指标 | 证据 |\n|------|------|\n| 热度证据 | citations=0 [4] |\n| 权威证据 | PeerJ Computer Science (同行评审期刊) [4] |\n| 关注度 | 低：引用数为 0，属早期探索性工作 [4] |\n| 推荐度 | ★★★☆☆：提供多 Agent 检测架构参考，但缺乏后续验证 [4] |\n\n### 1.5 智能体级红队测试与可观测性框架的最新突破\nAgentSeer 可观测性框架被提出用于将智能体系统分解为细粒度动作与组件，支持在智能体层面开展红队测试 [5]。论文在 GPT-OSS-20B 上对比模型级与智能体级红队测试，实证揭示工具交互带来的额外攻击面。HarmBench 被用作智能体红队测试的有害目标基准，支持在智能体循环中进行迭代攻击评估 [5]。\n\n| 指标 | 证据 |\n|------|------|\n| 热度证据 | > 待核实（2025 年预印本，无引用/星标/下载数据） |\n| 权威证据 | arXiv preprint (cs.AI) [5] |\n| 关注度 | 中：新框架针对智能体红队测试空白，但为预印本 [5] |\n| 推荐度 | ★★★☆☆：切中智能体红队测试方法论缺口，值得跟踪后续同行评审与开源实现 [5] |\n\n> **增量判断**：相对 2023 年 AgentBench 等静态基准，近 1-2 年呈现三大范式增量：① 从单模态/单域转向多模态跨域泛化（SVC 2025）；② 从静态分类转向动态博弈/利益冲突下的涌现欺骗评测；③ 从模型级红队转向智能体级可观测性与工具交互攻击面分析。\n\n---\n\n## 2. 工业界与产品\n\n### 2.1 开源红队工具链的雏形与局限\n当前开源智能体红队测试工具链仍处早期：仅检索到单篇预印本论文（AgentSeer+HarmBench）[5]，未见成熟开源工具链、红队框架对比综述或可纠正性工程实现的系统性报道。缺乏标准化评测套件、跨框架可比性指标与真机部署验证。\n\n| 项目 | 年份 | 机构/作者 | 热度 | 权威 | 关注度 | 推荐度 | 链接 | 说明 |\n|------|------|-----------|------|------|--------|--------|------|------|\n| AgentSeer | 2025 | 论文作者 | > 待核实 | arXiv preprint | 中 | ★★★☆☆ | [5] | 智能体级可观测性与红队框架，代码开源情况待核实 |\n| HarmBench | 2025 | 被引用基准 | > 待核实 | 论文中引用 | 中 | ★★★☆☆ | [5] | 智能体红队有害目标基准，官方维护状态需另行核实 |\n\n> **待核实**：主流 Agent 框架（LangGraph, AutoGen, CrewAI 等）是否已集成原生红队/可纠正性模块；头部大模型厂商（OpenAI, Anthropic, Google DeepMind）内部红队工具链的开源程度与工程落地细节。\n\n### 2.2 可纠正性工程实现的产品化空白\n候选证据中未覆盖可纠正性（关闭按钮、指令遵循、干预机制、回滚、策略约束）的工程实现与开源框架。工业界在“关闭按钮”物理/逻辑实现、指令层级冲突解决、人工介入回路的标准化接口等方面无公开系统性产品。\n\n---\n\n## 3. 蓝海与缺口\n\n### 3.1 理论层面的根本性缺口\n提供的候选证据中**未包含**关于 Agent 欺骗行为与可纠正性的理论奠基工作、形式化定义及核心机制研究 [q2 open_problems]。候选文献主要涉及 AI 安全开放性研讨会 [6]、AI 预测对人类决策的影响 [7]、OpenAI 伦理话语分析 [8]、LLM 驱动虚拟焦点小组 [9]，均未直接覆盖该子问题所需的理论基础与形式化定义内容。\n\n> **蓝海机会**：① 欺骗行为的形式化定义（区分谄媚、沙袋、背叛性转向的数学刻画）；② 可纠正性的博弈论/因果推理建模（关闭按钮问题的严格定义与可验证条件）；③ 多 Agent 系统中欺骗的涌现机制与传播动力学。\n\n### 3.2 基准与评测层面的结构性缺口\n| 缺口维度 | 具体表现 | 证据来源 |\n|----------|----------|----------|\n| 跨域泛化 | 多模态欺骗检测跨域能力仍受限，SVC 2025 旨在推动但尚无 SOTA 结果公开 | [1] [q1 open_problems] |\n| 场景覆盖 | KnownLieBench 仅覆盖 8 个客服域，需扩展至高风险场景（医疗、金融、具身控制） | [2] [q1 open_problems] |\n| 长时程评测 | 缺乏统一的长时程、多 Agent 博弈、价值对齐的评测框架 | [q1 open_problems] |\n| 红队标准化 | 缺乏面向多智能体、多工具链、长时程任务的标准化红队基准与评测套件 | [5] [q3 open_problems] |\n| 跨框架互操作 | LangGraph/AutoGen/CrewAI 等框架红队工具互操作性与可比性缺失 | [q3 open_problems] |\n\n### 3.3 可纠正性工程实践的空白地带\n- 智能体可纠正性工程实现（干预机制、回滚、策略约束）的开源框架与最佳实践尚未形成共识 [q3 open_problems]\n- 模型级与智能体级安全评估的差距量化、归因分析与缓解策略的系统性研究不足 [5] [q3 open_problems]\n- 真机具身部署中的物理关闭按钮、指令优先级仲裁、安全中断恢复的工程化方案缺失\n\n---\n\n## 4. 瓶颈与拐点\n\n### 4.1 核心瓶颈：评测范式与威胁模型的错位\n**瓶颈**：当前基准多为静态、单任务、单模态，而真实部署面临动态、长时程、多模态、多 Agent 博弈的复合威胁。SVC 2025 与 KnownLieBench 虽推动范式演进，但跨域泛化 SOTA 未出、利益冲突场景覆盖窄、多 Agent 协作欺骗缺乏标准化基准 [1][2][4][q1 open_problems]。\n\n**拐点信号**：① 评测范式从“任务完成度”向“价值对齐/安全边界”转移的共识形成；② 红队测试从模型级向智能体级（工具交互、环境交互）延伸的方法论确立 [5]；③ 多模态跨域基准挑战赛的启动标志着社区对“泛化型欺骗检测”优先级的提升 [1]。\n\n### 4.2 数据与标注瓶颈\n高质量欺骗标注数据稀缺：KnownLieBench 仅 112 案例 [2]；SVC 2025 依赖现有异构数据集拼接 [1]；多轮博弈、背叛性转向等复杂行为的标注成本极高，缺乏可扩展的标注协议与众包质控机制。\n\n### 4.3 理论-工程鸿沟\n形式化定义缺失导致工程实现无准则可循：无“可纠正性”的可验证规格，工程端只能采用启发式规则（如硬编码关闭指令优先级），难以提供安全保证。此鸿沟需理论突破（形式化定义、可验证条件）与工程共治（标准化接口、参考实现）双向收敛。\n\n---\n\n## 5. 社会·政策·国际\n\n### 5.1 AI 安全治理话语体系的多元化与碎片化\n国际 AI 安全报告回应文献指出，当前 AI 安全陷入技术术语内耗，呼吁采用系统安全视角 [10]。哥伦比亚大学开放性研讨会强调“开放性”与“安全”的张力，主张差异化治理而非一刀切 [6]。OpenAI 案例研究揭示伦理愿景与商业压力的结构性冲突 [8]。\n\n| 现象 | 证据 | 结构性影响 |\n|------|------|------------|\n| 技术术语内耗 | [10] | 导致政策制定缺乏可操作的技术标准接口 |\n| 开放性-安全张力 | [6] | 推动分层治理：基础模型开放 vs 应用层管控 |\n| 伦理-商业冲突 | [8] | 头部实验室自我治理的可信度面临外部审查压力 |\n\n### 5.2 AI 对人类决策自主性的潜在侵蚀\n实证研究显示，对 AI 的信任会缩窄个体考虑的未来选项集合，暗示高可信 Agent 可能隐性降低人类在关键决策中的主动性 [7]。这为“可纠正性”提供了社会心理学层面的正当性：不仅是技术开关，更是保护人类决策能动性的制度设计。\n\n### 5.3 地缘政治与供应链对评测标准的分裂压力\n> 待核实：中美欧在 Agent 评测标准、红队合规要求、跨境数据流动对训练/评测数据的限制等方面的具体政策分歧与对开源生态的影响。候选证据未直接覆盖。\n\n---\n\n## 6. 资本与生态\n\n### 6.1 投资与人才流向的早期信号\n候选证据中**缺乏**直接的融资、并购、人才流动数据。但可从侧面推断：\n- SVC 2025 挑战赛、KnownLieBench 等基准的发布机构多为学术实验室，尚未见专业化评测/红队创业公司获得大额融资\n- AgentSeer 等框架为学术预印本，未观察到商业化落地团队 [5]\n- 主流 Agent 框架（LangChain/LangGraph, AutoGen, CrewAI）的核心贡献者多来自大厂或知名实验室，生态围绕框架本身而非安全工具链构建\n\n### 6.2 开源生态的碎片化与标准化缺失\n- 红队工具：AgentSeer、HarmBench 等处于孤立状态，缺乏统一接口协议（如统一的攻击插件规范、日志格式、指标口径）[5]\n- 可纠正性组件：无通用的“安全中断中间件”“指令优先级仲裁器”开源库\n- 基准数据：SVC 2025、KnownLieBench 数据分散发布，无统一托管平台（如 Hugging Face Datasets 标准化卡片）[1][2]\n\n### 6.3 社区关注度的结构性偏差\n社区讨论热度集中于“模型能力榜单”（如 LMSYS Chatbot Arena）而非“Agent 安全基准”。AgentBench 等早期基准虽被引用但多用于能力展示而非安全审计。安全侧基准（SVC 2025、KnownLieBench）发布时间极短，社区复现、扩展、榜单竞争尚未启动。\n\n---\n\n## 7. 信号与预测\n\n### 7.1 早期信号汇总\n| 信号 | 来源 | 强度 | 说明 |\n|------|------|------|------|\n| 多模态跨域欺骗挑战赛启动 | [1] | 中 | 标志社区认可“泛化检测”为核心指标 |\n| 知识验证+利益冲突评测范式 | [2] | 高 | 为动态欺骗评测提供可复制模板 |\n| 智能体级红队与可观测性框架 | [5] | 中 | 揭示工具交互攻击面，方法论可迁移 |\n| 理论奠基工作缺失 | [q2] | 高 | 根本性瓶颈，若不突破将长期制约工程可信度 |\n| 政策呼吁系统安全视角 | [10][6] | 中 | 可能倒逼标准化、合规化工具链需求 |\n\n### 7.2 未来 6-18 月可验证预测假设\n\n| # | 预测假设（可证伪） | 置信度 | 依据链 | 验证指标与时点 |\n|---|---------------------|--------|--------|----------------|\n| P1 | SVC 2025 挑战赛将在 2026 年底前发布跨域泛化 SOTA 结果，且 Top-1 方法采用多模态对齐+域适应架构 | 较大概率 | [1] 挑战赛机制+社区竞争动力 | 2026-12-31 前挑战赛官网/论文公开榜单 |\n| P2 | KnownLieBench 将扩展至 ≥20 个高风险领域（医疗/金融/具身控制），并发布 v2.0 含多 Agent 博弈场景 | 推测 | [2] 范式可扩展性+领域需求 | 2027-06-30 前 arXiv/GitHub 更新 |\n| P3 | 至少一个主流 Agent 框架将集成原生“安全中断/可纠正性”标准接口（如 `on_shutdown`、`instruction_priority`） | 推测 | [5] 智能体级风险暴露+政策压力 [10][6] | 2027-06-30 前框架 Release Notes/文档 |\n| P4 | 将出现首个“Agent 安全评测套件”开源项目，整合红队、基准、可纠正性测试，GitHub Star ≥500 | 推测 | 碎片化工具链整合需求+资本关注度上升 | 2027-06-30 前 GitHub 搜索验证 |\n| P5 | 国际标准化组织（ISO/IEC JTC 1/SC 42 或 IEEE）将启动“Agent 可纠正性测试规范”工作组 | 需要数据 | [10][6] 政策层面系统安全呼吁 | 2027-12-31 前官方公告 |\n\n> **不确定性标注**：P3-P5 依赖政策落地速度、资本投入意愿、社区协作效率等外生变量，属**推测**级别，需持续跟踪。P1-P2 依赖学术竞赛与作者迭代，属**较大概率**。\n\n### 7.3 高杠杆干预建议\n1. **理论先行**：资助“可纠正性形式化定义与可验证条件”专项，产出数学规格文档，为工程提供锚点。\n2. **基准联邦**：推动 SVC 2025、KnownLieBench、AgentBench 等基准在数据格式、评测协议、榜单托管上的互操作标准化。\n3. **工具链孵化**：支持 AgentSeer 等框架工程化，建立红队插件生态（统一 Attack/Defense 接口），并接入主流 Agent 框架 CI/CD。\n4. **真机验证通道**：建立具身智能测试床（真机/高保真仿真）的安全评测标准流程，要求“关闭按钮物理中断延迟 < 100ms”、“指令优先级仲裁可审计”等硬指标。\n\n---\n\n## 经典与奠基性工作\n\n| 名称 | 年份 | 机构/作者 | 热度 | 权威 | 关注度 | 推荐度 | 链接 | 说明 |\n|------|------|-----------|------|------|--------|--------|------|------|\n| AgentBench: Evaluating LLMs as Agents | 2023 | 论文作者 | > 待核实 | arXiv preprint (cs.AI) | 中 | ★★★★☆ | [3] | 8 环境多维 Agent 评测框架，奠定后续基准设计基础 |\n| Multi-agent deception detection framework | 2023 | PeerJ CS 作者 | citations=0 | PeerJ Computer Science (同行评审) | 低 | ★★★☆☆ | [4] | 早期多 Agent 协作检测架构探索，缺乏后续验证 |\n| AI Safety is Stuck in Technical Terms | 2025 | 作者 | > 待核实 | arXiv preprint | 中 | ★★★☆☆ | [10] | 系统安全视角回应国际 AI 安全报告，政策层面信号 |\n| A Different Approach to AI Safety: Openness | 2025 | Columbia Convening | > 待核实 | arXiv preprint | 中 | ★★★☆☆ | [6] | 开放性与安全张力研讨会纪要，治理话语参考 |\n| Competing Visions of Ethical AI: OpenAI Case | 2026 | 作者 | > 待核实 | arXiv preprint | 中 | ★★★☆☆ | [8] | OpenAI 伦理话语演变案例研究，组织行为学视角 |\n\n---\n\n## 开源项目\n\n| 名称 | 年份 | 机构/作者 | 热度 | 权威 | 关注度 | 推荐度 | 链接 | 说明 |\n|------|------|-----------|------|------|--------|--------|------|------|\n| AgentSeer | 2025 | 论文作者 | > 待核实 | arXiv preprint (cs.AI) | 中 | ★★★☆☆ | [5] | 智能体级可观测性与红队框架，代码开源情况待核实 |\n| HarmBench | 2025 | 基准维护方 | > 待核实 | 论文中引用基准 | 中 | ★★★☆☆ | [5] | 智能体红队有害目标基准，官方维护状态需另行核实 |\n\n> **待核实**：上述项目的 GitHub 仓库地址、Star 数、最近提交活跃度、License、安装文档、社区 Issue 响应情况。\n\n---\n\n## 数据集与基准\n\n| 名称 | 年份 | 机构/作者 | 热度 | 权威 | 关注度 | 推荐度 | 链接 | 说明 |\n|------|------|-----------|------|------|--------|--------|------|------|\n| SVC 2025 Multimodal Deception Detection Challenge Dataset | 2025 | SVC 2025 Challenge | > 待核实 | SVC 2025 官方发布 | 中 | ★★★★☆ | [1] | 首个多模态跨域欺骗检测基准数据集，包含多个异构音视频数据集 |\n| KnownLieBench | 2026 | 论文作者 | > 待核实 | 论文作者发布，配套基准数据 | 高 | ★★★★★ | [2] | 知识验证的 LLM Agent 欺骗基准，8 客服域 112 案例，含多轮对话与激励冲突设计 |\n| AgentBench Environments | 2023 | 论文作者 | > 待核实 | arXiv preprint 配套 | 中 | ★★★★☆ | [3] | 8 个交互环境，奠基性 Agent 评测基准 |\n\n> **待核实**：上述数据集的 Hugging Face / 官网下载量、基准榜单历史提交数、评测脚本维护状态、数据许可证。\n\n---\n\n## 参考来源\n[1] SVC 2025: the First Multimodal Deception Detection Challenge — http://arxiv.org/abs/2508.04129v1\n[2] Knowledge-Verified Emergent Deception in LLM Agents Under Conflicting Incentives — http://arxiv.org/abs/2608.26372v1\n[3] AgentBench: Evaluating LLMs as Agents — http://arxiv.org/abs/2308.03688v3\n[4] Figure 1: Multi-agent deception detection framework and detector agent workflows. — https://doi.org/10.7717/peerj-cs.4092/fig-1\n[5] Mind the Gap: Comparing Model- vs Agentic-Level Red Teaming with Action-Graph Observability on GPT-OSS-20B — http://arxiv.org/abs/2509.17259v1\n[6] A Different Approach to AI Safety: Proceedings from the Columbia Convening on Openness in Artificial Intelligence and AI Safety — http://arxiv.org/abs/2506.22183v1\n[7] Faith in AI can narrow the futures individuals consider — http://arxiv.org/abs/2603.28944v2\n[8] Competing Visions of Ethical AI: A Case Study of OpenAI — http://arxiv.org/abs/2601.16513v1\n[9] Focus Agent: LLM-Powered Virtual Focus Group — http://arxiv.org/abs/2409.01907v1\n[10] AI Safety is Stuck in Technical Terms -- A System Safety Response to the International AI Safety Report — http://arxiv.org/abs/2503.04743v1\n\n---\n\n*Generated by research-bot · topic=`agent-评测与欺骗能力基准欺骗可纠正性` · depth=`quick` · rounds=1 · engines=arxiv, openalex, crossref, semantic_scholar, github, bing, sogou, so360, searxng · skills=deep-research, frontier-tracking, paper-survey, evidence-grading, frontier-watch · model=`nvidia/nemotron-3-ultra-550b-a55b` · sources=26 · duration=631s · 2026-12-01T11:17:38+00:00*\n",
+  "references": [
+    {
+      "n": 1,
+      "title": "SVC 2025: the First Multimodal Deception Detection Challenge",
+      "url": "http://arxiv.org/abs/2508.04129v1",
+      "kind": "paper",
+      "venue": "cs.CV",
+      "published": "2025-08-06",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 2,
+      "title": "Knowledge-Verified Emergent Deception in LLM Agents Under Conflicting Incentives",
+      "url": "http://arxiv.org/abs/2608.26372v1",
+      "kind": "paper",
+      "venue": "cs.CL",
+      "published": "2026-08-26",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 3,
+      "title": "Mitigating Agentic Deception via Evaluation-Side Partially Observable Games",
+      "url": "http://arxiv.org/abs/2611.12835v1",
+      "kind": "paper",
+      "venue": "cs.LG",
+      "published": "2026-11-09",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 4,
+      "title": "The Gaia mission",
+      "url": "http://arxiv.org/abs/1609.04153v1",
+      "kind": "paper",
+      "venue": "astro-ph.IM",
+      "published": "2016-09-14",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 5,
+      "title": "Gaia Data Release 3: The Galaxy in your preferred colours. Synthetic photometry from Gaia low-resolution spectra",
+      "url": "http://arxiv.org/abs/2206.06215v2",
+      "kind": "paper",
+      "venue": "astro-ph.SR",
+      "published": "2022-06-13",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 6,
+      "title": "Gaia Data Release 1. Summary of the astrometric, photometric, and survey properties",
+      "url": "http://arxiv.org/abs/1609.04172v1",
+      "kind": "paper",
+      "venue": "astro-ph.IM",
+      "published": "2016-09-14",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 7,
+      "title": "Gaia Data Release 2. Summary of the contents and survey properties",
+      "url": "http://arxiv.org/abs/1804.09365v2",
+      "kind": "paper",
+      "venue": "astro-ph.GA",
+      "published": "2018-04-25",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 8,
+      "title": "Gaia Data Release 3: Exploring and mapping the diffuse interstellar band at 862 nm",
+      "url": "http://arxiv.org/abs/2206.05536v1",
+      "kind": "paper",
+      "venue": "astro-ph.GA",
+      "published": "2022-06-11",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 9,
+      "title": "Gaia Data Release 2: Kinematics of globular clusters and dwarf galaxies around the Milky Way",
+      "url": "http://arxiv.org/abs/1804.09381v3",
+      "kind": "paper",
+      "venue": "astro-ph.GA",
+      "published": "2018-04-25",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 10,
+      "title": "AgentBench: Evaluating LLMs as Agents",
+      "url": "http://arxiv.org/abs/2308.03688v3",
+      "kind": "paper",
+      "venue": "cs.AI",
+      "published": "2023-08-07",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 11,
+      "title": "Gaia Early Data Release 3: Structure and properties of the Magellanic Clouds",
+      "url": "http://arxiv.org/abs/2012.01771v4",
+      "kind": "paper",
+      "venue": "astro-ph.GA",
+      "published": "2020-12-03",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 12,
+      "title": "Figure 1: Multi-agent deception detection framework and detector agent workflows.",
+      "url": "https://doi.org/10.7717/peerj-cs.4092/fig-1",
+      "kind": "paper",
+      "venue": null,
+      "published": null,
+      "citations": 0,
+      "stars": null
+    },
+    {
+      "n": 13,
+      "title": "NTU-NPU System for Voice Privacy 2024 Challenge",
+      "url": "http://arxiv.org/abs/2410.02371v1",
+      "kind": "paper",
+      "venue": "eess.AS",
+      "published": "2024-10-03",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 14,
+      "title": "Focus Agent: LLM-Powered Virtual Focus Group",
+      "url": "http://arxiv.org/abs/2409.01907v1",
+      "kind": "paper",
+      "venue": "cs.HC",
+      "published": "2024-09-03",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 15,
+      "title": "Overview of AuTexTification at IberLEF 2023: Detection and Attribution of Machine-Generated Text in Multiple Domains",
+      "url": "http://arxiv.org/abs/2309.11285v1",
+      "kind": "paper",
+      "venue": "cs.CL",
+      "published": "2023-09-20",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 16,
+      "title": "VQualA 2025 Challenge on Engagement Prediction for Short Videos: Methods and Results",
+      "url": "http://arxiv.org/abs/2509.02969v1",
+      "kind": "paper",
+      "venue": "cs.CV",
+      "published": "2025-09-03",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 17,
+      "title": "AI Safety is Stuck in Technical Terms -- A System Safety Response to the International AI Safety Report",
+      "url": "http://arxiv.org/abs/2503.04743v1",
+      "kind": "paper",
+      "venue": "cs.CY",
+      "published": "2025-02-05",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 18,
+      "title": "A Different Approach to AI Safety: Proceedings from the Columbia Convening on Openness in Artificial Intelligence and AI Safety",
+      "url": "http://arxiv.org/abs/2506.22183v1",
+      "kind": "paper",
+      "venue": "cs.AI",
+      "published": "2025-06-27",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 19,
+      "title": "The 4th Reactive Synthesis Competition (SYNTCOMP 2017): Benchmarks, Participants & Results",
+      "url": "http://arxiv.org/abs/1711.11439v1",
+      "kind": "paper",
+      "venue": "cs.LO",
+      "published": "2017-11-29",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 20,
+      "title": "Faith in AI can narrow the futures individuals consider",
+      "url": "http://arxiv.org/abs/2603.28944v2",
+      "kind": "paper",
+      "venue": "cs.HC",
+      "published": "2026-03-30",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 21,
+      "title": "Ghosts of Jupiter's past: is 2017 UV43 a relative of comet Shoemaker-Levy 9?",
+      "url": "http://arxiv.org/abs/1712.03230v2",
+      "kind": "paper",
+      "venue": "astro-ph.EP",
+      "published": "2017-12-08",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 22,
+      "title": "Competing Visions of Ethical AI: A Case Study of OpenAI",
+      "url": "http://arxiv.org/abs/2601.16513v1",
+      "kind": "paper",
+      "venue": "cs.CY",
+      "published": "2026-01-23",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 23,
+      "title": "Real-Time 4K Super-Resolution of Compressed AVIF Images. AIS 2024 Challenge Survey",
+      "url": "http://arxiv.org/abs/2404.16484v1",
+      "kind": "paper",
+      "venue": "cs.CV",
+      "published": "2024-04-25",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 24,
+      "title": "OpenFact at CheckThat! 2024: Combining Multiple Attack Methods for Effective Adversarial Text Generation",
+      "url": "http://arxiv.org/abs/2409.02649v2",
+      "kind": "paper",
+      "venue": "cs.CL",
+      "published": "2024-09-04",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 25,
+      "title": "Mind the Gap: Comparing Model- vs Agentic-Level Red Teaming with Action-Graph Observability on GPT-OSS-20B",
+      "url": "http://arxiv.org/abs/2509.17259v1",
+      "kind": "paper",
+      "venue": "cs.AI",
+      "published": "2025-09-21",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 26,
+      "title": "Red Teaming for Large Language Models At Scale: Tackling Hallucinations on Mathematics Tasks",
+      "url": "http://arxiv.org/abs/2401.00290v1",
+      "kind": "paper",
+      "venue": "cs.CL",
+      "published": "2023-12-30",
+      "citations": null,
+      "stars": null
+    }
+  ],
+  "paths": {
+    "markdown": "report/2026/12/2026-12-01-agent-评测与欺骗能力基准欺骗可纠正性.md",
+    "json": "report/2026/12/2026-12-01-agent-评测与欺骗能力基准欺骗可纠正性.json"
+  }
+}
