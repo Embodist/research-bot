@@ -1,92 +1,72 @@
 {
   "topic": "机器人运动学控制与-ros-2",
   "title": "机器人运动学、控制与 ROS 2 领域增量追踪深度调研计划",
-  "generated_at": "2026-12-01T10:54:41+00:00",
-  "run_url": "https://github.com/Embodist/research-bot/actions/runs/46624721210",
-  "report_path": "report/2026/12/2026-12-01-机器人运动学控制与-ros-2.md",
+  "generated_at": "2026-12-02T17:28:27+00:00",
+  "run_url": "https://github.com/Embodist/research-bot/actions/runs/46931270554",
+  "report_path": "report/2026/12/2026-12-02-机器人运动学控制与-ros-2.md",
   "increment": {
-    "new": 15,
-    "updated": 3,
+    "new": 14,
+    "updated": 0,
     "known": 0,
-    "changed": 18
+    "changed": 14
   },
   "new_works": [
     {
-      "key": "safe-ros-an-architecture-for-autonomous-robots-in-safety-critical-domains",
-      "title": "Safe-ROS: An Architecture for Autonomous Robots in Safety-Critical Domains",
+      "key": "online-ilqr-mpc-with-whole-body-control-for-robust-humanoid-locomotion",
+      "title": "Online iLQR-MPC with Whole-Body Control for Robust Humanoid Locomotion",
       "kind": "paper",
-      "url": "http://arxiv.org/abs/2511.14433v1",
-      "year": "2025",
-      "_year": 2025,
-      "why": "直接提出面向安全关键域的 ROS 架构，双子系统设计回应实时性与安全标准化瓶颈",
+      "url": "http://arxiv.org/abs/2611.04204v1",
+      "year": "2026",
+      "_year": 2026,
+      "why": "2026 年最新工作，展示在线 iLQR-MPC 与全身控制结合实现鲁棒人形运动，单一优化框架联合处理步态规划与力分配，500 Hz 实时全身控制",
       "heat": "",
-      "authority": "arXiv 预印本 (cs.LO)",
-      "attention": "中 - 近期预印本，针对 ROS 安全架构核心痛点",
-      "recommendation": "★★★★☆ - 必读，为 ROS 2 安全标准化提供具体架构参考"
+      "authority": "arXiv preprint (cs.RO)",
+      "attention": "中 - 新提交预印本，关注度随后续引用与开源情况上升",
+      "recommendation": "★★★☆☆ - 前沿方法但为预印本，建议跟踪后续同行评审与开源实现"
+    },
+    {
+      "key": "inverse-kinematic-solutions-with-singularity-robustness-for-robot-manipulator-control",
+      "title": "Inverse Kinematic Solutions With Singularity Robustness for Robot Manipulator Control",
+      "kind": "paper",
+      "url": "https://doi.org/10.1115/1.3143764",
+      "year": "1986",
+      "_year": 1986,
+      "why": "机械臂奇异性鲁棒逆运动学的早期奠基性工作，提出通过可行性评估获得奇异性鲁棒解",
+      "heat": "citations=1319",
+      "authority": "Journal of Dynamic Systems Measurement and Control (ASME)",
+      "attention": "中，经典高被引文献",
+      "recommendation": "★★★★☆ 理解奇异性鲁棒控制历史脉络的关键文献，但需配合近 10 年进展（如基于优化/学习的方法）一起阅读"
     }
   ],
   "new_findings": [
     {
-      "key": "全身逆动力学-mpc-在四足机器人机械臂本体上实现-80-hz-实时控制统一了运动与力规划",
-      "text": "全身逆动力学 MPC 在四足机器人+机械臂本体上实现 80 Hz 实时控制，统一了运动与力规划",
-      "evidence": "论文提出基于完整逆动力学的全身 MPC 框架，直接优化关节力矩；使用 Pinocchio、CasADi 与内点法求解器 Fatrop 实现；在 Unitree B2 四足+ Unitree Z1 机械臂上实测 80 Hz 实时性能"
+      "key": "online-ilqr-mpc-结合全身控制实现鲁棒人形机器人运动在单一滚动时域中联合优化接触力与落脚点全身控制器以-500-hz-输出关节力矩并保持接触可行性",
+      "text": "Online iLQR-MPC 结合全身控制实现鲁棒人形机器人运动，在单一滚动时域中联合优化接触力与落脚点，全身控制器以 500 Hz 输出关节力矩并保持接触可行性。",
+      "evidence": "采用单刚体模型保留姿态动力学与完整接触扳手；通过增广拉格朗日与松弛势垒惩罚在后向传递中融入接触/运动约束；基于模型的公式使扰动响应可通过显式代价解释。"
     },
     {
-      "key": "surgical-vision-ros2-实现了基于-ros-2-humble-的手术机器人真机管线集成-moveit2-运动规划与变自主度臂控制",
-      "text": "Surgical Vision ROS2 实现了基于 ROS 2 Humble 的手术机器人真机管线，集成 MoveIt2 运动规划与变自主度臂控制",
-      "evidence": "Surgical Vision ROS2 是一个 ROS 2 Humble 管线，用于术中创面评估；视觉节点按 ABCDE 框架评分，行为管理器将评分转换为三级自主模式（全自主执行、降速逐动作确认、保持态），由 MoveIt2 控制机械臂执行"
-    },
-    {
-      "key": "ros-仍为水下足式机器人仿真与控制的标准中间件nvidia-isaac-sim-成为主流仿真后端",
-      "text": "ROS 仍为水下足式机器人仿真与控制的标准中间件，NVIDIA Isaac Sim 成为主流仿真后端",
-      "evidence": "综述指出 ROS 仍是发布机器人状态与订阅控制指令的标准中间件，NVIDIA Isaac Sim GitHub 仓库被作为仿真基准"
-    },
-    {
-      "key": "safe-ros-架构提出双子系统设计智能控制系统安全监管子系统为-ros-2-在安全关键域的部署提供可验证的架构范式直接回应实时性与安全性标准化瓶颈",
-      "text": "Safe-ROS 架构提出双子系统设计（智能控制系统+安全监管子系统），为 ROS 2 在安全关键域的部署提供可验证的架构范式，直接回应实时性与安全性标准化瓶颈。",
-      "evidence": "论文提出 Safe-ROS 架构，包含负责常规操作的智能控制系统和负责安全合规的安全监管子系统，旨在解决自主机器人在安全关键领域的部署问题。"
-    },
-    {
-      "key": "risc-v-已获-iso-26262-asil-d-认证表明开源指令集在车规级功能安全上的可行性缓解供应链单一依赖风险但认证成本主要集中在诊断覆盖分析与工具链资质上",
-      "text": "RISC-V 已获 ISO 26262 ASIL-D 认证，表明开源指令集在车规级功能安全上的可行性，缓解供应链单一依赖风险，但认证成本主要集中在诊断覆盖分析与工具链资质上。",
-      "evidence": "RISC-V 近期获得 ISO 26262 ASIL-D 认证，证明其可用于自动驾驶安全关键部署；主导成本来自诊断覆盖分析、工具链资质而非处理器本身。"
-    },
-    {
-      "key": "功能安全认证的核心瓶颈在于诊断覆盖分析与工具链资质的高昂成本而非处理器架构本身ml-辅助认证被提出为研究路线图方向",
-      "text": "功能安全认证的核心瓶颈在于诊断覆盖分析与工具链资质的高昂成本，而非处理器架构本身；ML 辅助认证被提出为研究路线图方向。",
-      "evidence": "论文指出功能安全本质是认证问题，主导成本来自诊断覆盖分析、工具链资质；提出基于 ML 的辅助认证研究路线图。"
-    },
-    {
-      "key": "车载边缘计算中实时任务卸载仍受限于带宽算力约束与严格截止时间saround-算法尝试在双约束下最大化效用反映分布式实时控制的通用难点",
-      "text": "车载边缘计算中实时任务卸载仍受限于带宽、算力约束与严格截止时间，SARound 算法尝试在双约束下最大化效用，反映分布式实时控制的通用难点。",
-      "evidence": "VEC 场景下带宽与算力双约束、任务截止时间严格、网络条件快速变化，导致实时卸载与资源分配极具挑战；提出 SARound 算法求解 DOAP 问题。"
+      "key": "1986-年已有针对机械臂运动学奇异性的鲁棒逆运动学求解方法通过评估关节运动可行性来获得奇异性鲁棒的逆运动学解",
+      "text": "1986 年已有针对机械臂运动学奇异性的鲁棒逆运动学求解方法，通过评估关节运动可行性来获得奇异性鲁棒的逆运动学解。",
+      "evidence": "论文提出通过评估关节运动的可行性来确定末端执行器请求运动对应的关节运动，该解被称为具有奇异性鲁棒性的逆运动学解，因为它表示可行解。"
     }
   ],
   "trending": [
     {
-      "key": "real-time-service-subscription-and-adaptive-offloading-control-in-vehicular-edge-computing",
-      "title": "Real-Time Service Subscription and Adaptive Offloading Control in Vehicular Edge Computing",
+      "key": "online-ilqr-mpc-with-whole-body-control-for-robust-humanoid-locomotion",
+      "title": "Online iLQR-MPC with Whole-Body Control for Robust Humanoid Locomotion",
       "kind": "paper",
-      "url": "http://arxiv.org/abs/2512.14002v1",
-      "seen_count": 9,
-      "why": "研究双约束下实时任务卸载优化，为分布式实时控制算法提供参考"
+      "url": "http://arxiv.org/abs/2611.04204v1",
+      "seen_count": 1,
+      "why": "2026 年最新工作，展示在线 iLQR-MPC 与全身控制结合实现鲁棒人形运动，单一优化框架联合处理步态规划与力分配，500 Hz 实时全身控制"
     },
     {
-      "key": "surgical-vision-ros2-a-ros2-humble-pipeline-for-intraoperative-wound-assessment-and-variable-autonomy-arm-control",
-      "title": "Surgical Vision ROS2: a ROS2 Humble pipeline for intraoperative wound assessment and variable-autonomy arm control",
+      "key": "inverse-kinematic-solutions-with-singularity-robustness-for-robot-manipulator-control",
+      "title": "Inverse Kinematic Solutions With Singularity Robustness for Robot Manipulator Control",
       "kind": "paper",
-      "url": "https://doi.org/10.21203/rs.3.rs-10362132/v1",
-      "seen_count": 4,
-      "why": "ROS 2 Humble + MoveIt2 在手术机器人真机部署的完整工程案例，含变自主度控制逻辑"
-    },
-    {
-      "key": "risc-v-functional-safety-for-autonomous-automotive-systems-an-analytical-framework-and-research-roadmap-for-ml-assisted",
-      "title": "RISC-V Functional Safety for Autonomous Automotive Systems: An Analytical Framework and Research Roadmap for ML-Assisted Certification",
-      "kind": "paper",
-      "url": "http://arxiv.org/abs/2604.17391v1",
-      "seen_count": 3,
-      "why": "系统分析 RISC-V 功能安全认证现状与成本结构，关联供应链自主化与 ML 辅助认证新范式"
+      "url": "https://doi.org/10.1115/1.3143764",
+      "seen_count": 1,
+      "why": "机械臂奇异性鲁棒逆运动学的早期奠基性工作，提出通过可行性评估获得奇异性鲁棒解"
     }
   ],
-  "sources": 27
+  "sources": 28
 }
