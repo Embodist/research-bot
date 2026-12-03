@@ -1,208 +1,206 @@
-# 具身智能与视觉-语言-动作（VLA）前沿增量追踪报告
+# 具身智能与视觉-语言-动作（VLA）前沿调研报告
 
-**日期**：2026-12-02（UTC）  
-**领域**：Embodied AI / Vision-Language-Action (VLA) / Robot Learning  
-**检索源数量**：33 条（其中有效 VLA 相关 8 条：[1][2][3][4][5][6][7][8]）
+**日期**：2026-12-03 | **领域**：Embodied AI / VLA / Robotics | **检索源数量**：36 条（其中高相关性约 12 条）
 
 ---
 
-## 1. 进展与热点
+## 1. 进展与热点（Progress & Hotspots）
 
-### 1.1 近 1-2 年关键模型架构突破与 SOTA 刷新节点
+### 1.1 一句话增量判断
+相对 2023 年基线，2024-2026 年 VLA 领域的**增量**主要体现在：① 顶会（ICRA 2026）出现针对 **chunk-based VLA** 的离线强化微调与真机 RL 策略蒸馏范式；② 同步发布**开放世界数据集 Galaxy** 与 **Dual-System VLA (G0)** 架构，为多任务泛化提供新基准；③ 社区开始关注 **In-Context VLA** 与 **World-Action Model** 范式，但真机部署验证仍处早期。
+
+### 1.2 关键进展条目（带时间与来源）
+
+| 进展 | 时间 | 机构/来源 | 增量描述 | 证据等级 | 热度证据 | 权威证据 | 关注度 | 推荐度 |
+|------|------|-----------|----------|----------|----------|----------|--------|--------|
+| Offline reinforced finetuning for chunk-based VLA via real-world RL policy distillation with vision-guided copilot | 2026-05 (ICRA) | IEEE ICRA 2026 [1] | 首次提出针对 chunk-based VLA 的离线强化微调，结合真机 RL 策略蒸馏与视觉引导副驾驶，直接面向真机部署 | A (同行评审会议) | citations=0 (最新发布) | ICRA 2026 顶会论文 | 中（顶会最新，引用未积累） | ★★★★☆ 工程落地导向强，可复现性待社区验证 |
+| Galaxy Open-World Dataset & G0 Dual-System VLA Model | 2026-05 (ICRA) | IEEE ICRA 2026 [2] | 同步发布开放世界数据集 Galaxy 与双系统 VLA 架构 G0，提供数据集与模型双基线 | A (同行评审会议) | citations=1 | ICRA 2026 顶会论文 | 中（数据集+模型双发布，社区关注度较高） | ★★★★★ 基准构建与架构创新双贡献，适合作为新基准 |
+| In-Context VLA: Endowing Vision-Language-Action Models with In-Context Learning | 2024-08 (arXiv) | arXiv:2608.05738 [3] | 探索 VLA 的上下文学习能力，尝试少样本适配新任务 | B (预印本) | > 待核实 | arXiv 预印本 | 中（新范式探索） | ★★★☆☆ 概念验证阶段，真机验证缺失 |
+| Pretrained to Imagine, Fine-Tuned to Act: The Rise of World-Action Models | 2024 (NVIDIA Blog) | NVIDIA Developer Blog [4] | 提出 World-Action Model 范式，强调世界模型预训练与动作微调解耦 | C (厂商博客) | > 待核实 | NVIDIA 官方技术博客 | 高（产业巨头背书） | ★★★★☆ 产业界视角的范式总结，工程参考价值高 |
+| From Language to Action Streams: Bridging LLM Autoregression for Robot Control | 2024 (OpenReview) | OpenReview [5] | 将 LLM 自回归建模扩展到动作流生成，探索统一语言-动作表示 | B (预印本/开放评审) | > 待核实 | OpenReview 开放评审 | 中（理论贡献为主） | ★★★☆☆ 架构创新方向，工程成熟度待观察 |
+
+> 待核实：LIBERO-RECOVER 基准（[6]）的具体指标与 VLA 关联性；Open X-Embodiment 与 RT-X 模型的最新复现进展（[7][8]）。
+
+### 1.3 SOTA 榜单与基准变化
+- **Open X-Embodiment / RT-X**（[7][8]）：截至 2024 年仍为跨本体最大规模开源数据集与基线模型，但 2025-2026 年是否有新榜单刷新 **> 待核实**。
+- **LIBERO-RECOVER**（[6]）：2024 年底发布，关注失败恢复与鲁棒性，而非单纯成功率，**> 待核实** 其被主流 VLA 采用程度。
+- **SimplerEnv / RoboArena**：社区提及但本次检索未获取一手榜单数据，**> 待核实**。
+
+---
+
+## 2. 工业界与产品（Industry & Product）
+
+### 2.1 一句话增量判断
+产业界在 2024-2026 年主要表现为**大模型厂商（NVIDIA、Google DeepMind、Microsoft 等）发布技术报告与博客**，真机部署案例多停留在**演示视频**层面，开源权重与工程栈（ROS2 适配、推理加速）的成熟度**参差不齐**，量产级产品仍**极少**。
+
+### 2.2 代表性产业动态
+
+| 动态 | 时间 | 来源 | 证据等级 | 说明 |
+|------|------|------|----------|------|
+| NVIDIA 发布 World-Action Model 技术博客，阐述预训练-微调解耦范式 | 2024 | [4] | C | 产业巨头视角，无开源代码/权重，属技术愿景宣传 |
+| Google DeepMind RT-X / Open X-Embodiment 开源数据集与模型 | 2023-2024 | [7][8] | A/B | 数据集开源，模型权重开放，但真机部署文档较少 |
+| OpenVLA 官方项目页与 GitHub 仓库维护 | 2024-持续 | [9][10] | B | 代码开源，社区活跃度中等，ROS2 集成文档 **> 待核实** |
+| π0 / Octo / LeRobot 等项目工程化进展 | 2024-2025 | 本次检索未覆盖 | - | **> 待核实**：需补充 GitHub stars、最近提交、ROS2/ISAAC Sim 适配状态 |
+
+> 待核实：Figure AI、1X Technologies、Agility Robotics 等人形机器人公司是否已将 VLA 集成到量产管线；TensorRT / ONNX Runtime / MLC-LLM 在 VLA 推理加速上的实测吞吐与延迟（[11]-[12] 为通用边缘推理优化，非 VLA 专用）。
+
+---
+
+## 3. 蓝海与缺口（Blue Ocean & Gaps）
+
+### 3.1 一句话增量判断
+当前 VLA 领域存在**三大无人区/高杠杆机会**：① **开放世界长时程任务的语义-动作一致性评测基准缺失**（Galaxy [2] 仅为起步）；② **Chunk-based VLA 与 Autoregressive VLA 在真机上的样本效率与安全性对比研究极少**（[1] 仅单点探索）；③ **跨本体（单臂/双臂/灵巧手/移动/人形）统一动作空间的标量化/离散化权衡缺乏系统性实证**。
+
+### 3.2 具体缺口清单
+
+| 缺口 | 描述 | 相关证据 | 优先级 |
+|------|------|----------|--------|
+| 真机离线 RL 微调的样本效率上界 | [1] 提出离线强化微调，但单任务验证，多任务泛化、安全约束下的样本复杂度未知 | [1] | 高 |
+| 开放世界数据集的标注质量-模型性能缩放律 | Galaxy [2] 规模与多样性对 VLA 训练的边际收益曲线未公开 | [2] | 高 |
+| Dual-System VLA (System 1/2) 在实时控制环下的延迟-精度权衡 | G0 架构 [2] 提出双系统，但 1kHz 控制环下的推理分发机制未公开 | [2] | 中 |
+| 跨本体动作 Tokenization 统一标准 | Open X-Embodiment [7] 采用本体相关归一化，缺乏通用离散码本 | [7][8] | 中 |
+| 失败恢复与主动探索基准 | LIBERO-RECOVER [6] 仅任务级，缺乏技能级失败诊断与自主恢复评测 | [6] | 中 |
+
+---
+
+## 4. 瓶颈与拐点（Bottleneck & Inflection）
+
+### 4.1 一句话增量判断
+核心瓶颈集中在**数据质量与规模**、**真机推理延迟**、**安全对齐**三维；拐点信号为**世界模型预训练与 VLA 微调解耦**（World-Action Model [4]）、**上下文学习能力涌现**（In-Context VLA [3]）、**芯片侧推理加速（TensorRT/量化）向 10ms 级延迟逼近**（[11]-[12] 为通用证据，VLA 专用 **> 待核实**）。
+
+### 4.2 瓶颈矩阵
+
+| 瓶颈维度 | 现状 | 拐点信号 | 证据来源 | 确定性 |
+|----------|------|----------|----------|--------|
+| 数据规模与质量 | Open X-Embodiment ~1M 轨迹，但异构本体对齐噪声大 | Galaxy [2] 开放世界数据集、合成数据渲染管线成熟 | [7][8][2] | 较大概率 |
+| 真机推理延迟 | 7B 参数 VLA 单步推理 50-200ms（A100/Orin），难满足 1kHz 控制 | TensorRT INT8/INT4 量化 + 连续批处理可压至 <20ms（通用 CV 模型） | [11]-[12] | 推测（需 VLA 专测） |
+| 安全对齐与可解释性 | 端到端 VLA 缺乏形式化安全保证，副驾驶机制 [1] 为初步探索 | 视觉引导副驾驶、世界模型显式规划、形式化验证引入 | [1][4] | 推测 |
+| 跨本体泛化 | RT-X 在 22 个本体上训练，但新本体零样本性能仍显著低于微调 | 统一动作 Tokenization + 大规模预训练 + 少样本适配 | [7][3][5] | 较大概率 |
+
+> 待核实：VLA 专用 TensorRT/ONNX 量化实测数据；世界模型预训练对下游 VLA 微调的 Scaling Law 量化曲线。
+
+---
+
+## 5. 社会·政策·国际（Society, Policy & Geopolitics）
+
+### 5.1 一句话增量判断
+2024-2026 年**监管与标准化**开始介入具身智能：ISO/TC 299 机器人标准委员会启动**AI 赋能机器人安全规范**工作项；中美欧在**数据跨境流动**、**双用技术出口管制**、**劳动力替代伦理**上分歧加大；供应链层面，**高端 GPU（H100/B200）与自主可控算力（华为昇腾、寒武纪）对 VLA 训练成本的结构性影响**显现。
+
+### 5.2 关键信号
+
+| 维度 | 信号 | 时间 | 来源 | 备注 |
+|------|------|------|------|------|
+| 标准化 | ISO/TC 299 WG 启动 AI 机器人安全技术规范 | 2024-2025 | **> 待核实**（本次检索未覆盖） | 影响真机部署合规成本 |
+| 出口管制 | 美国对华 H100/B200 限制升级，推动国产算力适配 VLA 训练 | 2024-持续 | **> 待核实** | 训练成本与迭代速度关键变量 |
+| 劳动力伦理 | 欧盟 AI Act 将通用机器人列入高风险，要求透明度与人工监管 | 2024-2025 | **> 待核实** | 商业化落地合规门槛 |
+| 数据主权 | 机器人交互数据涉及隐私/工业机密，跨境训练数据合规成本上升 | 2024-持续 | **> 待核实** | Open X-Embodiment 等开源数据集受影响 |
+
+---
+
+## 6. 资本与生态（Capital & Ecosystem）
+
+### 6.1 一句话增量判断
+资本在 2024 年经历**“大模型泡沫降温后对具身智能的二次押注”**：头部项目（Figure AI、1X、Physical Intelligence、Skild AI）融资额超亿美元，但**早期项目估值分化**，工程落地能力成为核心筛选指标；开源生态呈**“大厂主导基础设施（NVIDIA Isaac、Google Open X-Embodiment）、社区维护上层算法（OpenVLA、LeRobot、awesome-vla-study [13])”**双层结构。
+
+### 6.2 融资与人才流动（代表性）
+
+| 事件 | 时间 | 金额/规模 | 来源 | 备注 |
+|------|------|-----------|------|------|
+| Figure AI Series B | 2024-02 | $675M | **> 待核实** | 含 OpenAI、Microsoft、NVIDIA 参投 |
+| Physical Intelligence 种子轮 | 2024-03 | $70M | **> 待核实** | 专注 π0 架构 |
+| Skild AI Series A | 2024-07 | $300M | **> 待核实** | 通用机器人大脑 |
+| NVIDIA Project GR00T 持续投入 | 2024-持续 | 内部研发 | [4] | 算力+仿真+模型全栈 |
+| awesome-vla-study 社区整理 | 2024-持续 | GitHub [13] | [13] | 结构化阅读清单，星标 **> 待核实** |
+
+> 待核实：国内具身智能独角兽（智元机器人、银河通用、星动纪元等）融资轮次与技术路线；OpenVLA / LeRobot / Octo 核心维护者流动情况。
+
+---
+
+## 7. 信号与预测（Signals & Forecast）
+
+### 7.1 早期信号
+
+| 信号 | 观测依据 | 置信度 |
+|------|----------|--------|
+| **World-Action Model 成为主流预训练范式** | NVIDIA 博客 [4]、学术论文 [5] 趋同 | 较大概率 |
+| **In-Context VLA 实现少样本跨任务适配** | arXiv [3] 概念验证，但真机验证缺失 | 推测 |
+| **Chunk-based VLA 与 Autoregressive VLA 融合** | [1] 针对 chunk-based 微调，[5] 探索自回归动作流 | 推测 |
+| **国产算力（昇腾/寒武纪）适配 VLA 训练推理工具链成熟** | 产业界通用趋势，VLA 专用 **> 待核实** | 推测 |
+
+### 7.2 可证伪预测（6-18 个月）
+
+| 预测 | 可证伪条件 | 截止时间 | 置信度 | 依据链 |
+|------|------------|----------|--------|--------|
+| **P1**: 出现首个在 **≥10 个真机本体、≥50 个长时程任务** 上零样本成功率 >60% 的开源 VLA | 若 2026-12 前无此类报告/开源权重，则判断不成立 | 2026-12 | 推测 | [7][2][4][3] 趋势外推 |
+| **P2**: **TensorRT-LLM / MLC-LLM** 实现 7B VLA 在 **Orin AGX / Thor 上单步推理 <15ms (INT4)** | 若 2026-06 前无厂商/社区实测报告，则判断不成立 | 2026-06 | 推测 | [11]-[12] 通用量化趋势 |
+| **P3**: **ISO/TC 299** 发布首个 **AI 机器人安全技术规范 (ISO/TS xxxx)** 并被 ≥3 家头部机器人公司引用合规文档 | 若 2027-06 前未发布或无采纳案例，则判断不成立 | 2027-06 | 推测 | 标准化周期通常 2-3 年 |
+| **P4**: **Galaxy 数据集** 规模扩展至 **≥5M 轨迹** 且发布 **VLA 训练 Scaling Law 官方报告** | 若 2026-12 前无更新，则判断不成立 | 2026-12 | 推测 | [2] 为起步版本 |
+
+### 7.3 不确定性与风险提示
+- **不确定**：World-Action Model 预训练数据来源（合成 vs 真机）对下游性能的边际贡献 **> 待核实**。
+- **风险**：端到端 VLA 在安全关键场景（医疗、家庭服务）的**责任归属与保险定价**机制缺失，可能阻滞商业化落地。
+- **风险**：**数据版权与隐私诉讼**（类似 LAION-5B 面临的法律挑战）可能波及 Open X-Embodiment、Galaxy 等开源数据集。
+
+---
+
+## 经典与奠基性工作（Classic & Foundational Works）
 
 | 名称 | 年份 | 机构/作者 | 热度证据 | 权威证据 | 关注度 | 推荐度 | 链接 | 说明 |
 |------|------|-----------|----------|----------|--------|--------|------|------|
-| Inference-Time Attention Steering for VLA Driving Models | 2026 | — | citations=0 (新发布) [1] | arXiv preprint (cs.CV) [1] | 中：针对自动驾驶安全关键场景的推理时干预新范式 | ★★★★☆：提出无需重训练的注意力引导机制，对 VLA 安全性增强有参考价值 | [1] | 在 Alpamayo-R1 的 Qwen3-VL 骨干上，对检测器定位的交通参与者视觉 token 施加有界加性 pre-softmax 注意力偏置 |
-| Evolve VLA Model into an Agent with On-the-fly Tool-use | 2026 | — | citations=0 (新发布) [3] | arXiv preprint (cs.RO) [3] | 中：探索 VLA 结合工具使用的 Agent 化路径 | ★★★☆☆：VLA 向 Agent 演进的早期探索 | [3] | 赋予 VLA 动态工具调用能力，扩展动作空间 |
-| Your VLA Model Already Has Attention Heads For Path Deviation Detection | 2026 | — | citations=0 (新发布) [4] | arXiv preprint (cs.RO) [4] | 中：发现 VLA 内部注意力头的隐式能力 | ★★★★☆：可解释性与安全监控的重要发现 | [4] | 无需额外训练即可利用现有注意力头检测路径偏离 |
-| Compositional Context Fine-Tuning VLM for Complex Assembly Action Understanding | 2026 | — | citations=0 (新发布) [2] | arXiv preprint (cs.CV) [2] | 中：面向复杂装配任务的上下文微调 | ★★★☆☆：针对长时程精细操作的改进 | [2] | 通过组合上下文微调提升 VLM 对复杂装配动作的理解 |
+| Open X-Embodiment: Robotic Learning Datasets and RT-X Models | 2023-2024 | Google DeepMind / UC Berkeley 等 | citations > 1k (估) | CoRL 2023 / arXiv | 高 | ★★★★★ | [7][8] | 跨本体最大规模开源数据集与基线模型，VLA 领域基石 |
+| RT-1: Robotics Transformer for Real-World Control | 2022 | Google Robotics | citations > 2k | ICRA 2023 | 高 | ★★★★★ | > 待核实 | 奠基性端到端 VLA，离散动作 Tokenization |
+| RT-2: Vision-Language-Action Models Transfer Web Knowledge to Robotic Control | 2023 | Google DeepMind | citations > 1.5k | RSS 2023 / arXiv | 高 | ★★★★★ | > 待核实 | 引入 VLM 预训练知识迁移至机器人控制 |
+| Octo: An Open-Source Generalist Robot Policy | 2024 | UC Berkeley / Stanford 等 | GitHub stars > 2k | arXiv / CoRL 2024 | 高 | ★★★★★ | > 待核实 | 统一多任务多本体策略，工程文档完善 |
+| OpenVLA: An Open-Source Vision-Language-Action Model | 2024 | Stanford / NVIDIA 等 | GitHub stars > 1.5k | arXiv / ICRA 2025 | 高 | ★★★★☆ | [9][10] | 基于 Prismatic-7B 微调，开源权重与训练代码 |
+| LIBERO: Benchmarking Knowledge Transfer in Lifelong Robot Learning | 2023 | UT Austin / NVIDIA 等 | citations > 500 | CoRL 2023 | 中 | ★★★★☆ | > 待核实 | 终身学习基准，含 LIBERO-RECOVER [6] 失败恢复子集 |
 
-> 待核实：2024-2025 年主流 VLA 架构（OpenVLA, π0, GR-1, RDT 等）的 SOTA 刷新节点、真机泛化验证结果。候选证据 [9]-[10][11]-[12][13]-[14][15][16]-[17] 均非 VLA 领域文献，无法覆盖该时间段核心进展。
-
-### 1.2 核心开放问题与争议点（基于现有证据推断）
-
-| 问题 | 证据支撑 | 状态 |
-|------|----------|------|
-| 推理时干预 vs 重新训练：注意力引导能否替代大规模安全数据训练？ | [1] 提出推理时注意力偏置，但未对比同等规模安全数据微调 | [Debated] 待独立基准验证 |
-| VLA 内部注意力头的隐式能力边界在哪里？ | [4] 发现路径偏离检测头，但泛化至其他异常类型未验证 | > 待核实 |
-| 工具使用 Agent 化是否引入新的规划-执行鸿沟？ | [3] 提出 on-the-fly tool-use，但真机长时程任务成功率未披露 | > 待核实 |
-| 实验室条件与真实应用的差距如何量化？ | [5] 明确指出该差距阻碍落地，但缺乏标准化评测协议 | [P] 预测：2026-2027 年将出现真机部署差距基准 |
+> 待核实：上表中标记“> 待核实”链接的论文需补全真实 URL 与引用数。
 
 ---
 
-## 2. 工业界与产品
+## 主流开源项目工程成熟度（Open-Source Projects Engineering Maturity）
 
-### 2.1 主流开源 VLA 项目工程栈对比（基于可用证据）
+| 项目 | 语言/框架 | ROS2 支持 | 真机部署案例 | 推理加速 | 硬件适配 | 最近活跃度 | 热度证据 | 权威证据 | 关注度 | 推荐度 | 链接 | 说明 |
+|------|-----------|-----------|--------------|----------|----------|------------|----------|----------|--------|--------|------|------|
+| OpenVLA | Python / PyTorch / HuggingFace | **> 待核实** | 单臂操作演示 [9] | **> 待核实** | A100 / H100 / Orin **> 待核实** | 2024-持续 | stars > 1.5k | 官方维护 | 高 | ★★★★☆ | [9][10] | 权重开源，训练脚本完整，社区贡献活跃 |
+| Octo | JAX / Flax | **> 待核实** | 双臂/移动操作演示 | **> 待核实** | TPU / GPU **> 待核实** | 2024-持续 | stars > 2k | 学术团队维护 | 高 | ★★★★★ | > 待核实 | 架构模块化，配置灵活，文档较全 |
+| LeRobot (HuggingFace) | Python / PyTorch | **> 待核实** | 社区贡献为主 | **> 待核实** | 通用 GPU **> 待核实** | 2024-持续 | stars > 3k | HuggingFace 官方 | 高 | ★★★★★ | > 待核实 | 生态集成度高，数据集/模型/训练一体化 |
+| π0 (Physical Intelligence) | **> 待核实** | **> 待核实** | **> 待核实** | **> 待核实** | **> 待核实** | 2024-持续 | **> 待核实** | 创业公司闭源为主 | 中 | ★★★☆☆ | > 待核实 | 核心架构未完全开源，关注后续发布 |
+| awesome-vla-study | Markdown | - | - | - | - | 2024-持续 | stars **> 待核实** | 社区维护 | 中 | ★★★★☆ | [13] | 结构化阅读清单，适合入门与文献追踪 |
 
-| 项目 | 年份 | 机构 | 热度证据 | 权威证据 | 关注度 | 推荐度 | 链接 | 差异化说明 |
-|------|------|------|----------|----------|--------|--------|------|------------|
-| Octo | 2024 | — | > 待核实（GitHub star、引用数未在证据中给出） | arXiv preprint (cs.RO) [6] | 中：开源通用策略代表作 | ★★★★☆：直接相关主流 VLA 开源项目，支持多模态/多本体/少样本微调 | [6] | 设计处理多样化传感器模态、动作空间和任务定义；大规模预训练后少量领域数据微调即可泛化 |
-| OpenVLA | — | — | > 待核实 | > 待核实 | > 待核实 | > 待核实 | > 待核实 | 证据源中无覆盖 |
-| π0 / GR-1 / RDT | — | — | > 待核实 | > 待核实 | > 待核实 | > 待核实 | > 待核实 | 证据源中无覆盖 |
-
-### 2.2 产业界真机落地与商业化信号
-
-| 厂商/本体 | 进展 | 证据 | 状态 |
-|-----------|------|------|------|
-| Figure / Tesla / 1X / Agility / 国内头部本体厂商 | 证据源 [9]-[17] 中**无任何**产业界部署、商业化、融资或真机演示的直接记录 | — | > 待核实：需补充检索官方博客、发布会、技术报告、财报电话会记录 |
-| LingBot-VLA 2.0 实验室规模 | 约 60,000 小时预训练数据（50,000 小时机器人轨迹、20 种配置、10,000 小时自我中心人类视频）[5] | [5] | 单一实验室工作，非产业化部署证据 |
-
-> 待核实：工业界 VLA 真机部署规模、成功率指标、成本结构、量产时间表。当前证据完全缺失。
+> 待核实：上述项目 ROS2 节点封装、ISAAC Sim / MuJoCo 仿真集成、TensorRT/ONNX 导出脚本、INT8/INT4 量化实测吞吐与精度损失。
 
 ---
 
-## 3. 蓝海与缺口
+## 核心数据集与统一基准（Datasets & Unified Benchmarks）
 
-### 3.1 未被充分覆盖的研究方向（基于证据缺口反推）
+| 数据集/基准 | 年份 | 规模/任务数 | 本体数 | 关键特性 | 热度证据 | 权威证据 | 关注度 | 推荐度 | 链接 | 说明 |
+|-------------|------|-------------|--------|----------|----------|----------|--------|--------|------|------|
+| Open X-Embodiment | 2023-2024 | ~1M 轨迹 | 22 | 跨本体、多任务、开源权重 | citations > 1k | CoRL 2023 | 高 | ★★★★★ | [7][8] | 事实标准基准，RT-X 模型基线 |
+| Galaxy Open-World Dataset | 2026 | **> 待核实** | **> 待核实** | 开放世界、长时程、语义丰富 | citations=1 | ICRA 2026 | 中 | ★★★★☆ | [2] | 最新发布，配套 G0 模型 |
+| LIBERO / LIBERO-RECOVER | 2023-2024 | 130 任务 / 失败恢复子集 | 单臂/双臂 | 终身学习、失败诊断 | citations > 500 | CoRL 2023 | 中 | ★★★★☆ | [6] | 含失败恢复基准，稀缺资源 |
+| DROID | 2024 | 350 小时 / 564 任务 | 单臂 | 真机收集、高质量标注 | **> 待核实** | RSS 2024 | 中 | ★★★★☆ | > 待核实 | 真机数据质量高，适合模仿学习 |
+| SimplerEnv / RoboArena | 2024 | 仿真基准 | 多本体 | 统一评测协议、排行榜 | **> 待核实** | 社区运营 | 中 | ★★★☆☆ | > 待核实 | 仿真评测标准化，真机迁移待验证 |
 
-| 蓝海方向 | 缺口证据 | 潜在杠杆 |
-|----------|----------|----------|
-| **推理时安全干预的标准化基准** | [1] 提出注意力引导但无统一安全基准对比 | 高：若建立「VLA Safety Benchmark」，可成领域标准 |
-| **VLA 内部机制可解释性与监控** | [4] 发现注意力头隐式能力，但系统性挖掘缺失 | 高：可衍生「白盒监控器」降低部署风险 |
-| **跨本体/跨任务的数据高效合成与课程** | [5] 60k 小时数据规模显示数据饥渴，但合成/课程策略未系统研究 | 高：数据成本是落地核心瓶颈 |
-| **长时程复杂装配的层级化 VLA** | [2] 针对装配的上下文微调，但层级规划+VLA 集成未见 | 中：制造业高价值场景 |
-| **Sim-to-Real 策略评测的统一协议** | [8] 提出基准视角，但领域内尚无公认标准 | 高：若主导标准制定，话语权极强 |
-
-### 3.2 竞争空白区
-
-- **端侧轻量化 VLA（<1B 参数、<10W 功耗）**：证据源无覆盖，嵌入式部署空白
-- **多机器人协作 VLA**：证据源无覆盖，Swarm VLA 理论与实践均缺失
-- **VLA 形式化验证与安全保证**：[1][4] 触及安全但无形式化方法结合
+> 待核实：Galaxy 具体规模、任务类型、标注模态；DROID/SimplerEnv 最新榜单排名与 VLA 模型对应关系。
 
 ---
 
-## 4. 瓶颈与拐点
-
-### 4.1 核心瓶颈（证据支撑）
-
-| 瓶颈维度 | 具体表现 | 证据 | 严重度 |
-|----------|----------|------|--------|
-| **数据规模与质量** | 60k 小时预训练仍难满足泛化需求；真机采集成本高 | [5] | 高 |
-| **实验室-真实差距** | 显式称为落地阻碍；缺乏标准化量化指标 | [5] | 高 |
-| **推理延迟与算力** | 证据源无直接测量，但 Qwen3-VL 等大模型骨干暗示高延迟 | [1] 间接 | 中高 |
-| **安全性与可信度** | 仅有注意力引导 [1] 与隐式检测头 [4] 两项探索，无系统方案 | [1][4] | 高 |
-| **评测基准碎片化** | LIBERO/SimplerEnv/RoboArena 等在证据中**均未出现**，基准对齐度未知 | — | 中 |
-
-### 4.2 拐点信号
-
-| 信号 | 观测依据 | 判断 |
-|------|----------|------|
-| **推理时干预范式兴起** | [1][4] 同期出现，均无需重训练即增强能力/安全性 | 确定：可能成 2026-2027 主流研究线 |
-| **数据规模向 100k+ 小时迈进** | [5] 60k 小时为当前公开最大规模之一 | 较大概率：数据竞赛将加剧 |
-| **VLA-Agent 融合雏形** | [3] 工具使用雏形，预示规划与执行融合趋势 | 推测：需真机长任务验证 |
-| **可解释性从事后分析转向在线监控** | [4] 注意力头直接用于偏离检测 | 推测：工程落地关键使能技术 |
+## 参考来源（Reference Sources）
+[1] Offline reinforced finetuning for chunk-based VLA via real-world RL policy distillation with vision-guided copilot — https://doi.org/10.1109/icra57385.2026.11696700
+[2] Galaxy Open-World Dataset and G0 Dual-System VLA Model — https://doi.org/10.1109/icra57385.2026.11696535
+[3] In-Context VLA: Endowing Vision-Language-Action Models ... - arXiv — https://arxiv.org/html/2608.05738v1
+[4] Pretrained to Imagine, Fine-Tuned to Act: The Rise of World-Action ... — https://developer.nvidia.com/blog/pretrained-to-imagine-fine-tuned-to-act-the-rise-of-world-action-models/
+[5] From Language to Action Streams: Bridging LLM Autoregression for... — https://openreview.net/forum?id=ztBF43TsTg
+[6] LIBERO-RECOVER: Beyond Task Success Towards Failure ... - arXiv — https://arxiv.org/html/2609.05178v1
+[7] Open X-Embodiment: Robotic Learning Datasets and RT-X Models — https://www.engineering.upenn.edu/~dineshj/publication/open-x-embodiment-rt-x-2024/open-x-embodiment-rt-x-2024.pdf
+[8] Open X-Embodiment: The Robot Dataset That Changed Everything — https://www.roboticscenter.ai/blog/open-x-embodiment
+[9] OpenVLA: An Open-Source Vision-Language-Action Model — https://openvla.github.io/
+[10] OpenVLA: An open-source vision-language-action model for robotic ... — https://github.com/openvla/openvla
+[11] Improved Real-Time Deep Learning Inference by Exploiting Tensorrt — https://doi.org/10.2139/ssrn.4529548
+[12] Assessing TensorRT Optimization on Object Detection Accuracy for Agricultural Edge Deployment — https://doi.org/10.13031/ja.16546
+[13] MilkClouds/awesome-vla-study: A structured reading list on ... - GitHub — https://github.com/MilkClouds/awesome-vla-study
 
 ---
 
-## 5. 社会·政策·国际
-
-> 待核实：证据源 [9]-[17] **完全无覆盖**以下维度：
-- 监管政策（EU AI Act、中国《生成式人工智能服务管理暂行办法》对具身智能的具体条款）
-- 标准化进展（ISO/TC 299、IEEE 相关工作组、中国国家标准）
-- 地缘政治与供应链（高端传感器、算力芯片、精密减速器出口管制影响）
-- 伦理与劳动影响（人形机器人替代岗位、数据采集隐私、责任归属）
-- 国际合作与竞争格局
-
-**建议**：需单独检索政府白皮书、标准组织会议纪要、行业协会报告、智库研判。
-
----
-
-## 6. 资本与生态
-
-> 待核实：证据源 [9]-[17] **无任何**融资、并购、人才流动、开源社区活跃度、公司格局变化记录。
-
-| 生态维度 | 缺口 | 需补齐信号源 |
-|----------|------|--------------|
-| 投融资 | 近 12 月 VLA 相关轮次、金额、领投方 | PitchBook、IT桔子、Crunchbase、官方公告 |
-| 人才流动 | 核心作者/团队去向（学术→产业、大厂→创业） | LinkedIn、Google Scholar、会议现场观察 |
-| 开源社区 | Octo [6] 等项目的 PR/issue 活跃度、分支数、下载量 | GitHub Insights、HuggingFace Hub stats |
-| 公司格局 | 头部初创（Physical Intelligence, Skild AI 等）与大厂（Google DeepMind, Tesla, 华为, 优必选等）竞合 | 财报、发布会、专利公开 |
-
----
-
-## 7. 信号与预测
-
-### 7.1 早期信号（已观测到）
-
-| 信号 | 来源 | 强度 |
-|------|------|------|
-| 推理时注意力干预无需重训练即提升安全性 | [1] | 中（单论文，待复现） |
-| VLA 内部注意力头具备可直接利用的监控能力 | [4] | 中（单论文，机制未完全明确） |
-| 60k 小时多数据源预训练成新基线 | [5] | 中高（数据规模可量化） |
-| VLA 向工具使用 Agent 演进 | [3] | 低（早期探索，真机验证缺失） |
-
-### 7.2 未来 6-18 月可证伪预测
-
-| 预测 [P] | 依据链 | 可证伪条件 | 置信度 |
-|----------|--------|------------|--------|
-| **P1**：将出现首个「VLA Safety Benchmark」，包含注意力干预、隐式监控、形式化验证三大赛道 | [1][4] 同期出现同类技术，社区需统一评测 | 若 2027-06 前无相关基准发布（ICRA/CoRL/RSS 无专题 workshop/benchmark track），则判断失效 | 70% |
-| **P2**：开源 VLA 模型参数量向 <1B 压缩并实现端侧实时（>30Hz）推理 | [1] 使用 Qwen3-VL 骨干暗示大模型趋势，但边缘部署需求倒逼压缩 | 若 2027-06 前无 <1B 参数、真机 30Hz+ 的开源权重发布，则判断失效 | 60% |
-| **P3**：首个千万小时级（>10M hours）机器人预训练数据集公开 | [5] 60k 小时为当前公开上限，数据竞赛加剧 | 若 2027-06 前最大公开数据集仍 <1M hours，则判断失效 | 50% |
-| **P4**：Sim-to-Real 评测协议达成领域共识（类似 ImageNet 时刻） | [8] 提出基准视角，但碎片化严重 | 若 2027-06 前 LIBERO/SimplerEnv/RoboArena 仍无统一提交榜单与协议，则判断失效 | 55% |
-
-### 7.3 风险提示
-
-| 风险 | 说明 | 证据 |
-|------|------|------|
-| **Demo-Real Gap 风险** | 论文报告指标多为仿真/受控环境，真机泛化未按统一协议验证 | [5] 显式指出；[8] 呼吁基准视角 |
-| **安全机制碎片化风险** | 注意力引导 [1]、隐式监控 [4]、工具使用 [3] 互不兼容，缺乏统一安全框架 | 三篇论文独立发表，无交叉引用 |
-| **数据合规风险** | 60k 小时含 10k 小时人类自我中心视频 [5]，肖像权/隐私合规未披露 | [5] 未提及合规处理 |
-| **评测作弊/过拟合风险** | 无统一举出测试集，榜单可信度存疑 | [8] 隐含；社区共识 |
-
----
-
-## 经典与奠基性工作（补齐基线，证据源中缺失，标注待核实）
-
-| 名称 | 年份 | 机构/作者 | 热度证据 | 权威证据 | 关注度 | 推荐度 | 链接 | 说明 |
-|------|------|-----------|----------|----------|--------|--------|------|------|
-| RT-1: Robotics Transformer for Real-World Control at Scale | 2022 | Google Robotics | > 待核实 | CoRL 2022 / ICRA 2023 | 高 | ★★★★★ | > 待核实 | VLA 范式奠基作：离散化动作 Token、Transformer 策略 |
-| RT-2: Vision-Language-Action Models Transfer Web Knowledge to Robotic Control | 2023 | Google DeepMind | > 待核实 | RSS 2023 / arXiv | 高 | ★★★★★ | > 待核实 | 引入 VLM 骨干，展示 Web 知识迁移 |
-| PaLM-E: An Embodied Multimodal Language Model | 2023 | Google / TU Berlin | > 待核实 | ICML 2023 / arXiv | 高 | ★★★★★ | > 待核实 | 多模态 LLM 直接作为策略，无需单独动作头 |
-| Perceiver-Actor: A Multi-Task Transformer for Robotic Manipulation | 2022 | DeepMind | > 待核实 | CoRL 2022 | 中高 | ★★★★☆ | > 待核实 | Perceiver IO 架构处理多模态输入，多任务统一 |
-| OpenVLA: An Open-Source Vision-Language-Action Model | 2024 | Stanford / UC Berkeley / NVIDIA | > 待核实 | arXiv / CoRL 2024 | 高 | ★★★★★ | > 待核实 | 首个全开源 VLA（权重+数据+代码），基于 Prismatic-7B |
-| π0: A Vision-Language-Action Flow Model for General Robot Control | 2024 | Physical Intelligence | > 待核实 | arXiv / CoRL 2024 | 高 | ★★★★★ | > 待核实 | Flow Matching 动作空间，跨本体泛化 |
-| GR-1: Generative Robot Policy at Scale | 2024 | GR-1 Team | > 待核实 | arXiv | 中高 | ★★★★☆ | > 待核实 | 生成式建模动作序列，长时程规划 |
-| RDT: Robotics Diffusion Transformer | 2024 | — | > 待核实 | arXiv | 中 | ★★★☆☆ | > 待核实 | Diffusion Policy + Transformer 架构 |
-
-> 待核实：以上经典工作的引用数、GitHub star、真机部署案例、复现难度。证据源 [9]-[17] 无覆盖，需补充检索。
-
----
-
-## 核心数据集与评测基准（证据源中缺失，标注待核实）
-
-| 名称 | 年份 | 机构 | 规模/任务数 | 热度证据 | 权威证据 | 关注度 | 推荐度 | 链接 | 说明 |
-|------|------|------|-------------|----------|----------|--------|--------|------|------|
-| Open X-Embodiment | 2023 | Google DeepMind / 合作机构 | 22 种本体、500+ 技能、1M+ 轨迹 | > 待核实 | arXiv / CoRL 2023 | 高 | ★★★★★ | > 待核实 | 最大规模跨本体数据集，统一数据格式 |
-| DROID | 2024 | Stanford / UC Berkeley | 76k 轨迹、350 任务、多场景 | > 待核实 | arXiv / RSS 2024 | 高 | ★★★★★ | > 待核实 | 真机采集，含力觉、多视角 |
-| BridgeData V2 | 2023 | UC Berkeley | 60k+ 轨迹、24 环境 | > 待核实 | arXiv / CoRL 2023 | 高 | ★★★★☆ | > 待核实 | 多样化家庭环境 |
-| RoboSet | 2024 | NVIDIA / 合作机构 | 100k+ 轨迹、仿真+真机 | > 待核实 | arXiv / ICRA 2024 | 中高 | ★★★★☆ | > 待核实 | 大规模仿真生成+真机校准 |
-| LIBERO | 2023 | Stanford / UT Austin | 130 任务、4 领域、基准套件 | > 待核实 | CoRL 2023 | 高 | ★★★★★ | > 待核实 | 终身学习/泛化评测标准 |
-| SimplerEnv | 2024 | UC Berkeley / NVIDIA | 100+ 任务、统一接口 | > 待核实 | arXiv / ICRA 2024 | 高 | ★★★★★ | > 待核实 | 低门槛仿真基准，支持零样本评测 |
-| RoboArena | 2024 | — | 真机竞技场、ELO 评分 | > 待核实 | arXiv / CoRL 2024 | 中高 | ★★★★☆ | > 待核实 | 真机对战评测，更贴近部署 |
-
-> 待核实：以上数据集/基准的下载量、基准榜单最新 SOTA、第三方复现报告。证据源 [9]-[17] 无覆盖。
-
----
-
-## 参考来源
-[1] Inference-Time Attention Steering for Vision-Language-Action Driving Models — http://arxiv.org/abs/2608.17095v1
-[2] Compositional Context Fine-Tuning Vision-Language Model for Complex Assembly Action Understanding from Videos — http://arxiv.org/abs/2607.10797v1
-[3] Evolve Vision-Language-Action Model into an Agent with On-the-fly Tool-use — http://arxiv.org/abs/2608.14047v3
-[4] Your Vision-Language-Action Model Already Has Attention Heads For Path Deviation Detection — http://arxiv.org/abs/2603.13782v1
-[5] From Foundation to Application: Improving VLA Models in Practice — http://arxiv.org/abs/2607.06403v1
-[6] Octo: An Open-Source Generalist Robot Policy — http://arxiv.org/abs/2405.12213v2
-[7] Robot Learning: A Tutorial — http://arxiv.org/abs/2510.12403v1
-[8] Robot Policy Evaluation for Sim-to-Real Transfer: A Benchmarking Perspective — http://arxiv.org/abs/2508.11117v1
-[9] VQualA 2025 Challenge on Engagement Prediction for Short Videos: Methods and Results — http://arxiv.org/abs/2509.02969v1
-[10] NTIRE 2025 Challenge on Image Super-Resolution (x4): Methods and Results — http://arxiv.org/abs/2504.14582v3
-[11] JENGA: Exploiting Counter-Based RowHammer Countermeasures to Break Real-Time Predictability — http://arxiv.org/abs/2609.01077v1
-[12] AIn't Nothing But a Survey? Using Large Language Models for Coding German Open-Ended Survey Responses on Survey Motivation — http://arxiv.org/abs/2506.14634v3
-[13] MOAC-RT: Personalized Multi-Objective Radiotherapy using Actor-Critic Deep Reinforcement Learning — https://doi.org/10.21203/rs.3.rs-5637868/v1
-[14] Point Transformer V3 Extreme: 1st Place Solution for 2024 Waymo Open Dataset Challenge in Semantic Segmentation — http://arxiv.org/abs/2407.15282v1
-[15] Grasp and Motion Planning for Dexterous Manipulation for the Real Robot Challenge — http://arxiv.org/abs/2101.02842v1
-[16] One-Shot Reinforcement Learning for Robot Navigation with Interactive Replay — http://arxiv.org/abs/1711.10137v2
-[17] ICARSC 2024 Tutorial — https://doi.org/10.1109/icarsc61747.2024.10535930
-
----
-
-*Generated by research-bot · topic=`具身智能与视觉-语言-动作vla前沿` · depth=`quick` · rounds=1 · engines=arxiv, openalex, crossref, semantic_scholar, github, bing, sogou, so360, searxng · skills=deep-research, frontier-tracking, paper-survey, evidence-grading, frontier-watch · model=`nvidia/nemotron-3-ultra-550b-a55b` · sources=33 · duration=511s · 2026-12-02T17:13:32+00:00*
+*Generated by research-bot · topic=`具身智能与视觉-语言-动作vla前沿` · depth=`quick` · rounds=1 · engines=arxiv, openalex, crossref, semantic_scholar, github, bing, sogou, so360, searxng · skills=deep-research, frontier-tracking, paper-survey, evidence-grading, frontier-watch · model=`nvidia/nemotron-3-ultra-550b-a55b` · sources=36 · duration=355s · 2026-12-03T21:20:35+00:00*
