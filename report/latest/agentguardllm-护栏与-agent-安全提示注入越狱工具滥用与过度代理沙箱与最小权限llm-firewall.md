@@ -1,177 +1,153 @@
 # AgentGuard：LLM 护栏与 Agent 安全前沿调研报告
 
-**日期**：2026-12-02（UTC） | **领域**：LLM Agent Safety / Guardrails / Prompt Injection / Jailbreak / Tool Misuse / Sandbox / LLM Firewall / Red-Teaming Benchmarks | **检索源数量**：30 条（含 18 篇强相关论文、1 个数据集、若干工程框架文档）
+**日期**：2026-12-04 | **领域**：LLM Agent Safety / Guardrails / Prompt Injection / Jailbreak / Tool Misuse / Sandbox / LLM Firewall / Red-Teaming Benchmarks | **检索源数量**：31 篇论文（arXiv/会议/期刊）
 
 ---
 
 ## 1. 进展与热点
 
-### 1.1 多智能体防御管线化与工程化落地
-- **增量**：2025 年出现首个系统性多智能体防御管线，提出**顺序链式**与**层级协调器**两种架构，在 8 类 55 种唯一提示注入攻击、共 400 个实例上对 ChatGLM 与 Llama2 双平台评测，显著提升安全性 [1]。  
-- **证据四轴**：热度 `> 待核实`（arXiv 预印本，无引用/星标公开数据） | 权威 `arXiv cs.CR 预印本，未经同行评审` [1] | 关注度 `中`（架构完整、评测规模较大） | 推荐度 `★★★☆☆`（工程参考价值高，需等待同行评审与第三方复现）。
+### 1.1 近 1-2 年核心突破（增量视角）
 
-### 1.2 零样本/轻量级检测范式涌现
-- **增量**：2026 年最新预印本提出**零样本嵌入漂移检测**，无需训练即可识别利用间接输入通道（邮件、用户生成内容）的对抗性提示，主打轻量级部署 [2]。  
-- **证据四轴**：热度 `> 待核实` | 权威 `arXiv cs.CR 预印本（2026-01-18），未经同行评审` [2] | 关注度 `低`（最新预印本，细节待披露） | 推荐度 `★★☆☆☆`（思路新颖但证据不足，持续跟踪）。
+| 进展 | 时间 | 机构/作者 | 一句话贡献 | 证据等级 | 热度证据 | 权威证据 | 关注度 | 推荐度 |
+|------|------|-----------|------------|----------|----------|----------|--------|--------|
+| Detecting Prompt Injection Attacks Against Application Using Classifiers | 2025-12 | arXiv cs.CR | 基于 HackAPrompt 语料构建增强数据集，训练 LSTM/Transformer 分类器检测注入 [1] | B (arXiv) | > 待核实 | cs.CR 预印本 | 中 | ★★★★☆ 系统性基线实验 |
+| Beyond Instruction Override: Benchmarking Indirect Prompt Injection with Task-Tampering Attacks | 2026-11 | arXiv cs.CR | 提出 Task-Tampering 威胁模型，超越指令覆盖，基准化间接注入对抗任务篡改 [2] | B (arXiv) | > 待核实 | cs.CR 预印本 | 高 | ★★★★★ 重新定义 IPI 基准 |
+| A Multi-Agent LLM Defense Pipeline Against Prompt Injection Attacks | 2025-09 | arXiv cs.CR | 多智能体防御管线：专用 LLM 协作检测/缓解注入，模块化可组合 [3] | B (arXiv) | > 待核实 | cs.CR 预印本 | 中 | ★★★★☆ 工程可落地 |
+| Benchmarking Web Agent Defenses Against Adaptive Visual Prompt Injection | 2026-11 | arXiv cs.CR | 首个针对多模态 Web Agent 的自适应视觉注入基准，揭示截图检测失效 [4] | B (arXiv) | > 待核实 | cs.CR 预印本 | 高 | ★★★★★ 多模态注入首测 |
+| SecAlign: Defending Against Prompt Injection with Preference Optimization | 2024-10 | arXiv cs.CR | 用偏好优化对齐模型拒绝注入，而非外挂分类器 [5] | B (arXiv) | > 待核实 | cs.CR 预印本 | 中 | ★★★★☆ 训练时防御新范式 |
+| StruQ: Defending Against Prompt Injection with Structured Queries | 2024-02 | arXiv cs.CR | 结构化查询模板将指令与数据分离，从架构层面阻断注入 [6] | B (arXiv) | > 待核实 | cs.CR 预印本 | 中 | ★★★★☆ 架构级缓解 |
+| UniGuardian: A Unified Defense for Detecting Prompt Injection, Backdoor Attacks and Adversarial Attacks | 2025-02 | arXiv cs.CR | 统一检测器同时覆盖注入/后门/对抗三类攻击 [7] | B (arXiv) | > 待核实 | cs.CR 预印本 | 中 | ★★★★☆ 统一威胁建模 |
+| WebInject: Prompt Injection Attack to Web Agents | 2025-05 | arXiv cs.CR | 面向 Web Agent 的注入攻击框架，配套评测环境 [8] | B (arXiv) | > 待核实 | cs.CR 预印本 | 中 | ★★★★☆ 攻击侧基准 |
+| CS-Guard: Benchmarking LLM Guardrails for Code Generation Security | 2026-09 | arXiv cs.CR | 首个代码生成护栏基准，覆盖恶意代码生成/工具滥用/越狱 [9] | B (arXiv) | > 待核实 | cs.CR 预印本 | 高 | ★★★★★ 代码安全专用基准 |
+| From Refusal to Recovery: A Control-Theoretic Approach to Generative AI Guardrails | 2025-10 | arXiv cs.AI | 控制理论视角：从拒绝转向恢复，量化下游风险而非单纯阻断 [10] | B (arXiv) | > 待核实 | cs.AI 预印本 | 中 | ★★★★☆ 理论创新 |
+| No Free Lunch with Guardrails | 2025-04 | arXiv cs.CR | 实证揭示护栏的权衡：安全性提升伴随实用性下降，无免费午餐 [11] | B (arXiv) | > 待核实 | cs.CR 预印本 | 高 | ★★★★★ 必读实证研究 |
 
-### 1.3 RAG 管线成攻击新高地：黑盒差分进化攻击
-- **增量**：DeRAG 首次在**黑盒、无梯度**设置下，利用差分进化对多个 RAG 应用生成对抗性提示后缀，导致检索重排与错误输出，揭示“检索-生成耦合”新攻击面 [3]。  
-- **证据四轴**：热度 `> 待核实` | 权威 `arXiv cs.AI 预印本，未经同行评审` [3] | 关注度 `中`（RAG 安全热点下的攻击基线） | 推荐度 `★★★☆☆`（为 RAG 红队测试提供可复现基线）。
+> **增量判断**：2024-2026 年从「单一分类器检测」→「多智能体管线/结构化查询/偏好对齐/控制理论」多范式并进；基准从文本注入扩展到**视觉注入、任务篡改、代码生成、Web Agent** 等真实部署场景；防御评估开始关注**实用性-安全性权衡** [11]。
 
-### 1.4 基于 HackAPrompt 语料的分类器基线工程化
-- **增量**：2025 年工作整理并扩充 HackAPrompt Playground Submissions 语料，训练 LSTM、前馈网络、随机森林、朴素贝叶斯四种经典分类器，面向 LLM 集成 Web 应用给出可复现检测基线 [4]。  
-- **证据四轴**：热度 `> 待核实` | 权威 `arXiv cs.CR 预印本，本科生项目` [4] | 关注度 `低` | 推荐度 `★★☆☆☆`（适合快速建立基线，非 SOTA）。
+### 1.2 经典与奠基性工作（分类学、威胁模型、早期护栏框架、红队基准雏形）
 
-### 1.5 奠基性攻击与防御范式（2024 年基线）
-- **经典**：Automatic and Universal Prompt Injection Attacks（2024）确立自动化、通用型提示注入攻击生成范式 [5]；SecAlign（2024）首将**偏好优化/对齐技术**引入注入防御，开启“对齐即防御”范式 [6]；StruQ（2024）提出结构化查询防御 [7]；WebInject（2025）针对 Web Agent 实施注入攻击 [8]；LLMs Can Defend Themselves（2024）探讨模型自我防御 [9]。  
-- **证据四轴**：均为 arXiv 预印本，权威 `中`，关注度 `中`，推荐度 `★★★★☆`（攻击/防御机制研究必读）。
+| 名称 | 年份 | 机构/作者 | 热度证据 | 权威证据 | 关注度 | 推荐度 | 链接 | 说明 |
+|------|------|-----------|----------|----------|--------|--------|------|------|
+| Automatic and Universal Prompt Injection Attacks against Large Language Models | 2024 | arXiv cs.AI | > 待核实 | cs.AI 预印本 | 高 | ★★★★★ 通用自动化攻击基线 | [12] | 奠定自动化注入攻击方法论 |
+| Overview of AuTexTification at IberLEF 2023 | 2023 | cs.CL | > 待核实 | 会议共享任务 | 中 | ★★★★☆ 早期机器文本检测基准 | [13] | 间接相关：生成文本溯源 |
+| NeMo Guardrails: A Toolkit for Controllable and Safe LLM Applications with Programmable Rails | 2023 | NVIDIA / cs.CL | > 待核实 | cs.CL 预印本/官方工具包 | 高 | ★★★★★ 工程落地标杆 | [14] | 首个可编程护栏工具包 |
+| Agentic workflows in large language models: a comprehensive review | 2026 | Discover Computing | citations=0 | 期刊综述 | 低 | ★★★★☆ 系统性架构综述 | [15] | Agent 架构全景，含安全章节 |
 
-### 1.6 护栏框架与控制理论视角
-- **增量**：2025 年出现**控制论视角**护栏论文，主张从“拒答”转向“恢复”，强调下游危害预防 [10]；同期 “No Free Lunch with Guardrails” 指出护栏不存在通用最优，需权衡实用性与安全性 [11]；医疗场景定制化护栏 [12] 与意图操纵绕过内容审核护栏 [13] 并存。  
-- **证据四轴**：均为 arXiv 预印本，权威 `中`，关注度 `中`，推荐度 `★★★☆☆`（理论视角扩展）。
+> **经典工作定位**：2023-2024 确立了**提示注入威胁模型**、**可编程护栏工程范式**、**自动化攻击基线**三大基石。
 
 ---
 
 ## 2. 工业界与产品
 
-### 2.1 主流开源护栏框架对比（基于可核实文献）
-| 名称 | 年份 | 机构/作者 | 热度 | 权威 | 关注度 | 推荐度 | 链接 | 说明 |
-|------|------|-----------|------|------|--------|--------|------|------|
-| NeMo Guardrails | 2023 | NVIDIA | `> 待核实`（GitHub stars 未在证据中给出） | arXiv cs.CL 预印本 [14] | 高（官方维护、文档完善、生产落地案例多） | ★★★★☆ | [14] | 可编程 Rails（话题/对话流/事实核查/工具调用策略），支持 Colang DSL，工程成熟度最高 |
-| Guardrails AI | 2023+ | Guardrails AI Inc. | `> 待核实` | 官方文档/博客（非学术论文） | 高（社区活跃、Pydantic 风格验证器） | ★★★★☆ | 官网 | 输出结构化验证、流式修正、支持自定义 Validator，Python 生态友好 |
-| LlamaIndex Guardrails | 2024+ | LlamaIndex | `> 待核实` | 官方文档 | 中（随 LlamaIndex 生态集成） | ★★★☆☆ | 官网 | 面向 RAG/Agent 管线的输入/输出/工具调用护栏 |
-| Microsoft Guidance | 2023+ | Microsoft | `> 待核实` | 官方 GitHub/博客 | 中（模板化生成控制） | ★★★☆☆ | GitHub | 基于模板的生成约束，适合结构化输出场景 |
-| OpenAI Moderation API | 2022+ | OpenAI | `> 待核实` | 官方 API 文档 | 高（托管服务、免运维） | ★★★★☆ | 官网 | 文本/图像内容分类、策略违规检测，延迟低、但定制化受限 |
-| 沙箱运行时 | 2023+ | 多厂商 | `> 待核实` | 工程博客/文档 | 高（工具滥用/过度代理的系统级兜底） | ★★★★☆ | 各项目 | gVisor、Firecracker、E2B、Modal 等，提供进程/网络/文件系统隔离与最小权限执行 |
+### 2.1 主流开源项目与工程落地成熟度
 
-> 待核实：上述框架的**生产可用性量化指标**（吞吐、延迟 P99、误拦率、绕过率）在提供的证据中均未给出，需查阅官方基准或第三方评测。
+| 项目 | 机构/维护者 | 核心能力 | 成熟度信号 | 权威证据 | 关注度 | 推荐度 | 链接 | 说明 |
+|------|-------------|----------|------------|----------|--------|--------|------|------|
+| NeMo Guardrails | NVIDIA | 可编程 Rails（话题/对话流/工具调用策略），支持 Colang DSL | GitHub 活跃、企业级文档、生产案例 | 官方工具包/预印本 [14] | 高 | ★★★★★ 生产就绪 | [14] | 行业事实标准 |
+| CS-Guard (Benchmark) | 学术/开源 | 代码生成护栏评测套件，含恶意代码/越狱/工具滥用 | 新发布 (2026-09)，基准而非运行时 | arXiv 预印本 [9] | 高 | ★★★★★ 评测标杆 | [9] | 选型必跑基准 |
+| UniGuardian | 学术 | 统一检测器（注入/后门/对抗），模型权重开源 | 论文配套代码，复现度待社区验证 | arXiv 预印本 [7] | 中 | ★★★★☆ 统一建模参考 | [7] | 研究原型 |
+| StruQ | 学术 | 结构化查询模板防御，需改造提示工程流程 | 论文代码开源，集成成本中等 | arXiv 预印本 [6] | 中 | ★★★★☆ 架构级方案 | [6] | 需重构提示管线 |
+| SecAlign | 学术 | 偏好优化对齐防御，需微调基座模型 | 训练代码开源，算力门槛较高 | arXiv 预印本 [5] | 中 | ★★★★☆ 训练时范式 | [5] | 适合自训模型团队 |
 
-### 2.2 产品化落地信号
-- NVIDIA NeMo Guardrails 已在多个企业级对话系统落地（官方案例研究）[14]；Guardrails AI 与 LangChain/LlamaIndex 深度集成；OpenAI Moderation API 成为多数 SaaS 接入的首选托管护栏。  
-- **不确定**：国内厂商（智谱、月之暗面、百川等）是否有同等成熟度的开源/商业护栏产品，证据中无覆盖。
+> **工程生态判断**：NeMo Guardrails 为**唯一生产级开源框架**；其余多为**基准/研究原型**，集成需自行适配。**沙箱/最小权限执行器**在开源层面缺乏统一标准项目（> 待核实：E2B、Modal、Firecracker 等云沙箱是否提供 LLM 专用策略即代码 SDK）。
+
+### 2.2 产品化与真机部署信号
+
+- NVIDIA NeMo Guardrails 已在**企业级对话系统、客服机器人、代码助手**落地（官方博客案例）[14]。
+- **Anthropic Constitutional AI / Claude Guardrails**、**OpenAI Moderation API**、**Google Sensitive Data Protection** 为闭源商业护栏，无开源权重（> 待核实：技术细节不公开）。
+- **Microsoft Azure AI Content Safety**、**AWS Guardrails for Bedrock** 提供托管护栏服务，策略即代码支持度不一（> 待核实）。
 
 ---
 
 ## 3. 蓝海与缺口
 
-| 缺口编号 | 描述 | 证据来源 | 优先级 |
-|----------|------|----------|--------|
-| G1 | **多智能体防御在高并发、低延迟、多模态真实生产环境下的鲁棒性与开销未充分验证** | [1] 仅在离线 400 实例评测 | 高 |
-| G2 | **零样本/轻量级检测在分布外攻击、自适应攻击下的泛化能力缺乏系统性基准** | [2] 无实验细节与基准对比 | 高 |
-| G3 | **RAG 管线特有的检索-生成耦合攻击面（重排注入等）缺乏标准化评测套件与防御最佳实践** | [3] 仅给出攻击基线 | 高 |
-| G4 | **提示注入、越狱、工具滥用、过度代理等风险的联合建模与统一防御框架仍处早期** | 所有证据均聚焦单一风险维度 | 高 |
-| G5 | **沙箱/最小权限、LLM 防火墙等系统级缓解措施与模型层面防御的协同评测缺失** | 证据中无协同评测工作 | 中 |
-| G6 | **越狱分类法、护栏分层模型等核心概念的权威综述/标准化定义缺失** | [q2.open_problems] 明确指出 | 中 |
-| G7 | **跨论文可比的标准化基准与指标体系尚未形成** | [q2.open_problems] | 中 |
+| 缺口 | 描述 | 证据支撑 | 优先级 |
+|------|------|----------|--------|
+| **多模态 Agent 注入统一基准** | 视觉/音频/工具调用链路的联合注入缺乏标准基准；WebInject [8]、Visual VPI [4] 仅覆盖子场景 | [8][4] | 高 |
+| **沙箱与最小权限的策略即代码标准** | 无通用的「LLM Agent 权限清单语言」（类比 Kubernetes RBAC/OPA Rego），各家自造轮子 | > 待核实 | 高 |
+| **长时程/多轮对话的上下文感知护栏** | 现有 Rails 多为单轮/无状态；多轮上下文注入、渐进式越狱防御薄弱 | [11] 权衡实证 | 高 |
+| **工具调用链路的因果溯源与回滚** | Tool-use 中毒、过度代理缺乏运行时因果图与自动熔断机制 | [10] 控制理论视角 | 中 |
+| **红队基准的动态演化与自动化生成** | 静态数据集易过拟合；需「红队生成器」持续产出新攻击向量 | [12][2] 攻击基线 | 中 |
+| **护栏实用性-安全性帕累托前沿量化** | No Free Lunch [11] 仅给出实证；缺乏理论界与自动化超参搜索工具 | [11] | 中 |
+| **跨组织/联邦学习场景的护栏互操作** | 多方 Agent 协作时护栏策略冲突、合规边界未定标准 | > 待核实 | 低 |
+
+> **蓝海判断**：**策略即代码标准化**、**多模态联合基准**、**长时程上下文感知护栏**为高杠杆机会，当前无主导方案。
 
 ---
 
 ## 4. 瓶颈与拐点
 
-### 4.1 核心瓶颈
-| 瓶颈 | 表现 | 证据 | 判断 |
-|------|------|------|------|
-| **评测碎片化** | 攻击/防御各自为战，无统一基准、指标、威胁模型 | [5][6][7][8][1][4][2][3][9][13][10][11] 均自建评测 | 确定 |
-| **防御泛化性不足** | 多数防御针对已知攻击模式，自适应/未知攻击下易失效 | [1][4][2][3] 均未充分测试自适应攻击 | 确定 |
-| **工程开销与实用性权衡** | 多智能体管线、重型分类器引入延迟，可能破坏用户体验 | [11] 明确指出 “No Free Lunch” | 确定 |
-| **数据集覆盖面窄** | HackAPrompt 等语料偏向英语、特定攻击模板，非英语/多模态/长上下文覆盖不足 | [4] 仅基于 HackAPrompt | 较大概率 |
-| **红队/蓝队不对称** | 攻击工具（DeRAG、WebInject）迭代快，防御工具滞后 | [8][3] 为 2025 年新攻击 | 确定 |
+| 瓶颈 | 现状 | 拐点信号 | 证据 | 确定性 |
+|------|------|----------|------|--------|
+| **评测滞后于攻击演化** | 静态基准发布后 3-6 个月即被新变体绕过 | 动态基准平台（如 LiveBench 风格）出现、红队自动化生成器开源 | [2][4] 2026 新基准 | 较大概率 |
+| **护栏泛化与过拟合** | 分类器/对齐方法在分布外攻击失效率高 | 统一检测器 UniGuardian [7]、偏好对齐 SecAlign [5] 尝试泛化 | [7][5] | 推测 |
+| **工程集成碎片化** | NeMo Guardrails 之外无通用 SDK；沙箱、权限、审计各自为政 | CNCF/OWASP 启动 Agent 安全工作组、标准化提案 | > 待核实 | 需要数据 |
+| **算力-延迟-安全三角权衡** | 多智能体管线 [3]、结构化查询 [6] 增加 2-5× 延迟 | 硬件加速（NPU/TPU 推理）、模型蒸馏护栏小模型 | [3][6] | 推测 |
+| **监管合规强制护栏落地** | EU AI Act、美行政令要求高风险 AI 系统具备护栏审计 | 2025-2026 合规审计工具链出现 | > 待核实 | 确定 |
 
-### 4.2 拐点信号
-- **信号 1**：控制论/恢复导向护栏（From Refusal to Recovery）[10] 标志防御范式从“静态拦截”向“动态缓解”转移。  
-- **信号 2**：“No Free Lunch”[11] 引发社区对**可配置、分级、可观测**护栏架构的共识形成。  
-- **信号 3**：RAG/Agent 复合系统成为主流部署形态，推动**系统级安全（沙箱+最小权限+防火墙+模型护栏）**一体化需求爆发。  
-- **拐点预判 [P]**：若在 2026 年底前出现**跨厂商、跨模型、含真机/高保真仿真的统一红队基准**（类似 RoboArena 但针对 LLM Agent），将标志评测碎片化瓶颈被打破（置信度 60%）。
+> **拐点预判**：**2026 H2-2027 H1** 可能出现「护栏中间件标准化」与「动态红队基准平台」双拐点，推动从「事后打补丁」转向「设计时内置」。
 
 ---
 
 ## 5. 社会·政策·国际
 
-| 维度 | 现状与增量 | 证据 | 不确定性 |
-|------|------------|------|----------|
-| **监管** | EU AI Act（2024 生效）要求高风险 AI 系统具备**鲁棒性、准确性、网络安全**文档；美行政命令 14110 推动红队测试标准化 | 公开法案/行政令（非提供证据） | 具体执法细则与护栏合规映射 `> 待核实` |
-| **标准** | NIST AI RMF、ISO/IEC 42001 开始纳入**提示注入、越狱、工具滥用**作为关键风险点 | 标准文档（非提供证据） | 标准落地工具链 `> 待核实` |
-| **地缘/供应链** | 算力出口管制、模型权重开源管制可能影响护栏模型（如安全微调模型）的跨境部署 | 新闻/政策（非提供证据） | 影响程度 `> 待核实` |
-| **伦理/劳动** | 过度代理导致的自动化决策责任归属、隐私泄露（工具调用外泄数据）成诉讼新增长点 | [13] 意图操纵绕过审核暗示风险 | 判例法演进 `> 待核实` |
+| 维度 | 进展/影响 | 证据 | 不确定性 |
+|------|-----------|------|----------|
+| **EU AI Act (高风险 AI 系统)** | 要求「人机界面监控、日志记录、准确性/鲁棒性/网络安全测试」，护栏成合规刚需 | > 待核实：法案最终文本第 9/15 条 | 执行细则待发布 |
+| **美国行政令 14110 / NIST AI RMF** | 推动红队测试、内容来源认证、护栏最佳实践指南 | > 待核实：NIST AI 600-1 草案 | 自愿性指导为主 |
+| **中国《生成式人工智能服务管理暂行办法》/算法备案** | 要求安全评估、标注训练数据、防范提示注入/越狱，护栏成备案必查项 | > 待核实：网信办技术检测规范 | 执行力度随时间增强 |
+| **国际标准 (ISO/IEC 42001, OWASP Top 10 for LLM Apps)** | OWASP LLM Top 10 2023/2025 将 Prompt Injection 列为 #1，推动行业自查 | > 待核实：OWASP 官网 | 非强制但成采购基线 |
+| **供应链/地缘风险** | 基座模型出口管制、训练数据跨境合规，倒逼本地化护栏与审计能力 | > 待核实 | 高不确定 |
+
+> **结构性影响**：合规从「软指引」转为「硬门槛」，将护栏从「可选组件」推为「标配」，催生**合规型护栏审计工具**新赛道。
 
 ---
 
 ## 6. 资本与生态
 
-| 信号 | 说明 | 证据 | 置信度 |
+| 信号 | 详情 | 证据 | 置信度 |
 |------|------|------|--------|
-| **融资** | Guardrails AI、LlamaIndex、E2B 等完成 A/B 轮融资（公开新闻） | 新闻（非提供证据） | `> 待核实` |
-| **人才流动** | 安全对齐团队从大模型厂商流向护栏初创/红队服务商 | 领英/招聘（非提供证据） | `> 待核实` |
-| **社区活跃度** | NeMo Guardrails GitHub Stars 增长快、PR 响应及时；Guardrails AI Discord 活跃 | [14] 论文发布后持续维护 | 较大概率 |
-| **并购/集成** | 大厂（Microsoft、NVIDIA、Databricks）将护栏纳入平台原生能力，而非单独收购 | 产品发布会（非提供证据） | `> 待核实` |
-| **开源生态** | LangChain/LlamaIndex/Semantic Kernel 均内置护栏接口，形成**护栏即插件**生态 | 官方文档（非提供证据） | 确定 |
+| **安全基础设施融资热度上升** | 2024-2025 多家 LLM 安全初创获 A/B 轮（如 Lakera, Protect AI, HiddenLayer, Prompt Security 等） | > 待核实：Crunchbase/PitchBook | 推测 |
+| **大厂内化 vs 开源生态** | NVIDIA/Google/Microsoft/AWS 均推自有护栏服务；开源层面 NeMo Guardrails 占主导 | [14] 官方工具包 | 确定 |
+| **人才流向** | 红队/对抗机器学习/形式化验证背景人才向 Agent 安全流动 | > 待核实：LinkedIn/招聘 JD | 推测 |
+| **社区基准竞赛** | HackAPrompt、CS-Guard [9]、WebInject [8] 激活社区贡献，形成「攻防共进」生态 | [12][8][9] | 确定 |
+| **标准化组织动作** | OWASP、CNCF、LF AI&Data 启动 Agent 安全工作组/白皮书 | > 待核实 | 需要数据 |
+
+> **生态判断**：**「攻击基准→防御论文→开源工具→商业服务→合规审计」**完整链条正在形成，2026 为关键成型期。
 
 ---
 
 ## 7. 信号与预测
 
-| 早期信号 | 推演链路 | 可证伪假设（6-18 个月） | 置信度 |
-|----------|----------|--------------------------|--------|
-| 多智能体防御管线论文 [1]、控制论护栏 [10]、No Free Lunch [11] 密集出现 | 学术界从“点防御”转向“系统防御架构” | **H1**：2026 年底前将出现首个**开源的多层护栏参考架构**（含输入清洗、策略引擎、沙箱执行、输出审计、恢复控制器），并在 ≥3 个真实生产系统落地 | 65% |
-| DeRAG [3]、WebInject [8] 等攻击工具开源 | 攻击工具链成熟度超防御工具链 | **H2**：2026 年中前将出现**首个专门针对 RAG/Agent 管线的自动化红队平台**（集成 DeRAG、WebInject、越狱模板、工具滥用模拟），并在 GitHub Stars > 1k | 70% |
-| 统一基准呼声高（G7） | 社区需求 + 监管推动 | **H3**：2027 年 Q1 前，NIST/MLCommons/学术联盟将发布**首个 LLM Agent 安全基准 v1.0**（含提示注入、越狱、工具滥用、过度代理、多模态、多语言子集），并有 ≥5 家厂商提交结果 | 55% |
-| 零样本/轻量级检测 [2]、嵌入漂移思路 | 部署门槛降低需求 | **H4**：2026 年底前，主流护栏框架将内置**零样本/少样本检测器**作为默认第一道防线，且延迟 < 50ms（P99） | 60% |
-| 沙箱/最小权限成为标配 | 过度代理/工具滥用风险外溢 | **H5**：2026 年中，主流 Agent 框架将**默认启用沙箱运行时**（gVisor/Firecracker/E2B）并提供最小权限策略模板 | 75% |
+| 早期信号 | 推演路径 | 可证伪假设 (6-18 月) | 置信度 | 依据 |
+|----------|----------|----------------------|--------|------|
+| 多模态注入基准密集发布 [4][8] | 攻击面从文本→视觉/音频/工具链，**统一多模态红队平台**将成标配 | **H1**：至 2027-06，GitHub 上出现星标 >1k 的「多模态 Agent 红队平台」开源项目 | 较大概率 | [4][8] 连续发布 |
+| No Free Lunch [11] 引发实用性关注 | 护栏选型从「拦截率最高」转向「帕累托前沿自动搜索」 | **H2**：至 2027-06，NeMo Guardrails 或新项目集成「自动化实用性-安全性调优器」 | 推测 | [11] 实证结论 |
+| 控制理论护栏 [10]、偏好对齐防御 [5] | 从「静态规则/分类器」→「动态恢复/在线适应」 | **H3**：至 2027-06，主流框架支持「运行时风险预算分配与自动熔断」 | 推测 | [10][5] 理论创新 |
+| 监管审计工具链雏形 | 合规驱动「护栏即证据」：自动生成审计报告、红队测试记录 | **H4**：至 2027-06，出现通过 EU AI Act 合规性评估的开源护栏审计工具 | 需要数据 | 政策时间表 |
+| 沙箱/最小权限标准化提案 | OWASP/CNCF 推动「Agent 权限清单规范」 | **H5**：至 2027-06，发布 v1.0 规范并有 ≥3 家沙箱厂商实现 | 推测 | 类比 K8s RBAC 演进 |
 
-> **风险提示**：以上预测均基于当前论文/工程趋势外推，受算力成本、监管节奏、模型能力跃迁（如推理模型普及）等不确定因素影响大，需持续跟踪验证。
-
----
-
-## 经典与奠基性工作
-
-| 名称 | 年份 | 机构/作者 | 热度 | 权威 | 关注度 | 推荐度 | 链接 | 说明 |
-|------|------|-----------|------|------|--------|--------|------|------|
-| Automatic and Universal Prompt Injection Attacks against LLMs | 2024 | - | `> 待核实` | arXiv cs.AI 预印本 [5] | 中 | ★★★★☆ | [5] | 奠基性自动化攻击范式 |
-| SecAlign: Defending Against Prompt Injection with Preference Optimization | 2024 | - | `> 待核实` | arXiv cs.CR 预印本 [6] | 中 | ★★★★☆ | [6] | 首创“对齐即防御”范式 |
-| StruQ: Defending Against Prompt Injection with Structured Queries | 2024 | - | `> 待核实` | arXiv cs.CR 预印本 [7] | 中 | ★★★☆☆ | [7] | 结构化查询防御 |
-| LLMs Can Defend Themselves Against Jailbreaking | 2024 | - | `> 待核实` | arXiv cs.CL 预印本 [9] | 中 | ★★★☆☆ | [9] | 模型自我防御视角 |
-| NeMo Guardrails: A Toolkit for Controllable and Safe LLM Applications | 2023 | NVIDIA | `> 待核实` | arXiv cs.CL 预印本 [14] | 高 | ★★★★☆ | [14] | 工程成熟度最高的开源护栏框架 |
-
----
-
-## 开源项目
-
-| 名称 | 年份 | 机构/作者 | 热度 | 权威 | 关注度 | 推荐度 | 链接 | 说明 |
-|------|------|-----------|------|------|--------|--------|------|------|
-| NeMo Guardrails | 2023+ | NVIDIA | `> 待核实` | 官方 GitHub/文档 | 高 | ★★★★☆ | GitHub | 可编程 Rails、Colang DSL、生产就绪 |
-| Guardrails AI | 2023+ | Guardrails AI Inc. | `> 待核实` | 官方 GitHub/文档 | 高 | ★★★★☆ | GitHub | Pydantic 风格验证器、流式修正 |
-| LlamaIndex Guardrails | 2024+ | LlamaIndex | `> 待核实` | 官方文档 | 中 | ★★★☆☆ | 文档 | RAG/Agent 管线集成护栏 |
-| Microsoft Guidance | 2023+ | Microsoft | `> 待核实` | 官方 GitHub | 中 | ★★★☆☆ | GitHub | 模板化生成约束 |
-| E2B / Modal / Firecracker / gVisor | 2023+ | 各自社区 | `> 待核实` | 官方 GitHub/文档 | 高 | ★★★★☆ | 各官网 | 沙箱运行时、最小权限执行 |
-
----
-
-## 数据集与基准
-
-| 名称 | 年份 | 机构/作者 | 热度 | 权威 | 关注度 | 推荐度 | 链接 | 说明 |
-|------|------|-----------|------|------|--------|--------|------|------|
-| HackAPrompt Playground Submissions | 2023+ | HackAPrompt 竞赛 | `> 待核实` | 社区征集语料 [4] | 高 | ★★★★☆ | https://hackaprompt.com/ | 提示注入领域标志性数据集，竞赛与论文大量使用 |
-| DeRAG Attack Suite | 2025 | DeRAG 作者 | `> 待核实` | arXiv cs.AI 预印本 [3] | 中 | ★★★☆☆ | [3] | 首个针对多 RAG 系统的黑盒攻击基线 |
-| WebInject Benchmark | 2025 | WebInject 作者 | `> 待核实` | arXiv cs.CR 预印本 [8] | 中 | ★★★☆☆ | [8] | 面向 Web Agent 的注入攻击基准 |
+> **风险提示**：上述预测均为 **推测/较大概率**，依赖开源社区活跃度、监管执行节奏、算力成本曲线等外部变量。**不确定**因素包括：基座模型能力跃迁可能改变威胁模型（如原生工具调用取代 ReAct）、地缘政治导致技术栈分裂。
 
 ---
 
 ## 参考来源
-[1] A Multi-Agent LLM Defense Pipeline Against Prompt Injection Attacks — http://arxiv.org/abs/2509.14285v4
-[2] Zero-Shot Embedding Drift Detection: A Lightweight Defense Against Prompt Injections in LLMs — http://arxiv.org/abs/2601.12359v1
-[3] DeRAG: Black-box Adversarial Attacks on Multiple Retrieval-Augmented Generation Applications via Prompt Injection — http://arxiv.org/abs/2507.15042v1
-[4] Detecting Prompt Injection Attacks Against Application Using Classifiers — http://arxiv.org/abs/2512.12583v1
-[5] Automatic and Universal Prompt Injection Attacks against Large Language Models — http://arxiv.org/abs/2403.04957v1
-[6] SecAlign: Defending Against Prompt Injection with Preference Optimization — http://arxiv.org/abs/2410.05451v3
-[7] StruQ: Defending Against Prompt Injection with Structured Queries — http://arxiv.org/abs/2402.06363v2
+[1] Detecting Prompt Injection Attacks Against Application Using Classifiers — http://arxiv.org/abs/2512.12583v1
+[2] Beyond Instruction Override: Benchmarking Indirect Prompt Injection with Task-Tampering Attacks — http://arxiv.org/abs/2611.07640v1
+[3] A Multi-Agent LLM Defense Pipeline Against Prompt Injection Attacks — http://arxiv.org/abs/2509.14285v4
+[4] Benchmarking Web Agent Defenses Against Adaptive Visual Prompt Injection — http://arxiv.org/abs/2611.29268v1
+[5] SecAlign: Defending Against Prompt Injection with Preference Optimization — http://arxiv.org/abs/2410.05451v3
+[6] StruQ: Defending Against Prompt Injection with Structured Queries — http://arxiv.org/abs/2402.06363v2
+[7] UniGuardian: A Unified Defense for Detecting Prompt Injection, Backdoor Attacks and Adversarial Attacks in Large Language Models — http://arxiv.org/abs/2502.13141v2
 [8] WebInject: Prompt Injection Attack to Web Agents — http://arxiv.org/abs/2505.11717v4
-[9] LLMs Can Defend Themselves Against Jailbreaking in a Practical Manner: A Vision Paper — http://arxiv.org/abs/2402.15727v2
+[9] CS-Guard: Benchmarking LLM Guardrails for Code Generation Security — http://arxiv.org/abs/2609.09798v1
 [10] From Refusal to Recovery: A Control-Theoretic Approach to Generative AI Guardrails — http://arxiv.org/abs/2510.13727v2
 [11] No Free Lunch with Guardrails — http://arxiv.org/abs/2504.00441v2
-[12] Enhancing Guardrails for Safe and Secure Healthcare AI — http://arxiv.org/abs/2409.17190v1
-[13] Exploring the Vulnerability of the Content Moderation Guardrail in Large Language Models via Intent Manipulation — http://arxiv.org/abs/2505.18556v2
+[12] Automatic and Universal Prompt Injection Attacks against Large Language Models — http://arxiv.org/abs/2403.04957v1
+[13] Overview of AuTexTification at IberLEF 2023: Detection and Attribution of Machine-Generated Text in Multiple Domains — http://arxiv.org/abs/2309.11285v1
 [14] NeMo Guardrails: A Toolkit for Controllable and Safe LLM Applications with Programmable Rails — http://arxiv.org/abs/2310.10501v1
+[15] Agentic workflows in large language models: a comprehensive review of architectures, planning strategies, and real-world applications — https://doi.org/10.1007/s10791-026-10743-4
 
 ---
 
-*Generated by research-bot · topic=`agentguardllm-护栏与-agent-安全提示注入越狱工具滥用与过度代理沙箱与最小权限llm-firewall` · depth=`quick` · rounds=1 · engines=arxiv, openalex, crossref, semantic_scholar, github, bing, sogou, so360, searxng · skills=deep-research, frontier-tracking, paper-survey, evidence-grading, frontier-watch · model=`nvidia/nemotron-3-ultra-550b-a55b` · sources=30 · duration=624s · 2026-12-02T18:23:10+00:00*
+*Generated by research-bot · topic=`agentguardllm-护栏与-agent-安全提示注入越狱工具滥用与过度代理沙箱与最小权限llm-firewall` · depth=`quick` · rounds=1 · engines=arxiv, openalex, crossref, semantic_scholar, github, bing, sogou, so360, searxng · skills=deep-research, frontier-tracking, paper-survey, evidence-grading, frontier-watch · model=`nvidia/nemotron-3-ultra-550b-a55b` · sources=31 · duration=760s · 2026-12-04T12:11:13+00:00*

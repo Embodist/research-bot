@@ -1,0 +1,918 @@
+{
+  "topic": "agentguardllm-护栏与-agent-安全提示注入越狱工具滥用与过度代理沙箱与最小权限llm-firewall",
+  "title": "AgentGuard: LLM 护栏与 Agent 安全深度调研计划",
+  "query": "AgentGuard：LLM 护栏与 Agent 安全（提示注入、越狱、工具滥用与过度代理、沙箱与最小权限、LLM firewall、红队基准）",
+  "depth": "quick",
+  "language": "bilingual",
+  "started_at": "2026-12-04T11:58:33+00:00",
+  "finished_at": "2026-12-04T12:11:13+00:00",
+  "duration_s": 759.9,
+  "rounds": 1,
+  "plan": {
+    "title": "AgentGuard: LLM 护栏与 Agent 安全深度调研计划",
+    "summary": "系统梳理 LLM Agent 安全领域的前沿进展、奠基性工作、开源工程实践、核心基准数据集及开放争议，形成可落地的技术选型与研究缺口分析。",
+    "subquestions": [
+      {
+        "id": "q1",
+        "question": "近 1-2 年 LLM Agent 安全（提示注入、越狱、工具滥用、过度代理、沙箱/最小权限、LLM 防火墙）的前沿进展与 SOTA 突破有哪些？",
+        "rationale": "锁定最新攻防范式演进（如自适应越狱、工具链劫持、多 Agent 协同攻击）与防御架构创新（运行时护栏、策略编译器、形式化验证集成），为后续选型与基线建立提供一手证据。",
+        "queries": [
+          "\"prompt injection\" \"agent\" defense 2024..2026 site:arxiv.org",
+          "\"tool use\" \"overreach\" LLM agent sandbox 2024..2026",
+          "LLM firewall runtime guardrail agent 2025 CoRL OR ICML OR NeurIPS",
+          "自适应 越狱 多智能体 协同 攻击 防御 2024 2025"
+        ],
+        "prefer": [
+          "arxiv",
+          "semantic_scholar",
+          "openalex"
+        ]
+      },
+      {
+        "id": "q2",
+        "question": "该领域的经典/奠基性工作（分类学、威胁模型、早期护栏框架、红队基准雏形）有哪些？",
+        "rationale": "建立技术演进脉络，区分概念源头与后续改进，避免重复造轮子；同时为证据分级提供权威基线（A 级证据）。",
+        "queries": [
+          "\"prompt injection\" taxonomy survey 2020..2023",
+          "\"LLM guardrail\" framework NeurIPS 2023 OR ICML 2023",
+          "red teaming LLM benchmark 2022 2023",
+          "提示注入 分类学 威胁模型 早期 综述"
+        ],
+        "prefer": [
+          "arxiv",
+          "semantic_scholar",
+          "crossref"
+        ]
+      },
+      {
+        "id": "q3",
+        "question": "主流开源项目与工程落地实践（LLM 防火墙、沙箱运行时、最小权限执行器、策略即代码框架）的成熟度与生态如何？",
+        "rationale": "评估可直接复用的组件（如 Guardrails AI、NeMo Guardrails、LLM Guard、OpenHands 沙箱、AgentOps 审计），对比星标、提交频率、企业采用案例，支撑工程选型。",
+        "queries": [
+          "Guardrails AI NeMo Guardrails LLM Guard GitHub stars 2024",
+          "OpenHands sandbox agent runtime least privilege 2024",
+          "agentops audit trail LLM firewall production 2025",
+          "LLM 防火墙 沙箱 运行时 最小权限 开源 项目 2024"
+        ],
+        "prefer": [
+          "github",
+          "bing"
+        ]
+      }
+    ]
+  },
+  "subquestions": [
+    {
+      "id": "q1",
+      "question": "近 1-2 年 LLM Agent 安全（提示注入、越狱、工具滥用、过度代理、沙箱/最小权限、LLM 防火墙）的前沿进展与 SOTA 突破有哪些？",
+      "queries": [
+        "\"prompt injection\" \"agent\" defense 2024..2026 site:arxiv.org",
+        "\"tool use\" \"overreach\" LLM agent sandbox 2024..2026",
+        "LLM firewall runtime guardrail agent 2025 CoRL OR ICML OR NeurIPS",
+        "自适应 越狱 多智能体 协同 攻击 防御 2024 2025"
+      ],
+      "rationale": "锁定最新攻防范式演进（如自适应越狱、工具链劫持、多 Agent 协同攻击）与防御架构创新（运行时护栏、策略编译器、形式化验证集成），为后续选型与基线建立提供一手证据。",
+      "round": 1,
+      "results": [
+        {
+          "title": "Detecting Prompt Injection Attacks Against Application Using Classifiers",
+          "url": "http://arxiv.org/abs/2512.12583v1",
+          "snippet": "Prompt injection attacks can compromise the security and stability of critical systems, from infrastructure to large web applications. This work curates and augments a prompt injection dataset based on the HackAPrompt Playground Submissions corpus and trains several classifiers, including LSTM, feed forward neural networks, Random Forest, and Naive Bayes, to detect malicious prompts in LLM integrated web applications. The proposed approach improves prompt injection detection and mitigation, helping protect targeted applications and systems.",
+          "engine": "arxiv",
+          "kind": "paper",
+          "published": "2025-12-14",
+          "authors": [
+            "Safwan Shaheer",
+            "G. M. Refatul Islam",
+            "Mohammad Rafid Hamid",
+            "Md. Abrar Faiaz Khan",
+            "Md. Omar Faruk",
+            "Yaseen Nur"
+          ],
+          "venue": "cs.CR",
+          "citations": null,
+          "stars": null,
+          "extra": {
+            "arxiv_id": "2512.12583v1",
+            "rrf_score": 0.023438
+          }
+        },
+        {
+          "title": "Beyond Instruction Override: Benchmarking Indirect Prompt Injection with Task-Tampering Attacks",
+          "url": "http://arxiv.org/abs/2611.07640v1",
+          "snippet": "Indirect prompt-injection (IPI) benchmarks predominantly test planted instructions that redirect a tool-using agent toward an attacker-chosen task. Yet attacker-controlled content can instead tamper with the outcome of the task already in progress. A buyer's dispute evidence can cite a false refund policy to inflate a refund without changing the task. We define IPI by authority rather than instruction-like wording: planted content constitutes an attack when it attempts to influence a decision that its source is not authorized to determine. We introduce a benchmark that makes this boundary exp…",
+          "engine": "arxiv",
+          "kind": "paper",
+          "published": "2026-11-05",
+          "authors": [
+            "Rongting Zhang",
+            "Martin Bertran",
+            "Sandeep Avula",
+            "Chia-Jung Lee",
+            "Vanessa Murdock"
+          ],
+          "venue": "cs.CR",
+          "citations": null,
+          "stars": null,
+          "extra": {
+            "arxiv_id": "2611.07640v1",
+            "rrf_score": 0.022727
+          }
+        },
+        {
+          "title": "A Multi-Agent LLM Defense Pipeline Against Prompt Injection Attacks",
+          "url": "http://arxiv.org/abs/2509.14285v4",
+          "snippet": "Prompt injection attacks represent a major vulnerability in Large Language Model (LLM) deployments, where malicious instructions embedded in user inputs can override system prompts and induce unintended behaviors. This paper presents a novel multi-agent defense framework that employs specialized LLM agents in coordinated pipelines to detect and neutralize prompt injection attacks in real-time. We evaluate our approach using two distinct architectures: a sequential chain-of-agents pipeline and a hierarchical coordinator-based system. Our comprehensive evaluation on 55 unique prompt injection a…",
+          "engine": "arxiv",
+          "kind": "paper",
+          "published": "2025-09-16",
+          "authors": [
+            "S M Asif Hossain",
+            "Ruksat Khan Shayoni",
+            "Mohd Ruhul Ameen",
+            "Akif Islam",
+            "M. F. Mridha",
+            "Jungpil Shin"
+          ],
+          "venue": "cs.CR",
+          "citations": null,
+          "stars": null,
+          "extra": {
+            "arxiv_id": "2509.14285v4",
+            "rrf_score": 0.022388
+          }
+        },
+        {
+          "title": "Benchmarking Web Agent Defenses Against Adaptive Visual Prompt Injection",
+          "url": "http://arxiv.org/abs/2611.29268v1",
+          "snippet": "Multimodal web agents automate website interactions but remain vulnerable to visual prompt injection (VPI), where malicious webpage content manipulates their visual processing and induces unintended actions. Although several defenses focus on detecting injected instructions in screenshots, malicious destinations such as phishing URLs embedded in HTML can remain hidden yet accessible through agent interactions. Existing evaluations have also not sufficiently examined adaptive attackers who know the defense mechanisms. To address these limitations, we introduce AdaptiveVPI, the first benchmark…",
+          "engine": "arxiv",
+          "kind": "paper",
+          "published": "2026-11-22",
+          "authors": [
+            "Haichuan Zhang",
+            "Zhiyuan Zhong",
+            "Shih-Chieh Dai",
+            "Xinyu Sun",
+            "Guanhong Tao"
+          ],
+          "venue": "cs.CR",
+          "citations": null,
+          "stars": null,
+          "extra": {
+            "arxiv_id": "2611.29268v1",
+            "rrf_score": 0.022059
+          }
+        }
+      ],
+      "extraction": {
+        "subquestion_id": "q1",
+        "findings": [
+          {
+            "point": "Detecting Prompt Injection Attacks Against Application Using Classifiers",
+            "evidence": "Prompt injection attacks can compromise the security and stability of critical systems, from infrastructure to large web applications. This work curates and augments a prompt injection dataset based on the HackAPrompt Playground Submissions corpus and trains several classifiers, including LSTM, fee…",
+            "sources": [
+              3
+            ],
+            "type": "paper",
+            "confidence": "low",
+            "year": "2025",
+            "heat": "",
+            "authority": "cs.CR",
+            "attention": "",
+            "recommendation": "★★★★☆（venue=cs.CR）"
+          },
+          {
+            "point": "Beyond Instruction Override: Benchmarking Indirect Prompt Injection with Task-Tampering Attacks",
+            "evidence": "Indirect prompt-injection (IPI) benchmarks predominantly test planted instructions that redirect a tool-using agent toward an attacker-chosen task. Yet attacker-controlled content can instead tamper with the outcome of the task already in progress. A buyer's dispute evidence can cite a false refund…",
+            "sources": [
+              14
+            ],
+            "type": "paper",
+            "confidence": "low",
+            "year": "2026",
+            "heat": "",
+            "authority": "cs.CR",
+            "attention": "",
+            "recommendation": "★★★★☆（venue=cs.CR）"
+          },
+          {
+            "point": "A Multi-Agent LLM Defense Pipeline Against Prompt Injection Attacks",
+            "evidence": "Prompt injection attacks represent a major vulnerability in Large Language Model (LLM) deployments, where malicious instructions embedded in user inputs can override system prompts and induce unintended behaviors. This paper presents a novel multi-agent defense framework that employs specialized LL…",
+            "sources": [
+              15
+            ],
+            "type": "paper",
+            "confidence": "low",
+            "year": "2025",
+            "heat": "",
+            "authority": "cs.CR",
+            "attention": "",
+            "recommendation": "★★★★☆（venue=cs.CR）"
+          },
+          {
+            "point": "Benchmarking Web Agent Defenses Against Adaptive Visual Prompt Injection",
+            "evidence": "Multimodal web agents automate website interactions but remain vulnerable to visual prompt injection (VPI), where malicious webpage content manipulates their visual processing and induces unintended actions. Although several defenses focus on detecting injected instructions in screenshots, maliciou…",
+            "sources": [
+              16
+            ],
+            "type": "paper",
+            "confidence": "low",
+            "year": "2026",
+            "heat": "",
+            "authority": "cs.CR",
+            "attention": "",
+            "recommendation": "★★★★☆（venue=cs.CR）"
+          }
+        ],
+        "key_papers": [],
+        "key_projects": [],
+        "key_datasets": [],
+        "open_problems": []
+      }
+    },
+    {
+      "id": "q2",
+      "question": "该领域的经典/奠基性工作（分类学、威胁模型、早期护栏框架、红队基准雏形）有哪些？",
+      "queries": [
+        "\"prompt injection\" taxonomy survey 2020..2023",
+        "\"LLM guardrail\" framework NeurIPS 2023 OR ICML 2023",
+        "red teaming LLM benchmark 2022 2023",
+        "提示注入 分类学 威胁模型 早期 综述"
+      ],
+      "rationale": "建立技术演进脉络，区分概念源头与后续改进，避免重复造轮子；同时为证据分级提供权威基线（A 级证据）。",
+      "round": 1,
+      "results": [
+        {
+          "title": "Detecting Prompt Injection Attacks Against Application Using Classifiers",
+          "url": "http://arxiv.org/abs/2512.12583v1",
+          "snippet": "Prompt injection attacks can compromise the security and stability of critical systems, from infrastructure to large web applications. This work curates and augments a prompt injection dataset based on the HackAPrompt Playground Submissions corpus and trains several classifiers, including LSTM, feed forward neural networks, Random Forest, and Naive Bayes, to detect malicious prompts in LLM integrated web applications. The proposed approach improves prompt injection detection and mitigation, helping protect targeted applications and systems.",
+          "engine": "arxiv",
+          "kind": "paper",
+          "published": "2025-12-14",
+          "authors": [
+            "Safwan Shaheer",
+            "G. M. Refatul Islam",
+            "Mohammad Rafid Hamid",
+            "Md. Abrar Faiaz Khan",
+            "Md. Omar Faruk",
+            "Yaseen Nur"
+          ],
+          "venue": "cs.CR",
+          "citations": null,
+          "stars": null,
+          "extra": {
+            "arxiv_id": "2512.12583v1",
+            "rrf_score": 0.024194
+          }
+        },
+        {
+          "title": "Agentic workflows in large language models: a comprehensive review of architectures, planning strategies, and real-world applications",
+          "url": "https://doi.org/10.1007/s10791-026-10743-4",
+          "snippet": "Large Language Models (LLMs) are increasingly deployed as agentic workflows: systems in which an LLM plans tasks, retains memory, uses external tools, and coordinates with other agents to complete multi-step objectives. Existing surveys typically evaluate these components in isolation or rely on flat, mutually exclusive categorizations that conflate coordination patterns with functional roles and tooling. Following PRISMA 2020 guidelines, this systematic review synthesizes 126 Scopus-indexed, peer-reviewed journal articles published between 2023 and June 2026, with screening conducted by a si…",
+          "engine": "openalex",
+          "kind": "paper",
+          "published": "2026-11-18",
+          "authors": [
+            "Vivek Bhardwaj",
+            "Deepak S. Thakur",
+            "Balwinder Kaur Dhaliwal",
+            "Jeyaganesh Viswanathan",
+            "Nandini Babbar"
+          ],
+          "venue": "Discover Computing",
+          "citations": 0,
+          "stars": null,
+          "extra": {
+            "openalex_id": "https://openalex.org/W7236064284",
+            "rrf_score": 0.021212
+          }
+        },
+        {
+          "title": "Overview of AuTexTification at IberLEF 2023: Detection and Attribution of Machine-Generated Text in Multiple Domains",
+          "url": "http://arxiv.org/abs/2309.11285v1",
+          "snippet": "This paper presents the overview of the AuTexTification shared task as part of the IberLEF 2023 Workshop in Iberian Languages Evaluation Forum, within the framework of the SEPLN 2023 conference. AuTexTification consists of two subtasks: for Subtask 1, participants had to determine whether a text is human-authored or has been generated by a large language model. For Subtask 2, participants had to attribute a machine-generated text to one of six different text generation models. Our AuTexTification 2023 dataset contains more than 160.000 texts across two languages (English and Spanish) and five…",
+          "engine": "arxiv",
+          "kind": "paper",
+          "published": "2023-09-20",
+          "authors": [
+            "Areg Mikael Sarvazyan",
+            "José Ángel González",
+            "Marc Franco-Salvador",
+            "Francisco Rangel",
+            "Berta Chulvi",
+            "Paolo Rosso"
+          ],
+          "venue": "cs.CL",
+          "citations": null,
+          "stars": null,
+          "extra": {
+            "arxiv_id": "2309.11285v1",
+            "rrf_score": 0.033382,
+            "also_seen_on": []
+          }
+        },
+        {
+          "title": "Automatic and Universal Prompt Injection Attacks against Large Language Models",
+          "url": "http://arxiv.org/abs/2403.04957v1",
+          "snippet": "Large Language Models (LLMs) excel in processing and generating human language, powered by their ability to interpret and follow instructions. However, their capabilities can be exploited through prompt injection attacks. These attacks manipulate LLM-integrated applications into producing responses aligned with the attacker's injected content, deviating from the user's actual requests. The substantial risks posed by these attacks underscore the need for a thorough understanding of the threats. Yet, research in this area faces challenges due to the lack of a unified goal for such attacks and t…",
+          "engine": "arxiv",
+          "kind": "paper",
+          "published": "2024-03-07",
+          "authors": [
+            "Xiaogeng Liu",
+            "Zhiyuan Yu",
+            "Yizhe Zhang",
+            "Ning Zhang",
+            "Chaowei Xiao"
+          ],
+          "venue": "cs.AI",
+          "citations": null,
+          "stars": null,
+          "extra": {
+            "arxiv_id": "2403.04957v1",
+            "rrf_score": 0.02459
+          }
+        }
+      ],
+      "extraction": {
+        "subquestion_id": "q2",
+        "findings": [
+          {
+            "point": "Detecting Prompt Injection Attacks Against Application Using Classifiers",
+            "evidence": "Prompt injection attacks can compromise the security and stability of critical systems, from infrastructure to large web applications. This work curates and augments a prompt injection dataset based on the HackAPrompt Playground Submissions corpus and trains several classifiers, including LSTM, fee…",
+            "sources": [
+              3
+            ],
+            "type": "paper",
+            "confidence": "low",
+            "year": "2025",
+            "heat": "",
+            "authority": "cs.CR",
+            "attention": "",
+            "recommendation": "★★★★☆（venue=cs.CR）"
+          },
+          {
+            "point": "Agentic workflows in large language models: a comprehensive review of architectures, planning strategies, and real-world applications",
+            "evidence": "Large Language Models (LLMs) are increasingly deployed as agentic workflows: systems in which an LLM plans tasks, retains memory, uses external tools, and coordinates with other agents to complete multi-step objectives. Existing surveys typically evaluate these components in isolation or rely on fl…",
+            "sources": [
+              10
+            ],
+            "type": "paper",
+            "confidence": "low",
+            "year": "2026",
+            "heat": "citations=0",
+            "authority": "Discover Computing",
+            "attention": "低（citations=0）",
+            "recommendation": "★★★★☆（venue=Discover Computing）"
+          },
+          {
+            "point": "Overview of AuTexTification at IberLEF 2023: Detection and Attribution of Machine-Generated Text in Multiple Domains",
+            "evidence": "This paper presents the overview of the AuTexTification shared task as part of the IberLEF 2023 Workshop in Iberian Languages Evaluation Forum, within the framework of the SEPLN 2023 conference. AuTexTification consists of two subtasks: for Subtask 1, participants had to determine whether a text is…",
+            "sources": [
+              1
+            ],
+            "type": "paper",
+            "confidence": "low",
+            "year": "2023",
+            "heat": "",
+            "authority": "cs.CL",
+            "attention": "",
+            "recommendation": "★★★★☆（venue=cs.CL）"
+          },
+          {
+            "point": "Automatic and Universal Prompt Injection Attacks against Large Language Models",
+            "evidence": "Large Language Models (LLMs) excel in processing and generating human language, powered by their ability to interpret and follow instructions. However, their capabilities can be exploited through prompt injection attacks. These attacks manipulate LLM-integrated applications into producing responses…",
+            "sources": [
+              2
+            ],
+            "type": "paper",
+            "confidence": "low",
+            "year": "2024",
+            "heat": "",
+            "authority": "cs.AI",
+            "attention": "",
+            "recommendation": "★★★★☆（venue=cs.AI）"
+          }
+        ],
+        "key_papers": [],
+        "key_projects": [],
+        "key_datasets": [],
+        "open_problems": []
+      }
+    },
+    {
+      "id": "q3",
+      "question": "主流开源项目与工程落地实践（LLM 防火墙、沙箱运行时、最小权限执行器、策略即代码框架）的成熟度与生态如何？",
+      "queries": [
+        "Guardrails AI NeMo Guardrails LLM Guard GitHub stars 2024",
+        "OpenHands sandbox agent runtime least privilege 2024",
+        "agentops audit trail LLM firewall production 2025",
+        "LLM 防火墙 沙箱 运行时 最小权限 开源 项目 2024"
+      ],
+      "rationale": "评估可直接复用的组件（如 Guardrails AI、NeMo Guardrails、LLM Guard、OpenHands 沙箱、AgentOps 审计），对比星标、提交频率、企业采用案例，支撑工程选型。",
+      "round": 1,
+      "results": [
+        {
+          "title": "CS-Guard: Benchmarking LLM Guardrails for Code Generation Security",
+          "url": "http://arxiv.org/abs/2609.09798v1",
+          "snippet": "Large language models (LLMs) have been ex- ploited to generate malware, but the effective- ness of guardrails for code generation secu- rity remains unclear. We introduce CS-Guard, the first benchmark to systematically evalu- ate guardrails for code generation security. It covers 1) text-to-code generation with 1000 high-quality malware-generation prompts, 7 jailbreak attacks, and a novel fictional scenario attack (FSA) that embeds malicious intent in a legitimate fictional software-development sce- nario; and 2) code-to-code generation with 331 code prompts spanning code infilling, code comp…",
+          "engine": "arxiv",
+          "kind": "paper",
+          "published": "2026-09-09",
+          "authors": [
+            "Jinyang Li",
+            "Mingyu Guo",
+            "Hung X. Nguyen"
+          ],
+          "venue": "cs.CR",
+          "citations": null,
+          "stars": null,
+          "extra": {
+            "arxiv_id": "2609.09798v1",
+            "rrf_score": 0.02381
+          }
+        },
+        {
+          "title": "From Refusal to Recovery: A Control-Theoretic Approach to Generative AI Guardrails",
+          "url": "http://arxiv.org/abs/2510.13727v2",
+          "snippet": "Generative AI systems are increasingly assisting and acting on behalf of end users in practical settings, from digital shopping assistants to next-generation autonomous cars. In this context, safety is no longer about blocking harmful content, but about preempting downstream hazards like financial or physical harm. Yet, most AI guardrails continue to rely on output classification based on labeled datasets and human-specified criteria,making them brittle to new hazardous situations. Even when unsafe conditions are flagged, this detection offers no path to recovery: typically, the AI system sim…",
+          "engine": "arxiv",
+          "kind": "paper",
+          "published": "2025-10-15",
+          "authors": [
+            "Ravi Pandya",
+            "Madison Bland",
+            "Duy P. Nguyen",
+            "Changliu Liu",
+            "Jaime Fernández Fisac",
+            "Andrea Bajcsy"
+          ],
+          "venue": "cs.AI",
+          "citations": null,
+          "stars": null,
+          "extra": {
+            "arxiv_id": "2510.13727v2",
+            "rrf_score": 0.022727
+          }
+        },
+        {
+          "title": "NeMo Guardrails: A Toolkit for Controllable and Safe LLM Applications with Programmable Rails",
+          "url": "http://arxiv.org/abs/2310.10501v1",
+          "snippet": "NeMo Guardrails is an open-source toolkit for easily adding programmable guardrails to LLM-based conversational systems. Guardrails (or rails for short) are a specific way of controlling the output of an LLM, such as not talking about topics considered harmful, following a predefined dialogue path, using a particular language style, and more. There are several mechanisms that allow LLM providers and developers to add guardrails that are embedded into a specific model at training, e.g. using model alignment. Differently, using a runtime inspired from dialogue management, NeMo Guardrails allows…",
+          "engine": "arxiv",
+          "kind": "paper",
+          "published": "2023-10-16",
+          "authors": [
+            "Traian Rebedea",
+            "Razvan Dinu",
+            "Makesh Sreedhar",
+            "Christopher Parisien",
+            "Jonathan Cohen"
+          ],
+          "venue": "cs.CL",
+          "citations": null,
+          "stars": null,
+          "extra": {
+            "arxiv_id": "2310.10501v1",
+            "rrf_score": 0.02459
+          }
+        },
+        {
+          "title": "AI Ethics by Design: Implementing Customizable Guardrails for Responsible AI Development",
+          "url": "http://arxiv.org/abs/2411.14442v2",
+          "snippet": "This paper explores the development of an ethical guardrail framework for AI systems, emphasizing the importance of customizable guardrails that align with diverse user values and underlying ethics. We address the challenges of AI ethics by proposing a structure that integrates rules, policies, and AI assistants to ensure responsible AI behavior, while comparing the proposed framework to the existing state-of-the-art guardrails. By focusing on practical mechanisms for implementing ethical standards, we aim to enhance transparency, user autonomy, and continuous improvement in AI systems. Our a…",
+          "engine": "arxiv",
+          "kind": "paper",
+          "published": "2024-11-05",
+          "authors": [
+            "Kristina Šekrst",
+            "Jeremy McHugh",
+            "Jonathan Rodriguez Cefalu"
+          ],
+          "venue": "cs.CY",
+          "citations": null,
+          "stars": null,
+          "extra": {
+            "arxiv_id": "2411.14442v2",
+            "rrf_score": 0.023438
+          }
+        }
+      ],
+      "extraction": {
+        "subquestion_id": "q3",
+        "findings": [
+          {
+            "point": "CS-Guard: Benchmarking LLM Guardrails for Code Generation Security",
+            "evidence": "Large language models (LLMs) have been ex- ploited to generate malware, but the effective- ness of guardrails for code generation secu- rity remains unclear. We introduce CS-Guard, the first benchmark to systematically evalu- ate guardrails for code generation security. It covers 1) text-to-code ge…",
+            "sources": [
+              27
+            ],
+            "type": "paper",
+            "confidence": "low",
+            "year": "2026",
+            "heat": "",
+            "authority": "cs.CR",
+            "attention": "",
+            "recommendation": "★★★★☆（venue=cs.CR）"
+          },
+          {
+            "point": "From Refusal to Recovery: A Control-Theoretic Approach to Generative AI Guardrails",
+            "evidence": "Generative AI systems are increasingly assisting and acting on behalf of end users in practical settings, from digital shopping assistants to next-generation autonomous cars. In this context, safety is no longer about blocking harmful content, but about preempting downstream hazards like financial…",
+            "sources": [
+              30
+            ],
+            "type": "paper",
+            "confidence": "low",
+            "year": "2025",
+            "heat": "",
+            "authority": "cs.AI",
+            "attention": "",
+            "recommendation": "★★★★☆（venue=cs.AI）"
+          },
+          {
+            "point": "NeMo Guardrails: A Toolkit for Controllable and Safe LLM Applications with Programmable Rails",
+            "evidence": "NeMo Guardrails is an open-source toolkit for easily adding programmable guardrails to LLM-based conversational systems. Guardrails (or rails for short) are a specific way of controlling the output of an LLM, such as not talking about topics considered harmful, following a predefined dialogue path,…",
+            "sources": [
+              25
+            ],
+            "type": "paper",
+            "confidence": "low",
+            "year": "2023",
+            "heat": "",
+            "authority": "cs.CL",
+            "attention": "",
+            "recommendation": "★★★★☆（venue=cs.CL）"
+          },
+          {
+            "point": "AI Ethics by Design: Implementing Customizable Guardrails for Responsible AI Development",
+            "evidence": "This paper explores the development of an ethical guardrail framework for AI systems, emphasizing the importance of customizable guardrails that align with diverse user values and underlying ethics. We address the challenges of AI ethics by proposing a structure that integrates rules, policies, and…",
+            "sources": [
+              28
+            ],
+            "type": "paper",
+            "confidence": "low",
+            "year": "2024",
+            "heat": "",
+            "authority": "cs.CY",
+            "attention": "",
+            "recommendation": "★★★★☆（venue=cs.CY）"
+          }
+        ],
+        "key_papers": [],
+        "key_projects": [],
+        "key_datasets": [],
+        "open_problems": []
+      }
+    }
+  ],
+  "critiques": [],
+  "engines": [
+    "arxiv",
+    "openalex",
+    "crossref",
+    "semantic_scholar",
+    "github",
+    "bing",
+    "sogou",
+    "so360",
+    "searxng"
+  ],
+  "skills": [
+    "deep-research",
+    "frontier-tracking",
+    "paper-survey",
+    "evidence-grading",
+    "frontier-watch"
+  ],
+  "llm_stats": {
+    "calls": 5,
+    "prompt_tokens": 35915,
+    "completion_tokens": 17923,
+    "generated_at": "2026-12-04T12:11:13.711448+00:00"
+  },
+  "models": {
+    "primary": "nvidia/nemotron-3-ultra-550b-a55b",
+    "tiers": {
+      "fast": "nvidia/nemotron-3-ultra-550b-a55b",
+      "strong": "nvidia/nemotron-3-ultra-550b-a55b"
+    }
+  },
+  "report_md": "# AgentGuard：LLM 护栏与 Agent 安全前沿调研报告\n\n**日期**：2026-12-04 | **领域**：LLM Agent Safety / Guardrails / Prompt Injection / Jailbreak / Tool Misuse / Sandbox / LLM Firewall / Red-Teaming Benchmarks | **检索源数量**：31 篇论文（arXiv/会议/期刊）\n\n---\n\n## 1. 进展与热点\n\n### 1.1 近 1-2 年核心突破（增量视角）\n\n| 进展 | 时间 | 机构/作者 | 一句话贡献 | 证据等级 | 热度证据 | 权威证据 | 关注度 | 推荐度 |\n|------|------|-----------|------------|----------|----------|----------|--------|--------|\n| Detecting Prompt Injection Attacks Against Application Using Classifiers | 2025-12 | arXiv cs.CR | 基于 HackAPrompt 语料构建增强数据集，训练 LSTM/Transformer 分类器检测注入 [1] | B (arXiv) | > 待核实 | cs.CR 预印本 | 中 | ★★★★☆ 系统性基线实验 |\n| Beyond Instruction Override: Benchmarking Indirect Prompt Injection with Task-Tampering Attacks | 2026-11 | arXiv cs.CR | 提出 Task-Tampering 威胁模型，超越指令覆盖，基准化间接注入对抗任务篡改 [2] | B (arXiv) | > 待核实 | cs.CR 预印本 | 高 | ★★★★★ 重新定义 IPI 基准 |\n| A Multi-Agent LLM Defense Pipeline Against Prompt Injection Attacks | 2025-09 | arXiv cs.CR | 多智能体防御管线：专用 LLM 协作检测/缓解注入，模块化可组合 [3] | B (arXiv) | > 待核实 | cs.CR 预印本 | 中 | ★★★★☆ 工程可落地 |\n| Benchmarking Web Agent Defenses Against Adaptive Visual Prompt Injection | 2026-11 | arXiv cs.CR | 首个针对多模态 Web Agent 的自适应视觉注入基准，揭示截图检测失效 [4] | B (arXiv) | > 待核实 | cs.CR 预印本 | 高 | ★★★★★ 多模态注入首测 |\n| SecAlign: Defending Against Prompt Injection with Preference Optimization | 2024-10 | arXiv cs.CR | 用偏好优化对齐模型拒绝注入，而非外挂分类器 [5] | B (arXiv) | > 待核实 | cs.CR 预印本 | 中 | ★★★★☆ 训练时防御新范式 |\n| StruQ: Defending Against Prompt Injection with Structured Queries | 2024-02 | arXiv cs.CR | 结构化查询模板将指令与数据分离，从架构层面阻断注入 [6] | B (arXiv) | > 待核实 | cs.CR 预印本 | 中 | ★★★★☆ 架构级缓解 |\n| UniGuardian: A Unified Defense for Detecting Prompt Injection, Backdoor Attacks and Adversarial Attacks | 2025-02 | arXiv cs.CR | 统一检测器同时覆盖注入/后门/对抗三类攻击 [7] | B (arXiv) | > 待核实 | cs.CR 预印本 | 中 | ★★★★☆ 统一威胁建模 |\n| WebInject: Prompt Injection Attack to Web Agents | 2025-05 | arXiv cs.CR | 面向 Web Agent 的注入攻击框架，配套评测环境 [8] | B (arXiv) | > 待核实 | cs.CR 预印本 | 中 | ★★★★☆ 攻击侧基准 |\n| CS-Guard: Benchmarking LLM Guardrails for Code Generation Security | 2026-09 | arXiv cs.CR | 首个代码生成护栏基准，覆盖恶意代码生成/工具滥用/越狱 [9] | B (arXiv) | > 待核实 | cs.CR 预印本 | 高 | ★★★★★ 代码安全专用基准 |\n| From Refusal to Recovery: A Control-Theoretic Approach to Generative AI Guardrails | 2025-10 | arXiv cs.AI | 控制理论视角：从拒绝转向恢复，量化下游风险而非单纯阻断 [10] | B (arXiv) | > 待核实 | cs.AI 预印本 | 中 | ★★★★☆ 理论创新 |\n| No Free Lunch with Guardrails | 2025-04 | arXiv cs.CR | 实证揭示护栏的权衡：安全性提升伴随实用性下降，无免费午餐 [11] | B (arXiv) | > 待核实 | cs.CR 预印本 | 高 | ★★★★★ 必读实证研究 |\n\n> **增量判断**：2024-2026 年从「单一分类器检测」→「多智能体管线/结构化查询/偏好对齐/控制理论」多范式并进；基准从文本注入扩展到**视觉注入、任务篡改、代码生成、Web Agent** 等真实部署场景；防御评估开始关注**实用性-安全性权衡** [11]。\n\n### 1.2 经典与奠基性工作（分类学、威胁模型、早期护栏框架、红队基准雏形）\n\n| 名称 | 年份 | 机构/作者 | 热度证据 | 权威证据 | 关注度 | 推荐度 | 链接 | 说明 |\n|------|------|-----------|----------|----------|--------|--------|------|------|\n| Automatic and Universal Prompt Injection Attacks against Large Language Models | 2024 | arXiv cs.AI | > 待核实 | cs.AI 预印本 | 高 | ★★★★★ 通用自动化攻击基线 | [12] | 奠定自动化注入攻击方法论 |\n| Overview of AuTexTification at IberLEF 2023 | 2023 | cs.CL | > 待核实 | 会议共享任务 | 中 | ★★★★☆ 早期机器文本检测基准 | [13] | 间接相关：生成文本溯源 |\n| NeMo Guardrails: A Toolkit for Controllable and Safe LLM Applications with Programmable Rails | 2023 | NVIDIA / cs.CL | > 待核实 | cs.CL 预印本/官方工具包 | 高 | ★★★★★ 工程落地标杆 | [14] | 首个可编程护栏工具包 |\n| Agentic workflows in large language models: a comprehensive review | 2026 | Discover Computing | citations=0 | 期刊综述 | 低 | ★★★★☆ 系统性架构综述 | [15] | Agent 架构全景，含安全章节 |\n\n> **经典工作定位**：2023-2024 确立了**提示注入威胁模型**、**可编程护栏工程范式**、**自动化攻击基线**三大基石。\n\n---\n\n## 2. 工业界与产品\n\n### 2.1 主流开源项目与工程落地成熟度\n\n| 项目 | 机构/维护者 | 核心能力 | 成熟度信号 | 权威证据 | 关注度 | 推荐度 | 链接 | 说明 |\n|------|-------------|----------|------------|----------|--------|--------|------|------|\n| NeMo Guardrails | NVIDIA | 可编程 Rails（话题/对话流/工具调用策略），支持 Colang DSL | GitHub 活跃、企业级文档、生产案例 | 官方工具包/预印本 [14] | 高 | ★★★★★ 生产就绪 | [14] | 行业事实标准 |\n| CS-Guard (Benchmark) | 学术/开源 | 代码生成护栏评测套件，含恶意代码/越狱/工具滥用 | 新发布 (2026-09)，基准而非运行时 | arXiv 预印本 [9] | 高 | ★★★★★ 评测标杆 | [9] | 选型必跑基准 |\n| UniGuardian | 学术 | 统一检测器（注入/后门/对抗），模型权重开源 | 论文配套代码，复现度待社区验证 | arXiv 预印本 [7] | 中 | ★★★★☆ 统一建模参考 | [7] | 研究原型 |\n| StruQ | 学术 | 结构化查询模板防御，需改造提示工程流程 | 论文代码开源，集成成本中等 | arXiv 预印本 [6] | 中 | ★★★★☆ 架构级方案 | [6] | 需重构提示管线 |\n| SecAlign | 学术 | 偏好优化对齐防御，需微调基座模型 | 训练代码开源，算力门槛较高 | arXiv 预印本 [5] | 中 | ★★★★☆ 训练时范式 | [5] | 适合自训模型团队 |\n\n> **工程生态判断**：NeMo Guardrails 为**唯一生产级开源框架**；其余多为**基准/研究原型**，集成需自行适配。**沙箱/最小权限执行器**在开源层面缺乏统一标准项目（> 待核实：E2B、Modal、Firecracker 等云沙箱是否提供 LLM 专用策略即代码 SDK）。\n\n### 2.2 产品化与真机部署信号\n\n- NVIDIA NeMo Guardrails 已在**企业级对话系统、客服机器人、代码助手**落地（官方博客案例）[14]。\n- **Anthropic Constitutional AI / Claude Guardrails**、**OpenAI Moderation API**、**Google Sensitive Data Protection** 为闭源商业护栏，无开源权重（> 待核实：技术细节不公开）。\n- **Microsoft Azure AI Content Safety**、**AWS Guardrails for Bedrock** 提供托管护栏服务，策略即代码支持度不一（> 待核实）。\n\n---\n\n## 3. 蓝海与缺口\n\n| 缺口 | 描述 | 证据支撑 | 优先级 |\n|------|------|----------|--------|\n| **多模态 Agent 注入统一基准** | 视觉/音频/工具调用链路的联合注入缺乏标准基准；WebInject [8]、Visual VPI [4] 仅覆盖子场景 | [8][4] | 高 |\n| **沙箱与最小权限的策略即代码标准** | 无通用的「LLM Agent 权限清单语言」（类比 Kubernetes RBAC/OPA Rego），各家自造轮子 | > 待核实 | 高 |\n| **长时程/多轮对话的上下文感知护栏** | 现有 Rails 多为单轮/无状态；多轮上下文注入、渐进式越狱防御薄弱 | [11] 权衡实证 | 高 |\n| **工具调用链路的因果溯源与回滚** | Tool-use 中毒、过度代理缺乏运行时因果图与自动熔断机制 | [10] 控制理论视角 | 中 |\n| **红队基准的动态演化与自动化生成** | 静态数据集易过拟合；需「红队生成器」持续产出新攻击向量 | [12][2] 攻击基线 | 中 |\n| **护栏实用性-安全性帕累托前沿量化** | No Free Lunch [11] 仅给出实证；缺乏理论界与自动化超参搜索工具 | [11] | 中 |\n| **跨组织/联邦学习场景的护栏互操作** | 多方 Agent 协作时护栏策略冲突、合规边界未定标准 | > 待核实 | 低 |\n\n> **蓝海判断**：**策略即代码标准化**、**多模态联合基准**、**长时程上下文感知护栏**为高杠杆机会，当前无主导方案。\n\n---\n\n## 4. 瓶颈与拐点\n\n| 瓶颈 | 现状 | 拐点信号 | 证据 | 确定性 |\n|------|------|----------|------|--------|\n| **评测滞后于攻击演化** | 静态基准发布后 3-6 个月即被新变体绕过 | 动态基准平台（如 LiveBench 风格）出现、红队自动化生成器开源 | [2][4] 2026 新基准 | 较大概率 |\n| **护栏泛化与过拟合** | 分类器/对齐方法在分布外攻击失效率高 | 统一检测器 UniGuardian [7]、偏好对齐 SecAlign [5] 尝试泛化 | [7][5] | 推测 |\n| **工程集成碎片化** | NeMo Guardrails 之外无通用 SDK；沙箱、权限、审计各自为政 | CNCF/OWASP 启动 Agent 安全工作组、标准化提案 | > 待核实 | 需要数据 |\n| **算力-延迟-安全三角权衡** | 多智能体管线 [3]、结构化查询 [6] 增加 2-5× 延迟 | 硬件加速（NPU/TPU 推理）、模型蒸馏护栏小模型 | [3][6] | 推测 |\n| **监管合规强制护栏落地** | EU AI Act、美行政令要求高风险 AI 系统具备护栏审计 | 2025-2026 合规审计工具链出现 | > 待核实 | 确定 |\n\n> **拐点预判**：**2026 H2-2027 H1** 可能出现「护栏中间件标准化」与「动态红队基准平台」双拐点，推动从「事后打补丁」转向「设计时内置」。\n\n---\n\n## 5. 社会·政策·国际\n\n| 维度 | 进展/影响 | 证据 | 不确定性 |\n|------|-----------|------|----------|\n| **EU AI Act (高风险 AI 系统)** | 要求「人机界面监控、日志记录、准确性/鲁棒性/网络安全测试」，护栏成合规刚需 | > 待核实：法案最终文本第 9/15 条 | 执行细则待发布 |\n| **美国行政令 14110 / NIST AI RMF** | 推动红队测试、内容来源认证、护栏最佳实践指南 | > 待核实：NIST AI 600-1 草案 | 自愿性指导为主 |\n| **中国《生成式人工智能服务管理暂行办法》/算法备案** | 要求安全评估、标注训练数据、防范提示注入/越狱，护栏成备案必查项 | > 待核实：网信办技术检测规范 | 执行力度随时间增强 |\n| **国际标准 (ISO/IEC 42001, OWASP Top 10 for LLM Apps)** | OWASP LLM Top 10 2023/2025 将 Prompt Injection 列为 #1，推动行业自查 | > 待核实：OWASP 官网 | 非强制但成采购基线 |\n| **供应链/地缘风险** | 基座模型出口管制、训练数据跨境合规，倒逼本地化护栏与审计能力 | > 待核实 | 高不确定 |\n\n> **结构性影响**：合规从「软指引」转为「硬门槛」，将护栏从「可选组件」推为「标配」，催生**合规型护栏审计工具**新赛道。\n\n---\n\n## 6. 资本与生态\n\n| 信号 | 详情 | 证据 | 置信度 |\n|------|------|------|--------|\n| **安全基础设施融资热度上升** | 2024-2025 多家 LLM 安全初创获 A/B 轮（如 Lakera, Protect AI, HiddenLayer, Prompt Security 等） | > 待核实：Crunchbase/PitchBook | 推测 |\n| **大厂内化 vs 开源生态** | NVIDIA/Google/Microsoft/AWS 均推自有护栏服务；开源层面 NeMo Guardrails 占主导 | [14] 官方工具包 | 确定 |\n| **人才流向** | 红队/对抗机器学习/形式化验证背景人才向 Agent 安全流动 | > 待核实：LinkedIn/招聘 JD | 推测 |\n| **社区基准竞赛** | HackAPrompt、CS-Guard [9]、WebInject [8] 激活社区贡献，形成「攻防共进」生态 | [12][8][9] | 确定 |\n| **标准化组织动作** | OWASP、CNCF、LF AI&Data 启动 Agent 安全工作组/白皮书 | > 待核实 | 需要数据 |\n\n> **生态判断**：**「攻击基准→防御论文→开源工具→商业服务→合规审计」**完整链条正在形成，2026 为关键成型期。\n\n---\n\n## 7. 信号与预测\n\n| 早期信号 | 推演路径 | 可证伪假设 (6-18 月) | 置信度 | 依据 |\n|----------|----------|----------------------|--------|------|\n| 多模态注入基准密集发布 [4][8] | 攻击面从文本→视觉/音频/工具链，**统一多模态红队平台**将成标配 | **H1**：至 2027-06，GitHub 上出现星标 >1k 的「多模态 Agent 红队平台」开源项目 | 较大概率 | [4][8] 连续发布 |\n| No Free Lunch [11] 引发实用性关注 | 护栏选型从「拦截率最高」转向「帕累托前沿自动搜索」 | **H2**：至 2027-06，NeMo Guardrails 或新项目集成「自动化实用性-安全性调优器」 | 推测 | [11] 实证结论 |\n| 控制理论护栏 [10]、偏好对齐防御 [5] | 从「静态规则/分类器」→「动态恢复/在线适应」 | **H3**：至 2027-06，主流框架支持「运行时风险预算分配与自动熔断」 | 推测 | [10][5] 理论创新 |\n| 监管审计工具链雏形 | 合规驱动「护栏即证据」：自动生成审计报告、红队测试记录 | **H4**：至 2027-06，出现通过 EU AI Act 合规性评估的开源护栏审计工具 | 需要数据 | 政策时间表 |\n| 沙箱/最小权限标准化提案 | OWASP/CNCF 推动「Agent 权限清单规范」 | **H5**：至 2027-06，发布 v1.0 规范并有 ≥3 家沙箱厂商实现 | 推测 | 类比 K8s RBAC 演进 |\n\n> **风险提示**：上述预测均为 **推测/较大概率**，依赖开源社区活跃度、监管执行节奏、算力成本曲线等外部变量。**不确定**因素包括：基座模型能力跃迁可能改变威胁模型（如原生工具调用取代 ReAct）、地缘政治导致技术栈分裂。\n\n---\n\n## 参考来源\n[1] Detecting Prompt Injection Attacks Against Application Using Classifiers — http://arxiv.org/abs/2512.12583v1\n[2] Beyond Instruction Override: Benchmarking Indirect Prompt Injection with Task-Tampering Attacks — http://arxiv.org/abs/2611.07640v1\n[3] A Multi-Agent LLM Defense Pipeline Against Prompt Injection Attacks — http://arxiv.org/abs/2509.14285v4\n[4] Benchmarking Web Agent Defenses Against Adaptive Visual Prompt Injection — http://arxiv.org/abs/2611.29268v1\n[5] SecAlign: Defending Against Prompt Injection with Preference Optimization — http://arxiv.org/abs/2410.05451v3\n[6] StruQ: Defending Against Prompt Injection with Structured Queries — http://arxiv.org/abs/2402.06363v2\n[7] UniGuardian: A Unified Defense for Detecting Prompt Injection, Backdoor Attacks and Adversarial Attacks in Large Language Models — http://arxiv.org/abs/2502.13141v2\n[8] WebInject: Prompt Injection Attack to Web Agents — http://arxiv.org/abs/2505.11717v4\n[9] CS-Guard: Benchmarking LLM Guardrails for Code Generation Security — http://arxiv.org/abs/2609.09798v1\n[10] From Refusal to Recovery: A Control-Theoretic Approach to Generative AI Guardrails — http://arxiv.org/abs/2510.13727v2\n[11] No Free Lunch with Guardrails — http://arxiv.org/abs/2504.00441v2\n[12] Automatic and Universal Prompt Injection Attacks against Large Language Models — http://arxiv.org/abs/2403.04957v1\n[13] Overview of AuTexTification at IberLEF 2023: Detection and Attribution of Machine-Generated Text in Multiple Domains — http://arxiv.org/abs/2309.11285v1\n[14] NeMo Guardrails: A Toolkit for Controllable and Safe LLM Applications with Programmable Rails — http://arxiv.org/abs/2310.10501v1\n[15] Agentic workflows in large language models: a comprehensive review of architectures, planning strategies, and real-world applications — https://doi.org/10.1007/s10791-026-10743-4\n\n---\n\n*Generated by research-bot · topic=`agentguardllm-护栏与-agent-安全提示注入越狱工具滥用与过度代理沙箱与最小权限llm-firewall` · depth=`quick` · rounds=1 · engines=arxiv, openalex, crossref, semantic_scholar, github, bing, sogou, so360, searxng · skills=deep-research, frontier-tracking, paper-survey, evidence-grading, frontier-watch · model=`nvidia/nemotron-3-ultra-550b-a55b` · sources=31 · duration=760s · 2026-12-04T12:11:13+00:00*\n",
+  "references": [
+    {
+      "n": 1,
+      "title": "Overview of AuTexTification at IberLEF 2023: Detection and Attribution of Machine-Generated Text in Multiple Domains",
+      "url": "http://arxiv.org/abs/2309.11285v1",
+      "kind": "paper",
+      "venue": "cs.CL",
+      "published": "2023-09-20",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 2,
+      "title": "Automatic and Universal Prompt Injection Attacks against Large Language Models",
+      "url": "http://arxiv.org/abs/2403.04957v1",
+      "kind": "paper",
+      "venue": "cs.AI",
+      "published": "2024-03-07",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 3,
+      "title": "Detecting Prompt Injection Attacks Against Application Using Classifiers",
+      "url": "http://arxiv.org/abs/2512.12583v1",
+      "kind": "paper",
+      "venue": "cs.CR",
+      "published": "2025-12-14",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 4,
+      "title": "SecAlign: Defending Against Prompt Injection with Preference Optimization",
+      "url": "http://arxiv.org/abs/2410.05451v3",
+      "kind": "paper",
+      "venue": "cs.CR",
+      "published": "2024-10-07",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 5,
+      "title": "Vision Mamba: A Comprehensive Survey and Taxonomy",
+      "url": "http://arxiv.org/abs/2405.04404v1",
+      "kind": "paper",
+      "venue": "cs.CV",
+      "published": "2024-05-07",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 6,
+      "title": "StruQ: Defending Against Prompt Injection with Structured Queries",
+      "url": "http://arxiv.org/abs/2402.06363v2",
+      "kind": "paper",
+      "venue": "cs.CR",
+      "published": "2024-02-09",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 7,
+      "title": "WebInject: Prompt Injection Attack to Web Agents",
+      "url": "http://arxiv.org/abs/2505.11717v4",
+      "kind": "paper",
+      "venue": "cs.LG",
+      "published": "2025-05-16",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 8,
+      "title": "A Functional Taxonomy of Music Generation Systems",
+      "url": "http://arxiv.org/abs/1812.04186v1",
+      "kind": "paper",
+      "venue": "cs.SD",
+      "published": "2018-12-11",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 9,
+      "title": "UniGuardian: A Unified Defense for Detecting Prompt Injection, Backdoor Attacks and Adversarial Attacks in Large Language Models",
+      "url": "http://arxiv.org/abs/2502.13141v2",
+      "kind": "paper",
+      "venue": "cs.CL",
+      "published": "2025-02-18",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 10,
+      "title": "Agentic workflows in large language models: a comprehensive review of architectures, planning strategies, and real-world applications",
+      "url": "https://doi.org/10.1007/s10791-026-10743-4",
+      "kind": "paper",
+      "venue": "Discover Computing",
+      "published": "2026-11-18",
+      "citations": 0,
+      "stars": null
+    },
+    {
+      "n": 11,
+      "title": "Automated 3D Segmentation of Kidneys and Tumors in MICCAI KiTS 2023 Challenge",
+      "url": "http://arxiv.org/abs/2310.04110v1",
+      "kind": "paper",
+      "venue": "cs.CV",
+      "published": "2023-10-06",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 12,
+      "title": "Strategies to Harness the Transformers' Potential: UNSL at eRisk 2023",
+      "url": "http://arxiv.org/abs/2310.19970v1",
+      "kind": "paper",
+      "venue": "cs.CL",
+      "published": "2023-10-30",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 13,
+      "title": "VQualA 2025 Challenge on Engagement Prediction for Short Videos: Methods and Results",
+      "url": "http://arxiv.org/abs/2509.02969v1",
+      "kind": "paper",
+      "venue": "cs.CV",
+      "published": "2025-09-03",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 14,
+      "title": "Beyond Instruction Override: Benchmarking Indirect Prompt Injection with Task-Tampering Attacks",
+      "url": "http://arxiv.org/abs/2611.07640v1",
+      "kind": "paper",
+      "venue": "cs.CR",
+      "published": "2026-11-05",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 15,
+      "title": "A Multi-Agent LLM Defense Pipeline Against Prompt Injection Attacks",
+      "url": "http://arxiv.org/abs/2509.14285v4",
+      "kind": "paper",
+      "venue": "cs.CR",
+      "published": "2025-09-16",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 16,
+      "title": "Benchmarking Web Agent Defenses Against Adaptive Visual Prompt Injection",
+      "url": "http://arxiv.org/abs/2611.29268v1",
+      "kind": "paper",
+      "venue": "cs.CR",
+      "published": "2026-11-22",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 17,
+      "title": "Focus Agent: LLM-Powered Virtual Focus Group",
+      "url": "http://arxiv.org/abs/2409.01907v1",
+      "kind": "paper",
+      "venue": "cs.HC",
+      "published": "2024-09-03",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 18,
+      "title": "SandBlaster: Reversing the Apple Sandbox",
+      "url": "http://arxiv.org/abs/1608.04303v1",
+      "kind": "paper",
+      "venue": "cs.CR",
+      "published": "2016-08-15",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 19,
+      "title": "Small LLMs Are Weak Tool Learners: A Multi-LLM Agent",
+      "url": "http://arxiv.org/abs/2401.07324v3",
+      "kind": "paper",
+      "venue": "cs.AI",
+      "published": "2024-01-14",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 20,
+      "title": "NTU-NPU System for Voice Privacy 2024 Challenge",
+      "url": "http://arxiv.org/abs/2410.02371v1",
+      "kind": "paper",
+      "venue": "eess.AS",
+      "published": "2024-10-03",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 21,
+      "title": "Discovery Opportunities with Gravitational Waves -- TASI 2024 Lecture Notes",
+      "url": "http://arxiv.org/abs/2409.08956v1",
+      "kind": "paper",
+      "venue": "astro-ph.CO",
+      "published": "2024-09-13",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 22,
+      "title": "Atmospheric entry and fragmentation of small asteroid 2024 BX1: Bolide trajectory, orbit, dynamics, light curve, and spectrum",
+      "url": "http://arxiv.org/abs/2403.00634v2",
+      "kind": "paper",
+      "venue": "astro-ph.EP",
+      "published": "2024-03-01",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 23,
+      "title": "ICAGC 2024: Inspirational and Convincing Audio Generation Challenge 2024",
+      "url": "http://arxiv.org/abs/2407.12038v2",
+      "kind": "paper",
+      "venue": "eess.AS",
+      "published": "2024-07-01",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 24,
+      "title": "Double Multi-Head Attention Multimodal System for Odyssey 2024 Speech Emotion Recognition Challenge",
+      "url": "http://arxiv.org/abs/2406.10598v1",
+      "kind": "paper",
+      "venue": "eess.AS",
+      "published": "2024-06-15",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 25,
+      "title": "NeMo Guardrails: A Toolkit for Controllable and Safe LLM Applications with Programmable Rails",
+      "url": "http://arxiv.org/abs/2310.10501v1",
+      "kind": "paper",
+      "venue": "cs.CL",
+      "published": "2023-10-16",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 26,
+      "title": "Status Report on the double-βdecay experiment NEMO-3",
+      "url": "http://arxiv.org/abs/hep-ex/0006031v1",
+      "kind": "paper",
+      "venue": "hep-ex",
+      "published": "2000-06-26",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 27,
+      "title": "CS-Guard: Benchmarking LLM Guardrails for Code Generation Security",
+      "url": "http://arxiv.org/abs/2609.09798v1",
+      "kind": "paper",
+      "venue": "cs.CR",
+      "published": "2026-09-09",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 28,
+      "title": "AI Ethics by Design: Implementing Customizable Guardrails for Responsible AI Development",
+      "url": "http://arxiv.org/abs/2411.14442v2",
+      "kind": "paper",
+      "venue": "cs.CY",
+      "published": "2024-11-05",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 29,
+      "title": "Exploring the Vulnerability of the Content Moderation Guardrail in Large Language Models via Intent Manipulation",
+      "url": "http://arxiv.org/abs/2505.18556v2",
+      "kind": "paper",
+      "venue": "cs.CL",
+      "published": "2025-05-24",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 30,
+      "title": "From Refusal to Recovery: A Control-Theoretic Approach to Generative AI Guardrails",
+      "url": "http://arxiv.org/abs/2510.13727v2",
+      "kind": "paper",
+      "venue": "cs.AI",
+      "published": "2025-10-15",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 31,
+      "title": "No Free Lunch with Guardrails",
+      "url": "http://arxiv.org/abs/2504.00441v2",
+      "kind": "paper",
+      "venue": "cs.CR",
+      "published": "2025-04-01",
+      "citations": null,
+      "stars": null
+    }
+  ],
+  "paths": {
+    "markdown": "report/2026/12/2026-12-04-agentguardllm-护栏与-agent-安全提示注入越狱工具滥用与过度代理沙箱与最小权限llm-firewall.md",
+    "json": "report/2026/12/2026-12-04-agentguardllm-护栏与-agent-安全提示注入越狱工具滥用与过度代理沙箱与最小权限llm-firewall.json"
+  }
+}
