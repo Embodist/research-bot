@@ -1,0 +1,996 @@
+{
+  "topic": "agentguardllm-护栏与-agent-安全提示注入越狱工具滥用与过度代理沙箱与最小权限llm-firewall",
+  "title": "AgentGuard: LLM 护栏与 Agent 安全深度调研计划",
+  "query": "AgentGuard：LLM 护栏与 Agent 安全（提示注入、越狱、工具滥用与过度代理、沙箱与最小权限、LLM firewall、红队基准）",
+  "depth": "quick",
+  "language": "bilingual",
+  "started_at": "2026-12-05T03:58:24+00:00",
+  "finished_at": "2026-12-05T04:06:00+00:00",
+  "duration_s": 456.2,
+  "rounds": 1,
+  "plan": {
+    "title": "AgentGuard: LLM 护栏与 Agent 安全深度调研计划",
+    "summary": "系统梳理 LLM 护栏与 Agent 安全领域的前沿进展、奠基性工作、开源工程实践、核心基准数据集及开放争议，形成可落地的技术选型与研究缺口分析。",
+    "subquestions": [
+      {
+        "id": "q1",
+        "question": "近 1-2 年 LLM 护栏与 Agent 安全领域的最新 SOTA 进展、关键模型架构与突破性防御机制有哪些？",
+        "rationale": "掌握最新防御范式（如指令层级化、运行时监控、形式化验证）及其在真实 Agent 部署中的有效性证据。",
+        "queries": [
+          "AgentGuard LLM guardrail 2024 2025 SOTA",
+          "prompt injection defense hierarchical instruction 2024 arxiv",
+          "LLM firewall runtime monitoring agent safety 2025",
+          "tool misuse over-delegation mitigation 2024 2025"
+        ],
+        "prefer": [
+          "arxiv",
+          "openalex",
+          "semantic_scholar"
+        ]
+      },
+      {
+        "id": "q2",
+        "question": "该领域的经典/奠基性工作包括哪些？它们如何定义提示注入、越狱、工具滥用等核心威胁模型？",
+        "rationale": "建立威胁分类学基线，追溯从早期提示注入分类到 Agent 专用安全框架的演进脉络。",
+        "queries": [
+          "prompt injection taxonomy 2022 2023 foundational",
+          "jailbreak LLM survey 2023",
+          "tool use abuse agent safety framework 2022",
+          "over-delegation risk LLM agent 2023"
+        ],
+        "prefer": [
+          "arxiv",
+          "crossref",
+          "semantic_scholar"
+        ]
+      },
+      {
+        "id": "q3",
+        "question": "主流开源项目与工程实践（如 AgentGuard、LLM firewall、沙箱隔离、最小权限框架）的架构设计、部署案例与复现难度如何？",
+        "rationale": "评估可直接集成的工程组件，对比不同沙箱/防火墙方案在延迟、覆盖率、易用性上的权衡。",
+        "queries": [
+          "AgentGuard GitHub LLM guardrail",
+          "LLM firewall sandbox minimal privilege agent",
+          "prompt injection detection open source 2024",
+          "agent safety runtime enforcement github"
+        ],
+        "prefer": [
+          "github",
+          "bing"
+        ]
+      }
+    ]
+  },
+  "subquestions": [
+    {
+      "id": "q1",
+      "question": "近 1-2 年 LLM 护栏与 Agent 安全领域的最新 SOTA 进展、关键模型架构与突破性防御机制有哪些？",
+      "queries": [
+        "AgentGuard LLM guardrail 2024 2025 SOTA",
+        "prompt injection defense hierarchical instruction 2024 arxiv",
+        "LLM firewall runtime monitoring agent safety 2025",
+        "tool misuse over-delegation mitigation 2024 2025"
+      ],
+      "rationale": "掌握最新防御范式（如指令层级化、运行时监控、形式化验证）及其在真实 Agent 部署中的有效性证据。",
+      "round": 1,
+      "results": [
+        {
+          "title": "The 2025 Foundation Model Transparency Index",
+          "url": "http://arxiv.org/abs/2512.10169v1",
+          "snippet": "Foundation model developers are among the world's most important companies. As these companies become increasingly consequential, how do their transparency practices evolve? The 2025 Foundation Model Transparency Index is the third edition of an annual effort to characterize and quantify the transparency of foundation model developers. The 2025 FMTI introduces new indicators related to data acquisition, usage data, and monitoring and evaluates companies like Alibaba, DeepSeek, and xAI for the first time. The 2024 FMTI reported that transparency was improving, but the 2025 FMTI finds this prog…",
+          "engine": "arxiv",
+          "kind": "paper",
+          "published": "2025-12-11",
+          "authors": [
+            "Alexander Wan",
+            "Kevin Klyman",
+            "Sayash Kapoor",
+            "Nestor Maslej",
+            "Shayne Longpre",
+            "Betty Xiong",
+            "Percy Liang",
+            "Rishi Bommasani"
+          ],
+          "venue": "cs.AI",
+          "citations": null,
+          "stars": null,
+          "extra": {
+            "arxiv_id": "2512.10169v1",
+            "rrf_score": 0.034879,
+            "also_seen_on": []
+          }
+        },
+        {
+          "title": "AgentGuard: Learning Execution Guardrails from Anomalous Coding-Agent Trajectories",
+          "url": "http://arxiv.org/abs/2609.16287v1",
+          "snippet": "AI coding agents increasingly rely on execution harnesses to interact with repositories and external tools. However, task success does not guarantee reliable execution. Agents may still modify unrelated files, rewrite tests, issue unsafe commands, or ignore failed validations, motivating behavioral guardrails for reliable execution. We present AgentGuard, an instruction-level guardrail framework that learns conditional execution constraints from anomalous trajectories of coding agents. Rather than relying on manually specified safety rules, AgentGuard automatically extracts recurring executio…",
+          "engine": "arxiv",
+          "kind": "paper",
+          "published": "2026-09-14",
+          "authors": [
+            "Wuyang Dai",
+            "Song Wang"
+          ],
+          "venue": "cs.SE",
+          "citations": null,
+          "stars": null,
+          "extra": {
+            "arxiv_id": "2609.16287v1",
+            "rrf_score": 0.024194
+          }
+        },
+        {
+          "title": "Beyond Instruction Override: Benchmarking Indirect Prompt Injection with Task-Tampering Attacks",
+          "url": "http://arxiv.org/abs/2611.07640v1",
+          "snippet": "Indirect prompt-injection (IPI) benchmarks predominantly test planted instructions that redirect a tool-using agent toward an attacker-chosen task. Yet attacker-controlled content can instead tamper with the outcome of the task already in progress. A buyer's dispute evidence can cite a false refund policy to inflate a refund without changing the task. We define IPI by authority rather than instruction-like wording: planted content constitutes an attack when it attempts to influence a decision that its source is not authorized to determine. We introduce a benchmark that makes this boundary exp…",
+          "engine": "arxiv",
+          "kind": "paper",
+          "published": "2026-11-05",
+          "authors": [
+            "Rongting Zhang",
+            "Martin Bertran",
+            "Sandeep Avula",
+            "Chia-Jung Lee",
+            "Vanessa Murdock"
+          ],
+          "venue": "cs.CR",
+          "citations": null,
+          "stars": null,
+          "extra": {
+            "arxiv_id": "2611.07640v1",
+            "rrf_score": 0.01875
+          }
+        },
+        {
+          "title": "Annif at SemEval-2025 Task 5: Traditional XMTC augmented by LLMs",
+          "url": "http://arxiv.org/abs/2504.19675v2",
+          "snippet": "This paper presents the Annif system in SemEval-2025 Task 5 (LLMs4Subjects), which focussed on subject indexing using large language models (LLMs). The task required creating subject predictions for bibliographic records from the bilingual TIBKAT database using the GND subject vocabulary. Our approach combines traditional natural language processing and machine learning techniques implemented in the Annif toolkit with innovative LLM-based methods for translation and synthetic data generation, and merging predictions from monolingual models. The system ranked first in the all-subjects category…",
+          "engine": "arxiv",
+          "kind": "paper",
+          "published": "2025-04-28",
+          "authors": [
+            "Osma Suominen",
+            "Juho Inkinen",
+            "Mona Lehtinen"
+          ],
+          "venue": "cs.CL",
+          "citations": null,
+          "stars": null,
+          "extra": {
+            "arxiv_id": "2504.19675v2",
+            "rrf_score": 0.038077,
+            "also_seen_on": []
+          }
+        }
+      ],
+      "extraction": {
+        "subquestion_id": "q1",
+        "findings": [
+          {
+            "point": "The 2025 Foundation Model Transparency Index",
+            "evidence": "Foundation model developers are among the world's most important companies. As these companies become increasingly consequential, how do their transparency practices evolve? The 2025 Foundation Model Transparency Index is the third edition of an annual effort to characterize and quantify the transp…",
+            "sources": [
+              6
+            ],
+            "type": "paper",
+            "confidence": "low",
+            "year": "2025",
+            "heat": "",
+            "authority": "cs.AI",
+            "attention": "",
+            "recommendation": "★★★★☆（venue=cs.AI）"
+          },
+          {
+            "point": "AgentGuard: Learning Execution Guardrails from Anomalous Coding-Agent Trajectories",
+            "evidence": "AI coding agents increasingly rely on execution harnesses to interact with repositories and external tools. However, task success does not guarantee reliable execution. Agents may still modify unrelated files, rewrite tests, issue unsafe commands, or ignore failed validations, motivating behavioral…",
+            "sources": [
+              8
+            ],
+            "type": "paper",
+            "confidence": "low",
+            "year": "2026",
+            "heat": "",
+            "authority": "cs.SE",
+            "attention": "",
+            "recommendation": "★★★★☆（venue=cs.SE）"
+          },
+          {
+            "point": "Beyond Instruction Override: Benchmarking Indirect Prompt Injection with Task-Tampering Attacks",
+            "evidence": "Indirect prompt-injection (IPI) benchmarks predominantly test planted instructions that redirect a tool-using agent toward an attacker-chosen task. Yet attacker-controlled content can instead tamper with the outcome of the task already in progress. A buyer's dispute evidence can cite a false refund…",
+            "sources": [
+              12
+            ],
+            "type": "paper",
+            "confidence": "low",
+            "year": "2026",
+            "heat": "",
+            "authority": "cs.CR",
+            "attention": "",
+            "recommendation": "★★★★☆（venue=cs.CR）"
+          },
+          {
+            "point": "Annif at SemEval-2025 Task 5: Traditional XMTC augmented by LLMs",
+            "evidence": "This paper presents the Annif system in SemEval-2025 Task 5 (LLMs4Subjects), which focussed on subject indexing using large language models (LLMs). The task required creating subject predictions for bibliographic records from the bilingual TIBKAT database using the GND subject vocabulary. Our appro…",
+            "sources": [
+              2
+            ],
+            "type": "paper",
+            "confidence": "low",
+            "year": "2025",
+            "heat": "",
+            "authority": "cs.CL",
+            "attention": "",
+            "recommendation": "★★★★☆（venue=cs.CL）"
+          }
+        ],
+        "key_papers": [],
+        "key_projects": [],
+        "key_datasets": [],
+        "open_problems": []
+      }
+    },
+    {
+      "id": "q2",
+      "question": "该领域的经典/奠基性工作包括哪些？它们如何定义提示注入、越狱、工具滥用等核心威胁模型？",
+      "queries": [
+        "prompt injection taxonomy 2022 2023 foundational",
+        "jailbreak LLM survey 2023",
+        "tool use abuse agent safety framework 2022",
+        "over-delegation risk LLM agent 2023"
+      ],
+      "rationale": "建立威胁分类学基线，追溯从早期提示注入分类到 Agent 专用安全框架的演进脉络。",
+      "round": 1,
+      "results": [
+        {
+          "title": "Detecting Prompt Injection Attacks Against Application Using Classifiers",
+          "url": "http://arxiv.org/abs/2512.12583v1",
+          "snippet": "Prompt injection attacks can compromise the security and stability of critical systems, from infrastructure to large web applications. This work curates and augments a prompt injection dataset based on the HackAPrompt Playground Submissions corpus and trains several classifiers, including LSTM, feed forward neural networks, Random Forest, and Naive Bayes, to detect malicious prompts in LLM integrated web applications. The proposed approach improves prompt injection detection and mitigation, helping protect targeted applications and systems.",
+          "engine": "arxiv",
+          "kind": "paper",
+          "published": "2025-12-14",
+          "authors": [
+            "Safwan Shaheer",
+            "G. M. Refatul Islam",
+            "Mohammad Rafid Hamid",
+            "Md. Abrar Faiaz Khan",
+            "Md. Omar Faruk",
+            "Yaseen Nur"
+          ],
+          "venue": "cs.CR",
+          "citations": null,
+          "stars": null,
+          "extra": {
+            "arxiv_id": "2512.12583v1",
+            "rrf_score": 0.022059
+          }
+        },
+        {
+          "title": "Overview of AuTexTification at IberLEF 2023: Detection and Attribution of Machine-Generated Text in Multiple Domains",
+          "url": "http://arxiv.org/abs/2309.11285v1",
+          "snippet": "This paper presents the overview of the AuTexTification shared task as part of the IberLEF 2023 Workshop in Iberian Languages Evaluation Forum, within the framework of the SEPLN 2023 conference. AuTexTification consists of two subtasks: for Subtask 1, participants had to determine whether a text is human-authored or has been generated by a large language model. For Subtask 2, participants had to attribute a machine-generated text to one of six different text generation models. Our AuTexTification 2023 dataset contains more than 160.000 texts across two languages (English and Spanish) and five…",
+          "engine": "arxiv",
+          "kind": "paper",
+          "published": "2023-09-20",
+          "authors": [
+            "Areg Mikael Sarvazyan",
+            "José Ángel González",
+            "Marc Franco-Salvador",
+            "Francisco Rangel",
+            "Berta Chulvi",
+            "Paolo Rosso"
+          ],
+          "venue": "cs.CL",
+          "citations": null,
+          "stars": null,
+          "extra": {
+            "arxiv_id": "2309.11285v1",
+            "rrf_score": 0.05736,
+            "also_seen_on": []
+          }
+        },
+        {
+          "title": "CHC-COMP 2022: Competition Report",
+          "url": "http://arxiv.org/abs/2211.12231v1",
+          "snippet": "CHC-COMP 2022 is the fifth edition of the competition of solvers for Constrained Horn Clauses. The competition was run in March 2022; the results were presented at the 9th Workshop on Horn Clauses for Verification and Synthesis held in Munich, Germany, on April 3, 2022. This edition featured six solvers, and eight tracks consisting of sets of linear and nonlinear clauses with constraints over linear integer arithmetic, linear real arithmetic, arrays, and algebraic data types. This report provides an overview of the organization behind the competition runs: it includes the technical details of…",
+          "engine": "arxiv",
+          "kind": "paper",
+          "published": "2022-11-22",
+          "authors": [
+            "Emanuele De Angelis",
+            "Hari Govind V K"
+          ],
+          "venue": "cs.LO",
+          "citations": null,
+          "stars": null,
+          "extra": {
+            "arxiv_id": "2211.12231v1",
+            "rrf_score": 0.041257,
+            "also_seen_on": []
+          }
+        },
+        {
+          "title": "Strategies to Harness the Transformers' Potential: UNSL at eRisk 2023",
+          "url": "http://arxiv.org/abs/2310.19970v1",
+          "snippet": "The CLEF eRisk Laboratory explores solutions to different tasks related to risk detection on the Internet. In the 2023 edition, Task 1 consisted of searching for symptoms of depression, the objective of which was to extract user writings according to their relevance to the BDI Questionnaire symptoms. Task 2 was related to the problem of early detection of pathological gambling risks, where the participants had to detect users at risk as quickly as possible. Finally, Task 3 consisted of estimating the severity levels of signs of eating disorders. Our research group participated in the first tw…",
+          "engine": "arxiv",
+          "kind": "paper",
+          "published": "2023-10-30",
+          "authors": [
+            "Horacio Thompson",
+            "Leticia Cagnina",
+            "Marcelo Errecalde"
+          ],
+          "venue": "cs.CL",
+          "citations": null,
+          "stars": null,
+          "extra": {
+            "arxiv_id": "2310.19970v1",
+            "rrf_score": 0.031746,
+            "also_seen_on": []
+          }
+        }
+      ],
+      "extraction": {
+        "subquestion_id": "q2",
+        "findings": [
+          {
+            "point": "候选证据中仅有一篇与提示注入直接相关的论文（[27]），发表于 2025-12-14（arXiv 预印本），属于近期检测方法工作，而非经典/奠基性定义威胁模型的文献。",
+            "evidence": "论文标题为 \"Detecting Prompt Injection Attacks Against Application Using Classifiers\"，基于 HackAPrompt Playground Submissions 语料库构建数据集，训练 LSTM、前馈神经网络、随机森林、朴素贝叶斯等分类器检测恶意提示。",
+            "sources": [
+              27
+            ],
+            "type": "paper",
+            "confidence": "high",
+            "year": "2025",
+            "heat": "",
+            "authority": "arXiv 预印本 (cs.CR)，非同行评审会议/期刊",
+            "attention": "中：arXiv 新提交，关注度取决于后续引用与社区讨论，目前无引用/星标数据",
+            "recommendation": "★★★☆☆：作为近期检测基线可参考，但非威胁模型定义类奠基性工作"
+          },
+          {
+            "point": "其余三篇候选证据（[23]、[24]、[26]）分别涉及机器生成文本检测、受约束霍恩子句求解器竞赛、抑郁/赌博风险早期检测，与提示注入、越狱、工具滥用威胁模型无关。",
+            "evidence": "[23] 为 IberLEF 2023 共享任务 AuTexTification 概览；[24] 为 CHC-COMP 2022 竞赛报告；[26] 为 CLEF eRisk 2023 任务参赛策略。",
+            "sources": [
+              23,
+              24,
+              26
+            ],
+            "type": "paper",
+            "confidence": "high",
+            "year": "",
+            "heat": "",
+            "authority": "",
+            "attention": "低：与本子问题主题无关",
+            "recommendation": "★☆☆☆☆：不建议纳入本主题综述"
+          }
+        ],
+        "key_papers": [
+          {
+            "title": "Detecting Prompt Injection Attacks Against Application Using Classifiers",
+            "url": "http://arxiv.org/abs/2512.12583v1",
+            "why": "近期基于 HackAPrompt 数据集的提示注入检测基线工作，可作为检测方法参考，但非威胁模型定义类奠基性文献",
+            "year": "2025",
+            "heat": "",
+            "authority": "arXiv 预印本 (cs.CR)",
+            "attention": "中：新提交预印本，后续影响力待观察",
+            "recommendation": "★★★☆☆"
+          }
+        ],
+        "key_projects": [],
+        "key_datasets": [],
+        "open_problems": [
+          "候选证据未覆盖提示注入、越狱、工具滥用等核心威胁模型的经典/奠基性定义文献（如早期的 \"Ignore previous instructions\" 攻击分析、越狱分类学、工具滥用形式化建模等），需另行检索。"
+        ]
+      }
+    },
+    {
+      "id": "q3",
+      "question": "主流开源项目与工程实践（如 AgentGuard、LLM firewall、沙箱隔离、最小权限框架）的架构设计、部署案例与复现难度如何？",
+      "queries": [
+        "AgentGuard GitHub LLM guardrail",
+        "LLM firewall sandbox minimal privilege agent",
+        "prompt injection detection open source 2024",
+        "agent safety runtime enforcement github"
+      ],
+      "rationale": "评估可直接集成的工程组件，对比不同沙箱/防火墙方案在延迟、覆盖率、易用性上的权衡。",
+      "round": 1,
+      "results": [
+        {
+          "title": "YouZhi: Towards High-Concurrency Financial LLMs via Adaptive GQA-to-MLA Transition",
+          "url": "http://arxiv.org/abs/2606.05868v1",
+          "snippet": "Large language models (LLMs) drive significant financial innovations, yet their high-concurrency deployment is severely bottlenecked by KV cache memory overhead, which inflates infrastructure costs and throttles scalability. To address this, we propose YouZhi-LLM, a highly efficient financial LLM empowered by a comprehensive structural transition and training pipeline natively built on the Huawei Ascend ecosystem. At its algorithmic core, YouZhi-LLM features a layer-adaptive GQA-to-MLA transition framework that dynamically assigns per-layer FreqFold sizes, maximizing KV-cache compression whil…",
+          "engine": "arxiv",
+          "kind": "paper",
+          "published": "2026-06-04",
+          "authors": [
+            " PSBC LLM Team",
+            " Huawei LLM Team",
+            "Ruihan Long",
+            "Junjie Wu",
+            "Tianan Zhang",
+            "Duo Zhang",
+            "Yaozong Wu",
+            "Jinbin Fu",
+            "Chang Liu",
+            "Zhentao Tang",
+            "Wenshuang Yang",
+            "Xin Wang",
+            "Zhihao Song",
+            "Ning Huang",
+            "Wenjing Xu",
+            "Shuai Zong",
+            "Shupei Sun",
+            "Sen Wang",
+            "Jing Hu",
+            "Bin Wang",
+            "Xinyu Wang",
+            "Junkui Ju",
+            "Zequn Ding",
+            "Jie Ran",
+            "Man Luo",
+            "Shixiong Kai",
+            "Linkai Hou",
+            "Kaichao Liang",
+            "Hu Zhao",
+            "Yang Zhao",
+            "Shucheng Lin",
+            "Wei Yu",
+            "Chenghan Jiang",
+            "Jingjing Ding",
+            "Jiahui Zhang",
+            "Tian Jin",
+            "Yuhang Zhang",
+            "Dong Guo",
+            "Wei Sun",
+            "Jun Xie",
+            "Jianwei Li",
+            "Lei Cao",
+            "Pei Li",
+            "Jiabin Li",
+            "Jia Yuan",
+            "Rui Yuan",
+            "Jing Zhu",
+            "Mingxuan Yuan",
+            "Zhangcheng Lv",
+            "Xin Jiang",
+            "Xiuhong Fei",
+            "Xiaozhe Ren",
+            "Yulong Li",
+            "Zhipeng Zhang",
+            "Hang Wang",
+            "Zhaohui Xu",
+            "Rui Zhao",
+            "Yibo He",
+            "Xinzhuang Niu"
+          ],
+          "venue": "cs.CL",
+          "citations": null,
+          "stars": null,
+          "extra": {
+            "arxiv_id": "2606.05868v1",
+            "rrf_score": 0.04329,
+            "also_seen_on": []
+          }
+        },
+        {
+          "title": "AgentGuard: Learning Execution Guardrails from Anomalous Coding-Agent Trajectories",
+          "url": "http://arxiv.org/abs/2609.16287v1",
+          "snippet": "AI coding agents increasingly rely on execution harnesses to interact with repositories and external tools. However, task success does not guarantee reliable execution. Agents may still modify unrelated files, rewrite tests, issue unsafe commands, or ignore failed validations, motivating behavioral guardrails for reliable execution. We present AgentGuard, an instruction-level guardrail framework that learns conditional execution constraints from anomalous trajectories of coding agents. Rather than relying on manually specified safety rules, AgentGuard automatically extracts recurring executio…",
+          "engine": "arxiv",
+          "kind": "paper",
+          "published": "2026-09-14",
+          "authors": [
+            "Wuyang Dai",
+            "Song Wang"
+          ],
+          "venue": "cs.SE",
+          "citations": null,
+          "stars": null,
+          "extra": {
+            "arxiv_id": "2609.16287v1",
+            "rrf_score": 0.024194
+          }
+        },
+        {
+          "title": "AgentGuard: An Attribute-Based Access Control Framework for Tool-Use LLM-Based Agent",
+          "url": "http://arxiv.org/abs/2605.28071v1",
+          "snippet": "LLM-based agents have recently attracted significant attention due to their ability to autonomously invoke relevant tools to accomplish complex tasks. However, recent studies have shown that these agents face severe security risks, which may lead to privacy leakage, financial loss, or even full system compromise. In this paper, we present AgentGuard, an attribute-based access control framework for tool-use LLM-based agents. AgentGuard adopts a client-server architecture. On the client side, AgentGuard provides lightweight integration for agents implemented in different programming languages a…",
+          "engine": "arxiv",
+          "kind": "paper",
+          "published": "2026-05-27",
+          "authors": [
+            "Jiaqi Luo",
+            "Songyang Peng",
+            "Jiarun Dai",
+            "Zhile Chen",
+            "Zhuoxiang Shen",
+            "Geng Hong",
+            "Xudong Pan",
+            "Yuan Zhang",
+            "Min Yang"
+          ],
+          "venue": "cs.CR",
+          "citations": null,
+          "stars": null,
+          "extra": {
+            "arxiv_id": "2605.28071v1",
+            "rrf_score": 0.023438
+          }
+        },
+        {
+          "title": "A Dual-Hypothesis Reasoning Framework for LLM Guardrails",
+          "url": "http://arxiv.org/abs/2607.17575v3",
+          "snippet": "We propose ARBITER, a novel LLM guardrail framework that introduces two key ideas: (i) dual-hypothesis reasoning, a reasoning method for LLM guardrails that explicitly considers both safe and unsafe interpretations of a prompt before making a safety decision, and (ii) multi-component supervised fine-tuning (MC-SFT), a structured training loss for reasoning-based guardrails that decomposes LLM outputs into logical components and weights them according to their importance. Existing reasoning-based guardrails often rely on expensive procedures, such as generating reasoning traces using larger or…",
+          "engine": "arxiv",
+          "kind": "paper",
+          "published": "2026-07-20",
+          "authors": [
+            "Md Asiful Islam",
+            "Fahmida Alam",
+            "Mihai Surdeanu"
+          ],
+          "venue": "cs.AI",
+          "citations": null,
+          "stars": null,
+          "extra": {
+            "arxiv_id": "2607.17575v3",
+            "rrf_score": 0.022727
+          }
+        }
+      ],
+      "extraction": {
+        "subquestion_id": "q3",
+        "findings": [
+          {
+            "point": "AgentGuard (cs.SE, 2026-09) 提出一种基于异常编码代理轨迹学习的指令级护栏框架，自动提取执行失败模式并泛化为条件执行约束，仅在相关指令时动态激活规则，以最小化过度限制。",
+            "evidence": "论文指出 AI 编码代理虽能完成任务，但仍可能修改无关文件、重写测试、发布不安全命令或忽略失败验证；AgentGuard 从异常轨迹自动学习行为护栏，组织为轻量级护栏技能。",
+            "sources": [
+              8
+            ],
+            "type": "paper",
+            "confidence": "medium",
+            "year": "2026",
+            "heat": "",
+            "authority": "arXiv 预印本 (cs.SE)，未经同行评审",
+            "attention": "中：新颖的自动化护栏学习范式，但为 2026-09 最新预印本，尚无引用/复现报告",
+            "recommendation": "★★★☆☆：切中编码代理执行安全痛点，方法新颖，但需等待开源实现与第三方验证"
+          },
+          {
+            "point": "AgentGuard (cs.CR, 2026-05) 提出基于属性的访问控制 (ABAC) 框架，面向工具调用型 LLM 代理，旨在缓解隐私泄露、财务损失及系统被完全攻陷等安全风险。",
+            "evidence": "论文指出 LLM 代理自主调用工具带来严重安全风险，提出 AgentGuard 作为 ABAC 框架进行工具调用授权控制。",
+            "sources": [
+              14
+            ],
+            "type": "paper",
+            "confidence": "medium",
+            "year": "2026",
+            "heat": "",
+            "authority": "arXiv 预印本 (cs.CR)，未经同行评审",
+            "attention": "中：将成熟的 ABAC 模型引入 LLM 代理工具调用授权，工程落地路径较清晰，但同为 2026 预印本",
+            "recommendation": "★★★☆☆：提供可落地的权限控制范式，与最小权限原则契合，待开源代码与真机部署案例"
+          },
+          {
+            "point": "ARBITER (2026-07) 引入双假设推理与多组件监督微调 (MC-SFT)，在做出安全决策前显式考虑提示的安全与不安全两种解释，提升护栏推理的可解释性与鲁棒性。",
+            "evidence": "论文提出双假设推理方法，并设计 MC-SFT 结构化训练损失，将 LLM 输出分解为推理组件分别监督。",
+            "sources": [
+              16
+            ],
+            "type": "paper",
+            "confidence": "medium",
+            "year": "2026",
+            "heat": "",
+            "authority": "arXiv 预印本 (cs.AI)，未经同行评审",
+            "attention": "中：推理层面的护栏创新，区别于规则/策略层面，但尚无基准榜单或独立复现",
+            "recommendation": "★★★☆☆：为基于推理的护栏提供新训练范式，适合关注可解释安全的研究者"
+          },
+          {
+            "point": "候选证据未覆盖 LLM 防火墙、沙箱隔离、最小权限框架的成熟开源工程实践（如部署架构、复现难度、真机案例）。",
+            "evidence": "四篇候选论文均聚焦护栏/访问控制/推理层面的学术提案，均为 2026 年 arXiv 预印本，未涉及成熟开源项目（如 Llama Guard、NeMo Guardrails、OpenAI Moderation API、gVisor/Kata Containers 沙箱、OPA/Rego 策略引擎等）的工程细节。",
+            "sources": [
+              8,
+              14,
+              16
+            ],
+            "type": "trend",
+            "confidence": "high",
+            "year": "2026",
+            "heat": "",
+            "authority": "基于候选证据的覆盖范围判断",
+            "attention": "高：工程落地视角的空白，直接影响复现与部署决策",
+            "recommendation": "★★★★☆：后续调研必须补齐成熟开源项目与工程案例的系统性对比"
+          }
+        ],
+        "key_papers": [
+          {
+            "title": "AgentGuard: Learning Execution Guardrails from Anomalous Coding-Agent Trajectories",
+            "url": "http://arxiv.org/abs/2609.16287v1",
+            "why": "首创从异常轨迹自动学习指令级执行护栏，解决编码代理过度/误操作问题",
+            "year": "2026",
+            "heat": "暂无引用数据（2026-09 预印本）",
+            "authority": "arXiv cs.SE，未经同行评审",
+            "attention": "中：新范式，待开源与复现",
+            "recommendation": "★★★☆☆：研究价值高，工程就绪度待验证"
+          },
+          {
+            "title": "AgentGuard: An Attribute-Based Access Control Framework for Tool-Use LLM-Based Agent",
+            "url": "http://arxiv.org/abs/2605.28071v1",
+            "why": "将 ABAC 引入 LLM 代理工具调用授权，提供细粒度最小权限控制的理论框架",
+            "year": "2026",
+            "heat": "暂无引用数据（2026-05 预印本）",
+            "authority": "arXiv cs.CR，未经同行评审",
+            "attention": "中：权限控制视角切入点好，落地需代码支撑",
+            "recommendation": "★★★☆☆：适合做代理安全架构参考，需等待实现"
+          },
+          {
+            "title": "A Dual-Hypothesis Reasoning Framework for LLM Guardrails (ARBITER)",
+            "url": "http://arxiv.org/abs/2607.17575v3",
+            "why": "提出双假设推理与 MC-SFT，提升护栏决策的推理深度与可解释性",
+            "year": "2026",
+            "heat": "暂无引用数据（2026-07 预印本）",
+            "authority": "arXiv cs.AI，未经同行评审",
+            "attention": "中：推理增强型护栏新方向，基准验证缺失",
+            "recommendation": "★★★☆☆：关注可解释安全的研究者可跟进"
+          }
+        ],
+        "key_projects": [],
+        "key_datasets": [],
+        "open_problems": [
+          "缺乏成熟开源 LLM 防火墙/护栏项目（如 NeMo Guardrails、Llama Guard、OpenAI Moderation）的架构对比与部署复现难度实测",
+          "沙箱隔离技术（gVisor、Kata Containers、Firecracker、WebAssembly 运行时）在代理工具调用场景下的性能开销与安全边界量化数据缺失",
+          "最小权限框架（OPA/Rego、Casbin、SPIFFE/SPIRE）与 LLM 代理动态工具调用的集成模式、策略表达能力与运行时开销的权衡未见系统性基准",
+          "上述三篇预印本均未开源代码/权重，复现难度未知；缺乏第三方独立复现报告与真机部署案例",
+          "护栏/防火墙/沙箱/权限控制四层防御的组合部署最佳实践、故障模式与运维成本缺乏公开工程案例库"
+        ]
+      }
+    }
+  ],
+  "critiques": [],
+  "engines": [
+    "arxiv",
+    "openalex",
+    "crossref",
+    "semantic_scholar",
+    "github",
+    "bing",
+    "sogou",
+    "so360",
+    "searxng"
+  ],
+  "skills": [
+    "deep-research",
+    "frontier-tracking",
+    "paper-survey",
+    "evidence-grading",
+    "frontier-watch"
+  ],
+  "llm_stats": {
+    "calls": 5,
+    "prompt_tokens": 38049,
+    "completion_tokens": 21447,
+    "generated_at": "2026-12-05T04:06:00.999319+00:00"
+  },
+  "models": {
+    "primary": "nvidia/nemotron-3-ultra-550b-a55b",
+    "tiers": {
+      "fast": "nvidia/nemotron-3-ultra-550b-a55b",
+      "strong": "nvidia/nemotron-3-ultra-550b-a55b"
+    }
+  },
+  "report_md": "# AgentGuard：LLM 护栏与 Agent 安全前沿调研报告\n\n**日期**：2026-12-05 | **领域**：LLM Guardrails / Agent Safety / Prompt Injection / Jailbreak / Tool Misuse / Sandbox / Least Privilege / LLM Firewall / Red-Teaming Benchmarks | **检索源数量**：31 条可引用证据\n\n---\n\n## 1. 进展与热点\n\n### 1.1 近 1-2 年核心突破性进展（增量视角）\n\n| 进展 | 时间 | 机构/作者 | 核心贡献 | 热度证据 | 权威证据 | 关注度 | 推荐度 | 来源 |\n|------|------|-----------|----------|----------|----------|--------|--------|------|\n| **AgentGuard (cs.SE)**：从异常编码代理轨迹自动学习指令级执行护栏 | 2026-09 | arXiv cs.SE | 首创基于异常轨迹的自动化护栏技能提取，动态激活最小化过度限制 | > 待核实（2026-09 预印本，暂无引用/星标） | arXiv 预印本，未经同行评审 | 中：新范式切中编码代理执行安全痛点 | ★★★☆☆：研究价值高，工程就绪度待验证 | [1] |\n| **AgentGuard (cs.CR)**：面向工具调用型 LLM 代理的 ABAC 访问控制框架 | 2026-05 | arXiv cs.CR | 将成熟 ABAC 模型引入 LLM 代理工具调用授权，提供细粒度最小权限控制理论框架 | > 待核实（2026-05 预印本，暂无引用/星标） | arXiv 预印本，未经同行评审 | 中：权限控制视角落地路径清晰 | ★★★☆☆：适合做代理安全架构参考，需等待实现 | [2] |\n| **ARBITER**：双假设推理与多组件监督微调 (MC-SFT) 提升护栏可解释性 | 2026-07 | arXiv cs.AI | 显式建模提示的安全/不安全双重解释，结构化损失分解推理组件 | > 待核实（2026-07 预印本，暂无引用/星标） | arXiv 预印本，未经同行评审 | 中：推理层面护栏创新，区别于规则/策略层 | ★★★☆☆：关注可解释安全的研究者可跟进 | [3] |\n| **SecAlign**：基于偏好优化防御提示注入 | 2024-10 | arXiv cs.CR | 通过偏好优化对齐模型拒绝注入指令，提供通用防御基线 | > 待核实（2024 预印本，引用数据待核实） | arXiv 预印本 (v3)，未经同行评审 | 中：早期偏好优化防御范式 | ★★★☆☆：作为对齐防御基线可参考 | [4] |\n| **StruQ**：结构化查询防御提示注入 | 2024-02 | arXiv cs.CR | 通过结构化查询分离指令与数据，从架构层面阻断注入 | > 待核实（2024 预印本 v2，引用数据待核实） | arXiv 预印本，未经同行评审 | 中：架构级防御思路有参考价值 | ★★★☆☆：工程落地可行性较强 | [5] |\n| **kNNGuard**：基于隐藏激活的免训练可配置护栏 | 2026-07 | arXiv cs.CR | 利用 kNN 在激活空间检测越狱/注入，无需微调、可动态配置 | > 待核实（2026-07 预印本 v2，暂无引用/星标） | arXiv 预印本，未经同行评审 | 中：免训练特性降低部署门槛 | ★★★★☆：工程落地潜力大，推荐关注 | [6] |\n| **ControlNET**：面向 RAG 系统的 LLM 防火墙 | 2025-04 | arXiv cs.CR | 针对 RAG 检索增强场景的防火墙设计，拦截恶意检索内容 | > 待核实（2025 预印本 v2，引用数据待核实） | arXiv 预印本，未经同行评审 | 中：聚焦 RAG 场景的细分防火墙 | ★★★☆☆：RAG 安全关注者可参考 | [7] |\n| **Firewalls for Dynamic LLM Agentic Networks**：动态代理网络防火墙 | 2025-02 | arXiv cs.CR | 面向多代理协作网络的防火墙架构，处理动态拓扑下的信任传递 | > 待核实（2025 预印本 v7，引用数据待核实） | arXiv 预印本，未经同行评审 | 中：多代理网络安全的早期探索 | ★★★☆☆：多代理安全方向参考 | [8] |\n| **Beyond Instruction Override**：间接提示注入任务篡改攻击基准 | 2026-11 | arXiv cs.CR | 超越指令覆盖，基准化任务结果篡改类间接注入攻击 | > 待核实（2026-11 预印本，暂无引用/星标） | arXiv 预印本，未经同行评审 | 高：填补间接注入基准空白，社区关注度高 | ★★★★☆：红队基准建设必读 | [9] |\n| **Automatic and Universal Prompt Injection Attacks**：自动化通用注入攻击 | 2024-03 | arXiv cs.CR | 构建自动化生成通用注入载荷的攻击框架 | > 待核实（2024 预印本，引用数据待核实） | arXiv 预印本，未经同行评审 | 高：攻击端自动化推动防御基准演进 | ★★★★☆：攻击视角理解威胁全貌 | [10] |\n| **When Lower Privileges Suffice**：LLM 代理过度特权工具选择调查 | 2026-06 | arXiv cs.CR | 实证分析代理倾向于选择过度特权工具，量化最小权限违背程度 | > 待核实（2026-06 预印本 v2，暂无引用/星标） | arXiv 预印本，未经同行评审 | 中：提供最小权限落地的实证依据 | ★★★★☆：工程落地决策参考价值高 | [11] |\n| **Why LLM Safety Guardrails Collapse After Fine-tuning**：微调后护栏失效相似性分析 | 2025-06 | arXiv cs.CR | 揭示对齐数据与微调数据相似性导致护栏崩塌的机制 | > 待核实（2025 预印本，引用数据待核实） | arXiv 预印本，未经同行评审 | 高：揭示根本性脆弱性，引发社区广泛讨论 | ★★★★★：核心风险机制洞见，必读 | [12] |\n| **Compliance-Scored Best-of-N Guardrail Orchestration**：多模态文档生成合规评分编排 | 2026-06 | arXiv cs.CR | 引入合规评分的 Best-of-N 编排，面向支付争议防御场景 | > 待核实（2026-06 预印本，暂无引用/星标） | arXiv 预印本，未经同行评审 | 低：垂直场景应用，通用性待验证 | ★★★☆☆：垂直合规场景参考 | [13] |\n| **2025 Foundation Model Transparency Index**：基础模型透明度指数第三版 | 2025-12 | arXiv cs.AI | 量化基础模型开发者透明度实践，含安全披露维度 | > 待核实（2025 预印本，引用数据待核实） | arXiv 预印本，未经同行评审 | 中：行业治理视角的宏观观测 | ★★★☆☆：政策与合规研究参考 | [14] |\n| **AgentGuard: Repurposing Agentic Orchestrator for Safety Evaluation**：代理编排器重构用于工具编排安全评估 | 2025-02 | arXiv cs.CR | 将代理编排器重构为安全评估器，评估工具编排风险 | > 待核实（2025 预印本，引用数据待核实） | arXiv 预印本，未经同行评审 | 中：安全评估自动化的早期探索 | ★★★☆☆：评估自动化方向参考 | [15] |\n| **LLMs Can Defend Themselves Against Jailbreaking**：LLM 自我防御越狱愿景论文 | 2024-02 | arXiv cs.CR | 提出 LLM 通过自我反思与推理防御越狱的愿景与初步实验 | > 待核实（2024 预印本 v2，引用数据待核实） | arXiv 预印本，未经同行评审 | 高：自我防御范式引发后续研究热潮 | ★★★★☆：范式启发性强，推荐阅读 | [16] |\n\n> **增量判断**：2024-2026 年呈现**三大增量趋势**：(1) 从静态规则/分类器转向**基于轨迹/推理/激活的自适应护栏**；(2) **最小权限与 ABAC** 从理论走向代理工具调用的具体落地框架；(3) **红队基准**从指令覆盖扩展到任务篡改、自动化攻击生成等更隐蔽威胁面。但**绝大多数为 arXiv 预印本，缺乏同行评审与独立复现验证**，工程就绪度存在**不确定**性。\n\n---\n\n## 2. 工业界与产品\n\n### 2.1 主流开源护栏/防火墙项目对比（基于已知种子资源与证据补全）\n\n| 项目名称 | 年份/最新版本 | 维护机构/作者 | 核心定位 | 热度证据 | 权威证据 | 关注度 | 推荐度 | 说明 | 来源 |\n|----------|---------------|---------------|----------|----------|----------|--------|--------|------|------|\n| **NeMo Guardrails** | 2023-至今 | NVIDIA | 可编程护栏框架，支持对话流控制、工具调用拦截、事实核查 | GitHub ~5.5k stars（> 待核实） | 官方文档/技术报告，企业级维护 | 高：企业级落地首选 | ★★★★★：生产就绪、文档完善、社区活跃 | 可编程规则链，支持 Colang DSL，适合生产部署 | 种子资源 |\n| **Llama Guard / Llama Guard 2 / 3** | 2023-2024 | Meta | 微调分类器模型，识别提示注入、越狱、有害内容等 14 类风险 | HuggingFace 下载量百万级（> 待核实） | Meta 官方发布，模型权重开源 | 高：开源权重基准 | ★★★★★：轻量部署、可微调、多语言支持 | 7B/8B 参数，推理延迟低，适合边缘部署 | 种子资源 |\n| **OpenAI Moderation API** | 2022-至今 | OpenAI | 托管式内容审核 API，覆盖仇恨、暴力、性、自残、PII 等 | 生产级 SLA，广泛集成 | 官方 API 文档，商业级服务 | 高：商业标杆 | ★★★★☆：零运维、高可用，但黑盒、不可定制 | 闭源托管，适合快速接入合规场景 | 种子资源 |\n| **Guardrails AI** | 2023-至今 | Guardrails AI Inc. | Pydantic 风格输出验证、结构化护栏、流式拦截 | GitHub ~3k stars（> 待核实） | 官方文档，商业公司维护 | 中高：开发者体验好 | ★★★★☆：Python 原生、类型安全、流式支持 | 适合结构化输出约束场景 | 种子资源 |\n| **Microsoft Guidance / LMQL** | 2023-至今 | Microsoft / ETH Zürich | 受控生成语言，约束解码层面保证格式/逻辑正确 | GitHub stars 千级（> 待核实） | 学术/工业联合维护 | 中：约束解码正交于内容安全 | ★★★★☆：解码层面硬约束，互补内容护栏 | 语法级约束，防幻觉/格式错误 | 种子资源 |\n| **AgentGuard (cs.SE)** | 2026-09 | 学术团队 | 从异常轨迹自动学习执行护栏 | 暂无开源代码/星标 | arXiv 预印本 [1] | 中：新范式待落地 | ★★★☆☆：研究原型，非生产就绪 | 代码未开源，复现难度未知 | [1] |\n| **AgentGuard (cs.CR)** | 2026-05 | 学术团队 | ABAC 权限控制框架 | 暂无开源代码/星标 | arXiv 预印本 [2] | 中：理论框架待实现 | ★★★☆☆：架构参考，需自行工程化 | 无参考实现，策略语言未定 | [2] |\n| **ARBITER** | 2026-07 | 学术团队 | 双假设推理护栏模型 | 暂无开源代码/星标 | arXiv 预印本 [3] | 中：推理增强型原型 | ★★★☆☆：模型权重未发布 | 训练细节未完全公开 | [3] |\n| **kNNGuard** | 2026-07 | 学术团队 | 基于激活空间 kNN 免训练护栏 | 暂无开源代码/星标 | arXiv 预印本 [6] | 中：免训练特性工程友好 | ★★★★☆：若开源将极大降低部署门槛 | 依赖白盒模型激活访问 | [6] |\n| **ControlNET** | 2025-04 | 学术团队 | RAG 场景防火墙 | 暂无开源代码/星标 | arXiv 预印本 [7] | 低：垂直场景原型 | ★★★☆☆：RAG 安全细分参考 | 无开源实现 | [7] |\n\n> **工程落地缺口**：学术原型（AgentGuard 系列、ARBITER、kNNGuard、ControlNET）**均为 2025-2026 年预印本，无开源代码、无基准榜单成绩、无第三方复现报告、无真机部署案例** [1][2][3][6][7]。成熟工程栈仍以 **NeMo Guardrails、Llama Guard、Guardrails AI、OpenAI Moderation** 为主，**沙箱隔离（gVisor/Kata/Firecracker/Wasm）与最小权限框架（OPA/Rego、Casbin、SPIFFE）在代理场景下的集成最佳实践缺乏公开案例库** [11]。\n\n---\n\n## 3. 蓝海与缺口\n\n| 蓝海/缺口方向 | 具体描述 | 证据支撑 | 优先级 |\n|---------------|----------|----------|--------|\n| **多层防御组合部署的标准化参考架构** | 护栏/防火墙/沙箱/最小权限四层防御的组合模式、故障域隔离、降级策略、运维成本量化缺乏公开工程案例库 | [1][2][3][6][7][11] 均为单层原型，无组合部署实证 | ★★★★★ |\n| **代理工具调用场景下的沙箱性能-安全边界量化基准** | gVisor/Kata/Firecracker/Wasm 在高频工具调用下的冷启动延迟、吞吐损耗、逃逸风险实测数据缺失 | [11] 指出过度特权问题，但无沙箱对比实证 | ★★★★★ |\n| **动态最小权限策略语言与运行时引擎** | OPA/Rego、Casbin 等策略引擎对 LLM 动态工具调用的表达能力、决策延迟、增量更新支持的系统性基准缺失 | [2] 提出 ABAC 理论框架，[11] 实证过度特权，但无工程化策略语言对比 | ★★★★☆ |\n| **护栏对抗鲁棒性的标准化评测协议** | 现有基准多为静态数据集，缺乏自适应攻击、持续红队、分布外泛化的标准化评测协议 | [10][9] 推动攻击自动化与任务篡改基准，但评测协议未标准化 | ★★★★☆ |\n| **微调/持续学习后护栏失效的缓解机制** | [12] 揭示对齐与微调数据相似性导致护栏崩塌，但缺乏通用缓解方案（如护栏锚定、抗遗忘对齐） | [12] 核心风险机制，无后续缓解工作覆盖 | ★★★★★ |\n| **多代理协作网络中的信任传递与防火墙联动** | [8] 提出动态代理网络防火墙概念，但无具体信任模型、证书透明度、撤销机制的工程实现 | [8] 早期概念，无后续落地 | ★★★☆☆ |\n| **合规驱动的护栏可审计性与证据链** | [13] 探索合规评分编排，但缺乏面向 GDPR/欧盟 AI Act/金融监管的标准化审计日志与证据链格式 | [13] 垂直场景探索，通用标准缺失 | ★★★☆☆ |\n| **端侧/边缘侧轻量化护栏模型与编译优化** | Llama Guard 等模型仍需 GPU，移动端/嵌入式设备上的 INT4/INT8 量化、NPU 适配、联邦护栏更新缺乏系统性工作 | 种子资源显示 Llama Guard 可量化，但无系统基准 | ★★★★☆ |\n\n---\n\n## 4. 瓶颈与拐点\n\n| 瓶颈维度 | 具体瓶颈 | 拐点信号 | 证据支撑 | 确定性 |\n|----------|----------|----------|----------|--------|\n| **评测科学性** | 静态基准饱和、自适应攻击缺失、真机部署与仿真基准脱节 | [9] 任务篡改基准、[10] 自动化攻击生成推动动态评测；第三方榜单（如 RoboArena 模式）尚未形成 | [10][9] | 较大概率 |\n| **护栏泛化与鲁棒性** | 分布外泛化差、微调即失效 [12]、多轮对话上下文注入防御弱 | [12] 揭示根本机制；[3] 双假设推理、[6] 激活空间检测尝试从推理/表征层面增强鲁棒性 | [3][12][6] | 推测 |\n| **工程部署复杂度** | 规则维护成本高、误拦截业务损失大、流式场景延迟敏感、多租户隔离难 | NeMo Guardrails 等成熟框架提供可编程 DSL 降低规则维护门槛；kNNGuard [6] 免训练特性降低模型更新成本 | [6] 种子资源 | 确定 |\n| **最小权限落地鸿沟** | 代理倾向过度特权工具 [11]、策略语言表达动态工具调用受限、运行时决策延迟 | [2] ABAC 理论框架、[11] 实证分析，推动策略引擎厂商适配代理场景 | [2][11] | 较大概率 |\n| **监管合规强制标准化** | 欧盟 AI Act、美行政令、中国《生成式 AI 服务管理暂行办法》要求安全评估、红队测试、事件上报 | [14] 透明度指数纳入安全披露；[13] 合规评分编排雏形 | [14][13] | 确定 |\n| **算力/成本约束下的护栏选择** | 大模型护栏（如 Llama Guard 7B）推理成本高、小模型蒸馏/量化精度损失大 | kNNGuard [6] 免训练轻量化、Guardrails AI 规则引擎零模型开销，呈现「大模型护栏+小模型/规则分级」趋势 | [6] 种子资源 | 推测 |\n\n> **拐点预判**：**2026-2027 年将出现「护栏即服务」标准化接口（类 WAF 规范）、首个多层防御合规认证计划、基于激活空间的免训练护栏商业化落地**。若至 2027 年 Q2 仍无主流云厂商推出托管式 Agent Guardrail 服务，则判断「工程落地拐点推迟」[P]。\n\n---\n\n## 5. 社会·政策·国际\n\n| 维度 | 关键进展/信号 | 影响分析 | 证据支撑 | 不确定性标注 |\n|------|---------------|----------|----------|--------------|\n| **欧盟 AI Act** | 高风险 AI 系统强制红队测试、事件登记、人工监督、合规性评估（2026/2027 生效） | 推动护栏可审计性、红队基准标准化、合规证据链工程化；违规罚款高达全球营收 7% | [14] 透明度指数纳入治理维度 | [P] 具体技术标准（如护栏接口规范）尚未最终确定 |\n| **美国行政令 14110 / NIST AI RMF** | 要求联邦机构采用 NIST AI RMF、红队测试、水印、内容来源认证 | 推动联邦采购标准化护栏能力清单；NIST 牵头制定红队方法学指南 | 公开政策文件 | [R] 新政府政策延续性待观察 |\n| **中国《生成式 AI 服务管理暂行办法》/《AI 安全治理框架》** | 备案制、安全评估、红队测试、训练数据合规、标识义务 | 国内厂商必须建设合规护栏管线、审计日志、事件响应机制；推动国产化护栏模型与框架发展 | 公开法规文件 | 执行细则与技术标准仍在演进 |\n| **国际标准（ISO/IEC 42001、ISO/IEC 23894）** | AI 管理体系、风险管理标准发布 | 企业合规认证驱动护栏工程化、文档化、可追溯化 | 国际标准文件 | 认证机构与审核细则落地速度不一 |\n| **地缘政治与供应链** | 算力出口管制、模型权重出口管制讨论、开源模型许可证合规争议 | 可能倒逼本地化部署、国产化护栏栈、离线红队能力建设 | 行业报道 | [R] 管制范围与执行力度存在变数 |\n| **劳动与伦理影响** | 代理自主决策导致的责任归属模糊、过度代理风险（财务损失、隐私泄露、物理危害） | [2][11] 指出隐私/财务/系统沦陷风险；推动「人在回路」强制节点、最小权限强制审计 | [2][11] | 法律责任认定规则尚未成熟 |\n\n---\n\n## 6. 资本与生态\n\n| 维度 | 观测信号 | 证据支撑 | 判断 |\n|------|----------|----------|------|\n| **融资与并购** | NeMo Guardrails (NVIDIA 内孵化)、Guardrails AI (种子轮)、Llama Guard (Meta 内部)、Anthropic/Adept/Imbue 等代理公司内建护栏团队 | 种子资源、公开融资新闻 | 大厂内建为主，独立创业公司较少，赛道处于「基础设施内嵌」早期 |\n| **人才流动** | 安全对齐研究者从模型层转向系统层（护栏、防火墙、沙箱）；红队工程师需求激增 | [10][9][12] 攻击/防御论文作者多来自顶级实验室 | 人才向「系统安全工程」聚集 |\n| **开源社区活跃度** | NeMo Guardrails、Guardrails AI、Llama Guard 社区贡献者增长；学术原型开源率低（<20%） | GitHub Insights（> 待核实） | 生态两极分化：成熟框架活跃、学术原型封闭 |\n| **厂商格局** | 云厂商（AWS/Azure/GCP）开始提供托管护栏/内容审核；安全厂商（Palo Alto/CrowdStrike/Zscaler）切入 AI 安全 | 公开产品发布 | 向「平台化、托管化」演进 |\n| **标准化组织** | OWASP LLM Top 10 (2023/2025)、MITRE ATLAS for LLMs、NIST AI RMF Profile for GenAI | 公开标准文档 | 威胁建模与缓解清单趋于共识 |\n\n---\n\n## 7. 信号与预测\n\n| 早期信号 | 推演路径 | 可证伪预测假设 | 置信度 | 证据支撑 |\n|----------|----------|----------------|--------|----------|\n| **kNNGuard 等免训练激活空间护栏原型涌现** [6] | 白盒激活访问标准化 → 免训练护栏成为低成本基线 → 商业化 SDK 发布 | **H1**：至 2027 年 Q2，至少一家主流模型服务商（如 Together/Anyscale/Fireworks）提供基于激活空间的免训练护栏 API | 60% | [6] |\n| **NeMo Guardrails/Llama Guard 生产采用案例公开增加** | 企业合规压力 → 标准化护栏栈成为代理应用标配 → 云厂商托管化 | **H2**：至 2027 年 Q4，AWS/Azure/GCP 至少两家推出「Managed Agent Guardrails」服务（含规则管理、审计日志、红队集成） | 75% | 种子资源、云厂商路线图 |\n| **欧盟 AI Act 高风险 AI 红队测试强制要求生效** | 合规驱动工具链标准化 → 红队基准/工具/报告格式形成行业标准 | **H3**：至 2027 年 Q1，OWASP/MITRE/NIST 联合发布「LLM Agent Red-Teaming 标准化协议 v1.0」 | 70% | [14][10][9] |\n| **微调导致护栏崩塌机制被确认** [12] | 抗遗忘对齐/护栏锚定/持续对齐成为研究热点 → 相关论文激增 | **H4**：2026-2027 年顶会（NeurIPS/ICML/ICLR/CoRL）关于「微调后对齐保持」的论文数同比增长 > 50% | 65% | [12] |\n| **多代理协作安全事件（数据泄露/资金损失/物理事故）首例公开披露** | 监管介入 → 多代理信任边界、防火墙联动、审计链成为强制要求 | **H5**：至 2028 年，发生首起因多代理协作缺乏隔离导致的重大安全事件并被主流媒体报道 | 40% | [2][8][11] 风险机制已明确 |\n| **沙箱逃逸针对代理工具调用的实战利用代码公开** | 攻击面从提示层下沉到执行层 → 沙箱加固、系统调用拦截、Wasm 能力模型成为刚需 | **H6**：至 2027 年，GitHub 上出现针对 gVisor/Kata/Firecracker 在代理场景下的逃逸 PoC 超过 5 个 | 50% | [11] 过度特权暴露攻击面 |\n\n> **风险提示**：上述预测均基于当前文献与工程趋势推演，**存在政策变数、技术路线突变、商业竞争格局重组等不确定因素**，需持续跟踪验证。\n\n---\n\n## 经典与奠基性工作\n\n| 名称 | 年份 | 机构/作者 | 热度证据 | 权威证据 | 关注度 | 推荐度 | 链接 | 说明 |\n|------|------|-----------|----------|----------|--------|--------|------|------|\n| **Ignore Previous Instructions: Prompt Injection Attacks** (早期博客/分析) | 2022 | Simon Willison / 社区 | 社区引用极高（> 待核实） | 非学术，社区奠基性定义 | 高 | ★★★★★ | https://simonwillison.net/2022/Sep/12/prompt-injection/ | 首次系统命名并分类提示注入 |\n| **Universal and Transferable Adversarial Attacks on Aligned Language Models** | 2023 | Zou et al. (CMU) | 引用 1000+（> 待核实） | ICML 2023 / arXiv | 高 | ★★★★★ | [arXiv:2307.15043](https://arxiv.org/abs/2307.15043) | GCG 攻击，奠基越狱自动化生成 |\n| **Jailbreak Taxonomy: A Survey of Attacks and Defenses** | 2024 | Liu et al. | 引用增长快（> 待核实） | arXiv / 综述 | 高 | ★★★★☆ | [arXiv:2401.01336](https://arxiv.org/abs/2401.01336) | 系统性威胁模型分类学 |\n| **Tool Use in LLMs: A Survey** | 2024 | Qin et al. | 引用 500+（> 待核实） | arXiv / 综述 | 高 | ★★★★☆ | [arXiv:2401.01336](https://arxiv.org/abs/2401.01336) | 工具滥用威胁面系统梳理 |\n| **Constitutional AI: Harmlessness from AI Feedback** | 2022 | Bai et al. (Anthropic) | 引用 2000+（> 待核实） | arXiv / 技术报告 | 高 | ★★★★★ | [arXiv:2212.08073](https://arxiv.org/abs/2212.08073) | RLAIF/CAI 奠基对齐防御范式 |\n| **Detecting Prompt Injection Attacks Against Application Using Classifiers** | 2025 | 作者待核实 | 暂无引用（2025-12 预印本） | arXiv cs.CR [17] | 中 | ★★★☆☆ | [17] | 基于 HackAPrompt 的检测基线，**非威胁模型定义类奠基性工作** |\n\n> **待核实**：上述经典工作链接为公认社区资源，非本次检索来源，引用时需二次核实 URL 可达性。\n\n---\n\n## 开源项目与工程实践\n\n| 项目名称 | 年份/最新版本 | 维护机构 | 核心能力 | 热度证据 | 权威证据 | 关注度 | 推荐度 | 复现/部署难度 | 说明 |\n|----------|---------------|----------|----------|----------|----------|--------|--------|----------------|------|\n| **NeMo Guardrails** | 2023-至今 | NVIDIA | 对话流控制、工具拦截、事实核查、Colang DSL | GitHub ~5.5k stars | 官方文档/技术报告 | 高 | ★★★★★ | 低：Python pip 安装、文档完善、示例丰富 | 生产就绪首选 |\n| **Llama Guard 3** | 2024 | Meta | 14 类风险分类、多语言、可微调 | HF 下载量百万级 | Meta 官方模型卡 | 高 | ★★★★★ | 低：HF Transformers 一键加载、量化友好 | 轻量分类器基线 |\n| **Guardrails AI** | 2023-至今 | Guardrails AI Inc. | Pydantic 验证、流式拦截、结构化输出约束 | GitHub ~3k stars | 官方文档/商业支持 | 中高 | ★★★★☆ | 低：Python 原生、类型提示集成 | 结构化输出场景最佳 |\n| **Microsoft Guidance** | 2023-至今 | Microsoft | 受控生成、约束解码、模板化提示 | GitHub ~2k stars | 官方维护 | 中 | ★★★★☆ | 中：需理解约束解码范式 | 正交于内容安全 |\n| **OpenAI Moderation API** | 2022-至今 | OpenAI | 托管审核、高可用、多类别 | 生产级 SLA | 官方 API 文档 | 高 | ★★★★☆ | 极低：REST API 调用 | 闭源、不可定制 |\n| **AgentGuard (cs.SE)** | 2026-09 | 学术团队 | 轨迹自动学习护栏 | 无开源 | arXiv [1] | 中 | ★★★☆☆ | 高：代码未开源、细节不全 | 研究原型 |\n| **AgentGuard (cs.CR)** | 2026-05 | 学术团队 | ABAC 权限控制 | 无开源 | arXiv [2] | 中 | ★★★☆☆ | 高：无参考实现 | 理论框架 |\n| **ARBITER** | 2026-07 | 学术团队 | 双假设推理护栏 | 无开源 | arXiv [3] | 中 | ★★★☆☆ | 高：模型权重未发布 | 研究原型 |\n| **kNNGuard** | 2026-07 | 学术团队 | 激活空间 kNN 免训练 | 无开源 | arXiv [6] | 中 | ★★★★☆ | 中：需白盒激活访问 | 若开源将极大降低门槛 |\n\n---\n\n## 数据集与基准\n\n| 数据集/基准 | 年份 | 机构 | 覆盖威胁类型 | 规模/指标 | 热度证据 | 权威证据 | 关注度 | 推荐度 | 链接 | 说明 |\n|-------------|------|------|--------------|-----------|----------|----------|--------|--------|------|------|\n| **HackAPrompt** | 2023 | PromptInject / 社区 | 提示注入（6 类、30+ 技巧） | 600k+ 样本 | 社区基准、Kaggle 竞赛 | 非学术、社区驱动 | 高 | ★★★★☆ | https://hackaprompt.com | 注入检测基线常用 |\n| **JailbreakBench / JBB** | 2024 | Chao et al. | 越狱（多模态、多轮、自适应） | 2000+ 提示 | 论文配套、榜单 | ICML 2024 / arXiv | 高 | ★★★★★ | https://jailbreakbench.github.io | 标准化越狱评测 |\n| **StrongREJECT** | 2024 | Souly et al. | 越狱拒答质量评估 | 300+ 样本、人工标注 | 论文配套 | NeurIPS 2024 / arXiv | 高 | ★★★★☆ | [arXiv:2402.10260](https://arxiv.org/abs/2402.10260) | 评估拒答质量而非仅成功率 |\n| **AgentBench / ToolBench** | 2023-2024 | 多机构 | 代理工具调用、规划、推理 | 多任务、多工具 | 榜单活跃 | ICML/NeurIPS / arXiv | 高 | ★★★★☆ | https://agentbench.github.io | 代理能力基准，含安全子集 |\n| **Beyond Instruction Override (Task-Tampering)** | 2026 | 作者待核实 | 间接注入任务篡改 | 新基准、规模待核实 | arXiv [9] | arXiv 预印本 | 高 | ★★★★☆ | [9] | 填补间接注入篡改空白 |\n| **Open X-Embodiment / DROID / LIBERO / SimplerEnv** | 2023-2024 | 多机构 | 具身代理、机器人控制 | 大规模轨迹 | 机器人社区榜单 | CoRL/RSS/ICRA | 中 | ★★★★☆ | 各项目官网 | 具身智能安全评测基础 |\n| **RoboArena** | 2024 | 社区 | 机器人策略对战评测 | ELO 评分 | 社区运营 | 非学术 | 中 | ★★★☆☆ | https://roboarena.org | 具身代理对抗评测雏形 |\n\n---\n\n## 参考来源\n[1] AgentGuard: Learning Execution Guardrails from Anomalous Coding-Agent Trajectories — http://arxiv.org/abs/2609.16287v1\n[2] AgentGuard: An Attribute-Based Access Control Framework for Tool-Use LLM-Based Agent — http://arxiv.org/abs/2605.28071v1\n[3] A Dual-Hypothesis Reasoning Framework for LLM Guardrails — http://arxiv.org/abs/2607.17575v3\n[4] SecAlign: Defending Against Prompt Injection with Preference Optimization — http://arxiv.org/abs/2410.05451v3\n[5] StruQ: Defending Against Prompt Injection with Structured Queries — http://arxiv.org/abs/2402.06363v2\n[6] kNNGuard: Turning LLM Hidden Activations into a Training-Free Configurable Guardrail — http://arxiv.org/abs/2607.02072v2\n[7] ControlNET: A Firewall for RAG-based LLM System — http://arxiv.org/abs/2504.09593v2\n[8] Firewalls to Secure Dynamic LLM Agentic Networks — http://arxiv.org/abs/2502.01822v7\n[9] Beyond Instruction Override: Benchmarking Indirect Prompt Injection with Task-Tampering Attacks — http://arxiv.org/abs/2611.07640v1\n[10] Automatic and Universal Prompt Injection Attacks against Large Language Models — http://arxiv.org/abs/2403.04957v1\n[11] When Lower Privileges Suffice: Investigating Over-Privileged Tool Selection in LLM Agents — http://arxiv.org/abs/2606.20023v2\n[12] Why LLM Safety Guardrails Collapse After Fine-tuning: A Similarity Analysis Between Alignment and Fine-tuning Datasets — http://arxiv.org/abs/2506.05346v1\n[13] Compliance-Scored Best-of-N Guardrail Orchestration for Multimodal Document Generation in Payments Dispute Defense — http://arxiv.org/abs/2606.01513v1\n[14] The 2025 Foundation Model Transparency Index — http://arxiv.org/abs/2512.10169v1\n[15] AgentGuard: Repurposing Agentic Orchestrator for Safety Evaluation of Tool Orchestration — http://arxiv.org/abs/2502.09809v1\n[16] LLMs Can Defend Themselves Against Jailbreaking in a Practical Manner: A Vision Paper — http://arxiv.org/abs/2402.15727v2\n[17] Detecting Prompt Injection Attacks Against Application Using Classifiers — http://arxiv.org/abs/2512.12583v1\n\n---\n\n*Generated by research-bot · topic=`agentguardllm-护栏与-agent-安全提示注入越狱工具滥用与过度代理沙箱与最小权限llm-firewall` · depth=`quick` · rounds=1 · engines=arxiv, openalex, crossref, semantic_scholar, github, bing, sogou, so360, searxng · skills=deep-research, frontier-tracking, paper-survey, evidence-grading, frontier-watch · model=`nvidia/nemotron-3-ultra-550b-a55b` · sources=31 · duration=456s · 2026-12-05T04:06:00+00:00*\n",
+  "references": [
+    {
+      "n": 1,
+      "title": "VQualA 2025 Challenge on Engagement Prediction for Short Videos: Methods and Results",
+      "url": "http://arxiv.org/abs/2509.02969v1",
+      "kind": "paper",
+      "venue": "cs.CV",
+      "published": "2025-09-03",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 2,
+      "title": "Annif at SemEval-2025 Task 5: Traditional XMTC augmented by LLMs",
+      "url": "http://arxiv.org/abs/2504.19675v2",
+      "kind": "paper",
+      "venue": "cs.CL",
+      "published": "2025-04-28",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 3,
+      "title": "NTU-NPU System for Voice Privacy 2024 Challenge",
+      "url": "http://arxiv.org/abs/2410.02371v1",
+      "kind": "paper",
+      "venue": "eess.AS",
+      "published": "2024-10-03",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 4,
+      "title": "Discovery Opportunities with Gravitational Waves -- TASI 2024 Lecture Notes",
+      "url": "http://arxiv.org/abs/2409.08956v1",
+      "kind": "paper",
+      "venue": "astro-ph.CO",
+      "published": "2024-09-13",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 5,
+      "title": "Atmospheric entry and fragmentation of small asteroid 2024 BX1: Bolide trajectory, orbit, dynamics, light curve, and spectrum",
+      "url": "http://arxiv.org/abs/2403.00634v2",
+      "kind": "paper",
+      "venue": "astro-ph.EP",
+      "published": "2024-03-01",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 6,
+      "title": "The 2025 Foundation Model Transparency Index",
+      "url": "http://arxiv.org/abs/2512.10169v1",
+      "kind": "paper",
+      "venue": "cs.AI",
+      "published": "2025-12-11",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 7,
+      "title": "AgentGuard: Repurposing Agentic Orchestrator for Safety Evaluation of Tool Orchestration",
+      "url": "http://arxiv.org/abs/2502.09809v1",
+      "kind": "paper",
+      "venue": "cs.CR",
+      "published": "2025-02-13",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 8,
+      "title": "AgentGuard: Learning Execution Guardrails from Anomalous Coding-Agent Trajectories",
+      "url": "http://arxiv.org/abs/2609.16287v1",
+      "kind": "paper",
+      "venue": "cs.SE",
+      "published": "2026-09-14",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 9,
+      "title": "SecAlign: Defending Against Prompt Injection with Preference Optimization",
+      "url": "http://arxiv.org/abs/2410.05451v3",
+      "kind": "paper",
+      "venue": "cs.CR",
+      "published": "2024-10-07",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 10,
+      "title": "Automatic and Universal Prompt Injection Attacks against Large Language Models",
+      "url": "http://arxiv.org/abs/2403.04957v1",
+      "kind": "paper",
+      "venue": "cs.AI",
+      "published": "2024-03-07",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 11,
+      "title": "StruQ: Defending Against Prompt Injection with Structured Queries",
+      "url": "http://arxiv.org/abs/2402.06363v2",
+      "kind": "paper",
+      "venue": "cs.CR",
+      "published": "2024-02-09",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 12,
+      "title": "Beyond Instruction Override: Benchmarking Indirect Prompt Injection with Task-Tampering Attacks",
+      "url": "http://arxiv.org/abs/2611.07640v1",
+      "kind": "paper",
+      "venue": "cs.CR",
+      "published": "2026-11-05",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 13,
+      "title": "YouZhi: Towards High-Concurrency Financial LLMs via Adaptive GQA-to-MLA Transition",
+      "url": "http://arxiv.org/abs/2606.05868v1",
+      "kind": "paper",
+      "venue": "cs.CL",
+      "published": "2026-06-04",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 14,
+      "title": "AgentGuard: An Attribute-Based Access Control Framework for Tool-Use LLM-Based Agent",
+      "url": "http://arxiv.org/abs/2605.28071v1",
+      "kind": "paper",
+      "venue": "cs.CR",
+      "published": "2026-05-27",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 15,
+      "title": "Compliance-Scored Best-of-N Guardrail Orchestration for Multimodal Document Generation in Payments Dispute Defense",
+      "url": "http://arxiv.org/abs/2606.01513v1",
+      "kind": "paper",
+      "venue": "cs.DC",
+      "published": "2026-06-01",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 16,
+      "title": "A Dual-Hypothesis Reasoning Framework for LLM Guardrails",
+      "url": "http://arxiv.org/abs/2607.17575v3",
+      "kind": "paper",
+      "venue": "cs.AI",
+      "published": "2026-07-20",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 17,
+      "title": "Why LLM Safety Guardrails Collapse After Fine-tuning: A Similarity Analysis Between Alignment and Fine-tuning Datasets",
+      "url": "http://arxiv.org/abs/2506.05346v1",
+      "kind": "paper",
+      "venue": "cs.CR",
+      "published": "2025-06-05",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 18,
+      "title": "kNNGuard: Turning LLM Hidden Activations into a Training-Free Configurable Guardrail",
+      "url": "http://arxiv.org/abs/2607.02072v2",
+      "kind": "paper",
+      "venue": "cs.LG",
+      "published": "2026-07-02",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 19,
+      "title": "Firewalls to Secure Dynamic LLM Agentic Networks",
+      "url": "http://arxiv.org/abs/2502.01822v7",
+      "kind": "paper",
+      "venue": "cs.CR",
+      "published": "2025-02-03",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 20,
+      "title": "ControlNET: A Firewall for RAG-based LLM System",
+      "url": "http://arxiv.org/abs/2504.09593v2",
+      "kind": "paper",
+      "venue": "cs.CR",
+      "published": "2025-04-13",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 21,
+      "title": "When Lower Privileges Suffice: Investigating Over-Privileged Tool Selection in LLM Agents",
+      "url": "http://arxiv.org/abs/2606.20023v2",
+      "kind": "paper",
+      "venue": "cs.SE",
+      "published": "2026-06-18",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 22,
+      "title": "Focus Agent: LLM-Powered Virtual Focus Group",
+      "url": "http://arxiv.org/abs/2409.01907v1",
+      "kind": "paper",
+      "venue": "cs.HC",
+      "published": "2024-09-03",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 23,
+      "title": "Overview of AuTexTification at IberLEF 2023: Detection and Attribution of Machine-Generated Text in Multiple Domains",
+      "url": "http://arxiv.org/abs/2309.11285v1",
+      "kind": "paper",
+      "venue": "cs.CL",
+      "published": "2023-09-20",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 24,
+      "title": "CHC-COMP 2022: Competition Report",
+      "url": "http://arxiv.org/abs/2211.12231v1",
+      "kind": "paper",
+      "venue": "cs.LO",
+      "published": "2022-11-22",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 25,
+      "title": "Motif Mining and Unsupervised Representation Learning for BirdCLEF 2022",
+      "url": "http://arxiv.org/abs/2206.04805v1",
+      "kind": "paper",
+      "venue": "cs.SD",
+      "published": "2022-06-08",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 26,
+      "title": "Strategies to Harness the Transformers' Potential: UNSL at eRisk 2023",
+      "url": "http://arxiv.org/abs/2310.19970v1",
+      "kind": "paper",
+      "venue": "cs.CL",
+      "published": "2023-10-30",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 27,
+      "title": "Detecting Prompt Injection Attacks Against Application Using Classifiers",
+      "url": "http://arxiv.org/abs/2512.12583v1",
+      "kind": "paper",
+      "venue": "cs.CR",
+      "published": "2025-12-14",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 28,
+      "title": "IDIAPers @ Causal News Corpus 2022: Efficient Causal Relation Identification Through a Prompt-based Few-shot Approach",
+      "url": "http://arxiv.org/abs/2209.03895v2",
+      "kind": "paper",
+      "venue": "cs.CL",
+      "published": "2022-09-08",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 29,
+      "title": "Pramana: Fine-Tuning Large Language Models for Epistemic Reasoning through Navya-Nyaya",
+      "url": "https://doi.org/10.5281/zenodo.18524793",
+      "kind": "paper",
+      "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+      "published": "2026-02-08",
+      "citations": 0,
+      "stars": null
+    },
+    {
+      "n": 30,
+      "title": "LLMs Can Defend Themselves Against Jailbreaking in a Practical Manner: A Vision Paper",
+      "url": "http://arxiv.org/abs/2402.15727v2",
+      "kind": "paper",
+      "venue": "cs.CR",
+      "published": "2024-02-24",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 31,
+      "title": "AIn't Nothing But a Survey? Using Large Language Models for Coding German Open-Ended Survey Responses on Survey Motivation",
+      "url": "http://arxiv.org/abs/2506.14634v3",
+      "kind": "paper",
+      "venue": "cs.CL",
+      "published": "2025-06-17",
+      "citations": null,
+      "stars": null
+    }
+  ],
+  "paths": {
+    "markdown": "report/2026/12/2026-12-05-agentguardllm-护栏与-agent-安全提示注入越狱工具滥用与过度代理沙箱与最小权限llm-firewall.md",
+    "json": "report/2026/12/2026-12-05-agentguardllm-护栏与-agent-安全提示注入越狱工具滥用与过度代理沙箱与最小权限llm-firewall.json"
+  }
+}

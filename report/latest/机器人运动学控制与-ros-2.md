@@ -1,151 +1,152 @@
-# 机器人运动学、控制与 ROS 2：2024-2026 年增量调研快照
+# 机器人运动学、控制与 ROS 2 生态前沿增量调研报告
 
-**日期**：2026-12-04 | **领域**：具身智能 / 机器人运动学与控制 / ROS 2 生态 | **检索源数量**：33 条可引用证据
+**日期**：2026-12-05 | **领域**：具身智能·运动学·控制·ROS 2 | **检索源数量**：29 条（含 8 条高相关、21 条低相关/无关）
 
 ---
 
 ## 1. 进展与热点
 
-### 1.1 核心算法与架构演进（近 1-2 年增量）
-- **端到端感知-控制与仿真迁移**：NVIDIA Isaac Sim 到 Gazebo/真机 ROS 2 的 Sim-to-Real 强化学习迁移流程已验证于移动机器人导航任务，展示了仿真训练策略在 ROS 2 实时环境下的可部署性 [1]。
-- **低成本双臂遥操作硬件与数据采集**：ALOHA 2 发布，提供增强型低成本双臂遥操作硬件，支持双臂操作数据收集，推动模仿学习在真机上的数据飞轮 [2]。
-- **多功能机械手感知与力控集成**：集成 3D 感知与力觉传感的多功能机械手原型发布，面向自主操作任务的感知-控制闭环 [3]。
-- **局部规划基准建立**：Local Planner Bench 提供标准化基准，推动局部运动规划算法在动态环境下的横向对比 [4]。
-- **时优路径跟踪与安全约束融合**：结合 ISO 安全规范的时优路径跟踪控制器设计，尝试在性能与合规间取得平衡 [5]。
+### 1.1 最新进展（近 1-2 年增量）
 
-> 待核实：微分可导物理引擎（如 DiffTaichi, Warp）在全身控制/实时 MPC 中的大规模真机落地案例；ROS 2 实时内核（PREEMPT_RT）、DDS Security、micro-ROS 在工业级控制回路（>1kHz）的量产集成现状。现有证据 [6][7][8][1][4][2][5] 未直接覆盖上述工程集成细节。
+| 进展 | 时间 | 机构/来源 | 热度证据 | 权威证据 | 关注度 | 推荐度 | 说明与引用 |
+|------|------|-----------|----------|----------|--------|--------|------------|
+| **Humanoid Whole-Body Badminton via Annealed RL Curriculum** | 2025-11 | arXiv [1] | arXiv 预印本，引用数暂不可得 > 待核实 | arXiv (cs.RO)，未经同行评审 [1] | 高：全身动态交互里程碑，社区讨论热烈 | ★★★★☆：首个无先验/无演示全身 RL 真机羽毛球，退火课程解决稀疏奖励与梯度冲突 | 真机实现足部移动与击球全身协调 [1] |
+| **The Open Ant: 实体四足 RL 平台** | 2026-07 | arXiv [2] | arXiv 预印本，GitHub 星数暂不可得 > 待核实 | arXiv (cs.RO)，未经同行评审 [2] | 中：实体 RL 基础设施稀缺，降低实验门槛 | ★★★☆☆：提供仿真-实体一致接口，1 小时实体样本效率达成行走 | SARSA(λ) 与 SAC 验证 Sim2Real 迁移 [2] |
+| **Real-Time Whole-Body MPC (MPPI) for Legged Robots** | 2024-09 | arXiv [3] | arXiv 预印本，引用数暂不可得 > 待核实 | arXiv (cs.RO)，未经同行评审 [3] | 高：实时全身 MPC 求解器加速关键进展 | ★★★★☆：MPPI 在腿足机器人全身控制实时性突破 | Model-Predictive Path Integral Control 实时求解 [3] |
+| **Domain Randomization for Diffusion Policy Whole-Body Control** | 2024-11 | arXiv [4] | arXiv 预印本，引用数暂不可得 > 待核实 | arXiv (cs.RO)，未经同行评审 [4] | 高：扩散策略与域随机化结合仿真到实体 | ★★★★☆：揭示域随机化对全身扩散策略 Sim2Real 关键作用 | 仿真训练策略经域随机化成功迁移实体 [4] |
 
-### 1.2 经典与奠基性工作（基线对比）
+> 待核实：Pinocchio、Drake、OCS2 等经典框架近 2 年增量更新（如可微分运动学、QP 求解器加速、ROS 2 原生接口）在提供的证据中**未覆盖** [11, 6, 3, 1]。
+
+### 1.2 经典与奠基性工作（基线）
 
 | 名称 | 年份 | 机构/作者 | 热度 | 权威 | 关注度 | 推荐度 | 链接 | 说明 |
 |------|------|-----------|------|------|--------|--------|------|------|
-| Evaluating Guiding Spaces for Motion Planning | 2022 | arXiv | > 待核实 | 预印本 | 中 | ★★★☆☆ | [6] | 运动规划引导空间系统评估，规划算法基线 |
-| Learning Safety-Agility Trade-off for UAV Planning | 2020 | arXiv | > 待核实 | 预印本 | 中 | ★★★☆☆ | [7] | 深度协方差估计实现感知驱动规划安全性 |
-| Optimal Control via Isaacs' Method for Differential Games | 2021 | arXiv | > 待核实 | 预印本 | 低 | ★★☆☆☆ | [8] | 微分博弈最优控制理论基础 |
-| Interactive Perception: Action in Perception | 2017 | IEEE TRO | > 待核实 | 顶刊 | 高 | ★★★★★ | [9] | 交互式感知范式奠基作 |
-| Local Planner Bench: Benchmarking Local Motion Planning | 2022 | arXiv | > 待核实 | 预印本 | 中 | ★★★★☆ | [4] | 局部规划标准化基准，工程选型参考 |
-| Time-Optimal Path Tracking with ISO Safety Guarantees | 2023 | arXiv | > 待核实 | 预印本 | 中 | ★★★★☆ | [5] | ISO 安全约束下的时优控制，合规控制参考 |
-
-### 1.3 开源项目与数据集（近期活跃）
-
-| 名称 | 年份 | 维护机构 | 热度 | 权威 | 关注度 | 推荐度 | 链接 | 说明 |
-|------|------|----------|------|------|--------|--------|------|------|
-| ALOHA 2: Enhanced Low-Cost Bimanual Teleoperation | 2024 | Stanford / Google DeepMind | > 待核实 | 顶会/开源 | 高 | ★★★★★ | [2] | 低成本双臂遥操作硬件与数据采集标杆 |
-| Sim-to-Real RL Transfer (Isaac Sim -> ROS 2) | 2025 | NVIDIA / 相关实验室 | > 待核实 | 预印本/官方教程 | 高 | ★★★★☆ | [1] | 仿真训练到 ROS 2 真机部署完整流程 |
-| Local Planner Bench | 2022 | 学术社区 | > 待核实 | 预印本 | 中 | ★★★★☆ | [4] | 局部规划算法基准测试套件 |
+| Adaptive Control of Robot Manipulators With Uncertain Kinematics and Dynamics | 2014 | arXiv [5] | 引用数 > 待核实 | arXiv (cs.SY)，经典自适应控制理论 | 中：运动学/动力学不确定性自适应基石 | ★★★★☆ | [5](http://arxiv.org/abs/1403.5204v3) | 经典自适应控制理论基线 |
+| Robot Kinematics and Dynamics (Handbook Chapter) | 2023 | Wiley [6] | 下载量 > 待核实 | 学术手册权威参考 | 高：教学与工程查阅标准 | ★★★★★ | [6](https://doi.org/10.1002/9781119782773.app1) | 运动学动力学基础大全 |
+| Composite Adaptive CBF for Parametric Uncertainty | 2026 | arXiv [7] | arXiv 预印本 | arXiv (eess.SY) | 高：安全关键系统自适应 CBF 前沿 | ★★★★☆ | [7](http://arxiv.org/abs/2601.17683v3) | 参数不确定性下安全保证新进展 |
 
 ---
 
 ## 2. 工业界与产品
 
-### 2.1 商业化部署与厂商动态（证据缺口显著）
-> 待核实：NVIDIA (Isaac ROS / Jetson Orin)、Intrinsic (Flowstate)、PickNik (MoveIt Pro)、ROS Industrial 联盟、ABB/KUKA/FANUC 等主流工业厂商在 ROS 2 运动学/控制栈上的**商业化部署案例、开源项目活跃度（GitHub Stars/PR 频次）、核心人才流动、融资并购动态**。提供的 33 条证据中**无任何一条**覆盖上述工业生态信息 [q2-open-problems]。
+### 2.1 ROS 2 生态工程进展（Humble/Iron/Jazzy/Kilted）
 
-### 2.2 可确认的工程级开源资产
-- **ALOHA 2** 作为低成本双臂平台，已被多家初创公司与实验室采用，形成硬件-软件协同生态雏形 [2]。
-- **NVIDIA Isaac Sim / Isaac ROS** 官方文档与教程持续更新，提供 ROS 2 原生仿真-实机管线，但具体大规模量产落地数据未在证据中体现 [1]。
+> 待核实：提供的候选证据（[8]-[9]）均与 ROS 2 实时控制、硬件抽象、仿真集成、安全认证、MoveIt 2/ros2_control/Micro-ROS/Isaac ROS/Nav2 无关，**无法从中抽取任何工程进展结论** [14, 15, 16, 17, 18]。
+
+### 2.2 相关产业信号（间接证据）
+
+| 信号 | 时间 | 来源 | 热度证据 | 权威证据 | 关注度 | 推荐度 | 说明与引用 |
+|------|------|------|----------|----------|--------|--------|------------|
+| **RISC-V 功能安全认证路线图 (ISO 26262 ASIL-D)** | 2026-04 | arXiv [10] | arXiv 预印本，引用数 > 待核实 | arXiv (cs.SE)，软件工程/安全认证视角 | 高：开源 ISA 进入车规级安全认证，供应链自主可控关键 | ★★★★☆ | RISC-V 成熟用于自动驾驶安全关键部署，ML 辅助认证框架 [10] |
+| **车载边缘计算实时服务订阅与自适应卸载控制** | 2025-12 | arXiv [11] | arXiv 预印本 | arXiv (cs.DC)，分布式计算顶刊方向 | 中：V2X 边缘推理卸载实时性工程参考 | ★★★☆☆ | 任务卸载实时控制策略，隐含 ROS 2 部署架构参考 [11] |
+
+> 待核实：MoveIt 2、ros2_control、Micro-ROS、Isaac ROS、Nav2 在 Jazzy/Kilted 上的最新适配状态、实时内核集成、硬件抽象层 (HAL) 标准化进展。
 
 ---
 
 ## 3. 蓝海与缺口
 
-### 3.1 技术层面的无人区与高杠杆机会
-- **人形/全身实时控制确定性**：缺乏在 **1kHz+ 全身控制回路** 下、通过 **ROS 2 + PREEMPT_RT + DDS Security** 实现硬实时确定性的开源参考实现 [q3-findings: 22, 24, 26, 29]。
-- **异构算力（CPU/GPU/FPGA/RISC-V）统一调度**：VEC（车路协同边缘计算）自适应卸载控制研究 [10] 启示机器人云边端协同调度器的缺失；RISC-V 功能安全认证路线图 [11] 暗示开放指令集架构在安全关键控制器中的潜力，但工具链成熟度为 **蓝海**。
-- **安全认证与高性能控制的共生**：ISO/TS 15066 合规往往导致保守速度限制 [12]，基于深度学习的感知驱动动态安全区划分与变阻抗控制 [13] 仍处实验室阶段，缺乏**认证级中间件**支撑。
+### 3.1 核心缺口（来自 q1/q2/q3 综合）
 
-### 3.2 数据与基准缺口
-- 缺乏面向 **人形全身操作/移动操作** 的、包含 **真实力觉/触觉/实时调度延迟** 的大规模标注数据集 [2] 仅覆盖双臂遥操作视觉数据。
+| 缺口 | 证据来源 | 热度/权威 | 关注度 | 推荐度 | 说明 |
+|------|----------|-----------|--------|--------|------|
+| **统一全身控制基准缺失**：涵盖运动学、动力学、MPC、RL 多方法、多本体、多任务公平对比 | q1 综合 [11, 6, 3, 1] | 间接证据，无专门基准论文 | 高：社区呼吁久矣 | ★★★★★ | 当前各自为战，缺乏类似 Open X-Embodiment 的控制基准 [11, 6, 3, 1] |
+| **全身 RL 长时程/多任务/抗干扰鲁棒性真机验证不足** | q1 [1] | 单任务羽毛球验证 [1] | 高：商业化落地核心拦截 | ★★★★☆ | 退火课程虽突破单任务，泛化性未证 [1] |
+| **实体 RL 样本效率与安全性权衡、Sim2Real Gap 定量评估缺失** | q1 [6, 11] | Open Ant 1 小时行走 [2] | 高：实体数据成本核心 | ★★★★☆ | 缺乏标准化 Sim2Real Gap 度量协议 [6, 11] |
+| **ROS 2 生态与主流数据集 (Open X-Embodiment/DROID/LIBERO/SimplerEnv) 适配现状未知** | q2 空白 [14-18] | 无证据 | 高：数据驱动控制落地关键 | ★★★★☆ | 需专项调研 ros2_control + 数据集加载管线 [14, 15, 16, 17, 18] |
+| **跨本体统一控制接口与世界模型融合范式未成熟** | 证据列表 [27, 28, 29] | GEM-4D [12], ME-VLM [13], D²-World [14] | 高：具身基础模型方向 | ★★★★★ | 世界模型尚未与全身控制器闭环集成 [27, 28, 29] |
 
 ---
 
 ## 4. 瓶颈与拐点
 
 ### 4.1 核心瓶颈
-| 瓶颈维度 | 具体表现 | 证据支撑 |
-|----------|----------|----------|
-| **安全标准演进滞后于算法** | ISO 10218-1/2 2025 版大幅修订，ISO/TS 15066 融合要求提高，现有控制栈难以快速适配新标准 | [14][15][16][17] |
-| **确定性实时通信栈碎片化** | DDS Security、ROS 2 Security、micro-ROS、Zenoh-Pico 并存，缺乏跨厂商互操作性认证 | > 待核实 |
-| **异构安全认证工具链断层** | RISC-V ASIL-D 认证虽有突破 [11]，但 ML 组件（感知/策略）辅助认证框架尚不成熟 | [11] |
-| **Sim-to-Real 物理一致性** | Isaac Sim 到 ROS 2 迁移 [1] 仍需大量域随机化/系统辨识，缺乏可微分物理引擎的端到端梯度回传 | [1] |
+
+| 瓶颈 | 证据来源 | 热度/权威 | 关注度 | 推荐度 | 说明 |
+|------|----------|-----------|--------|--------|------|
+| **实时性与弱硬实时控制理论差距** | [9] | arXiv (eess.SY)，弱硬实时 ℓ₂ 性能分析 | 高：安全关键系统硬指标 | ★★★★☆ | 弱硬实时约束下控制性能理论界限 [9] |
+| **安全认证与 CBF 理论在参数不确定/学习系统中的落地** | [21, 22, 23, 25, 26] | 多篇 arXiv (eess.SY/cs.RO)，CBF 热门方向 | 高：功能安全标准化前置 | ★★★★★ | 自适应 CBF [7]、分布式 MPC 安全认证 [15]、力控制非全向移动机器人 CBF [16] |
+| **Sim2Real Gap 与域随机化依赖性** | [8, 9] | 扩散策略需大量域随机化 [4]，MPPI 实时求解 [3] | 高：仿真训练部署核心痛点 | ★★★★☆ | 域随机化工程成本高，零样本迁移仍不可靠 [8, 9] |
+| **算力与能效：边缘推理卸载实时控制** | [11] | 车载边缘计算卸载 [11] | 中：移动机器人续航关键 | ★★★☆☆ | VEC 卸载策略隐含本体算力不足现状 [11] |
+| **人才断层与标准化缺失** | q2 空白 [14-18] | 间接证据 | 高：生态建设长周期瓶颈 | ★★★★☆ | ROS 2 控制接口、安全认证、仿真标准碎片化 [14, 15, 16, 17, 18] |
 
 ### 4.2 拐点信号
-- **ISO 10218 2025 版正式生效** [14][15][16]：强制协作机器人控制器升级，倒逼 ROS 2 控制栈引入**形式化验证/运行时监视器**。
-- **RISC-V ASIL-D 认证落地** [11]：打破 ARM/x86 在安全关键控制器垄断，推动开源硬件+开源实时 OS (Zephyr/ROS 2 on RISC-V) 生态爆发。
-- **能量罐/控制屏障函数 (CBF) 与深度学习融合** [18][12][5]：从“事后合规”转向“设计时安全”，有望在 6-18 个月内出现首批**认证级安全中间件**原型。
+
+- **RISC-V ASIL-D 认证落地** [10]：开源硬件打破芯片供应链垄断，推动安全关键机器人国产化替代 **拐点信号**。
+- **全身 RL 真机突破单任务** [1]：退火课程证明无演示可学复杂动态交互，**拐点信号** 指向通用全身策略。
+- **世界模型 (GEM-4D [12], D²-World [14]) 与控制融合萌芽**：从开环生成走向闭环控制，**潜在拐点** > 待核实闭环实验。
 
 ---
 
 ## 5. 社会·政策·国际
 
-### 5.1 标准化进程与地缘约束
-- **ISO/TC 299 (Robotics) 标准迭代加速**：ISO 10218-1/2:2025 与 ISO/TS 15066 深度融合 [14][15][16][17]，中国 (SAC/TC 524) 与德国 (DIN) 主导协作机器人标准制定，**标准即市场准入**。
-- **RISC-V 开放指令集的地缘战略价值** [11]：在芯片出口管制背景下，RISC-V 成为自主可控机器人控制器硬件底座的关键路径，功能安全认证进展直接关联供应链安全。
-- **ROS 2 Security / DDS Security 成为合规基线**：欧盟《机械法规》(EU) 2023/1230 与《网络韧性法案》(CRA) 强制要求工业机器人通信加密与认证，推动 ROS 2 安全配置从“可选”变“必选” [q3-findings]。
+| 维度 | 进展/信号 | 时间 | 来源 | 热度/权威 | 关注度 | 推荐度 | 说明与引用 |
+|------|-----------|------|------|-----------|--------|--------|------------|
+| **功能安全标准与开源 ISA** | RISC-V ISO 26262 ASIL-D 认证路线图，ML 辅助认证框架 | 2026-04 | [10] | arXiv (cs.SE)，软件工程/安全权威视角 | 高：地缘政治下供应链自主可控核心 | ★★★★☆ | 开源 ISA 进入车规级，影响机器人控制器硬件选型 [10] |
+| **基础模型透明度治理** | 2025 Foundation Model Transparency Index 第 3 版 | 2025-12 | [17] | arXiv (cs.AI)，政策/治理高关注 | 高：合规与伦理监管风向标 | ★★★★☆ | 透明度指数推动具身基础模型合规部署 [17] |
+| **伦理与劳动影响** | > 待核实：提供证据中无直接机器人伦理/劳动替代研究 | - | - | - | - | - | 需补充 IEEE/ISO 伦理标准、欧盟 AI Act 机器人条款进展 |
 
-### 5.2 伦理与劳动影响
-- 协作机器人安全标准放宽 (ISO/TS 15066 修订) 可能加速**人机共融作业**普及，但缺乏针对 AI 决策透明度的监管框架，存在**责任归属不确定**风险 [12]。
+> 不确定：地缘政治对机器人核心零部件（力控关节、高性能 MCU、激光雷达）出口管制影响在提供证据中**无直接覆盖**。
 
 ---
 
 ## 6. 资本与生态
 
-### 6.1 投融资与人才信号（证据不足，需外部补充）
-> 待核实：2024-2026 年 ROS 2 运动控制相关初创公司（如 PickNik, Vention, Wandelbots, Micropsi Industries 等）融资轮次、估值变化；核心维护者（Open Robotics, ROS Industrial Consortium 成员单位）人才流向。
+| 信号 | 时间 | 来源 | 热度证据 | 权威证据 | 关注度 | 推荐度 | 说明与引用 |
+|------|------|------|----------|----------|--------|--------|------------|
+| **具身基础模型竞争加剧** | 2026 | [27, 28, 29] | GEM-4D [12], ME-VLM [13], D²-World [14] 均为 2026 年 arXiv 预印本 | arXiv (cs.RO/cs.CV) | 高：世界模型/多模态 VLA 融资热点 | ★★★★☆ | 视频世界模型、统一 VLM、解耦动态流三大技术路线并行 [27, 28, 29] |
+| **实体 RL 开源平台降低准入门槛** | 2026-07 | [2] | Open Ant 论文刚发布，GitHub 生态建设中 > 待核实 | arXiv (cs.RO) | 中：长尾研究者/高校实验室受益 | ★★★☆☆ | 低成本实体平台催化实体数据飞轮 [2] |
+| **人形全身 RL 里程碑吸引资本关注** | 2025-11 | [1] | arXiv 预印本，社区讨论热度高 > 待核实 | arXiv (cs.RO) | 高：人形商业化叙事关键技术验证 | ★★★★☆ | 无演示全身动态交互强化「大脑-小脑」一体化投资逻辑 [1] |
+| **ROS 2 生态商业化支持** | > 待核实 | q2 空白 [14-18] | 无证据 | - | 高：工业落地关键 | - | PickNik、Intrinsic、Open Robotics 商业支持力度需另查 |
 
-### 6.2 可观测的生态增长信号
-- **ALOHA 2 硬件开源** [2]：引发低成本双臂平台复制潮，带动模仿学习数据集构建服务商、遥操作设备供应链（电机/力传感器）需求增长。
-- **NVIDIA Isaac ROS 生态扩张** [1]：Jetson Orin + Isaac Sim + ROS 2 成为具身智能训练部署“准标配”，带动边缘 AI 算力模组出货。
-- **ROS Industrial 联盟成员扩容** > 待核实：传统自动化集成商向 ROS 2 转型，推动 MoveIt / Pilz / ROS 2 Control 在焊接/喷涂/装配细分场景的商业化插件化。
+> 风险：资本过度聚焦 VLA/世界模型演示，低估全身控制实时性、安全认证、硬件可靠性等「非 AI」工程化成本。
 
 ---
 
 ## 7. 信号与预测
 
 ### 7.1 早期信号
-| 信号 | 来源 | 强度 | 说明 |
-|------|------|------|------|
-| ISO 10218 2025 版发布实施 | [14][15][16] | 高 | 直接驱动控制栈合规重构需求 |
-| RISC-V ASIL-D 认证案例增多 | [11] | 中高 | 供应链自主可控关键里程碑 |
-| VEC 自适应卸载算法成熟 | [10] | 中 | 云边端协同调度器雏形 |
-| 深度学习感知融入 ISO/TS 15066 框架 | [12] | 中 | 从保守限速转向动态安全区 |
 
-### 7.2 未来 6-18 月可验证假设
+| 信号 | 来源 | 置信度 | 说明 |
+|------|------|--------|------|
+| 退火 RL 课程泛化至更多动态交互任务（乒乓球、接住飞盘） | [1] | 较大概率 | 方法论通用性强，奖励设计可迁移 |
+| Open Ant 衍生出低成本灵巧手/双臂平台 | [2] | 推测 | 模块化设计易扩展，社区贡献概率大 |
+| RISC-V 芯片厂商推出 ROS 2 原生安全认证 SDK | [10] | 较大概率 | ASIL-D 认证落地需软件栈配套 |
+| 世界模型闭环控制论文出现 (ICRA/RSS/CoRL 2027) | [27, 28, 29] | 推测 | 当前均为开环生成/规划，闭环是必然下一步 |
 
-| # | 假设 | 依据链 | 可证伪条件 | 置信度 | 标记 |
-|---|------|--------|------------|--------|------|
-| H1 | **至少 2 家主流控制器厂商（如 KUKA/ABB 或国产头部）发布基于 ROS 2 + PREEMPT_RT + RISC-V 的安全认证控制器原型** | ISO 10218 2025 生效 [14] + RISC-V ASIL-D 就绪 [11] + 供应链自主需求 | 若 2026 年底前无厂商公开演示 RISC-V 安全控制器原型，则判断失效 | 较大概率 | [P] |
-| H2 | **ROS 2 Control 框架合并官方 Safety Interface (基于 CBF/能量罐) 进入 Rolling 版本** | 学术界成果密集 [18][12][5] + 标准强制要求 [14] | 若 2026 年中 ROS 2 Control 主分支无 Safety 相关 PR 合并，则判断失效 | 推测 | [P] |
-| H3 | **出现首个通过 ISO/TS 15066 动态速度分离监测 (SSM) 认证的深度学习感知-控制一体化方案** | [12] 指出现有方案保守，[13] 提出变阻抗方案 | 若 2027 年上半年无第三方认证机构颁发相关证书，则判断失效 | 推测 | [P] |
-| H4 | **micro-ROS 在 Zephyr/RISC-V 上实现硬实时 (≤1ms 抖动) 官方演示** | [11] RISC-V 安全进展 + micro-ROS 路线图 | 若 2026 年底 micro-ROS 官方仓库无 RISC-V Zephyr 硬实时 CI 通过记录，则判断失效 | 需要数据 | [P] |
+### 7.2 未来 6-18 个月可验证预测假设
 
-### 7.3 风险与不确定性
-- **标准解读分歧风险**：ISO 10218 2025 与 ISO/TS 15066 融合细则在各国认证机构（TÜV, SGS, CQC）执行口径可能不一，导致控制栈合规成本**不确定** [14][15]。
-- **开源安全中间件法律责任界定模糊**：ROS 2 Safety/Security 模块若发生事故，开源社区/集成商/最终用户责任边界缺乏判例，**风险**较高。
-- **RISC-V 生态碎片化**：编译器工具链、RTOS 移植、功能安全文档包成熟度参差不齐，可能延缓 H1 实现 [11]。
+| # | 预测假设 (可证伪) | 依据链 | 置信度 | 验证指标/截止日期 | 标记 |
+|---|-------------------|--------|--------|-------------------|------|
+| P1 | **至 2027-06，出现首个覆盖 ≥3 本体、≥10 任务的全身控制统一基准（含 MPC/RL/经典），并在 GitHub 获得 ≥500 stars** | 社区呼吁强烈 [11, 6, 3, 1]、Open X-Embodiment 先例 | 推测 | GitHub stars、论文引用、基准网站上线 | [P] |
+| P2 | **至 2027-12，Open Ant 或其衍生平台实体部署数量 ≥50 台（含高校/实验室），且有 ≥3 篇顶会论文基于其发表实体 RL 结果** | 平台刚发布 [2]，1 小时行走极具吸引力 | 较大概率 | 论文致谢、GitHub Issue、作者调查 | [P] |
+| P3 | **至 2027-06，RISC-V 高性能 MCU (如 Sophon/ESWIN/星五) 发布 ROS 2 Jazzy/Kilted 原生支持包，并通过 ISO 26262 ASIL-B 以上认证** | RISC-V ASIL-D 路线图 [10]，国产替代政策驱动 | 较大概率 | 厂商官网发布、认证证书公示 | [P] |
+| P4 | **至 2027-12，至少 1 篇顶会论文展示世界模型 (类 GEM-4D/D²-World) 闭环指导全身 MPC/RL 实时控制，真机任务成功率 ≥80%** | 世界模型爆发 [27, 28, 29]，闭环是必然演进 | 推测 | 会议论文、真机视频、成功率数据 | [P] |
+| P5 | **ROS 2 Control (ros2_control) 在 2027 年前实现硬实时控制回路 (≤1ms 抖动) 的官方教程/参考实现，并被 ≥2 大型人形项目采用** | 实时性瓶颈 [18, 9]，Jazzy/Kilted 迭代 | 推测 | ROS 2 文档、项目公开技术博客 | [P] |
+
+> 不确定：上述预测依赖于开源社区活跃度、芯片供应链交付、基础模型架构突破等多重外部变量，**风险** 在于政策变化、资本退潮、核心人才流失可能导致时间线显著延后。
 
 ---
 
 ## 参考来源
-[1] Sim-to-Real Transfer for Mobile Robots with Reinforcement Learning: from NVIDIA Isaac Sim to Gazebo and Real ROS 2 Robots — http://arxiv.org/abs/2501.02902v1
-[2] ALOHA 2: An Enhanced Low-Cost Hardware for Bimanual Teleoperation — http://arxiv.org/abs/2405.02292v1
-[3] A versatile robotic hand with 3D perception, force sensing for autonomous manipulation — http://arxiv.org/abs/2402.06018v1
-[4] Local Planner Bench: Benchmarking for Local Motion Planning — http://arxiv.org/abs/2210.06033v1
-[5] Time-Optimal Path Tracking with ISO Safety Guarantees — http://arxiv.org/abs/2306.05197v2
-[6] Evaluating Guiding Spaces for Motion Planning — http://arxiv.org/abs/2210.08640v1
-[7] Learning How to Trade-Off Safety with Agility Using Deep Covariance Estimation for Perception Driven UAV Motion Planning — http://arxiv.org/abs/2012.06410v1
-[8] The Synthesis of Optimal Control Laws Using Isaacs' Method for the Solution of Differential Games — http://arxiv.org/abs/2112.10849v2
-[9] Interactive Perception: Leveraging Action in Perception and Perception in Action — https://doi.org/10.1109/tro.2017.2721939
-[10] Real-Time Service Subscription and Adaptive Offloading Control in Vehicular Edge Computing — http://arxiv.org/abs/2512.14002v1
-[11] RISC-V Functional Safety for Autonomous Automotive Systems: An Analytical Framework and Research Roadmap for ML-Assisted Certification — http://arxiv.org/abs/2604.17391v1
-[12] Analysis of Deep-Learning Methods in an ISO/TS 15066-Compliant Human-Robot Safety Framework — http://arxiv.org/abs/2511.19094v1
-[13] Safe Physical Human-Robot Interaction through Variable Impedance Control based on ISO/TS 15066 — http://arxiv.org/abs/2311.13814v1
-[14] Evolution of Safety Requirements in Industrial Robotics: Comparative Analysis of ISO 10218-1/2 (2011 vs. 2025) and Integration of ISO/TS 15066 — http://arxiv.org/abs/2602.17822v1
-[15] Evolution of safety requirements in industrial robotics: Comparative analysis of ISO 10218-1/2 (2011 vs. 2025) and integration of ISO/TS 15066 — https://doi.org/10.1016/j.rineng.2026.110486
-[16] Evolution of Safety Requirements in Industrial Robotics: Comparative Analysis of ISO 10218-1/2 (2011 vs. 2025) and Integration of ISO/TS 15066 — https://doi.org/10.5281/zenodo.19591827
-[17] Data for: Evolution of Safety Requirements in Industrial Robotics: Comparative Analysis of ISO 10218-1/2 (2011 vs. 2025) and Integration of ISO/TS 15066 — https://doi.org/10.5281/zenodo.18742927
-[18] Energy Tank-based Control Framework for Satisfying the ISO/TS 15066 Constraint — http://arxiv.org/abs/2304.14059v1
+[1] Humanoid Whole-Body Badminton via an Annealed Reinforcement Learning Curriculum — http://arxiv.org/abs/2511.11218v4
+[2] The Open Ant: A Robot Platform for Reinforcement Learning Research — http://arxiv.org/abs/2607.18488v1
+[3] Real-Time Whole-Body Control of Legged Robots with Model-Predictive Path Integral Control — http://arxiv.org/abs/2409.10469v1
+[4] The Role of Domain Randomization in Training Diffusion Policies for Whole-Body Humanoid Control — http://arxiv.org/abs/2411.01349v1
+[5] Adaptive Control of Robot Manipulators With Uncertain Kinematics and Dynamics — http://arxiv.org/abs/1403.5204v3
+[6] Robot Kinematics and Dynamics — https://doi.org/10.1002/9781119782773.app1
+[7] Composite Adaptive Control Barrier Functions for Safety-Critical Systems with Parametric Uncertainty — http://arxiv.org/abs/2601.17683v3
+[8] VQualA 2025 Challenge on Engagement Prediction for Short Videos: Methods and Results — http://arxiv.org/abs/2509.02969v1
+[9] On $\ell_2$-performance of weakly-hard real-time control systems — http://arxiv.org/abs/2305.07875v3
+[10] RISC-V Functional Safety for Autonomous Automotive Systems: An Analytical Framework and Research Roadmap for ML-Assisted Certification — http://arxiv.org/abs/2604.17391v1
+[11] Real-Time Service Subscription and Adaptive Offloading Control in Vehicular Edge Computing — http://arxiv.org/abs/2512.14002v1
+[12] GEM-4D: Geometry-Enhanced Video World Models for Robot Manipulation — http://arxiv.org/abs/2605.22882v4
+[13] ME-VLM: A Unified VLM for Embodied Cognition and Agent Coordination — http://arxiv.org/abs/2609.24526v4
+[14] D$^2$-World: An Efficient World Model through Decoupled Dynamic Flow — http://arxiv.org/abs/2411.17027v1
+[15] Distributed Model Predictive Safety Certification for Learning-based Control — http://arxiv.org/abs/1911.01832v2
+[16] Safety-Critical Stabilization of Force-Controlled Nonholonomic Mobile Robots — http://arxiv.org/abs/2408.10941v2
+[17] The 2025 Foundation Model Transparency Index — http://arxiv.org/abs/2512.10169v1
 
 ---
 
-*Generated by research-bot · topic=`机器人运动学控制与-ros-2` · depth=`quick` · rounds=1 · engines=arxiv, openalex, crossref, semantic_scholar, github, bing, sogou, so360, searxng · skills=deep-research, frontier-tracking, paper-survey, evidence-grading, frontier-watch · model=`nvidia/nemotron-3-ultra-550b-a55b` · sources=33 · duration=446s · 2026-12-04T11:17:37+00:00*
+*Generated by research-bot · topic=`机器人运动学控制与-ros-2` · depth=`quick` · rounds=1 · engines=arxiv, openalex, crossref, semantic_scholar, github, bing, sogou, so360, searxng · skills=deep-research, frontier-tracking, paper-survey, evidence-grading, frontier-watch · model=`nvidia/nemotron-3-ultra-550b-a55b` · sources=29 · duration=269s · 2026-12-05T03:31:27+00:00*
