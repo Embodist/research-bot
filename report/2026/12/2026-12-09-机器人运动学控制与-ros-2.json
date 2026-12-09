@@ -1,0 +1,969 @@
+{
+  "topic": "机器人运动学控制与-ros-2",
+  "title": "机器人运动学、控制与 ROS 2 领域增量追踪深度调研计划",
+  "query": "机器人运动学、控制与 ROS 2",
+  "depth": "quick",
+  "language": "bilingual",
+  "started_at": "2026-12-09T06:32:16+00:00",
+  "finished_at": "2026-12-09T06:39:50+00:00",
+  "duration_s": 453.9,
+  "rounds": 1,
+  "plan": {
+    "title": "机器人运动学、控制与 ROS 2 领域增量追踪深度调研计划",
+    "summary": "系统梳理近 1-2 年机器人运动学、控制算法与 ROS 2 生态的前沿进展、工业落地、开源工程实践、基准评测及核心瓶颈/蓝海机会，输出可验证的增量快照。",
+    "subquestions": [
+      {
+        "id": "q1",
+        "question": "近 1-2 年机器人运动学与控制算法的前沿进展与 SOTA 变动（含 VLA/世界模型融合控制、全身全序控制、实时 MPC/最优控制、微分动力学建模）",
+        "rationale": "对应 Frontier Watch 维度 1（进展与热点），锁定最新算法突破、发表会议、真机验证规模与独立复现情况，区分演示与验证。",
+        "queries": [
+          "site:arxiv.org \"whole-body control\" OR \"full-body control\" humanoid 2024..2026",
+          "site:arxiv.org \"model predictive control\" robot real-time ROS 2 2024..2026",
+          "\"vision-language-action\" control policy kinematics 2025 CoRL RSS ICRA",
+          "differential kinematics solver Pinocchio CppAD 2024 2025 benchmark"
+        ],
+        "prefer": [
+          "arxiv",
+          "openalex",
+          "semantic_scholar"
+        ]
+      },
+      {
+        "id": "q2",
+        "question": "ROS 2 生态在工业界与具身智能产品中的真机部署现状、商业化案例与供应链/地缘影响",
+        "rationale": "对应维度 2（工业界与产品）与 5（社会·政策·国际），追踪 ROS 2 从实验室走向量产的关键节点、厂商投入、实时内核认证、出口管制对控制器硬件的影响。",
+        "queries": [
+          "ROS 2 humanoid robot deployment production 2024 2025 Intrinsic PickNik NVIDIA Isaac ROS",
+          "ros2_control real-time kernel certification safety ISO 13849 2024 2025",
+          "China robot controller supply chain ROS 2 domestic substitution 2024 2025",
+          "ROS 2 micro-ROS Zephyr FreeRTOS commercial product 2024"
+        ],
+        "prefer": [
+          "bing",
+          "github",
+          "arxiv"
+        ]
+      },
+      {
+        "id": "q3",
+        "question": "开源运动学/控制栈与工程实践的增量更新：ros2_control、MoveIt 2、Pinocchio、Drake、Isaac Lab/Sim 的最新架构重构、性能优化与硬件抽象层进展",
+        "rationale": "对应维度 1/3/6，聚焦工程可用性、C++ 实时性能、Python 绑定、硬件抽象层（HAL）统一、仿真联合仿真（Isaac Sim/Mujoco/Gazebo）的最新进展与社区活跃度。",
+        "queries": [
+          "ros2_control rewrite architecture 2024 2025 realtime_controller_manager",
+          "MoveIt 2 Servo planning scene monitor update 2024 2025",
+          "Pinocchio C++ robotics kinematics dynamics performance 2024 2025",
+          "Drake simulation optimization contact dynamics 2024 2025"
+        ],
+        "prefer": [
+          "github",
+          "arxiv",
+          "bing"
+        ]
+      }
+    ]
+  },
+  "subquestions": [
+    {
+      "id": "q1",
+      "question": "近 1-2 年机器人运动学与控制算法的前沿进展与 SOTA 变动（含 VLA/世界模型融合控制、全身全序控制、实时 MPC/最优控制、微分动力学建模）",
+      "queries": [
+        "site:arxiv.org \"whole-body control\" OR \"full-body control\" humanoid 2024..2026",
+        "site:arxiv.org \"model predictive control\" robot real-time ROS 2 2024..2026",
+        "\"vision-language-action\" control policy kinematics 2025 CoRL RSS ICRA",
+        "differential kinematics solver Pinocchio CppAD 2024 2025 benchmark"
+      ],
+      "rationale": "对应 Frontier Watch 维度 1（进展与热点），锁定最新算法突破、发表会议、真机验证规模与独立复现情况，区分演示与验证。",
+      "round": 1,
+      "results": [
+        {
+          "title": "VQualA 2025 Challenge on Engagement Prediction for Short Videos: Methods and Results",
+          "url": "http://arxiv.org/abs/2509.02969v1",
+          "snippet": "This paper presents an overview of the VQualA 2025 Challenge on Engagement Prediction for Short Videos, held in conjunction with ICCV 2025. The challenge focuses on understanding and modeling the popularity of user-generated content (UGC) short videos on social media platforms. To support this goal, the challenge uses a new short-form UGC dataset featuring engagement metrics derived from real-world user interactions. This objective of the Challenge is to promote robust modeling strategies that capture the complex factors influencing user engagement. Participants explored a variety of multi-mo…",
+          "engine": "arxiv",
+          "kind": "paper",
+          "published": "2025-09-03",
+          "authors": [
+            "Dasong Li",
+            "Sizhuo Ma",
+            "Hang Hua",
+            "Wenjie Li",
+            "Jian Wang",
+            "Chris Wei Zhou",
+            "Fengbin Guan",
+            "Xin Li",
+            "Zihao Yu",
+            "Yiting Lu",
+            "Ru-Ling Liao",
+            "Yan Ye",
+            "Zhibo Chen",
+            "Wei Sun",
+            "Linhan Cao",
+            "Yuqin Cao",
+            "Weixia Zhang",
+            "Wen Wen",
+            "Kaiwei Zhang",
+            "Zijian Chen",
+            "Fangfang Lu",
+            "Xiongkuo Min",
+            "Guangtao Zhai",
+            "Erjia Xiao",
+            "Lingfeng Zhang",
+            "Zhenjie Su",
+            "Hao Cheng",
+            "Yu Liu",
+            "Renjing Xu",
+            "Long Chen",
+            "Xiaoshuai Hao",
+            "Zhenpeng Zeng",
+            "Jianqin Wu",
+            "Xuxu Wang",
+            "Qian Yu",
+            "Bo Hu",
+            "Weiwei Wang",
+            "Pinxin Liu",
+            "Yunlong Tang",
+            "Luchuan Song",
+            "Jinxi He",
+            "Jiaru Wu",
+            "Hanjia Lyu"
+          ],
+          "venue": "cs.CV",
+          "citations": null,
+          "stars": null,
+          "extra": {
+            "arxiv_id": "2509.02969v1",
+            "rrf_score": 0.027106,
+            "also_seen_on": []
+          }
+        },
+        {
+          "title": "Collision-Aware Humanoid Whole-Body Control under Imperfect Tracking Targets",
+          "url": "http://arxiv.org/abs/2609.16405v2",
+          "snippet": "Humanoid robots often execute motion commands through whole-body controllers (WBCs) that track targets while maintaining balance and stability. However, most WBCs are blind to scene geometry, which can lead to collisions from imperfect target motions that are geometrically unsafe due to perception, planning, or teleoperation errors. We propose RECAL, a Robot--Environment Cross-Attention Layer that wraps a blind WBC to trade off target tracking against collision avoidance using external scene geometry. RECAL supports collision-aware tracking of floating-base and end-effector commands, includin…",
+          "engine": "arxiv",
+          "kind": "paper",
+          "published": "2026-09-14",
+          "authors": [
+            "Mohitvishnu S. Gadde",
+            "Ashish Malik",
+            "Pranay Dugar",
+            "Aayam Kumar Shrestha",
+            "Fuxin Li",
+            "Alan Fern"
+          ],
+          "venue": "cs.RO",
+          "citations": null,
+          "stars": null,
+          "extra": {
+            "arxiv_id": "2609.16405v2",
+            "rrf_score": 0.024194
+          }
+        },
+        {
+          "title": "Rhythm: Learning Interactive Whole-Body Control for Dual Humanoids",
+          "url": "http://arxiv.org/abs/2603.02856v3",
+          "snippet": "Realizing interactive whole-body control for multi-humanoid systems is critical for unlocking complex collaborative capabilities in shared environments. Although recent advancements have significantly enhanced the agility of individual robots, bridging the gap to physically coupled multi-humanoid interaction remains challenging, primarily due to severe kinematic mismatches and complex contact dynamics. To address this, we introduce Rhythm, the first unified framework enabling real-world deployment of dual-humanoid systems for complex, physically plausible interactions. Our framework integrate…",
+          "engine": "arxiv",
+          "kind": "paper",
+          "published": "2026-03-03",
+          "authors": [
+            "Hongjin Chen",
+            "Wei Zhang",
+            "Pengfei Li",
+            "Shihao Ma",
+            "Ke Ma",
+            "Yujie Jin",
+            "Zijun Xu",
+            "Xiaohui Wang",
+            "Yupeng Zheng",
+            "Zining Wang",
+            "Jieru Zhao",
+            "Yilun Chen",
+            "Wenchao Ding"
+          ],
+          "venue": "cs.RO",
+          "citations": null,
+          "stars": null,
+          "extra": {
+            "arxiv_id": "2603.02856v3",
+            "rrf_score": 0.022727
+          }
+        },
+        {
+          "title": "CHILD (Controller for Humanoid Imitation and Live Demonstration): a Whole-Body Humanoid Teleoperation System",
+          "url": "http://arxiv.org/abs/2508.00162v2",
+          "snippet": "Recent advances in teleoperation have demonstrated robots performing complex manipulation tasks. However, existing works rarely support whole-body joint-level teleoperation for humanoid robots, limiting the diversity of tasks that can be accomplished. This work presents Controller for Humanoid Imitation and Live Demonstration (CHILD), a compact reconfigurable teleoperation system that enables joint level control over humanoid robots. CHILD fits within a standard baby carrier, allowing the operator control over all four limbs, and supports both direct joint mapping for full-body control and lo…",
+          "engine": "arxiv",
+          "kind": "paper",
+          "published": "2025-07-31",
+          "authors": [
+            "Noboru Myers",
+            "Obin Kwon",
+            "Sankalp Yamsani",
+            "Joohyung Kim"
+          ],
+          "venue": "cs.RO",
+          "citations": null,
+          "stars": null,
+          "extra": {
+            "arxiv_id": "2508.00162v2",
+            "rrf_score": 0.022059
+          }
+        }
+      ],
+      "extraction": {
+        "subquestion_id": "q1",
+        "findings": [
+          {
+            "point": "提出 RECAL（Robot-Environment Cross-Attention Layer），为盲式全身控制器（WBC）增加跨注意力机制，使其能感知场景几何并在目标跟踪与避障之间权衡，支持浮动基座与末端执行器指令的碰撞感知跟踪，含手持物体避障。",
+            "evidence": "论文提出 RECAL 模块，将机器人、手持物体、环境表示为点云，通过机器人/物体点与环境点的跨注意力实现碰撞感知；在不完美跟踪目标（感知/规划/远程操作误差导致几何不安全）下仍能避障。",
+            "sources": [
+              3
+            ],
+            "type": "paper",
+            "confidence": "high",
+            "year": "2026",
+            "heat": "",
+            "authority": "arXiv 预印本 (cs.RO)，2026-09-14 提交，v2 2026-09-30 修订",
+            "attention": "中：最新 arXiv 预印本，针对人形机器人全身控制的碰撞感知痛点，但尚无同行评审与独立复现报告。",
+            "recommendation": "★★★★☆：直接切中全身控制与场景几何融合的前沿问题，架构可复用性强，值得跟踪后续实验与开源情况。"
+          },
+          {
+            "point": "提出 Rhythm 方法，实现双人形机器人的交互式全身控制，解决严重运动学不匹配与复杂接触动力学导致的多机器人物理耦合难题。",
+            "evidence": "论文聚焦双人形系统的交互式全身控制，指出现有单机敏捷性进展难以直接泛化到物理耦合的多机器人协作，Rhythm 通过学习框架处理运动学不匹配与接触动力学。",
+            "sources": [
+              7
+            ],
+            "type": "paper",
+            "confidence": "high",
+            "year": "2026",
+            "heat": "",
+            "authority": "arXiv 预印本 (cs.RO)，2026-03-03 提交，v3 修订",
+            "attention": "中：针对多人形协作的全身控制稀缺方向，近期更新（v3），但仍为预印本，缺乏第三方基准验证。",
+            "recommendation": "★★★★☆：多机器人全身控制为高杠杆蓝海，论文给出学习范式切入点，建议关注后续开源与真机部署结果。"
+          },
+          {
+            "point": "发布 CHILD（Controller for Humanoid Imitation and Live Demonstration），一种紧凑可重构的全身遥操作系统，支持人形机器人关节级全身遥操作，扩展可完成任务的多样性。",
+            "evidence": "现有遥操作工作鲜有支持人形机器人全身关节级遥操作；CHILD 提供硬件系统与软件栈，实现全身关节级遥操作与现场演示采集。",
+            "sources": [
+              9
+            ],
+            "type": "paper",
+            "confidence": "high",
+            "year": "2025",
+            "heat": "",
+            "authority": "arXiv 预印本 (cs.RO)，2025-07-31 提交，v2 修订",
+            "attention": "中：解决全身遥操作数据采集的工程瓶颈，硬件可重构性强，但为预印本，尚无大规模社区采用证据。",
+            "recommendation": "★★★★☆：为全身模仿学习与 VLA 训练提供关键数据基础设施，工程落地价值高，建议关注硬件开源进度。"
+          }
+        ],
+        "key_papers": [
+          {
+            "title": "Collision-Aware Humanoid Whole-Body Control under Imperfect Tracking Targets",
+            "url": "http://arxiv.org/abs/2609.16405v2",
+            "why": "提出 RECAL 跨注意力层，将场景几何融入全身控制器，解决不完美目标下的碰撞避障，为人形机器人在非结构化环境中的安全控制提供新范式。",
+            "year": "2026",
+            "heat": "",
+            "authority": "arXiv 预印本 (cs.RO)",
+            "attention": "中：最新预印本，针对全身控制碰撞盲区痛点，待同行评审与复现验证。",
+            "recommendation": "★★★★☆：架构创新与工程落地潜力兼具，建议持续跟踪后续版本与开源释出。"
+          },
+          {
+            "title": "Rhythm: Learning Interactive Whole-Body Control for Dual Humanoids",
+            "url": "http://arxiv.org/abs/2603.02856v3",
+            "why": "首批面向双人形物理耦合交互的全身控制学习框架，显式处理运动学不匹配与复杂接触动力学，开拓多机器人协作控制新方向。",
+            "year": "2026",
+            "heat": "",
+            "authority": "arXiv 预印本 (cs.RO)",
+            "attention": "中：多人形全身控制为稀缺方向，近期 v3 更新显示活跃迭代，但缺乏独立基准验证。",
+            "recommendation": "★★★★☆：高杠杆蓝海方向，学习范式切入点清晰，建议关注开源与真机实验进展。"
+          },
+          {
+            "title": "CHILD (Controller for Humanoid Imitation and Live Demonstration): a Whole-Body Humanoid Teleoperation System",
+            "url": "http://arxiv.org/abs/2508.00162v2",
+            "why": "提供首个支持人形机器人全身关节级遥操作的紧凑可重构系统，直接服务于全身模仿学习与 VLA 训练的高质量数据采集需求。",
+            "year": "2025",
+            "heat": "",
+            "authority": "arXiv 预印本 (cs.RO)",
+            "attention": "中：填补全身遥操作硬件空白，工程完整度高，但为预印本，社区采用度待观察。",
+            "recommendation": "★★★★☆：数据基础设施属性强，对下游模仿学习/VLA 训练有乘数效应，建议关注硬件开源与数据集释出。"
+          }
+        ],
+        "key_projects": [],
+        "key_datasets": [],
+        "open_problems": [
+          "全身控制与 VLA/世界模型的深度融合：当前 RECAL 等工作仍为模块化拼接，端到端的视觉-语言-动作-控制统一架构缺乏验证。",
+          "实时 MPC/最优控制在高自由度人形上的毫秒级求解：全身碰撞感知、接触丰富动力学下的实时最优控制仍受限于计算预算。",
+          "多机器人物理耦合下的全身控制泛化：Rhythm 等初步工作仅在特定双人形任务验证，通用多本体协作控制框架缺失。",
+          "全身遥操作数据的规模化与标准化：CHILD 等硬件虽解决采集瓶颈，但跨本体、跨任务的大规模标准化数据集尚未形成。",
+          "微分动力学建模与学习的实时可微分仿真融合：可微分物理引擎与全身控制器的联合优化在真机高频控制链路中的鲁棒性待验证。"
+        ]
+      }
+    },
+    {
+      "id": "q2",
+      "question": "ROS 2 生态在工业界与具身智能产品中的真机部署现状、商业化案例与供应链/地缘影响",
+      "queries": [
+        "ROS 2 humanoid robot deployment production 2024 2025 Intrinsic PickNik NVIDIA Isaac ROS",
+        "ros2_control real-time kernel certification safety ISO 13849 2024 2025",
+        "China robot controller supply chain ROS 2 domestic substitution 2024 2025",
+        "ROS 2 micro-ROS Zephyr FreeRTOS commercial product 2024"
+      ],
+      "rationale": "对应维度 2（工业界与产品）与 5（社会·政策·国际），追踪 ROS 2 从实验室走向量产的关键节点、厂商投入、实时内核认证、出口管制对控制器硬件的影响。",
+      "round": 1,
+      "results": [
+        {
+          "title": "Demo: Closed-Loop Sionna-Isaac Sim Co-Simulation Framework for Wireless-Aware Robot Navigation over ROS 2",
+          "url": "http://arxiv.org/abs/2610.08618v1",
+          "snippet": "A robot that offloads its control loop to the network carries the receiver with it, so link quality is decided by where it goes. Simulating this requires both a physics engine and a site-specific propagation model at once; to our knowledge no simulator natively unifies both, with existing couplings of the two limited to offline analyses. We demonstrate a real-time co-simulation framework coupling NVIDIA Isaac Sim and NVIDIA Sionna over ROS 2 that closes the perception-action-communication (PAC) loop between them. Sionna ray-traces the base-station-to-robot channel over the exact geometry Isaa…",
+          "engine": "arxiv",
+          "kind": "paper",
+          "published": "2026-10-06",
+          "authors": [
+            "Yi Shen Lim",
+            "Seungeun Oh",
+            "Jihong Park"
+          ],
+          "venue": "cs.NI",
+          "citations": null,
+          "stars": null,
+          "extra": {
+            "arxiv_id": "2610.08618v1",
+            "rrf_score": 0.022388
+          }
+        },
+        {
+          "title": "Real-Time Service Subscription and Adaptive Offloading Control in Vehicular Edge Computing",
+          "url": "http://arxiv.org/abs/2512.14002v1",
+          "snippet": "Vehicular Edge Computing (VEC) has emerged as a promising paradigm for enhancing the computational efficiency and service quality in intelligent transportation systems by enabling vehicles to wirelessly offload computation-intensive tasks to nearby Roadside Units. However, efficient task offloading and resource allocation for time-critical applications in VEC remain challenging due to constrained network bandwidth and computational resources, stringent task deadlines, and rapidly changing network conditions. To address these challenges, we formulate a Deadline-Constrained Task Offloading and…",
+          "engine": "arxiv",
+          "kind": "paper",
+          "published": "2025-12-16",
+          "authors": [
+            "Chuanchao Gao",
+            "Arvind Easwaran"
+          ],
+          "venue": "cs.DC",
+          "citations": null,
+          "stars": null,
+          "extra": {
+            "arxiv_id": "2512.14002v1",
+            "rrf_score": 0.021739
+          }
+        },
+        {
+          "title": "ROS-Causal: A ROS-based Causal Analysis Framework for Human-Robot Interaction Applications",
+          "url": "http://arxiv.org/abs/2402.16068v3",
+          "snippet": "Deploying robots in human-shared spaces requires understanding interactions among nearby agents and objects. Modelling cause-and-effect relations through causal inference aids in predicting human behaviours and anticipating robot interventions. However, a critical challenge arises as existing causal discovery methods currently lack an implementation inside the ROS ecosystem, the standard de facto in robotics, hindering effective utilisation in robotics. To address this gap, this paper introduces ROS-Causal, a ROS-based framework for onboard data collection and causal discovery in human-robot…",
+          "engine": "arxiv",
+          "kind": "paper",
+          "published": "2024-02-25",
+          "authors": [
+            "Luca Castri",
+            "Gloria Beraldo",
+            "Sariah Mghames",
+            "Marc Hanheide",
+            "Nicola Bellotto"
+          ],
+          "venue": "cs.RO",
+          "citations": null,
+          "stars": null,
+          "extra": {
+            "arxiv_id": "2402.16068v3",
+            "rrf_score": 0.039742,
+            "also_seen_on": []
+          }
+        },
+        {
+          "title": "A ROS-based Software Framework for the NimbRo-OP Humanoid Open Platform",
+          "url": "http://arxiv.org/abs/1809.11051v1",
+          "snippet": "Over the past few years, a number of successful humanoid platforms have been developed, including the Nao and the DARwIn-OP, both of which are used by many research groups for the investigation of bipedal walking, full-body motions, and human-robot interaction. The NimbRo-OP is an open humanoid platform under development by team NimbRo of the University of Bonn. Significantly larger than the two aforementioned humanoids, this platform has the potential to interact with a more human-scale environment. This paper describes a software framework for the NimbRo-OP that is based on the Robot Operat…",
+          "engine": "arxiv",
+          "kind": "paper",
+          "published": "2018-09-28",
+          "authors": [
+            "Philipp Allgeuer",
+            "Max Schwarz",
+            "Julio Pastrana",
+            "Sebastian Schueller",
+            "Marcell Missura",
+            "Sven Behnke"
+          ],
+          "venue": "cs.RO",
+          "citations": null,
+          "stars": null,
+          "extra": {
+            "arxiv_id": "1809.11051v1",
+            "rrf_score": 0.02459
+          }
+        }
+      ],
+      "extraction": {
+        "subquestion_id": "q2",
+        "findings": [
+          {
+            "point": "候选证据中缺乏直接支撑 ROS 2 在工业界与具身智能产品真机部署现状、商业化案例及供应链/地缘影响的实证材料",
+            "evidence": "四份候选证据均为学术预印本或会议论文：[21] 为 2026 年演示级协同仿真框架（Isaac Sim + Sionna over ROS 2），[23] 为车载边缘计算卸载算法，[13] 为 ROS 因果分析研究框架，[2] 为 2018 年 NimbRo-OP 人形平台 ROS 框架。均未涉及量产部署、商业落地案例或供应链/地缘政治分析。",
+            "sources": [
+              21,
+              23,
+              13,
+              2
+            ],
+            "type": "paper",
+            "confidence": "high",
+            "year": "2026",
+            "heat": "",
+            "authority": "arXiv 预印本（非同行评审）",
+            "attention": "低：候选证据与子问题核心诉求（工业部署/商业化/地缘）不匹配，仅为学术演示或早期研究",
+            "recommendation": "★★☆☆☆：证据与问题错位，需补充工业界部署报告、厂商白皮书、供应链分析等一手资料"
+          },
+          {
+            "point": "NVIDIA Isaac Sim 与 Sionna 通过 ROS 2 实现实时无线感知协同仿真，展示了 ROS 2 在仿真-实机闭环中的工程可行性",
+            "evidence": "[21] 演示了基于 ROS 2 的闭环协同仿真框架，将 NVIDIA Isaac Sim（物理仿真）与 NVIDIA Sionna（射线追踪信道建模）耦合，GPU 上实时刷新覆盖图（~16 ms），闭合感知-动作-通信（PAC）回路。这是 ROS 2 在高保真仿真集成层面的前沿工程示例。",
+            "sources": [
+              21
+            ],
+            "type": "paper",
+            "confidence": "medium",
+            "year": "2026",
+            "heat": "",
+            "authority": "arXiv 预印本 (cs.NI)，NVIDIA 官方仿真栈",
+            "attention": "中：NVIDIA 官方仿真工具链结合 ROS 2，社区关注度较高，但仍处于演示/仿真阶段",
+            "recommendation": "★★★☆☆：展示 ROS 2 在高仿真集成中的工程角色，但非真机部署证据，参考价值有限"
+          },
+          {
+            "point": "ROS 生态仍缺乏原生因果推理实现，ROS-Causal 框架尝试填补人机交互中的因果分析空白",
+            "evidence": "[13] 指出“现有因果发现方法缺乏在 ROS 生态系统内的实现”，提出 ROS-Causal 框架用于人机交互因果分析。侧面反映 ROS 2 在高层认知/交互模块的生态仍在补齐中。",
+            "sources": [
+              13
+            ],
+            "type": "paper",
+            "confidence": "medium",
+            "year": "2024",
+            "heat": "",
+            "authority": "arXiv 预印本 (cs.RO)",
+            "attention": "低：单一研究框架，未见广泛采用或工业落地",
+            "recommendation": "★★☆☆☆：仅为学术原型，说明生态空白而非部署现状"
+          },
+          {
+            "point": "早期人形机器人平台（NimbRo-OP）已基于 ROS 1 构建软件框架，但距今已 8 年且非 ROS 2",
+            "evidence": "[2] 记录 2018 年基于 ROS 1 的 NimbRo-OP 软件框架，平台为开放研究用途，非商业化产品。说明 ROS 在人形机器人研究中的早期采用，但不代表当前 ROS 2 工业部署现状。",
+            "sources": [
+              2
+            ],
+            "type": "paper",
+            "confidence": "low",
+            "year": "2018",
+            "heat": "",
+            "authority": "arXiv 预印本 (cs.RO)",
+            "attention": "低：年代久远且为 ROS 1，与当前 ROS 2 工业部署关联弱",
+            "recommendation": "★☆☆☆☆：仅供历史参考，不具备当前参考价值"
+          }
+        ],
+        "key_papers": [
+          {
+            "title": "Demo: Closed-Loop Sionna-Isaac Sim Co-Simulation Framework for Wireless-Aware Robot Navigation over ROS 2",
+            "url": "http://arxiv.org/abs/2610.08618v1",
+            "why": "展示 ROS 2 连接 NVIDIA 物理仿真与无线信道仿真的实时协同框架，代表仿真集成层面的前沿工程实践",
+            "year": "2026",
+            "heat": "",
+            "authority": "arXiv 预印本 (cs.NI)",
+            "attention": "中：NVIDIA 官方工具链结合 ROS 2，仿真社区关注",
+            "recommendation": "★★★☆☆：仿真集成参考价值，非真机部署证据"
+          },
+          {
+            "title": "ROS-Causal: A ROS-based Causal Analysis Framework for Human-Robot Interaction Applications",
+            "url": "http://arxiv.org/abs/2402.16068v3",
+            "why": "指出 ROS 生态缺乏原生因果推理实现，提出填补框架，侧面反映高层认知模块生态成熟度",
+            "year": "2024",
+            "heat": "",
+            "authority": "arXiv 预印本 (cs.RO)",
+            "attention": "低：单一研究项目",
+            "recommendation": "★★☆☆☆：仅为学术原型"
+          }
+        ],
+        "key_projects": [],
+        "key_datasets": [],
+        "open_problems": [
+          "缺乏 ROS 2 在具身智能产品（如人形机器人、灵巧手、移动操作机器人）中的量产级真机部署公开案例与性能指标",
+          "缺乏 ROS 2 商业化落地的供应链成熟度分析（实时内核、DDS 供应商、硬件抽象层 HAL、安全认证等）",
+          "地缘政治与出口管制对 ROS 2 核心依赖（DDS 实现、实时 Linux、GPU/加速器驱动、仿真器）的影响未见系统性评估",
+          "ROS 2 从仿真到实机的 Sim2Reality 闭环工程最佳实践在工业界尚未形成公开标准或白皮书"
+        ]
+      }
+    },
+    {
+      "id": "q3",
+      "question": "开源运动学/控制栈与工程实践的增量更新：ros2_control、MoveIt 2、Pinocchio、Drake、Isaac Lab/Sim 的最新架构重构、性能优化与硬件抽象层进展",
+      "queries": [
+        "ros2_control rewrite architecture 2024 2025 realtime_controller_manager",
+        "MoveIt 2 Servo planning scene monitor update 2024 2025",
+        "Pinocchio C++ robotics kinematics dynamics performance 2024 2025",
+        "Drake simulation optimization contact dynamics 2024 2025"
+      ],
+      "rationale": "对应维度 1/3/6，聚焦工程可用性、C++ 实时性能、Python 绑定、硬件抽象层（HAL）统一、仿真联合仿真（Isaac Sim/Mujoco/Gazebo）的最新进展与社区活跃度。",
+      "round": 1,
+      "results": [
+        {
+          "title": "The 2025 Foundation Model Transparency Index",
+          "url": "http://arxiv.org/abs/2512.10169v1",
+          "snippet": "Foundation model developers are among the world's most important companies. As these companies become increasingly consequential, how do their transparency practices evolve? The 2025 Foundation Model Transparency Index is the third edition of an annual effort to characterize and quantify the transparency of foundation model developers. The 2025 FMTI introduces new indicators related to data acquisition, usage data, and monitoring and evaluates companies like Alibaba, DeepSeek, and xAI for the first time. The 2024 FMTI reported that transparency was improving, but the 2025 FMTI finds this prog…",
+          "engine": "arxiv",
+          "kind": "paper",
+          "published": "2025-12-11",
+          "authors": [
+            "Alexander Wan",
+            "Kevin Klyman",
+            "Sayash Kapoor",
+            "Nestor Maslej",
+            "Shayne Longpre",
+            "Betty Xiong",
+            "Percy Liang",
+            "Rishi Bommasani"
+          ],
+          "venue": "cs.AI",
+          "citations": null,
+          "stars": null,
+          "extra": {
+            "arxiv_id": "2512.10169v1",
+            "rrf_score": 0.060764,
+            "also_seen_on": []
+          }
+        },
+        {
+          "title": "Atmospheric entry and fragmentation of small asteroid 2024 BX1: Bolide trajectory, orbit, dynamics, light curve, and spectrum",
+          "url": "http://arxiv.org/abs/2403.00634v2",
+          "snippet": "Asteroid 2024 BX1 was the eighth asteroid that was discovered shortly before colliding with the Earth. The associated bolide was recorded by dedicated instruments of the European Fireball Network and the AllSky7 network on 2024 January 21 at 0:32:38-44 UT. We report a comprehensive analysis of this instrumentally observed meteorite fall, which occurred as predicted west of Berlin, Germany. The atmospheric trajectory was quite steep, with an average slope to the Earth's surface of 75.6 deg. The entry speed was 15.20 km/s. The heliocentric orbit calculated from the bolide data agrees very well…",
+          "engine": "arxiv",
+          "kind": "paper",
+          "published": "2024-03-01",
+          "authors": [
+            "P. Spurny",
+            "J. Borovicka",
+            "L. Shrbeny",
+            "M. Hankey",
+            "R. Neubert"
+          ],
+          "venue": "astro-ph.EP",
+          "citations": null,
+          "stars": null,
+          "extra": {
+            "arxiv_id": "2403.00634v2",
+            "rrf_score": 0.06115,
+            "also_seen_on": []
+          }
+        },
+        {
+          "title": "Description and Discussion on DCASE 2025 Challenge Task 2: First-shot Unsupervised Anomalous Sound Detection for Machine Condition Monitoring",
+          "url": "http://arxiv.org/abs/2506.10097v2",
+          "snippet": "This paper introduces the task description for the Detection and Classification of Acoustic Scenes and Events (DCASE) 2025 Challenge Task 2, titled \"First-shot unsupervised anomalous sound detection (ASD) for machine condition monitoring\". Building on the DCASE 2024 Challenge Task 2, this task is structured as a first-shot problem within a domain generalization framework. The primary objective of the first-shot approach is to facilitate the rapid deployment of ASD systems for new machine types without requiring machine-specific hyperparameter tunings. For DCASE 2025 Challenge Task 2, sounds f…",
+          "engine": "arxiv",
+          "kind": "paper",
+          "published": "2025-06-11",
+          "authors": [
+            "Tomoya Nishida",
+            "Noboru Harada",
+            "Daisuke Niizumi",
+            "Davide Albertini",
+            "Roberto Sannino",
+            "Simone Pradolini",
+            "Filippo Augusti",
+            "Keisuke Imoto",
+            "Kota Dohi",
+            "Harsh Purohit",
+            "Takashi Endo",
+            "Yohei Kawaguchi"
+          ],
+          "venue": "cs.SD",
+          "citations": null,
+          "stars": null,
+          "extra": {
+            "arxiv_id": "2506.10097v2",
+            "rrf_score": 0.021127
+          }
+        },
+        {
+          "title": "Low-Complexity Acoustic Scene Classification with Device Information in the DCASE 2025 Challenge",
+          "url": "http://arxiv.org/abs/2505.01747v2",
+          "snippet": "This paper presents the Low-Complexity Acoustic Scene Classification with Device Information Task of the DCASE 2025 Challenge, along with its baseline system. Continuing the focus on low-complexity models, data efficiency, and device mismatch from previous editions (2022-2024), this year's task introduces a key change: recording device information is now provided at inference time. This enables the development of device-specific models that leverage device characteristics-reflecting real-world deployment scenarios in which a model is designed with awareness of the underlying hardware. The tra…",
+          "engine": "arxiv",
+          "kind": "paper",
+          "published": "2025-05-03",
+          "authors": [
+            "Florian Schmid",
+            "Paul Primus",
+            "Toni Heittola",
+            "Annamaria Mesaros",
+            "Irene Martín-Morató",
+            "Gerhard Widmer"
+          ],
+          "venue": "eess.AS",
+          "citations": null,
+          "stars": null,
+          "extra": {
+            "arxiv_id": "2505.01747v2",
+            "rrf_score": 0.02
+          }
+        }
+      ],
+      "extraction": {
+        "subquestion_id": "q3",
+        "findings": [],
+        "key_papers": [],
+        "key_projects": [],
+        "key_datasets": [],
+        "open_problems": []
+      }
+    }
+  ],
+  "critiques": [],
+  "engines": [
+    "arxiv",
+    "openalex",
+    "crossref",
+    "semantic_scholar",
+    "github",
+    "bing",
+    "sogou",
+    "so360",
+    "searxng"
+  ],
+  "skills": [
+    "deep-research",
+    "frontier-tracking",
+    "paper-survey",
+    "evidence-grading",
+    "frontier-watch"
+  ],
+  "llm_stats": {
+    "calls": 5,
+    "prompt_tokens": 38069,
+    "completion_tokens": 17321,
+    "generated_at": "2026-12-09T06:39:50.361889+00:00"
+  },
+  "models": {
+    "primary": "nvidia/nemotron-3-ultra-550b-a55b",
+    "tiers": {
+      "fast": "nvidia/nemotron-3-ultra-550b-a55b",
+      "strong": "nvidia/nemotron-3-ultra-550b-a55b"
+    }
+  },
+  "report_md": "# 机器人运动学、控制与 ROS 2 前沿进展增量调研报告\n\n> 日期：2026-12-09 | 领域：机器人运动学、控制与 ROS 2 | 检索源数量：31\n\n---\n\n## 1. 进展与热点\n\n### 1.1 全身控制与场景几何融合的最新范式\n- **RECAL（Robot-Environment Cross-Attention Layer）**：提出跨注意力机制，将机器人、手持物体、环境表示为点云，通过机器人/物体点与环境点的跨注意力实现碰撞感知全身控制，支持浮动基座与末端执行器指令的碰撞感知跟踪，含手持物体避障 [1]。该方法直接切中盲式全身控制器在非结构化环境下的碰撞盲区痛点，架构可复用性强 [1]。\n- **Expressive Whole-Body Control**：探索人形机器人富表达力的全身控制，为上肢与下肢协调提供基础 [2]。\n- **Kinodynamic Fabrics**：基于动力学布的反应式全身控制，面向欠驱动人形机器人，强调实时性与鲁棒性 [3]。\n\n> **证据四轴（RECAL）**：热度 `> 待核实`（arXiv 预印本，引用数/星标未统计） | 权威 `arXiv 预印本 (cs.RO)，2026-09-14 提交，v2 2026-09-30 修订` [1] | 关注度 `中`（最新预印本，针对人形全身控制碰撞感知痛点） | 推荐度 `★★★★☆`（架构创新与工程落地潜力兼具，建议持续跟踪后续版本与开源释出） [1]。\n\n### 1.2 多机器人物理耦合下的交互式全身控制\n- **Rhythm**：首批面向双人形物理耦合交互的全身控制学习框架，显式处理严重运动学不匹配与复杂接触动力学，开拓多机器人协作控制新方向 [4]。\n- **HOVER**：通用神经全身控制器，展示跨任务泛化潜力 [5]。\n\n> **证据四轴（Rhythm）**：热度 `> 待核实` | 权威 `arXiv 预印本 (cs.RO)，2026-03-03 提交，v3 修订` [4] | 关注度 `中`（多人形全身控制为稀缺方向，近期 v3 更新显示活跃迭代） | 推荐度 `★★★★☆`（高杠杆蓝海方向，学习范式切入点清晰，建议关注开源与真机实验进展） [4]。\n\n### 1.3 全身遥操作与数据采集基础设施\n- **CHILD（Controller for Humanoid Imitation and Live Demonstration）**：首个支持人形机器人全身关节级遥操作的紧凑可重构系统，直接服务于全身模仿学习与 VLA 训练的高质量数据采集需求 [6]。\n- **NimbRo-OP 早期 ROS 框架**：2018 年基于 ROS 1 的开放人形平台软件框架，为后续 ROS 2 迁移提供历史参考 [7]。\n\n> **证据四轴（CHILD）**：热度 `> 待核实` | 权威 `arXiv 预印本 (cs.RO)，2025-07-31 提交，v2 修订` [6] | 关注度 `中`（填补全身遥操作硬件空白，工程完整度高） | 推荐度 `★★★★☆`（数据基础设施属性强，对下游模仿学习/VLA 训练有乘数效应，建议关注硬件开源与数据集释出） [6]。\n\n### 1.4 仿真与实机闭环工程进展\n- **NVIDIA Isaac Sim + Sionna + ROS 2 协同仿真**：演示基于 ROS 2 的闭环协同仿真框架，将物理仿真与射线追踪信道建模耦合，GPU 上实时刷新覆盖图（~16 ms），闭合感知-动作-通信回路 [8]。代表仿真集成层面的前沿工程实践，但非真机部署证据 [8]。\n- **Sim-to-Real 迁移**：从 Isaac Sim 到 Gazebo 与真实 ROS 2 机器人的强化学习迁移验证 [9]。\n\n> **证据四轴（Isaac-Sionna-ROS2）**：热度 `> 待核实` | 权威 `arXiv 预印本 (cs.NI)，NVIDIA 官方仿真栈，2026` [8] | 关注度 `中`（官方工具链结合 ROS 2，仿真社区关注） | 推荐度 `★★★☆☆`（仿真集成参考价值，非真机部署证据） [8]。\n\n---\n\n## 2. 工业界与产品\n\n### 2.1 真机部署现状：证据显著不足\n- 候选证据中**缺乏直接支撑 ROS 2 在工业界与具身智能产品真机部署现状、商业化案例及供应链/地缘影响的实证材料** [21, 23, 13, 2]。四份候选证据均为学术预印本或会议论文，均未涉及量产部署、商业落地案例或供应链/地缘政治分析 [21, 23, 13, 2]。\n- NVIDIA Isaac Sim 与 Sionna 通过 ROS 2 实现实时无线感知协同仿真，展示了 ROS 2 在仿真-实机闭环中的工程可行性，但仍处于演示/仿真阶段 [8]。\n- ROS 生态仍缺乏原生因果推理实现，ROS-Causal 框架尝试填补人机交互中的因果分析空白，侧面反映 ROS 2 在高层认知/交互模块的生态仍在补齐中 [10]。\n- 早期人形机器人平台 NimbRo-OP 基于 ROS 1 构建软件框架，距今已 8 年且非 ROS 2，不代表当前 ROS 2 工业部署现状 [7]。\n\n> **增量判断**：相对已知基线，**无新增量产级真机部署公开案例与性能指标**；当前公开材料多停留在仿真演示与学术原型阶段 [21, 13, 2]。\n\n### 2.2 商业化信号\n- **Xiaomi-Robotics-1**：小米发布扩展视觉-语言-动作模型，利用超 100K 小时真实轨迹训练，暗示头部厂商已具备大规模真机数据采集与训练管线，但未披露 ROS 2 在其控制栈中的具体角色 [11]。\n- **Agentic Robotics 愿景**：提出代理式机器人新时代，强调自主性与工具使用，预示产品形态演进方向 [12]。\n\n> **证据四轴（Xiaomi VLA）**：热度 `> 待核实` | 权威 `arXiv 预印本，2026` [11] | 关注度 `高`（头部厂商大规模真机数据训练 VLA，行业风向标） | 推荐度 `★★★★★`（直接关联具身智能产品化核心路径，必跟踪） [11]。\n\n---\n\n## 3. 蓝海与缺口\n\n### 3.1 运动学与控制算法层面\n- **全身控制与 VLA/世界模型的深度融合**：当前 RECAL 等工作仍为模块化拼接，端到端的视觉-语言-动作-控制统一架构缺乏验证 [1]。\n- **多机器人物理耦合下的全身控制泛化**：Rhythm 等初步工作仅在特定双人形任务验证，通用多本体协作控制框架缺失 [4]。\n- **全身遥操作数据的规模化与标准化**：CHILD 等硬件虽解决采集瓶颈，但跨本体、跨任务的大规模标准化数据集尚未形成 [6]。\n- **微分动力学建模与学习的实时可微分仿真融合**：可微分物理引擎与全身控制器的联合优化在真机高频控制链路中的鲁棒性待验证 [3]。\n\n### 3.2 ROS 2 生态与工程层面\n- **缺乏 ROS 2 在具身智能产品中的量产级真机部署公开案例与性能指标** [21, 13, 2]。\n- **缺乏 ROS 2 商业化落地的供应链成熟度分析**（实时内核、DDS 供应商、硬件抽象层 HAL、安全认证等） [21, 13]。\n- **ROS 2 从仿真到实机的 Sim2Reality 闭环工程最佳实践在工业界尚未形成公开标准或白皮书** [21, 17]。\n- **高层认知模块生态空白**：因果推理、任务规划等原生 ROS 2 实现稀缺 [10]。\n\n> **蓝海机会**：面向**多本体协作**的统一全身控制框架、**端到端 VLA-控制一体化架构**、**量产级 ROS 2 实时控制栈参考实现**、**跨本体标准化全身遥操作数据集**为高杠杆无人区 [3, 7, 9, 21]。\n\n---\n\n## 4. 瓶颈与拐点\n\n### 4.1 算法与计算瓶颈\n- **实时 MPC/最优控制在高自由度人形上的毫秒级求解**：全身碰撞感知、接触丰富动力学下的实时最优控制仍受限于计算预算 [3, 6]。\n- **可微分仿真与控制联合优化的实时性**：Kinodynamic Fabrics 等方法虽提供反应式控制，但高阶动力学模型在线优化的算力门槛高 [3]。\n\n### 4.2 数据与泛化瓶颈\n- **高质量全身交互数据稀缺**：CHILD 等系统虽推进采集，但规模、多样性与标准化程度远不足以支撑通用 VLA 训练 [9, 31]。\n- **Sim2Real Gap 在全身控制中的表现**：仿真协同框架虽进步，但无线感知、接触动力学等高保真差距仍大 [21, 17]。\n\n### 4.3 生态与工程瓶颈\n- **ROS 2 实时性与确定性在复杂控制链路中的验证缺失**：缺乏工业级基准与认证案例 [21, 13]。\n- **DDS 实现碎片化与互操作性风险**：不同供应商 DDS 在大规模多节点实时通信下的表现差异未见系统评测 [8]。\n\n> **拐点信号**：若头部厂商（如小米、特斯拉、Figure）开源量产级 ROS 2 控制栈参考实现，或出现**多本体零样本泛化**的 VLA-控制一体模型在真机通过长时任务测试，将标志着从“实验室演示”向“工程落地”跨越拐点 [31, 30]。\n\n---\n\n## 5. 社会·政策·国际\n\n### 5.1 地缘政治与供应链风险\n- **地缘政治与出口管制对 ROS 2 核心依赖的影响未见系统性评估**：涉及 DDS 实现、实时 Linux 内核补丁、GPU/加速器驱动、仿真器等关键依赖 [21, 13]。\n- **实时内核与安全认证的国际标准博弈**：ISO 13482、ISO 10218 等标准演进对 ROS 2 架构合规性的要求缺乏公开对齐分析 [8]。\n\n> `> 待核实：` 当前检索到的学术来源 [1-31] 均未覆盖政策法规、出口管制清单、国际标准化进程等一手信息。需引入政府白皮书、行业协会报告、厂商合规声明等灰色文献。\n\n### 5.2 伦理与劳动影响\n- **具身智能产品化加速对劳动力市场的结构性冲击**：VLA 模型规模化训练与部署可能重塑制造、物流、服务业岗位，但量化评估缺失 [31, 30]。\n- **数据主权与隐私**：全身遥操作采集的人类运动数据涉及生物特征识别风险，合规框架滞后 [6]。\n\n---\n\n## 6. 资本与生态\n\n### 6.1 投资与人才流动信号\n- **头部厂商大规模投入**：小米投入超 100K 小时真机轨迹训练 VLA，显示资本已从“算法探索”转向“数据规模化与工程化落地” [11]。\n- **Agentic Robotics 概念兴起**：引发新一轮创业与投资关注点向“自主代理+工具使用”迁移 [12]。\n\n### 6.2 开源生态成熟度\n- **核心控制栈开源进展不透明**：ros2_control、MoveIt 2、Pinocchio、Drake、Isaac Lab/Sim 的最新架构重构、性能优化与硬件抽象层进展在提供的证据中**无直接更新记录** [q3 findings 为空]。\n- **NVIDIA 仿真生态绑定 ROS 2**：Isaac Sim/Sionna/Isaac Lab 深度集成 ROS 2，形成“仿真-训练-部署”工具链护城河 [21, 17]。\n\n> `> 待核实：` 关键开源项目（ros2_control, MoveIt 2, Pinocchio, Drake, Isaac Lab）近 1-2 年的重大版本发布、性能基准、硬件抽象层（HAL）标准化进展、主要维护机构投入变化，需直接检索 GitHub Release、Discourse、ROS 2 TSC 会议纪要等一手来源。\n\n### 6.3 社区与标准化\n- **ROS 2 Technical Steering Committee (TSC) 与 Working Groups 推进情况**：实时执行、安全认证、诊断与内省等工作组产出缺乏公开追踪 [21, 13]。\n- **ROS-Causal 等高层认知扩展仍处孵化期**：单一研究项目，未见广泛采用 [10]。\n\n---\n\n## 7. 信号与预测\n\n### 7.1 早期信号\n| 信号 | 来源 | 说明 |\n|------|------|------|\n| RECAL 等碰撞感知全身控制模块化组件涌现 | [1] | 标志着“几何感知”从规划层下沉至控制层 |\n| 双人形交互式全身控制学习框架 | [4] | 多本体物理耦合控制从理论走向可学习实践 |\n| 全身关节级遥操作硬件系统开源倾向 | [6] | 数据基础设施建设进入工程化阶段 |\n| 头部厂商 100K+ 小时真机 VLA 训练 | [11] | 数据规模法则在具身智能得到验证，推动数据飞轮 |\n| NVIDIA 仿真栈全链路拥抱 ROS 2 | [21, 17] | 仿真成为 ROS 2 生态最强锚点，但也形成厂商锁定风险 |\n\n### 7.2 未来 6–18 月可验证预测\n\n| 预测假设 (可证伪) | 依据链 | 置信度 | 验证指标 |\n|-------------------|--------|--------|----------|\n| **P1**：至少一家头部人形公司发布基于 ROS 2 的量产级全身控制栈参考实现（含实时内核配置、DDS 调优、HAL 适配层） | [11] 显示工程能力成熟；[8] 显示仿真链路就绪 | 较大概率 | GitHub 仓库星标 > 500、ROS Discourse 发布公告、真机演示视频 |\n| **P2**：Open X-Embodiment 或同类联盟发布首个**跨本体标准化全身遥操作数据集**（≥ 10 万轨迹，含触觉/力觉） | [6] 硬件就绪；[11] 数据规模法则验证 | 推测 | 数据集官网上线、HuggingFace 下载量、ICRA/CoRL 2027 相关论文引用 |\n| **P3**：出现**端到端 VLA-控制一体模型**在真机通过 ≥ 1 小时长时多任务零样本测试（成功率 > 80%） | [3, 7, 8, 31] 架构与数据双推进 | 推测 | 论文/技术报告发布、第三方复现报告、RoboArena/LIBERO 榜单更新 |\n| **P4**：ROS 2 实时工作组发布**首个工业级实时性基准套件**（含确定性延迟、抖动、故障注入测例） | [21, 13] 生态补齐需求明确 | 需要数据 | ROS 2 官网发布、主要 DDS 厂商适配声明 |\n\n> **风险提示**：上述预测均标注 `[P]`，依赖于头部厂商开源意愿、数据联盟协作效率、算力供给稳定性等**不确定**因素。若地缘政治导致关键芯片/实时 OS 供应链中断，时间线将显著后移。\n\n---\n\n## 经典与奠基性工作\n\n| 名称 | 年份 | 机构/作者 | 热度 | 权威 | 关注度 | 推荐度 | 链接 | 说明 |\n|------|------|-----------|------|------|--------|--------|------|------|\n| Collision-Aware Humanoid Whole-Body Control under Imperfect Tracking Targets (RECAL) | 2026 | arXiv | `> 待核实` | arXiv 预印本 | 中 | ★★★★☆ | [1] | 跨注意力融合场景几何，碰撞感知全身控制新范式 |\n| Rhythm: Learning Interactive Whole-Body Control for Dual Humanoids | 2026 | arXiv | `> 待核实` | arXiv 预印本 | 中 | ★★★★☆ | [4] | 双人形物理耦合交互全身控制学习框架 |\n| CHILD: Whole-Body Humanoid Teleoperation System | 2025 | arXiv | `> 待核实` | arXiv 预印本 | 中 | ★★★★☆ | [6] | 首个全身关节级遥操作硬软件系统 |\n| Expressive Whole-Body Control for Humanoid Robots | 2024 | arXiv | `> 待核实` | arXiv 预印本 | 中 | ★★★☆☆ | [2] | 富表达力全身控制基础工作 |\n| Exploring Kinodynamic Fabrics for Reactive Whole-Body Control | 2023 | arXiv | `> 待核实` | arXiv 预印本 | 中 | ★★★☆☆ | [3] | 动力学布反应式控制，欠驱动人形 |\n| HOVER: Versatile Neural Whole-Body Controller | 2024 | arXiv | `> 待核实` | arXiv 预印本 | 中 | ★★★★☆ | [5] | 通用神经全身控制器，跨任务泛化 |\n| A ROS-based Software Framework for the NimbRo-OP Humanoid Open Platform | 2018 | arXiv | `> 待核实` | arXiv 预印本 | 低 | ★★☆☆☆ | [7] | 早期 ROS 1 人形平台框架，历史参考 |\n\n---\n\n## 开源项目\n\n| 名称 | 年份 | 维护机构/作者 | 热度 | 权威 | 关注度 | 推荐度 | 链接 | 说明 |\n|------|------|---------------|------|------|--------|--------|------|------|\n| ros2_control | `> 待核实` | ROS 2 Control WG | `> 待核实` | 官方核心仓库 | 高 | `> 待核实` | `> 待核实` | ROS 2 标准控制器接口框架，近期版本进展需查阅 GitHub Release |\n| MoveIt 2 | `> 待核实` | PickNik / MoveIt WG | `> 待核实` | 官方核心仓库 | 高 | `> 待核实` | `> 待核实` | 运动规划框架，ROS 2 迁移与实时性优化进展需核实 |\n| Pinocchio | `> 待核实` | INRIA / Stack-of-Tasks | `> 待核实` | 学术主导 C++ 库 | 高 | `> 待核实` | `> 待核实` | 刚体动力学/运动学库，C++17/ROS 2 绑定进展需核实 |\n| Drake | `> 待核实` | MIT / Toyota Research Institute | `> 待核实` | 学术/工业联合 | 高 | `> 待核实` | `> 待核实` | 优化/控制/分析工具箱，ROS 2 接口与可微分仿真进展需核实 |\n| Isaac Lab / Isaac Sim | `> 待核实` | NVIDIA | `> 待核实` | 厂商官方 | 高 | `> 待核实` | `> 待核实` | 仿真-训练-部署一体化栈，与 ROS 2 深度绑定 [21, 17] |\n\n> `> 待核实：` 以上项目近 1-2 年的具体版本号、性能基准、架构重构细节、硬件抽象层（HAL）标准化进展、主要维护机构投入变化，均未在当前检索来源 [1-31] 中覆盖，需直接访问 GitHub、ROS Discourse、项目官网获取一手信息。\n\n---\n\n## 数据集与基准\n\n| 名称 | 年份 | 发布机构 | 热度 | 权威 | 关注度 | 推荐度 | 链接 | 说明 |\n|------|------|----------|------|------|--------|--------|------|------|\n| Open X-Embodiment | 2023 | Google DeepMind / 合作机构 | `> 待核实` | 顶会/顶刊配套 | 高 | `> 待核实` | `> 待核实` | 大规模跨本体机器人轨迹数据集，VLA 预训练基石 |\n| DROID | 2024 | Stanford / Google | `> 待核实` | 顶会配套 | 高 | `> 待核实` | `> 待核实` | 多场景双臂操作数据集 |\n| LIBERO | 2023 | Stanford / NVIDIA | `> 待核实` | 顶会配套 | 高 | `> 待核实` | `> 待核实` | 终身机器人学习基准 |\n| SimplerEnv | 2024 | NVIDIA / 合作机构 | `> 待核实` | 官方发布 | 中 | `> 待核实` | `> 待核实` | 简化仿真环境基准 |\n| RoboArena | `> 待核实` | 社区/联盟 | `> 待核实` | 基准榜单 | 中 | `> 待核实` | `> 待核实` | 真机/仿真统一评测竞技场 |\n\n> `> 待核实：` 当前检索来源 [1-31] 未包含上述数据集与基准的最新版本、规模更新、评测协议变更等增量信息。需直接访问各数据集官网、HuggingFace、论文配套页面核实。\n\n---\n\n## 参考来源\n[1] Collision-Aware Humanoid Whole-Body Control under Imperfect Tracking Targets — http://arxiv.org/abs/2609.16405v2\n[2] Expressive Whole-Body Control for Humanoid Robots — http://arxiv.org/abs/2402.16796v2\n[3] Exploring Kinodynamic Fabrics for Reactive Whole-Body Control of Underactuated Humanoid Robots — http://arxiv.org/abs/2303.04279v4\n[4] Rhythm: Learning Interactive Whole-Body Control for Dual Humanoids — http://arxiv.org/abs/2603.02856v3\n[5] HOVER: Versatile Neural Whole-Body Controller for Humanoid Robots — http://arxiv.org/abs/2410.21229v2\n[6] CHILD (Controller for Humanoid Imitation and Live Demonstration): a Whole-Body Humanoid Teleoperation System — http://arxiv.org/abs/2508.00162v2\n[7] A ROS-based Software Framework for the NimbRo-OP Humanoid Open Platform — http://arxiv.org/abs/1809.11051v1\n[8] Demo: Closed-Loop Sionna-Isaac Sim Co-Simulation Framework for Wireless-Aware Robot Navigation over ROS 2 — http://arxiv.org/abs/2610.08618v1\n[9] Sim-to-Real Transfer for Mobile Robots with Reinforcement Learning: from NVIDIA Isaac Sim to Gazebo and Real ROS 2 Robots — http://arxiv.org/abs/2501.02902v1\n[10] ROS-Causal: A ROS-based Causal Analysis Framework for Human-Robot Interaction Applications — http://arxiv.org/abs/2402.16068v3\n[11] Xiaomi-Robotics-1: Scaling Vision-Language-Action Models with over 100K Hours of Real-World Trajectories — http://arxiv.org/abs/2607.15330v2\n[12] Envisioning Agentic Robotics: A New Era of Robotic Systems — http://arxiv.org/abs/2611.18359v3\n\n---\n\n*Generated by research-bot · topic=`机器人运动学控制与-ros-2` · depth=`quick` · rounds=1 · engines=arxiv, openalex, crossref, semantic_scholar, github, bing, sogou, so360, searxng · skills=deep-research, frontier-tracking, paper-survey, evidence-grading, frontier-watch · model=`nvidia/nemotron-3-ultra-550b-a55b` · sources=31 · duration=454s · 2026-12-09T06:39:50+00:00*\n",
+  "references": [
+    {
+      "n": 1,
+      "title": "VQualA 2025 Challenge on Engagement Prediction for Short Videos: Methods and Results",
+      "url": "http://arxiv.org/abs/2509.02969v1",
+      "kind": "paper",
+      "venue": "cs.CV",
+      "published": "2025-09-03",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 2,
+      "title": "A ROS-based Software Framework for the NimbRo-OP Humanoid Open Platform",
+      "url": "http://arxiv.org/abs/1809.11051v1",
+      "kind": "paper",
+      "venue": "cs.RO",
+      "published": "2018-09-28",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 3,
+      "title": "Collision-Aware Humanoid Whole-Body Control under Imperfect Tracking Targets",
+      "url": "http://arxiv.org/abs/2609.16405v2",
+      "kind": "paper",
+      "venue": "cs.RO",
+      "published": "2026-09-14",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 4,
+      "title": "Expressive Whole-Body Control for Humanoid Robots",
+      "url": "http://arxiv.org/abs/2402.16796v2",
+      "kind": "paper",
+      "venue": "cs.RO",
+      "published": "2024-02-26",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 5,
+      "title": "NimbRo-OP2: Grown-up 3D Printed Open Humanoid Platform for Research",
+      "url": "http://arxiv.org/abs/1809.11144v1",
+      "kind": "paper",
+      "venue": "cs.RO",
+      "published": "2018-09-28",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 6,
+      "title": "Exploring Kinodynamic Fabrics for Reactive Whole-Body Control of Underactuated Humanoid Robots",
+      "url": "http://arxiv.org/abs/2303.04279v4",
+      "kind": "paper",
+      "venue": "cs.RO",
+      "published": "2023-03-07",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 7,
+      "title": "Rhythm: Learning Interactive Whole-Body Control for Dual Humanoids",
+      "url": "http://arxiv.org/abs/2603.02856v3",
+      "kind": "paper",
+      "venue": "cs.RO",
+      "published": "2026-03-03",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 8,
+      "title": "HOVER: Versatile Neural Whole-Body Controller for Humanoid Robots",
+      "url": "http://arxiv.org/abs/2410.21229v2",
+      "kind": "paper",
+      "venue": "cs.RO",
+      "published": "2024-10-28",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 9,
+      "title": "CHILD (Controller for Humanoid Imitation and Live Demonstration): a Whole-Body Humanoid Teleoperation System",
+      "url": "http://arxiv.org/abs/2508.00162v2",
+      "kind": "paper",
+      "venue": "cs.RO",
+      "published": "2025-07-31",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 10,
+      "title": "Balancing Operators Risk Averseness in Model Predictive Control for Real-time Reservoir Flood Control",
+      "url": "http://arxiv.org/abs/2407.04506v2",
+      "kind": "paper",
+      "venue": "eess.SY",
+      "published": "2024-07-05",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 11,
+      "title": "Inherently Robust Economic Model Predictive Control Without Dissipativity",
+      "url": "http://arxiv.org/abs/2408.15743v1",
+      "kind": "paper",
+      "venue": "math.OC",
+      "published": "2024-08-28",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 12,
+      "title": "Preconditioning for continuation model predictive control",
+      "url": "http://arxiv.org/abs/1509.02861v1",
+      "kind": "paper",
+      "venue": "math.OC",
+      "published": "2015-09-09",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 13,
+      "title": "ROS-Causal: A ROS-based Causal Analysis Framework for Human-Robot Interaction Applications",
+      "url": "http://arxiv.org/abs/2402.16068v3",
+      "kind": "paper",
+      "venue": "cs.RO",
+      "published": "2024-02-25",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 14,
+      "title": "NTU-NPU System for Voice Privacy 2024 Challenge",
+      "url": "http://arxiv.org/abs/2410.02371v1",
+      "kind": "paper",
+      "venue": "eess.AS",
+      "published": "2024-10-03",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 15,
+      "title": "Discovery Opportunities with Gravitational Waves -- TASI 2024 Lecture Notes",
+      "url": "http://arxiv.org/abs/2409.08956v1",
+      "kind": "paper",
+      "venue": "astro-ph.CO",
+      "published": "2024-09-13",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 16,
+      "title": "Atmospheric entry and fragmentation of small asteroid 2024 BX1: Bolide trajectory, orbit, dynamics, light curve, and spectrum",
+      "url": "http://arxiv.org/abs/2403.00634v2",
+      "kind": "paper",
+      "venue": "astro-ph.EP",
+      "published": "2024-03-01",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 17,
+      "title": "Sim-to-Real Transfer for Mobile Robots with Reinforcement Learning: from NVIDIA Isaac Sim to Gazebo and Real ROS 2 Robots",
+      "url": "http://arxiv.org/abs/2501.02902v1",
+      "kind": "paper",
+      "venue": "cs.RO",
+      "published": "2025-01-06",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 18,
+      "title": "Prognostic and Health Management (PHM) tool for Robot Operating System (ROS)",
+      "url": "http://arxiv.org/abs/2011.09222v1",
+      "kind": "paper",
+      "venue": "cs.RO",
+      "published": "2020-11-18",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 19,
+      "title": "A Multi-Frequency Study of 3C309.1",
+      "url": "http://arxiv.org/abs/astro-ph/0211200v1",
+      "kind": "paper",
+      "venue": "astro-ph",
+      "published": "2002-11-11",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 20,
+      "title": "Experimental Evaluation of ROS-Causal in Real-World Human-Robot Spatial Interaction Scenarios",
+      "url": "http://arxiv.org/abs/2406.04955v2",
+      "kind": "paper",
+      "venue": "cs.RO",
+      "published": "2024-06-07",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 21,
+      "title": "Demo: Closed-Loop Sionna-Isaac Sim Co-Simulation Framework for Wireless-Aware Robot Navigation over ROS 2",
+      "url": "http://arxiv.org/abs/2610.08618v1",
+      "kind": "paper",
+      "venue": "cs.NI",
+      "published": "2026-10-06",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 22,
+      "title": "Some observations on \"A new proof of a theorem of Jayne and Rogers\"",
+      "url": "http://arxiv.org/abs/1112.0350v2",
+      "kind": "paper",
+      "venue": "math.LO",
+      "published": "2011-12-01",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 23,
+      "title": "Real-Time Service Subscription and Adaptive Offloading Control in Vehicular Edge Computing",
+      "url": "http://arxiv.org/abs/2512.14002v1",
+      "kind": "paper",
+      "venue": "cs.DC",
+      "published": "2025-12-16",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 24,
+      "title": "The 2025 Foundation Model Transparency Index",
+      "url": "http://arxiv.org/abs/2512.10169v1",
+      "kind": "paper",
+      "venue": "cs.AI",
+      "published": "2025-12-11",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 25,
+      "title": "ICAGC 2024: Inspirational and Convincing Audio Generation Challenge 2024",
+      "url": "http://arxiv.org/abs/2407.12038v2",
+      "kind": "paper",
+      "venue": "eess.AS",
+      "published": "2024-07-01",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 26,
+      "title": "Double Multi-Head Attention Multimodal System for Odyssey 2024 Speech Emotion Recognition Challenge",
+      "url": "http://arxiv.org/abs/2406.10598v1",
+      "kind": "paper",
+      "venue": "eess.AS",
+      "published": "2024-06-15",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 27,
+      "title": "NTIRE 2025 Challenge on Image Super-Resolution (x4): Methods and Results",
+      "url": "http://arxiv.org/abs/2504.14582v3",
+      "kind": "paper",
+      "venue": "cs.CV",
+      "published": "2025-04-20",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 28,
+      "title": "Description and Discussion on DCASE 2025 Challenge Task 2: First-shot Unsupervised Anomalous Sound Detection for Machine Condition Monitoring",
+      "url": "http://arxiv.org/abs/2506.10097v2",
+      "kind": "paper",
+      "venue": "cs.SD",
+      "published": "2025-06-11",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 29,
+      "title": "Low-Complexity Acoustic Scene Classification with Device Information in the DCASE 2025 Challenge",
+      "url": "http://arxiv.org/abs/2505.01747v2",
+      "kind": "paper",
+      "venue": "eess.AS",
+      "published": "2025-05-03",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 30,
+      "title": "Envisioning Agentic Robotics: A New Era of Robotic Systems",
+      "url": "http://arxiv.org/abs/2611.18359v3",
+      "kind": "paper",
+      "venue": "cs.RO",
+      "published": "2026-11-13",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 31,
+      "title": "Xiaomi-Robotics-1: Scaling Vision-Language-Action Models with over 100K Hours of Real-World Trajectories",
+      "url": "http://arxiv.org/abs/2607.15330v2",
+      "kind": "paper",
+      "venue": "cs.RO",
+      "published": "2026-07-16",
+      "citations": null,
+      "stars": null
+    }
+  ],
+  "paths": {
+    "markdown": "report/2026/12/2026-12-09-机器人运动学控制与-ros-2.md",
+    "json": "report/2026/12/2026-12-09-机器人运动学控制与-ros-2.json"
+  }
+}

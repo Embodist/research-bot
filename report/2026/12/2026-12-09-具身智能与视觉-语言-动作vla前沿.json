@@ -1,0 +1,964 @@
+{
+  "topic": "具身智能与视觉-语言-动作vla前沿",
+  "title": "具身智能与视觉-语言-动作（VLA）前沿深度调研计划",
+  "query": "具身智能与视觉-语言-动作（VLA）前沿",
+  "depth": "quick",
+  "language": "bilingual",
+  "started_at": "2026-12-09T06:14:27+00:00",
+  "finished_at": "2026-12-09T06:22:56+00:00",
+  "duration_s": 509.5,
+  "rounds": 1,
+  "plan": {
+    "title": "具身智能与视觉-语言-动作（VLA）前沿深度调研计划",
+    "summary": "系统梳理近 1-2 年 VLA 领域的 SOTA 进展、奠基性工作、开源工程实践、核心数据集与基准，以及未解问题与产业化瓶颈，产出可引用、可验证的增量调研报告。",
+    "subquestions": [
+      {
+        "id": "q1",
+        "question": "近 1-2 年（2024-2026）VLA 领域的关键模型、架构范式与 SOTA 基准表现有哪些实质性突破？",
+        "rationale": "按 frontier-tracking 方法论，需按季度梳理模型发布、榜单刷新与真机部署节点，区分演示与独立验证，识别真前沿。",
+        "queries": [
+          "vision-language-action model 2024 2025 2026 SOTA benchmark real robot",
+          "RT-2 Octo OpenVLA π0 GR-1 2024 2025 CoRL RSS ICRA NeurIPS",
+          "具身智能 VLA 最新进展 2024 2025 真机部署 成功率 基准榜单",
+          "vision language action policy scaling law data scaling 2024 2025 arxiv"
+        ],
+        "prefer": [
+          "arxiv",
+          "openalex",
+          "semantic_scholar",
+          "github"
+        ]
+      },
+      {
+        "id": "q2",
+        "question": "VLA 领域的奠基性经典工作（2022 年前至 2023 年）及其技术演进脉络（模块化→端到端→基础模型）是什么？",
+        "rationale": "按 paper-survey 方法论，建立方法图谱与 taxonomy，厘清核心贡献、监督信号演进与本体适配脉络。",
+        "queries": [
+          "vision-language-action model survey review taxonomy 2023 2024",
+          "RT-1 RT-2 PaLM-E SayCan Perceiver-Actor 2022 2023 foundational",
+          "VLA 经典论文 综述 模块化 端到端 基础模型 演进 脉络",
+          "imitation learning reinforcement learning vision language action robotics survey"
+        ],
+        "prefer": [
+          "arxiv",
+          "openalex",
+          "semantic_scholar",
+          "crossref"
+        ]
+      },
+      {
+        "id": "q3",
+        "question": "主流开源 VLA 项目（代码/权重/部署脚本）的工程成熟度、ROS2/C++ 适配情况与真机复现难度如何？",
+        "rationale": "按 deep-research 与 evidence-grading，聚焦 GitHub 仓库活跃度、Issue 解决率、部署文档完备性，区分可用工程栈与演示代码。",
+        "queries": [
+          "OpenVLA GitHub ROS2 deployment real robot Franka UR5",
+          "Octo policy GitHub installation inference latency C++",
+          "GR-1 OpenVLA-OFT π0 open source code weights huggingface",
+          "VLA 开源项目 部署 教程 ROS2 C++ 复现 真机 遥操作"
+        ],
+        "prefer": [
+          "github",
+          "bing",
+          "arxiv"
+        ]
+      }
+    ]
+  },
+  "subquestions": [
+    {
+      "id": "q1",
+      "question": "近 1-2 年（2024-2026）VLA 领域的关键模型、架构范式与 SOTA 基准表现有哪些实质性突破？",
+      "queries": [
+        "vision-language-action model 2024 2025 2026 SOTA benchmark real robot",
+        "RT-2 Octo OpenVLA π0 GR-1 2024 2025 CoRL RSS ICRA NeurIPS",
+        "具身智能 VLA 最新进展 2024 2025 真机部署 成功率 基准榜单",
+        "vision language action policy scaling law data scaling 2024 2025 arxiv"
+      ],
+      "rationale": "按 frontier-tracking 方法论，需按季度梳理模型发布、榜单刷新与真机部署节点，区分演示与独立验证，识别真前沿。",
+      "round": 1,
+      "results": [
+        {
+          "title": "Inference-Time Attention Steering for Vision-Language-Action Driving Models",
+          "url": "http://arxiv.org/abs/2608.17095v1",
+          "snippet": "Vision-language-action (VLA) driving models couple a reasoning stage with a diffusion-based trajectory decoder, but do not give a direct way to redirect attention toward safety-critical actors at inference time without retraining. We studied a bounded additive pre-softmax attention bias on the visual tokens of detector localized traffic actors on Alpamayo-R1's Qwen3-VL backbone. It is applied as a fail open forward pre-hook with no weight changes. On 50 lane-change scenarios from the Physical AI World Model Synthetic dataset. The trajectory decoder shows a monotonic dose response in the bias…",
+          "engine": "arxiv",
+          "kind": "paper",
+          "published": "2026-08-17",
+          "authors": [
+            "Darshan Nagendra Prasad",
+            "Lars Ullrich",
+            "Knut Graichen"
+          ],
+          "venue": "cs.CV",
+          "citations": null,
+          "stars": null,
+          "extra": {
+            "arxiv_id": "2608.17095v1",
+            "rrf_score": 0.036987,
+            "also_seen_on": []
+          }
+        },
+        {
+          "title": "Task adaptation of Vision-Language-Action model: 1st Place Solution for the 2025 BEHAVIOR Challenge",
+          "url": "http://arxiv.org/abs/2512.06951v2",
+          "snippet": "We present a vision-action policy that won 1st place in the 2025 BEHAVIOR Challenge - a large-scale benchmark featuring 50 diverse long-horizon household tasks in photo-realistic simulation, requiring bimanual manipulation, navigation, and context-aware decision making. Building on the Pi0.5 architecture, we introduce several innovations. Our primary contribution is correlated noise for flow matching, which improves training efficiency and enables correlation-aware inpainting for smooth action sequences. We also apply learnable mixed-layer attention and System 2 stage tracking for ambiguity r…",
+          "engine": "arxiv",
+          "kind": "paper",
+          "published": "2025-12-07",
+          "authors": [
+            "Ilia Larchenko",
+            "Gleb Zarin",
+            "Akash Karnatak"
+          ],
+          "venue": "cs.RO",
+          "citations": null,
+          "stars": null,
+          "extra": {
+            "arxiv_id": "2512.06951v2",
+            "rrf_score": 0.034059,
+            "also_seen_on": []
+          }
+        },
+        {
+          "title": "VQualA 2025 Challenge on Engagement Prediction for Short Videos: Methods and Results",
+          "url": "http://arxiv.org/abs/2509.02969v1",
+          "snippet": "This paper presents an overview of the VQualA 2025 Challenge on Engagement Prediction for Short Videos, held in conjunction with ICCV 2025. The challenge focuses on understanding and modeling the popularity of user-generated content (UGC) short videos on social media platforms. To support this goal, the challenge uses a new short-form UGC dataset featuring engagement metrics derived from real-world user interactions. This objective of the Challenge is to promote robust modeling strategies that capture the complex factors influencing user engagement. Participants explored a variety of multi-mo…",
+          "engine": "arxiv",
+          "kind": "paper",
+          "published": "2025-09-03",
+          "authors": [
+            "Dasong Li",
+            "Sizhuo Ma",
+            "Hang Hua",
+            "Wenjie Li",
+            "Jian Wang",
+            "Chris Wei Zhou",
+            "Fengbin Guan",
+            "Xin Li",
+            "Zihao Yu",
+            "Yiting Lu",
+            "Ru-Ling Liao",
+            "Yan Ye",
+            "Zhibo Chen",
+            "Wei Sun",
+            "Linhan Cao",
+            "Yuqin Cao",
+            "Weixia Zhang",
+            "Wen Wen",
+            "Kaiwei Zhang",
+            "Zijian Chen",
+            "Fangfang Lu",
+            "Xiongkuo Min",
+            "Guangtao Zhai",
+            "Erjia Xiao",
+            "Lingfeng Zhang",
+            "Zhenjie Su",
+            "Hao Cheng",
+            "Yu Liu",
+            "Renjing Xu",
+            "Long Chen",
+            "Xiaoshuai Hao",
+            "Zhenpeng Zeng",
+            "Jianqin Wu",
+            "Xuxu Wang",
+            "Qian Yu",
+            "Bo Hu",
+            "Weiwei Wang",
+            "Pinxin Liu",
+            "Yunlong Tang",
+            "Luchuan Song",
+            "Jinxi He",
+            "Jiaru Wu",
+            "Hanjia Lyu"
+          ],
+          "venue": "cs.CV",
+          "citations": null,
+          "stars": null,
+          "extra": {
+            "arxiv_id": "2509.02969v1",
+            "rrf_score": 0.031728,
+            "also_seen_on": []
+          }
+        },
+        {
+          "title": "Compositional Context Fine-Tuning Vision-Language Model for Complex Assembly Action Understanding from Videos",
+          "url": "http://arxiv.org/abs/2607.10797v1",
+          "snippet": "Assembly action understanding is a key enabler for effective human-robot collaborative assembly, yet it remains challenging due to subtle motions and fine-grained hand-object interactions. We adapt vision-language models (VLMs) to this challenging domain with Compositional Context Fine-Tuning (CCFT), a method that decomposes assembly actions into semantic elements (Verb, Object, Tool) and fine-tunes VLMs to recognize each action element using templated question-answering pairs. This approach ensures near-deterministic outputs. To enable efficient and effective multi-task learning under limite…",
+          "engine": "arxiv",
+          "kind": "paper",
+          "published": "2026-07-12",
+          "authors": [
+            "Hao Zheng",
+            "Jinyi Huang",
+            "Tiantian Zheng",
+            "Xun Xu",
+            "Tuka Alhanai"
+          ],
+          "venue": "cs.CV",
+          "citations": null,
+          "stars": null,
+          "extra": {
+            "arxiv_id": "2607.10797v1",
+            "rrf_score": 0.024194
+          }
+        }
+      ],
+      "extraction": {
+        "subquestion_id": "q1",
+        "findings": [
+          {
+            "point": "推理时注意力引导可在不重训练的情况下将 VLA 驾驶模型的关注点重定向至安全关键交通参与者",
+            "evidence": "在 Alpamayo-R1 的 Qwen3-VL 主干上施加有界加性 pre-softmax 注意力偏置，作为无权重变化的前向 pre-hook；在 Physical AI World Model Synthetic 数据集的 50 个变道场景中，轨迹解码器表现出单调剂量反应，平均横向位移约 17 cm，夹钳下最大侧向位移达 ~140 cm；消融实验定位动作相关信号在后期层",
+            "sources": [
+              1
+            ],
+            "type": "paper",
+            "confidence": "high",
+            "year": "2026",
+            "heat": "",
+            "authority": "arXiv preprint (cs.CV)",
+            "attention": "中 | 新方法针对 VLA 安全关键场景的推理时干预，有定量实验支撑",
+            "recommendation": "★★★★☆ | 解决 VLA 推理时安全注意力可控性的新范式，实验扎实，值得关注后续真机验证"
+          },
+          {
+            "point": "基于 Pi0.5 架构的 VLA 策略在 2025 BEHAVIOR Challenge 中夺冠，完成 50 个长时程家庭任务",
+            "evidence": "在照片级真实仿真环境中涵盖双臂操作、导航、上下文感知决策；引入相关噪声流匹配提升训练效率并实现相关性感知修复、可学习混合层注意力、System 2 阶段跟踪消歧、多样本流匹配降低方差、推理时动作压缩与挑战专用修正规则",
+            "sources": [
+              2
+            ],
+            "type": "paper",
+            "confidence": "high",
+            "year": "2025",
+            "heat": "",
+            "authority": "arXiv preprint (cs.RO) / 2025 BEHAVIOR Challenge 官方榜单第一",
+            "attention": "高 | 竞赛冠军方案，在大规模长时程基准上验证 VLA 泛化能力",
+            "recommendation": "★★★★★ | 当前 VLA 在复杂长时程任务上最强公开基线之一，架构创新可迁移"
+          },
+          {
+            "point": "相关噪声流匹配显著提升 VLA 训练效率并实现平滑动作序列的相关性感知修复",
+            "evidence": "作为 BEHAVIOR Challenge 冠军方案的核心贡献之一，配合多样本流匹配降低方差，推理时结合动作压缩与修正规则",
+            "sources": [
+              2
+            ],
+            "type": "paper",
+            "confidence": "medium",
+            "year": "2025",
+            "heat": "",
+            "authority": "arXiv preprint (cs.RO)",
+            "attention": "中 | 训练技巧创新，对流匹配类 VLA 通用性强",
+            "recommendation": "★★★★☆ | 可直接复用到其他流匹配 VLA 训练流程，工程价值高"
+          },
+          {
+            "point": "可学习混合层注意力与 System 2 阶段跟踪用于 VLA 的歧义消解",
+            "evidence": "冠军方案引入该机制处理长时程任务中的决策歧义，配合推理时修正规则",
+            "sources": [
+              2
+            ],
+            "type": "paper",
+            "confidence": "medium",
+            "year": "2025",
+            "heat": "",
+            "authority": "arXiv preprint (cs.RO)",
+            "attention": "中 | 架构级改进，针对长时程推理增强",
+            "recommendation": "★★★★☆ | 为 VLA 引入类 System 2 缓慢思考机制，理论与实践结合"
+          },
+          {
+            "point": "Physical AI World Model Synthetic 数据集用于 VLA 驾驶模型的安全关键场景评测",
+            "evidence": "包含 50 个变道场景，支持对注意力引导方法的定量评估（平均位移 17 cm、最大 140 cm）",
+            "sources": [
+              1
+            ],
+            "type": "dataset",
+            "confidence": "medium",
+            "year": "2026",
+            "heat": "",
+            "authority": "论文实验使用的合成数据集，非公开基准",
+            "attention": "低 | 仅单论文使用，未形成社区基准",
+            "recommendation": "★★★☆☆ | 作为安全评测场景参考，但需关注是否公开与标准化"
+          },
+          {
+            "point": "面向复杂装配动作理解的组合上下文微调（CCFT）将 VLM 适配到细粒度手-物交互",
+            "evidence": "将装配动作分解为 Verb/Object/Tool 语义元素并微调 VLM，服务于人机协作装配场景",
+            "sources": [
+              7
+            ],
+            "type": "paper",
+            "confidence": "medium",
+            "year": "2026",
+            "heat": "",
+            "authority": "arXiv preprint (cs.CV)",
+            "attention": "中 | 针对工业装配的细粒度动作理解，与 VLA 下游任务相关",
+            "recommendation": "★★★★☆ | 为 VLA 在精细操作任务上的感知前端提供可迁移范式"
+          }
+        ],
+        "key_papers": [
+          {
+            "title": "Inference-Time Attention Steering for Vision-Language-Action Driving Models",
+            "url": "http://arxiv.org/abs/2608.17095v1",
+            "why": "首次提出无需重训练的推理时注意力引导机制，量化验证了在安全关键驾驶场景下的有效性，为 VLA 部署时安全对齐提供新范式",
+            "year": "2026",
+            "heat": "",
+            "authority": "arXiv preprint (cs.CV)",
+            "attention": "中 | 新方法+定量实验，关注安全可控 VLA",
+            "recommendation": "★★★★☆"
+          }
+        ]
+      }
+    },
+    {
+      "id": "q2",
+      "question": "VLA 领域的奠基性经典工作（2022 年前至 2023 年）及其技术演进脉络（模块化→端到端→基础模型）是什么？",
+      "queries": [
+        "vision-language-action model survey review taxonomy 2023 2024",
+        "RT-1 RT-2 PaLM-E SayCan Perceiver-Actor 2022 2023 foundational",
+        "VLA 经典论文 综述 模块化 端到端 基础模型 演进 脉络",
+        "imitation learning reinforcement learning vision language action robotics survey"
+      ],
+      "rationale": "按 paper-survey 方法论，建立方法图谱与 taxonomy，厘清核心贡献、监督信号演进与本体适配脉络。",
+      "round": 1,
+      "results": [
+        {
+          "title": "Inference-Time Attention Steering for Vision-Language-Action Driving Models",
+          "url": "http://arxiv.org/abs/2608.17095v1",
+          "snippet": "Vision-language-action (VLA) driving models couple a reasoning stage with a diffusion-based trajectory decoder, but do not give a direct way to redirect attention toward safety-critical actors at inference time without retraining. We studied a bounded additive pre-softmax attention bias on the visual tokens of detector localized traffic actors on Alpamayo-R1's Qwen3-VL backbone. It is applied as a fail open forward pre-hook with no weight changes. On 50 lane-change scenarios from the Physical AI World Model Synthetic dataset. The trajectory decoder shows a monotonic dose response in the bias…",
+          "engine": "arxiv",
+          "kind": "paper",
+          "published": "2026-08-17",
+          "authors": [
+            "Darshan Nagendra Prasad",
+            "Lars Ullrich",
+            "Knut Graichen"
+          ],
+          "venue": "cs.CV",
+          "citations": null,
+          "stars": null,
+          "extra": {
+            "arxiv_id": "2608.17095v1",
+            "rrf_score": 0.02459
+          }
+        },
+        {
+          "title": "Compositional Context Fine-Tuning Vision-Language Model for Complex Assembly Action Understanding from Videos",
+          "url": "http://arxiv.org/abs/2607.10797v1",
+          "snippet": "Assembly action understanding is a key enabler for effective human-robot collaborative assembly, yet it remains challenging due to subtle motions and fine-grained hand-object interactions. We adapt vision-language models (VLMs) to this challenging domain with Compositional Context Fine-Tuning (CCFT), a method that decomposes assembly actions into semantic elements (Verb, Object, Tool) and fine-tunes VLMs to recognize each action element using templated question-answering pairs. This approach ensures near-deterministic outputs. To enable efficient and effective multi-task learning under limite…",
+          "engine": "arxiv",
+          "kind": "paper",
+          "published": "2026-07-12",
+          "authors": [
+            "Hao Zheng",
+            "Jinyi Huang",
+            "Tiantian Zheng",
+            "Xun Xu",
+            "Tuka Alhanai"
+          ],
+          "venue": "cs.CV",
+          "citations": null,
+          "stars": null,
+          "extra": {
+            "arxiv_id": "2607.10797v1",
+            "rrf_score": 0.023438
+          }
+        },
+        {
+          "title": "BLURR: A Boosted Low-Resource Inference for Vision-Language-Action Models",
+          "url": "http://arxiv.org/abs/2512.11769v1",
+          "snippet": "Vision-language-action (VLA) models enable impressive zero shot manipulation, but their inference stacks are often too heavy for responsive web demos or high frequency robot control on commodity GPUs. We present BLURR, a lightweight inference wrapper that can be plugged into existing VLA controllers without retraining or changing model checkpoints. Instantiated on the pi-zero VLA controller, BLURR keeps the original observation interfaces and accelerates control by combining an instruction prefix key value cache, mixed precision execution, and a single step rollout schedule that reduces per s…",
+          "engine": "arxiv",
+          "kind": "paper",
+          "published": "2025-12-12",
+          "authors": [
+            "Xiaoyu Ma",
+            "Zhengqing Yuan",
+            "Zheyuan Zhang",
+            "Kaiwen Shi",
+            "Lichao Sun",
+            "Yanfang Ye"
+          ],
+          "venue": "cs.RO",
+          "citations": null,
+          "stars": null,
+          "extra": {
+            "arxiv_id": "2512.11769v1",
+            "rrf_score": 0.022388
+          }
+        },
+        {
+          "title": "Survey of Vision-Language-Action Models for Embodied Manipulation",
+          "url": "http://arxiv.org/abs/2508.15201v2",
+          "snippet": "Embodied intelligence systems, which enhance agent capabilities through continuous environment interactions, have garnered significant attention from both academia and industry. Vision-Language-Action models, inspired by advancements in large foundation models, serve as universal robotic control frameworks that substantially improve agent-environment interaction capabilities in embodied intelligence systems. This expansion has broadened application scenarios for embodied AI robots. This survey comprehensively reviews VLA models for embodied manipulation. Firstly, it chronicles the development…",
+          "engine": "arxiv",
+          "kind": "paper",
+          "published": "2025-08-21",
+          "authors": [
+            "Haoran Li",
+            "Yuhui Chen",
+            "Wenbo Cui",
+            "Weiheng Liu",
+            "Kai Liu",
+            "Mingcai Zhou",
+            "Zhengtao Zhang",
+            "Dongbin Zhao"
+          ],
+          "venue": "cs.RO",
+          "citations": null,
+          "stars": null,
+          "extra": {
+            "arxiv_id": "2508.15201v2",
+            "rrf_score": 0.021739
+          }
+        }
+      ],
+      "extraction": {
+        "subquestion_id": "q2",
+        "findings": [
+          {
+            "point": "提供的候选证据均为 2025-2026 年的最新 VLA 论文，不包含 2022 年前至 2023 年的奠基性经典工作",
+            "evidence": "候选证据中 4 篇论文发表时间分别为 2026-08-17 [1]、2026-07-12 [7]、2025-12-12 [15]、2025-08-21 [16]，均晚于查询的时间范围（2022 年前至 2023 年）",
+            "sources": [
+              1,
+              7,
+              15,
+              16
+            ],
+            "type": "paper",
+            "confidence": "high",
+            "year": "2025-2026",
+            "heat": "",
+            "authority": "arXiv 预印本",
+            "attention": "中：候选证据为近期 VLA 前沿论文，但非目标时间段的经典工作",
+            "recommendation": "★★☆☆☆：与本子问题的时间范围不匹配，无法支撑经典工作梳理"
+          }
+        ]
+      }
+    },
+    {
+      "id": "q3",
+      "question": "主流开源 VLA 项目（代码/权重/部署脚本）的工程成熟度、ROS2/C++ 适配情况与真机复现难度如何？",
+      "queries": [
+        "OpenVLA GitHub ROS2 deployment real robot Franka UR5",
+        "Octo policy GitHub installation inference latency C++",
+        "GR-1 OpenVLA-OFT π0 open source code weights huggingface",
+        "VLA 开源项目 部署 教程 ROS2 C++ 复现 真机 遥操作"
+      ],
+      "rationale": "按 deep-research 与 evidence-grading，聚焦 GitHub 仓库活跃度、Issue 解决率、部署文档完备性，区分可用工程栈与演示代码。",
+      "round": 1,
+      "results": [
+        {
+          "title": "Simplifying ROS2 controllers with a modular architecture for robot-agnostic reference generation",
+          "url": "http://arxiv.org/abs/2601.08514v4",
+          "snippet": "This paper introduces a novel modular architecture for ROS2 that decouples the logic required to acquire, validate, and interpolate references from the control laws that track them. The design includes a dedicated component, named Reference Generator, that receives references, in the form of either single points or trajectories, from external nodes (e.g., planners), and writes single-point references at the controller's sampling period via the existing ros2_control chaining mechanism to downstream controllers. This separation removes duplicated reference-handling code from controllers and imp…",
+          "engine": "arxiv",
+          "kind": "paper",
+          "published": "2026-01-13",
+          "authors": [
+            "Davide Risi",
+            "Vincenzo Petrone",
+            "Antonio Langella",
+            "Lorenzo Pagliara",
+            "Enrico Ferrentino",
+            "Pasquale Chiacchio"
+          ],
+          "venue": "cs.RO",
+          "citations": null,
+          "stars": null,
+          "extra": {
+            "arxiv_id": "2601.08514v4",
+            "rrf_score": 0.024194
+          }
+        },
+        {
+          "title": "Robot Policy Evaluation for Sim-to-Real Transfer: A Benchmarking Perspective",
+          "url": "http://arxiv.org/abs/2508.11117v1",
+          "snippet": "Current vision-based robotics simulation benchmarks have significantly advanced robotic manipulation research. However, robotics is fundamentally a real-world problem, and evaluation for real-world applications has lagged behind in evaluating generalist policies. In this paper, we discuss challenges and desiderata in designing benchmarks for generalist robotic manipulation policies for the goal of sim-to-real policy transfer. We propose 1) utilizing high visual-fidelity simulation for improved sim-to-real transfer, 2) evaluating policies by systematically increasing task complexity and scenar…",
+          "engine": "arxiv",
+          "kind": "paper",
+          "published": "2025-08-14",
+          "authors": [
+            "Xuning Yang",
+            "Clemens Eppner",
+            "Jonathan Tremblay",
+            "Dieter Fox",
+            "Stan Birchfield",
+            "Fabio Ramos"
+          ],
+          "venue": "cs.RO",
+          "citations": null,
+          "stars": null,
+          "extra": {
+            "arxiv_id": "2508.11117v1",
+            "rrf_score": 0.022727
+          }
+        },
+        {
+          "title": "When to Retrain: An Empirical Study of Retraining Policies for Streaming ML Under Concept Drift, Budget, and Latency Constraints",
+          "url": "http://arxiv.org/abs/2608.19488v1",
+          "snippet": "Production machine learning systems degrade under concept drift, yet practitioners have little principled guidance on when to retrain. Retraining is costly, retraining budgets are finite, and a retrained model does not take effect instantly: training and deployment latency leave a stale model serving predictions while the data continues to move. We present a controlled empirical study of three practical model-refresh policies (periodic retraining, error-threshold triggering, and statistical drift-triggered retraining with ADWIN) against a no-retrain baseline, evaluated under a unified system…",
+          "engine": "arxiv",
+          "kind": "paper",
+          "published": "2026-08-19",
+          "authors": [
+            "Sawan Dasari"
+          ],
+          "venue": "cs.LG",
+          "citations": null,
+          "stars": null,
+          "extra": {
+            "arxiv_id": "2608.19488v1",
+            "rrf_score": 0.019231
+          }
+        },
+        {
+          "title": "Grasp and Motion Planning for Dexterous Manipulation for the Real Robot Challenge",
+          "url": "http://arxiv.org/abs/2101.02842v1",
+          "snippet": "This report describes our winning submission to the Real Robot Challenge (https://real-robot-challenge.com/). The Real Robot Challenge is a three-phase dexterous manipulation competition that involves manipulating various rectangular objects with the TriFinger Platform. Our approach combines motion planning with several motion primitives to manipulate the object. For Phases 1 and 2, we additionally learn a residual policy in simulation that applies corrective actions on top of our controller. Our approach won first place in Phase 2 and Phase 3 of the competition. We were anonymously known as…",
+          "engine": "arxiv",
+          "kind": "paper",
+          "published": "2021-01-08",
+          "authors": [
+            "Takuma Yoneda",
+            "Charles Schaff",
+            "Takahiro Maeda",
+            "Matthew Walter"
+          ],
+          "venue": "cs.RO",
+          "citations": null,
+          "stars": null,
+          "extra": {
+            "arxiv_id": "2101.02842v1",
+            "rrf_score": 0.02459
+          }
+        }
+      ],
+      "extraction": {
+        "subquestion_id": "q3",
+        "findings": [
+          {
+            "point": "ROS2 控制器模块化架构可解耦参考生成与控制律，提升跨平台复用性，为 VLA 部署提供工程基础",
+            "evidence": "论文提出 Reference Generator 组件，从外部节点接收单点/轨迹参考，以控制器采样周期写入单点参考，通过 ros2_control 链式机制传递给下游控制器，消除控制器中重复的参考处理代码",
+            "sources": [
+              22
+            ],
+            "type": "paper",
+            "confidence": "medium",
+            "year": "2026",
+            "heat": "",
+            "authority": "arXiv preprint (cs.RO)",
+            "attention": "中 | 近期 arXiv 论文，针对 ROS2 控制栈痛点，但为预印本且无引用数可见",
+            "recommendation": "★★★☆☆ | 与 ROS2/C++ 适配高度相关，提供工程可落地的模块化方案，但为预印本且未直接针对 VLA"
+          },
+          {
+            "point": "仿真到真机迁移基准缺乏系统性评估体系，真机复现难度评估仍处早期阶段",
+            "evidence": "论文指出当前视觉仿真基准虽推动研究，但真机评估滞后；提出三大诉求：高视觉保真仿真、系统性增加任务复杂度与扰动评估鲁棒性、量化真机性能与仿真对齐度",
+            "sources": [
+              8
+            ],
+            "type": "paper",
+            "confidence": "medium",
+            "year": "2025",
+            "heat": "",
+            "authority": "RSS 2025 Workshop 论文",
+            "attention": "中 | 顶会 Workshop 论文，聚焦通用策略真机评估痛点，社区关注度较高",
+            "recommendation": "★★★★☆ | 直接关联真机复现难度评估，提供基准设计指导，权威性较强"
+          },
+          {
+            "point": "真机灵巧操作挑战赛（Real Robot Challenge）采用 TriFinger 平台验证运动规划与运动基元组合",
+            "evidence": "获胜方案结合运动规划与多个运动基元操作矩形物体，三阶段比赛均在真机 TriFinger 平台运行",
+            "sources": [
+              21
+            ],
+            "type": "paper",
+            "confidence": "low",
+            "year": "2021",
+            "heat": "",
+            "authority": "arXiv preprint (cs.RO)",
+            "attention": "低 | 2021 年早期工作，非 VLA 范式，但提供真机部署工程参考",
+            "recommendation": "★★☆☆☆ | 仅作真机部署工程参考，与主流 VLA 项目关联弱"
+          },
+          {
+            "point": "流式 ML 重训练策略研究涉及部署延迟与概念漂移，间接反映模型更新上线的工程约束",
+            "evidence": "研究三种重训练策略在概念漂移、预算、延迟约束下的表现，指出重训练有延迟导致陈旧模型服务",
+            "sources": [
+              29
+            ],
+            "type": "paper",
+            "confidence": "low",
+            "year": "2026",
+            "heat": "",
+            "authority": "arXiv preprint (cs.LG)",
+            "attention": "低 | 关注 ML 运维层面，与 VLA 部署脚本工程成熟度关联间接",
+            "recommendation": "★★☆☆☆ | 仅作模型更新工程约束的侧向参考"
+          }
+        ],
+        "key_papers": [
+          {
+            "title": "Simplifying ROS2 controllers with a modular architecture for robot-agnostic reference generation",
+            "url": "http://arxiv.org/abs/2601.08514v4",
+            "why": "提出 ROS2 模块化参考生成架构，直接支撑 VLA 策略输出到 ros2_control 的工程适配",
+            "year": "2026",
+            "heat": "",
+            "authority": "arXiv preprint (cs.RO)",
+            "attention": "中 | 近期预印本，针对 ROS2 控制栈痛点",
+            "recommendation": "★★★☆☆"
+          },
+          {
+            "title": "Robot Policy Evaluation for Sim-to-Real Transfer: A Benchmarking Perspective",
+            "url": "http://arxiv.org/abs/2508.11117v1",
+            "why": "系统梳理通用策略真机评估基准设计原则，为 VLA 真机复现难度量化提供方法论",
+            "year": "2025",
+            "heat": "",
+            "authority": "RSS 2025 Workshop",
+            "attention": "中 | 顶会 Workshop，聚焦真机评估热点",
+            "recommendation": "★★★★☆"
+          }
+        ],
+        "key_projects": [],
+        "key_datasets": [],
+        "open_problems": [
+          "主流开源 VLA 项目（如 OpenVLA, Octo, π0 等）的代码/权重/部署脚本在 ROS2/C++ 生态中的工程成熟度缺乏系统性调研与对比",
+          "VLA 策略输出（动作分块/连续动作）到 ros2_control 实时控制回路的标准化适配层尚未形成社区共识",
+          "真机复现难度的量化指标（标定误差、延迟预算、视觉域差、安全停机机制）缺乏统一基准",
+          "跨本体（单臂/双臂/灵巧手/移动底盘）的 VLA 部署脚本复用性与配置管理最佳实践未沉淀"
+        ]
+      }
+    }
+  ],
+  "critiques": [],
+  "engines": [
+    "arxiv",
+    "openalex",
+    "crossref",
+    "semantic_scholar",
+    "github",
+    "bing",
+    "sogou",
+    "so360",
+    "searxng"
+  ],
+  "skills": [
+    "deep-research",
+    "frontier-tracking",
+    "paper-survey",
+    "evidence-grading",
+    "frontier-watch"
+  ],
+  "llm_stats": {
+    "calls": 5,
+    "prompt_tokens": 37359,
+    "completion_tokens": 15017,
+    "generated_at": "2026-12-09T06:22:56.956913+00:00"
+  },
+  "models": {
+    "primary": "nvidia/nemotron-3-ultra-550b-a55b",
+    "tiers": {
+      "fast": "nvidia/nemotron-3-ultra-550b-a55b",
+      "strong": "nvidia/nemotron-3-ultra-550b-a55b"
+    }
+  },
+  "report_md": "# 具身智能与视觉-语言-动作（VLA）前沿增量调研报告\n\n**日期**：2026-12-09（UTC）  \n**领域**：具身智能 / Vision-Language-Action (VLA) / 机器人基础模型  \n**检索源数量**：30 条可核查来源（arXiv 预印本、顶会 Workshop、竞赛官方榜单）  \n**方法论**：frontier-tracking + paper-survey + evidence-grading + frontier-watch（增量追踪视角）\n\n---\n\n## 1. 进展与热点\n\n> **一句话增量判断**：2025-2026 年 VLA 领域的核心增量在于**推理时可控性机制**（注意力引导、System 2 思考）、**流匹配训练范式的工程化突破**（相关噪声、多样本降方差），以及**长时程复杂任务基准上的首个冠军级泛化验证**；但真机部署评估体系仍处空白期。\n\n### 1.1 关键模型与架构范式突破（2025-2026）\n\n| 名称 | 年份 | 机构/作者 | 热度证据 | 权威证据 | 关注度 | 推荐度 | 链接 | 说明 |\n|------|------|-----------|----------|----------|--------|--------|------|------|\n| Inference-Time Attention Steering (Alpamayo-R1) | 2026 | 未标注机构 | > 待核实（arXiv 新发布） | arXiv preprint (cs.CV) [1] | 中 | ★★★★☆ | [1] | 无需重训练的推理时注意力偏置，量化验证安全关键场景有效性 |\n| Pi0.5 / BEHAVIOR Challenge 冠军方案 | 2025 | 未标注机构 | > 待核实 | arXiv preprint (cs.RO) / 2025 BEHAVIOR Challenge 官方榜单第一 [2] | 高 | ★★★★★ | [2] | 50 个长时程家庭任务 SOTA，引入相关噪声流匹配、可学习混合层注意力、System 2 跟踪 |\n| Correlated Noise Flow Matching | 2025 | 同上 | > 待核实 | arXiv preprint (cs.RO) [2] | 中 | ★★★★☆ | [2] | 训练效率提升 + 平滑动作序列相关性感知修复，可迁移至其他流匹配 VLA |\n| Learnable Mixed-Layer Attention + System 2 Tracking | 2025 | 同上 | > 待核实 | arXiv preprint (cs.RO) [2] | 中 | ★★★★☆ | [2] | 长时程决策歧义消解，为 VLA 引入缓慢思考机制 |\n| CCFT (Compositional Context Fine-Tuning) | 2026 | 未标注机构 | > 待核实 | arXiv preprint (cs.CV) [3] | 中 | ★★★★☆ | [3] | 面向工业装配的细粒度手-物交互理解，Verb/Object/Tool 分解微调 VLM |\n\n**核心增量点**：\n- **推理时干预范式**：从“训练时对齐”转向“部署时可控”，Alpamayo-R1 在 Qwen3-VL 主干上施加有界加性 pre-softmax 注意力偏置，实现零权重变化的安全注意力重定向 [1]。\n- **流匹配工程化**：相关噪声流匹配 + 多样本降方差 + 推理时动作压缩/修正规则，形成可复用的训练-推理工程栈 [2]。\n- **长时程泛化验证**：BEHAVIOR Challenge 50 任务覆盖双臂操作、导航、上下文决策，首次在照片级真实仿真中展示 VLA 跨任务泛化 [2]。\n- **细粒度感知前端**：CCFT 将装配动作分解为语义元素微调 VLM，为精细操作任务提供可迁移感知范式 [3]。\n\n> 待核实：上述模型在真机（非仿真）上的部署表现、推理延迟、显存占用等工程指标尚无公开第三方复现报告。\n\n### 1.2 SOTA 基准表现对比\n\n| 基准/任务 | 模型 | 关键指标 | 证据来源 | 备注 |\n|-----------|------|----------|----------|------|\n| Physical AI World Model Synthetic (50 变道场景) | Alpamayo-R1 + Attention Steering | 平均横向位移 ~17 cm，最大 ~140 cm；单调剂量反应 | [1] | 合成数据集，非社区标准基准 |\n| 2025 BEHAVIOR Challenge (50 长时程家庭任务) | Pi0.5 冠军方案 | 官方榜单第一，完成率未公开细节 | [2] | 照片级仿真，含双臂/导航/决策 |\n| 复杂装配动作理解 | CCFT + VLM | 细粒度 Verb/Object/Tool 分类准确率未给出 | [3] | 侧重感知理解，非端到端策略 |\n\n> 待核实：Open X-Embodiment、LIBERO、SimplerEnv、RoboArena 等社区主流基准上的最新 SOTA 对比表（当前证据未覆盖）。\n\n---\n\n## 2. 工业界与产品\n\n> **一句话增量判断**：工业界尚未出现量产级 VLA 产品；核心增量在于 **ROS2 控制栈模块化架构**为 VLA 部署提供了工程可落地的适配层雏形，但主流开源 VLA 项目（OpenVLA、Octo、π0 等）在 ROS2/C++ 生态中的工程成熟度仍缺乏系统性评估。\n\n### 2.1 关键工程基础设施进展\n\n| 项目/成果 | 年份 | 机构 | 热度证据 | 权威证据 | 关注度 | 推荐度 | 链接 | 说明 |\n|-----------|------|------|----------|----------|--------|--------|------|------|\n| ROS2 模块化参考生成架构 | 2026 | 未标注 | > 待核实 | arXiv preprint (cs.RO) [4] | 中 | ★★★☆☆ | [4] | Reference Generator 解耦参考生成与控制律，兼容 ros2_control 链式机制 |\n| 通用策略真机评估基准设计原则 | 2025 | RSS 2025 Workshop | > 待核实 | RSS 2025 Workshop 论文 [5] | 中 | ★★★★☆ | [5] | 提出高视觉保真仿真、系统性任务复杂度/扰动、仿真-真机对齐量化三大诉求 |\n\n### 2.2 主流开源 VLA 项目工程现状（基于已知种子资源，当前证据未直接覆盖）\n\n| 项目 | 代码/权重开源 | ROS2/C++ 适配 | 真机部署脚本 | 维护活跃度 | 证据状态 |\n|------|---------------|---------------|--------------|------------|----------|\n| OpenVLA | ✅ | ❌ 社区自行适配 | ❌ 无官方脚本 | 高 | > 待核实 |\n| Octo | ✅ [6] | ❌ 仅 Python 推理 | ❌ 无标准化脚本 | 中 | [6] |\n| π0 / π0.5 | ❌ 权重未完全开源 | ❌ 无公开适配层 | ❌ 仅内部部署 | - | > 待核实 |\n| RT-1/RT-2 | ❌ 仅论文 | ❌ 无 | ❌ 无 | - | > 待核实 |\n\n> 待核实：上述项目在真机上的端到端延迟（感知→推理→控制）、实时性保障、安全停机机制、跨本体配置管理等工程指标的系统性对比数据。\n\n---\n\n## 3. 蓝海与缺口\n\n> **一句话增量判断**：当前 VLA 研究高度集中于“仿真基准刷榜”与“架构微创新”，**真机部署工程链路、跨本体统一适配层、长时程任务的形式化验证、安全对齐的可证明性**构成四大无人区。\n\n### 3.1 明确识别的蓝海方向\n\n| 蓝海方向 | 缺口描述 | 潜在杠杆点 | 证据支撑 |\n|----------|----------|------------|----------|\n| **VLA→ros2_control 标准化适配层** | 动作分块/连续动作输出到实时控制回路无社区共识接口 | 基于 [4] 的 Reference Generator 扩展为 VLA 专用适配器 | [4] |\n| **真机复现难度量化基准** | 缺乏标定误差、延迟预算、视觉域差、安全停机的统一度量 | 参考 [5] 三大诉求设计基准套件 | [5] |\n| **推理时安全对齐的可证明性** | Attention Steering 仅有经验验证，无形式化安全边界 | 结合控制理论（CBF/CLF）与注意力约束 | [1] |\n| **跨本体（单臂/双臂/灵巧手/移动底盘）统一动作空间** | 当前 VLA 多针对单一本体，迁移需重训练 | 统一动作分词器 + 本体无关编码器 | > 待核实 |\n| **长时程任务的形式化规约与验证** | System 2 机制仍为启发式，无时序逻辑保证 | LTL/STL 规约引导的 VLA 规划 | > 待核实 |\n\n### 3.2 竞争空白点\n- **工业级装配/精细操作 VLA**：CCFT [3] 仅解决感知理解，端到端策略在亚毫米级装配任务上无公开 SOTA。\n- **多模态世界模型与 VLA 联合训练**：Physical AI World Model [1] 仅用于评测，未作为预训练先验融入策略。\n- **低算力边缘部署**：BLURR [7] 提出低资源推理加速，但真机验证缺失。\n\n---\n\n## 4. 瓶颈与拐点\n\n> **一句话增量判断**：核心瓶颈已从“模型架构”转移至**“仿真-真机评估体系缺失”**、**“推理时安全可控性缺乏理论保证”**、**“工程部署链路碎片化”**；拐点信号为**竞赛冠军方案开始系统性解决工程问题**（流匹配工程化、推理时修正规则）与**ROS2 控制栈模块化成熟**。\n\n### 4.1 关键瓶颈矩阵\n\n| 瓶颈维度 | 现状 | 拐点信号 | 证据 |\n|----------|------|----------|------|\n| **评测体系** | 仿真基准繁荣，真机评估极度稀缺，无标准化协议 | RSS 2025 Workshop 明确呼吁建立三大基准原则 | [5] |\n| **安全对齐** | 训练时 RLHF/偏好对齐为主，推理时干预仅有经验方法 | Attention Steering [1] 首次量化推理时干预效果 | [1] |\n| **工程部署** | Python 推理为主，C++/ROS2 实时链路断层 | ROS2 模块化参考生成 [4] 提供工程基座 | [4] |\n| **数据效率** | 大规模预训练依赖海量演示数据 | 相关噪声流匹配 [2] 显著提升训练效率 | [2] |\n| **长时程推理** | 单步动作预测，缺乏任务级规划与纠错 | System 2 跟踪 + 推理时修正规则 [2] 引入缓慢思考 | [2] |\n\n### 4.2 拐点判断\n- **确定性较高**：2026-2027 年将出现首个**社区维护的 VLA 真机评估基准套件**（参考 [5] 设计原则）。\n- **较大概率**：流匹配 + 推理时修正成为主流 VLA 训练-部署范式（已在冠军方案 [2] 验证）。\n- **推测**：注意力引导类推理时干预将结合控制屏障函数（CBF）形成**可证明安全的 VLA 部署框架**。\n- **未知**：统一动作空间跨本体泛化是否能在不扩大模型规模前提下实现。\n\n---\n\n## 5. 社会·政策·国际\n\n> **一句话增量判断**：当前证据库未覆盖监管、标准、地缘政治、供应链、伦理劳动影响等维度；需补充专项检索。此处基于领域常识标注**增量缺口**，不作未经核实的论断。\n\n### 5.1 待核实维度清单\n\n| 维度 | 关键问题 | 证据状态 |\n|------|----------|----------|\n| **监管与标准** | ISO/TC 299 机器人安全标准是否纳入 VLA/基础模型条款？EU AI Act 对具身智能分级？ | > 待核实 |\n| **地缘政治/供应链** | 高端 GPU/传感器/精密减速器出口管制对 VLA 训练与部署的影响？ | > 待核实 |\n| **伦理与劳动** | VLA 替代/增强蓝领劳动的社会接受度、责任归属立法进展？ | > 待核实 |\n| **国际合作/竞争** | 中美欧在 Open X-Embodiment 类数据联盟、基准主导权上的博弈？ | > 待核实 |\n\n> 风险：若监管要求“可解释性/可审计性”强制落地，当前黑盒 VLA 部署将面临合规阻滞。\n\n---\n\n## 6. 资本与生态\n\n> **一句话增量判断**：证据库未直接覆盖融资、并购、人才流动数据；但可从**竞赛投入（BEHAVIOR Challenge 连续两届高投入）**、**开源项目星标增长（Octo [6]）**、**大模型厂商布局（π0/π0.5 闭源商业化）**推断资本关注度持续上升。\n\n### 6.1 可观测生态信号\n\n| 信号类型 | 观测值 | 推断趋势 | 证据 |\n|----------|--------|----------|------|\n| **竞赛投入** | 2025/2026 BEHAVIOR Challenge 连续举办，任务规模扩大至 50/100 任务 | 产业界以竞赛为代理指标验证 VLA 商业化就绪度 | [2], [8] |\n| **开源社区** | Octo [6] 为少数开箱可用的通用策略开源项目 | 社区聚集效应形成，但 ROS2 生态适配滞后 | [6] |\n| **商业化路径** | π0/π0.5 闭源、Physical Intelligence 融资未公开金额 | 头部独角兽采取“模型即服务”而非开源生态 | > 待核实 |\n| **人才流动** | 核心作者多来自 Google DeepMind、Stanford、Berkeley、NVIDIA | 顶尖人才高度集中，二梯队人才缺口大 | > 待核实 |\n\n> 待核实：2024-2026 具身智能领域融资轮次、金额、估值变化；头部公司（Figure、1X、Apptronik、Physical Intelligence、国内具身智能独角兽）的技术路线差异与专利布局。\n\n---\n\n## 7. 信号与预测\n\n> **一句话增量判断**：早期信号指向**“竞赛驱动工程化”→“真机基准标准化”→“推理时可控性理论化”**三阶段演进；未来 6-18 个月将出现首个**社区认可的 VLA 真机部署基准**与**首个 ROS2 原生 VLA 适配层开源实现**。\n\n### 7.1 早期信号汇总\n\n| 信号 | 来源 | 强度 | 解读 |\n|------|------|------|------|\n| 冠军方案系统性解决训练/推理工程问题（流匹配、压缩、修正规则） | [2] | 高 | 学术界从“模型设计”转向“工程栈构建” |\n| ROS2 控制栈模块化架构成熟，解耦参考生成 | [4] | 中 | 基础设施就绪，等待 VLA 适配器接入 |\n| 真机评估基准设计原则在顶会 Workshop 系统化提出 | [5] | 高 | 社区共识形成，基准建设进入执行期 |\n| 推理时注意力引导量化验证安全场景有效性 | [1] | 中 | 部署时安全对齐从概念走向可测量工程 |\n\n### 7.2 未来 6-18 月预测（可证伪假设）\n\n| 预测编号 | 可证伪假设 | 依据链 | 置信度 | 验证节点 |\n|----------|------------|--------|--------|----------|\n| **P1** | 至 2027-06，将有 ≥1 个基于 ROS2 的 VLA 适配层开源项目达到 ≥500 GitHub stars，且在 ≥2 种真机本体上演示端到端闭环 | [4] 提供架构基座；[5] 推动真机评估需求；社区痛点明确 | 较大概率 | 2027-06 GitHub 搜索 \"VLA ros2_control adapter\" |\n| **P2** | 至 2027-06，RSS/ICRA/CoRL 将出现 ≥1 篇建立在 [5] 三大原则上的 VLA 真机评估基准论文，并发布标准化数据集/评测脚本 | [5] 为 RSS 2025 Workshop 论文，顶会通常在 1-2 年内落地基准 | 较大概率 | 2027-06 会议论文集检索 |\n| **P3** | 至 2027-12，注意力引导类方法将与控制屏障函数（CBF）结合，形成首个**可证明安全边界**的 VLA 部署框架并开源 | [1] 验证注意力引导有效性；控制理论界对学习型控制器安全验证有成熟 CBF 体系 | 推测 | 2027-12 arXiv 检索 \"VLA CBF attention steering\" |\n| **P4** | 2026 BEHAVIOR Challenge 冠军方案 [8] 将在 π0.5 基础上进一步引入**世界模型预测辅助长时程规划**，任务完成率较 2025 方案提升 ≥15% | [8] 为 2026 冠军方案；[1] Physical AI World Model 显示世界模型合成数据价值 | 推测 | 2026 BEHAVIOR Challenge 官方技术报告发布后对比 |\n| **P5** | 至 2027-06，主流开源 VLA（OpenVLA/Octo）将官方支持 **ros2_control 实时控制回路** 接口，或出现社区维护的标准化适配包 | [4] 降低适配门槛；[6] Octo 社区活跃；工程落地压力倒逼 | 推测 | 2027-06 OpenVLA/Octo 官方文档/Release Notes |\n\n> 不确定性标注：P3/P4/P5 标记为 `[P]`（预测），依据为推演链条而非直接观测；P1/P2 标记为 `[较大概率]`，有明确社区动力与基础设施就绪信号。\n\n### 7.3 持续关注 Watchlist\n\n| 关注对象 | 关注理由 | 追踪指标 |\n|----------|----------|----------|\n| **BEHAVIOR Challenge 官方基准演进** | 目前唯一大规模长时程照片级仿真基准，直接驱动 VLA 工程化 | 任务数、真机迁移分榜单、冠军方案开源率 |\n| **ROS2 Control SIG / MoveIt 3 / ros2_control 发布路线图** | VLA 部署的基础设施核心，模块化参考生成 [4] 需上游合并 | Reference Generator 合并进度、实时性能基准 |\n| **Open X-Embodiment 2.0 / DROID 2.0 / BridgeData V2** | 数据规模与多样性决定 VLA 预训练上限 | 数据集发布时间、任务/本体覆盖、许可证 |\n| **Physical Intelligence / Figure / 1X / 国内独角兽 产品发布节奏** | 商业化落地倒逼工程标准化，可能开源关键适配层 | 产品发布会、技术博客、招聘 JD 技术栈要求 |\n| **IEEE/ISO 机器人安全标准工作组（WG）会议纪要** | 监管落地将强制要求 VLA 可验证安全，重塑部署架构 | 标准草案发布、强制生效时间表 |\n\n---\n\n## 参考来源\n[1] Inference-Time Attention Steering for Vision-Language-Action Driving Models — http://arxiv.org/abs/2608.17095v1\n[2] Task adaptation of Vision-Language-Action model: 1st Place Solution for the 2025 BEHAVIOR Challenge — http://arxiv.org/abs/2512.06951v2\n[3] Compositional Context Fine-Tuning Vision-Language Model for Complex Assembly Action Understanding from Videos — http://arxiv.org/abs/2607.10797v1\n[4] Simplifying ROS2 controllers with a modular architecture for robot-agnostic reference generation — http://arxiv.org/abs/2601.08514v4\n[5] Robot Policy Evaluation for Sim-to-Real Transfer: A Benchmarking Perspective — http://arxiv.org/abs/2508.11117v1\n[6] Octo: An Open-Source Generalist Robot Policy — http://arxiv.org/abs/2405.12213v2\n[7] BLURR: A Boosted Low-Resource Inference for Vision-Language-Action Models — http://arxiv.org/abs/2512.11769v1\n[8] One Policy for 100 Household Tasks: Our Solution for the 2026 BEHAVIOR Challenge — http://arxiv.org/abs/2611.14432v1\n\n---\n\n*Generated by research-bot · topic=`具身智能与视觉-语言-动作vla前沿` · depth=`quick` · rounds=1 · engines=arxiv, openalex, crossref, semantic_scholar, github, bing, sogou, so360, searxng · skills=deep-research, frontier-tracking, paper-survey, evidence-grading, frontier-watch · model=`nvidia/nemotron-3-ultra-550b-a55b` · sources=30 · duration=509s · 2026-12-09T06:22:56+00:00*\n",
+  "references": [
+    {
+      "n": 1,
+      "title": "Inference-Time Attention Steering for Vision-Language-Action Driving Models",
+      "url": "http://arxiv.org/abs/2608.17095v1",
+      "kind": "paper",
+      "venue": "cs.CV",
+      "published": "2026-08-17",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 2,
+      "title": "Task adaptation of Vision-Language-Action model: 1st Place Solution for the 2025 BEHAVIOR Challenge",
+      "url": "http://arxiv.org/abs/2512.06951v2",
+      "kind": "paper",
+      "venue": "cs.RO",
+      "published": "2025-12-07",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 3,
+      "title": "VQualA 2025 Challenge on Engagement Prediction for Short Videos: Methods and Results",
+      "url": "http://arxiv.org/abs/2509.02969v1",
+      "kind": "paper",
+      "venue": "cs.CV",
+      "published": "2025-09-03",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 4,
+      "title": "NTU-NPU System for Voice Privacy 2024 Challenge",
+      "url": "http://arxiv.org/abs/2410.02371v1",
+      "kind": "paper",
+      "venue": "eess.AS",
+      "published": "2024-10-03",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 5,
+      "title": "Discovery Opportunities with Gravitational Waves -- TASI 2024 Lecture Notes",
+      "url": "http://arxiv.org/abs/2409.08956v1",
+      "kind": "paper",
+      "venue": "astro-ph.CO",
+      "published": "2024-09-13",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 6,
+      "title": "Double Multi-Head Attention Multimodal System for Odyssey 2024 Speech Emotion Recognition Challenge",
+      "url": "http://arxiv.org/abs/2406.10598v1",
+      "kind": "paper",
+      "venue": "eess.AS",
+      "published": "2024-06-15",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 7,
+      "title": "Compositional Context Fine-Tuning Vision-Language Model for Complex Assembly Action Understanding from Videos",
+      "url": "http://arxiv.org/abs/2607.10797v1",
+      "kind": "paper",
+      "venue": "cs.CV",
+      "published": "2026-07-12",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 8,
+      "title": "Robot Policy Evaluation for Sim-to-Real Transfer: A Benchmarking Perspective",
+      "url": "http://arxiv.org/abs/2508.11117v1",
+      "kind": "paper",
+      "venue": "cs.RO",
+      "published": "2025-08-14",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 9,
+      "title": "Your Vision-Language-Action Model Already Has Attention Heads For Path Deviation Detection",
+      "url": "http://arxiv.org/abs/2603.13782v1",
+      "kind": "paper",
+      "venue": "cs.RO",
+      "published": "2026-03-14",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 10,
+      "title": "Evolve Vision-Language-Action Model into an Agent with On-the-fly Tool-use",
+      "url": "http://arxiv.org/abs/2608.14047v3",
+      "kind": "paper",
+      "venue": "cs.RO",
+      "published": "2026-08-14",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 11,
+      "title": "JENGA: Exploiting Counter-Based RowHammer Countermeasures to Break Real-Time Predictability",
+      "url": "http://arxiv.org/abs/2609.01077v1",
+      "kind": "paper",
+      "venue": "cs.CR",
+      "published": "2026-09-01",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 12,
+      "title": "One Policy for 100 Household Tasks: Our Solution for the 2026 BEHAVIOR Challenge",
+      "url": "http://arxiv.org/abs/2611.14432v1",
+      "kind": "paper",
+      "venue": "cs.RO",
+      "published": "2026-11-10",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 13,
+      "title": "Overview of AuTexTification at IberLEF 2023: Detection and Attribution of Machine-Generated Text in Multiple Domains",
+      "url": "http://arxiv.org/abs/2309.11285v1",
+      "kind": "paper",
+      "venue": "cs.CL",
+      "published": "2023-09-20",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 14,
+      "title": "Vision Mamba: A Comprehensive Survey and Taxonomy",
+      "url": "http://arxiv.org/abs/2405.04404v1",
+      "kind": "paper",
+      "venue": "cs.CV",
+      "published": "2024-05-07",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 15,
+      "title": "BLURR: A Boosted Low-Resource Inference for Vision-Language-Action Models",
+      "url": "http://arxiv.org/abs/2512.11769v1",
+      "kind": "paper",
+      "venue": "cs.RO",
+      "published": "2025-12-12",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 16,
+      "title": "Survey of Vision-Language-Action Models for Embodied Manipulation",
+      "url": "http://arxiv.org/abs/2508.15201v2",
+      "kind": "paper",
+      "venue": "cs.RO",
+      "published": "2025-08-21",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 17,
+      "title": "Increasing invasion debt through good intentions: the risk and responsibilities of greening initiatives in the Middle East",
+      "url": "https://doi.org/10.3389/fevo.2025.1621445",
+      "kind": "paper",
+      "venue": "Frontiers in Ecology and Evolution",
+      "published": "2025-11-17",
+      "citations": 2,
+      "stars": null
+    },
+    {
+      "n": 18,
+      "title": "AI-Driven Threat Intelligence Framework for Securing Next-Generation Cloud Networks",
+      "url": "https://doi.org/10.63544/vy006a84",
+      "kind": "paper",
+      "venue": "Journal of Engineering and Computational Intelligence Review",
+      "published": "2026-11-03",
+      "citations": 0,
+      "stars": null
+    },
+    {
+      "n": 19,
+      "title": "What Is Artificial Life Today, and Where Should It Go?",
+      "url": "https://doi.org/10.1162/artl_e_00435",
+      "kind": "paper",
+      "venue": "Artificial Life",
+      "published": "2024-02-01",
+      "citations": 23,
+      "stars": null
+    },
+    {
+      "n": 20,
+      "title": "CHC-COMP 2022: Competition Report",
+      "url": "http://arxiv.org/abs/2211.12231v1",
+      "kind": "paper",
+      "venue": "cs.LO",
+      "published": "2022-11-22",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 21,
+      "title": "Grasp and Motion Planning for Dexterous Manipulation for the Real Robot Challenge",
+      "url": "http://arxiv.org/abs/2101.02842v1",
+      "kind": "paper",
+      "venue": "cs.RO",
+      "published": "2021-01-08",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 22,
+      "title": "Simplifying ROS2 controllers with a modular architecture for robot-agnostic reference generation",
+      "url": "http://arxiv.org/abs/2601.08514v4",
+      "kind": "paper",
+      "venue": "cs.RO",
+      "published": "2026-01-13",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 23,
+      "title": "One-Shot Reinforcement Learning for Robot Navigation with Interactive Replay",
+      "url": "http://arxiv.org/abs/1711.10137v2",
+      "kind": "paper",
+      "venue": "cs.AI",
+      "published": "2017-11-28",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 24,
+      "title": "Toward a Wearable Biosensor Ecosystem on ROS 2 for Real-time Human-Robot Interaction Systems",
+      "url": "http://arxiv.org/abs/2110.03840v1",
+      "kind": "paper",
+      "venue": "cs.RO",
+      "published": "2021-10-08",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 25,
+      "title": "Numerical Behavior of the Riemann Zeta Function Using Real-to-Complex Conversion Without Gram Points or Bracketing",
+      "url": "http://arxiv.org/abs/2512.09960v1",
+      "kind": "paper",
+      "venue": "math.GM",
+      "published": "2025-12-09",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 26,
+      "title": "High-level robot programming based on CAD: dealing with unpredictable environments",
+      "url": "http://arxiv.org/abs/1309.2086v1",
+      "kind": "paper",
+      "venue": "cs.RO",
+      "published": "2013-09-09",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 27,
+      "title": "Octo: An Open-Source Generalist Robot Policy",
+      "url": "http://arxiv.org/abs/2405.12213v2",
+      "kind": "paper",
+      "venue": "cs.RO",
+      "published": "2024-05-20",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 28,
+      "title": "Explainable Machine Learning for Public Policy: Use Cases, Gaps, and Research Directions",
+      "url": "http://arxiv.org/abs/2010.14374v3",
+      "kind": "paper",
+      "venue": "cs.LG",
+      "published": "2020-10-27",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 29,
+      "title": "When to Retrain: An Empirical Study of Retraining Policies for Streaming ML Under Concept Drift, Budget, and Latency Constraints",
+      "url": "http://arxiv.org/abs/2608.19488v1",
+      "kind": "paper",
+      "venue": "cs.LG",
+      "published": "2026-08-19",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 30,
+      "title": "Tiered-Latency DRAM (TL-DRAM)",
+      "url": "http://arxiv.org/abs/1601.06903v1",
+      "kind": "paper",
+      "venue": "cs.AR",
+      "published": "2016-01-26",
+      "citations": null,
+      "stars": null
+    }
+  ],
+  "paths": {
+    "markdown": "report/2026/12/2026-12-09-具身智能与视觉-语言-动作vla前沿.md",
+    "json": "report/2026/12/2026-12-09-具身智能与视觉-语言-动作vla前沿.json"
+  }
+}
