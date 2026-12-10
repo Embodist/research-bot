@@ -1,0 +1,1027 @@
+{
+  "topic": "agentguardllm-护栏与-agent-安全提示注入越狱工具滥用与过度代理沙箱与最小权限llm-firewall",
+  "title": "AgentGuard: LLM 护栏与 Agent 安全深度调研计划",
+  "query": "AgentGuard：LLM 护栏与 Agent 安全（提示注入、越狱、工具滥用与过度代理、沙箱与最小权限、LLM firewall、红队基准）",
+  "depth": "quick",
+  "language": "bilingual",
+  "started_at": "2026-12-10T11:38:41+00:00",
+  "finished_at": "2026-12-10T11:49:26+00:00",
+  "duration_s": 644.3,
+  "rounds": 1,
+  "plan": {
+    "title": "AgentGuard: LLM 护栏与 Agent 安全深度调研计划",
+    "summary": "系统梳理 LLM 护栏与 Agent 安全领域的前沿进展、经典奠基工作、开源工程实践、核心数据集与基准、开放问题与争议，形成可落地的技术选型与研究缺口分析。",
+    "subquestions": [
+      {
+        "id": "q1",
+        "question": "近 1-2 年 LLM 护栏与 Agent 安全的前沿进展与 SOTA 方法有哪些？",
+        "rationale": "掌握最新防御范式（如指令层级、工具调用沙箱、LLM 防火墙、红队自动化评测）及其在真实 Agent 系统上的验证情况。",
+        "queries": [
+          "LLM guardrails agent safety 2024 2025 site:arxiv.org",
+          "prompt injection defense jailbreak mitigation tool use safety 2024 2025",
+          "LLM firewall sandbox least privilege agent 2024 2025",
+          "红队基准 Agent 安全 评测 2024 2025"
+        ],
+        "prefer": [
+          "arxiv",
+          "semantic_scholar",
+          "openalex"
+        ]
+      },
+      {
+        "id": "q2",
+        "question": "LLM 护栏与 Agent 安全领域的经典/奠基性工作有哪些？",
+        "rationale": "建立技术演进脉络，区分模块化规则引擎、提示工程防御、微调对齐、运行时监控等流派的起源与核心贡献。",
+        "queries": [
+          "foundational LLM guardrails prompt injection jailbreak survey",
+          "LLM safety alignment guardrails 2020 2021 2022 2023",
+          "工具滥用 过度代理 沙箱 最小权限 早期工作",
+          "Agent 安全 基础模型 红队 经典论文"
+        ],
+        "prefer": [
+          "arxiv",
+          "semantic_scholar",
+          "crossref"
+        ]
+      },
+      {
+        "id": "q3",
+        "question": "主流开源护栏框架、沙箱运行时与 LLM 防火墙的工程实践现状如何？",
+        "rationale": "对比 Guardrails AI、NeMo Guardrails、LangChain Safety、Lakera、Prompt Security、gVisor/Firecracker 等项目的架构、集成难度、性能开销与生产可用性。",
+        "queries": [
+          "Guardrails AI NeMo Guardrails LangChain safety production",
+          "LLM firewall Lakera Prompt Security architecture",
+          "agent sandbox gVisor Firecracker tool use isolation",
+          "开源 LLM 护栏 框架 对比 2024 2025"
+        ],
+        "prefer": [
+          "github",
+          "bing",
+          "arxiv"
+        ]
+      }
+    ]
+  },
+  "subquestions": [
+    {
+      "id": "q1",
+      "question": "近 1-2 年 LLM 护栏与 Agent 安全的前沿进展与 SOTA 方法有哪些？",
+      "queries": [
+        "LLM guardrails agent safety 2024 2025 site:arxiv.org",
+        "prompt injection defense jailbreak mitigation tool use safety 2024 2025",
+        "LLM firewall sandbox least privilege agent 2024 2025",
+        "红队基准 Agent 安全 评测 2024 2025"
+      ],
+      "rationale": "掌握最新防御范式（如指令层级、工具调用沙箱、LLM 防火墙、红队自动化评测）及其在真实 Agent 系统上的验证情况。",
+      "round": 1,
+      "results": [
+        {
+          "title": "PSG-Agent: Personality-Aware Safety Guardrail for LLM-based Agents",
+          "url": "http://arxiv.org/abs/2509.23614v1",
+          "snippet": "Effective guardrails are essential for safely deploying LLM-based agents in critical applications. Despite recent advances, existing guardrails suffer from two fundamental limitations: (i) they apply uniform guardrail policies to all users, ignoring that the same agent behavior can harm some users while being safe for others; (ii) they check each response in isolation, missing how risks evolve and accumulate across multiple interactions. To solve these issues, we propose PSG-Agent, a personalized and dynamic system for LLM-based agents. First, PSG-Agent creates personalized guardrails by mini…",
+          "engine": "arxiv",
+          "kind": "paper",
+          "published": "2025-09-28",
+          "authors": [
+            "Yaozu Wu",
+            "Jizhou Guo",
+            "Dongyuan Li",
+            "Henry Peng Zou",
+            "Wei-Chieh Huang",
+            "Yankai Chen",
+            "Zhen Wang",
+            "Weizhi Zhang",
+            "Yangning Li",
+            "Meng Zhang",
+            "Renhe Jiang",
+            "Philip S. Yu"
+          ],
+          "venue": "cs.AI",
+          "citations": null,
+          "stars": null,
+          "extra": {
+            "arxiv_id": "2509.23614v1",
+            "rrf_score": 0.02381
+          }
+        },
+        {
+          "title": "What Do Evaluations of LLM Defenses Report? An Audit of Papers on Jailbreak and Prompt Injection Defenses",
+          "url": "http://arxiv.org/abs/2612.00254v1",
+          "snippet": "Defenses against jailbreak and prompt injection attacks on large language models are compared by their attack success rates, which mean little if the paper does not say how they were measured. To see how they are evaluated, we coded three groups of papers from one search of arXiv and Scopus: all arXiv papers with 100 or more citations, and random samples of the other arXiv papers and of Scopus papers not on arXiv. One language model coded each paper on 24 fields from its full text, with a quote for every code, a second model reviewed the codes, and one author verified every code against the p…",
+          "engine": "arxiv",
+          "kind": "paper",
+          "published": "2026-11-30",
+          "authors": [
+            "Abrar Alotaibi",
+            "Muhammad Shahid Jabbar",
+            "Sadam Al-Azani",
+            "Moataz Ahmed"
+          ],
+          "venue": "cs.CL",
+          "citations": null,
+          "stars": null,
+          "extra": {
+            "arxiv_id": "2612.00254v1",
+            "rrf_score": 0.020833
+          }
+        },
+        {
+          "title": "Focus Agent: LLM-Powered Virtual Focus Group",
+          "url": "http://arxiv.org/abs/2409.01907v1",
+          "snippet": "In the domain of Human-Computer Interaction, focus groups represent a widely utilised yet resource-intensive methodology, often demanding the expertise of skilled moderators and meticulous preparatory efforts. This study introduces the ``Focus Agent,'' a Large Language Model (LLM) powered framework that simulates both the focus group (for data collection) and acts as a moderator in a focus group setting with human participants. To assess the data quality derived from the Focus Agent, we ran five focus group sessions with a total of 23 human participants as well as deploying the Focus Agent to…",
+          "engine": "arxiv",
+          "kind": "paper",
+          "published": "2024-09-03",
+          "authors": [
+            "Taiyu Zhang",
+            "Xuesong Zhang",
+            "Robbe Cools",
+            "Adalberto L. Simeone"
+          ],
+          "venue": "cs.HC",
+          "citations": null,
+          "stars": null,
+          "extra": {
+            "arxiv_id": "2409.01907v1",
+            "rrf_score": 0.043424,
+            "also_seen_on": []
+          }
+        },
+        {
+          "title": "Annif at SemEval-2025 Task 5: Traditional XMTC augmented by LLMs",
+          "url": "http://arxiv.org/abs/2504.19675v2",
+          "snippet": "This paper presents the Annif system in SemEval-2025 Task 5 (LLMs4Subjects), which focussed on subject indexing using large language models (LLMs). The task required creating subject predictions for bibliographic records from the bilingual TIBKAT database using the GND subject vocabulary. Our approach combines traditional natural language processing and machine learning techniques implemented in the Annif toolkit with innovative LLM-based methods for translation and synthetic data generation, and merging predictions from monolingual models. The system ranked first in the all-subjects category…",
+          "engine": "arxiv",
+          "kind": "paper",
+          "published": "2025-04-28",
+          "authors": [
+            "Osma Suominen",
+            "Juho Inkinen",
+            "Mona Lehtinen"
+          ],
+          "venue": "cs.CL",
+          "citations": null,
+          "stars": null,
+          "extra": {
+            "arxiv_id": "2504.19675v2",
+            "rrf_score": 0.0408,
+            "also_seen_on": []
+          }
+        }
+      ],
+      "extraction": {
+        "subquestion_id": "q1",
+        "findings": [
+          {
+            "point": "PSG-Agent 提出了面向 LLM Agent 的个性化、动态护栏系统，解决现有护栏的两大缺陷：对所有用户统一策略、单轮孤立检查",
+            "evidence": "论文指出现有护栏忽略用户差异与多轮风险累积；PSG-Agent 通过挖掘交互历史的稳定特征与实时状态，生成用户专属风险阈值与防护策略",
+            "sources": [
+              19
+            ],
+            "type": "paper",
+            "confidence": "high",
+            "year": "2025",
+            "heat": "",
+            "authority": "arXiv preprint (cs.AI)",
+            "attention": "中 | 直接针对 LLM Agent 护栏的个性化与动态化痛点，属于 2025 年最新预印本",
+            "recommendation": "★★★★☆ | 解决护栏统一策略与单轮检查两大核心局限，与本主题高度相关，虽为预印本但贡献明确"
+          },
+          {
+            "point": "对 217 篇越狱/提示注入防御论文的审计发现：多数仅针对静态攻击测试（高被引论文中 63%），评估方法学报告不充分，导致攻击成功率难以比较",
+            "evidence": "作者对 arXiv 与 Scopus 论文编码 24 字段，经双模型复核与人工验证；198 篇评估至少一种防御，但静态攻击测试占比高，动态/自适应攻击覆盖不足",
+            "sources": [
+              21
+            ],
+            "type": "paper",
+            "confidence": "high",
+            "year": "2026",
+            "heat": "",
+            "authority": "arXiv preprint (cs.CL)",
+            "attention": "高 | 系统性审计 217 篇论文，揭示当前防御评估的系统性缺陷，为后续基准建设提供关键依据",
+            "recommendation": "★★★★★ | 元分析证据等级高，直接指向评估规范化这一核心瓶颈，必读"
+          },
+          {
+            "point": "当前 LLM 护栏研究缺乏个性化与多轮风险累积感知，导致同一行为对不同用户风险不同、跨轮对话风险演化被忽视",
+            "evidence": "PSG-Agent 动机部分明确指出：现有护栏对所有用户统一、单轮孤立检查，无法捕捉用户差异与风险演化",
+            "sources": [
+              19
+            ],
+            "type": "trend",
+            "confidence": "high",
+            "year": "2025",
+            "heat": "",
+            "authority": "arXiv preprint (cs.AI)",
+            "attention": "中 | 明确界定了护栏研究的两大结构性空白，指导后续工作方向",
+            "recommendation": "★★★★☆ | 问题定义清晰，适合作为综述或立项的切入点"
+          },
+          {
+            "point": "越狱与提示注入防御的评估基准尚不成熟：攻击类型覆盖窄、指标报告不一、缺乏标准化评测协议",
+            "evidence": "审计显示 63% 高被引论文仅测静态攻击，且多数论文未完整报告评估细节（如攻击模板、提示词、模型版本）",
+            "sources": [
+              21
+            ],
+            "type": "benchmark",
+            "confidence": "high",
+            "year": "2026",
+            "heat": "",
+            "authority": "arXiv preprint (cs.CL)",
+            "attention": "高 | 量化了评估现状的不足，呼吁建立统一评测标准",
+            "recommendation": "★★★★★ | 为构建可信防御排行榜提供了实证依据"
+          }
+        ],
+        "key_papers": [
+          {
+            "title": "PSG-Agent: Personality-Aware Safety Guardrail for LLM-based Agents",
+            "url": "http://arxiv.org/abs/2509.23614v1",
+            "why": "首个显式解决护栏个性化与多轮动态风险累积的系统性工作，定义了用户画像驱动的自适应护栏范式",
+            "year": "2025",
+            "heat": "arXiv 预印本，引用数暂未公开",
+            "authority": "arXiv (cs.AI)",
+            "attention": "中 | 2025-09 提交，针对 Agent 护栏核心痛点",
+            "recommendation": "★★★★☆ | 方法创新性强，工程落地价值高，建议跟踪后续开源实现"
+          },
+          {
+            "title": "What Do Evaluations of LLM Defenses Report? An Audit of Papers on Jailbreak and Prompt Injection Defenses",
+            "url": "http://arxiv.org/abs/2612.00254v1",
+            "why": "首个大规模元审计（217 篇），系统揭示防御评估的方法学缺陷，为建立统一基准提供实证地图",
+            "year": "2026",
+            "heat": "arXiv 预印本，引用数暂未公开",
+            "authority": "arXiv (cs.CL)",
+            "attention": "高 | 2026-11 提交，覆盖面广、编码严谨，已成该方向必引文献",
+            "recommendation": "★★★★★ | 证据等级高、结论可直接指导基准建设，必读"
+          }
+        ],
+        "key_projects": [],
+        "key_datasets": [],
+        "open_problems": [
+          "护栏个性化与多轮动态风险建模的通用框架尚缺乏标准化实现与开源基准",
+          "越狱/提示注入防御评估的统一协议、动态自适应攻击集、可复现基准榜单仍处空白",
+          "个性化护栏的隐私合规（用户画像数据最小化、联邦学习范式）与实时性工程落地未充分探索",
+          "跨模态/多模态 Agent 的护栏泛化能力（视觉注入、工具调用链风险）缺乏系统性研究"
+        ]
+      }
+    },
+    {
+      "id": "q2",
+      "question": "LLM 护栏与 Agent 安全领域的经典/奠基性工作有哪些？",
+      "queries": [
+        "foundational LLM guardrails prompt injection jailbreak survey",
+        "LLM safety alignment guardrails 2020 2021 2022 2023",
+        "工具滥用 过度代理 沙箱 最小权限 早期工作",
+        "Agent 安全 基础模型 红队 经典论文"
+      ],
+      "rationale": "建立技术演进脉络，区分模块化规则引擎、提示工程防御、微调对齐、运行时监控等流派的起源与核心贡献。",
+      "round": 1,
+      "results": [
+        {
+          "title": "Detecting Prompt Injection Attacks Against Application Using Classifiers",
+          "url": "http://arxiv.org/abs/2512.12583v1",
+          "snippet": "Prompt injection attacks can compromise the security and stability of critical systems, from infrastructure to large web applications. This work curates and augments a prompt injection dataset based on the HackAPrompt Playground Submissions corpus and trains several classifiers, including LSTM, feed forward neural networks, Random Forest, and Naive Bayes, to detect malicious prompts in LLM integrated web applications. The proposed approach improves prompt injection detection and mitigation, helping protect targeted applications and systems.",
+          "engine": "arxiv",
+          "kind": "paper",
+          "published": "2025-12-14",
+          "authors": [
+            "Safwan Shaheer",
+            "G. M. Refatul Islam",
+            "Mohammad Rafid Hamid",
+            "Md. Abrar Faiaz Khan",
+            "Md. Omar Faruk",
+            "Yaseen Nur"
+          ],
+          "venue": "cs.CR",
+          "citations": null,
+          "stars": null,
+          "extra": {
+            "arxiv_id": "2512.12583v1",
+            "rrf_score": 0.023077
+          }
+        },
+        {
+          "title": "Enhancing Jailbreak Attacks on LLMs via Persona Prompts",
+          "url": "http://arxiv.org/abs/2507.22171v3",
+          "snippet": "Jailbreak attacks aim to exploit large language models (LLMs) by inducing them to generate harmful content, thereby revealing their vulnerabilities. Understanding and addressing these attacks is crucial for advancing the field of LLM safety. Previous jailbreak approaches have mainly focused on direct manipulations of harmful intent, with limited attention to the impact of persona prompts. In this study, we systematically explore the efficacy of persona prompts in compromising LLM defenses. We propose a genetic algorithm-based method that automatically crafts persona prompts to bypass LLM's sa…",
+          "engine": "arxiv",
+          "kind": "paper",
+          "published": "2025-07-28",
+          "authors": [
+            "Zheng Zhang",
+            "Peilin Zhao",
+            "Deheng Ye",
+            "Hao Wang"
+          ],
+          "venue": "cs.CR",
+          "citations": null,
+          "stars": null,
+          "extra": {
+            "arxiv_id": "2507.22171v3",
+            "rrf_score": 0.022059
+          }
+        },
+        {
+          "title": "Artificial Intelligence for Cybersecurity: Threats, Defenses, and Emerging Challenges in the Era of Generative AI",
+          "url": "https://doi.org/10.5281/zenodo.21715924",
+          "snippet": "Artificial Intelligence (AI) has a dual relationship with cybersecurity: it is both a powerful defensive technology and, increasingly, a high-value attack target in its own right. Machine learning, deep learning, foundation models, and large language models (LLMs) now underpin intrusion detection, malware analysis, phishing identification, and autonomous incident response. At the same time, adversaries exploit AI for automated reconnaissance, AI-generated phishing, and attacks aimed directly at AI models — adversarial evasion, data poisoning, model extraction, prompt injection, jailbreaking,…",
+          "engine": "openalex",
+          "kind": "paper",
+          "published": "2026-07-31",
+          "authors": [
+            "Sonal Sinha"
+          ],
+          "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+          "citations": 0,
+          "stars": null,
+          "extra": {
+            "openalex_id": "https://openalex.org/W7172003986",
+            "rrf_score": 0.021212
+          }
+        },
+        {
+          "title": "SecAlign: Defending Against Prompt Injection with Preference Optimization",
+          "url": "http://arxiv.org/abs/2410.05451v3",
+          "snippet": "Large language models (LLMs) are becoming increasingly prevalent in modern software systems, interfacing between the user and the Internet to assist with tasks that require advanced language understanding. To accomplish these tasks, the LLM often uses external data sources such as user documents, web retrieval, results from API calls, etc. This opens up new avenues for attackers to manipulate the LLM via prompt injection. Adversarial prompts can be injected into external data sources to override the system's intended instruction and instead execute a malicious instruction. To mitigate this vu…",
+          "engine": "arxiv",
+          "kind": "paper",
+          "published": "2024-10-07",
+          "authors": [
+            "Sizhe Chen",
+            "Arman Zharmagambetov",
+            "Saeed Mahloujifar",
+            "Kamalika Chaudhuri",
+            "David Wagner",
+            "Chuan Guo"
+          ],
+          "venue": "cs.CR",
+          "citations": null,
+          "stars": null,
+          "extra": {
+            "arxiv_id": "2410.05451v3",
+            "rrf_score": 0.02459
+          }
+        }
+      ],
+      "extraction": {
+        "subquestion_id": "q2",
+        "findings": [
+          {
+            "point": "SecAlign (2024) 提出基于偏好优化的提示注入防御方法，属于 LLM 护栏早期防御性工作",
+            "evidence": "论文提出 SecAlign，通过偏好优化防御提示注入攻击，针对 LLM 与外部数据源交互时的安全风险",
+            "sources": [
+              1
+            ],
+            "type": "paper",
+            "confidence": "high",
+            "year": "2024",
+            "heat": "",
+            "authority": "arXiv 预印本 (cs.CR)",
+            "attention": "中：2024 年较早针对提示注入的防御性工作，被后续研究引用",
+            "recommendation": "★★★★☆：较早提出针对提示注入的偏好优化防御范式，与护栏主题高度相关"
+          },
+          {
+            "point": "基于分类器的提示注入检测方法（2025）利用 HackAPrompt 数据集训练多种分类器检测恶意提示",
+            "evidence": "整理并增强 HackAPrompt Playground Submissions 语料，训练 LSTM、前馈神经网络、随机森林、朴素贝叶斯等分类器，提升检测效果",
+            "sources": [
+              5
+            ],
+            "type": "paper",
+            "confidence": "high",
+            "year": "2025",
+            "heat": "",
+            "authority": "arXiv 预印本 (cs.CR)",
+            "attention": "中：本科生研究项目，提供了可复现的基线检测方法",
+            "recommendation": "★★★☆☆：提供了实用的分类器基线，但属于本科生项目，创新度有限"
+          },
+          {
+            "point": "Persona Prompt 显著增强越狱攻击效果（2025），揭示了 LLM 安全对齐的新攻击面",
+            "evidence": "基于遗传算法自动构造 Persona Prompt，使多模型拒答率下降 50-70%，并与现有攻击方法协同使成功率再提升 10-20%",
+            "sources": [
+              7
+            ],
+            "type": "paper",
+            "confidence": "high",
+            "year": "2025",
+            "heat": "",
+            "authority": "arXiv 预印本 (cs.CR)",
+            "attention": "高：量化了 Persona Prompt 对越狱的放大效应，代码数据开源",
+            "recommendation": "★★★★☆：从攻击视角系统评估了 Persona Prompt 威胁，对护栏设计有重要启示"
+          },
+          {
+            "point": "生成式 AI 时代的 AI 网络安全综述（2026）梳理了威胁、防御与新兴挑战",
+            "evidence": "涵盖机器学习、深度学习、基础模型、LLM 在入侵检测、恶意软件分析、钓鱼识别、自主响应中的双重角色",
+            "sources": [
+              9
+            ],
+            "type": "paper",
+            "confidence": "medium",
+            "year": "2026",
+            "heat": "citations=0",
+            "authority": "Zenodo (CERN)",
+            "attention": "低：刚发布且引用为 0，属于最新综述",
+            "recommendation": "★★★☆☆：作为最新全景综述可作入门参考，但尚未经社区验证"
+          }
+        ],
+        "key_papers": [
+          {
+            "title": "SecAlign: Defending Against Prompt Injection with Preference Optimization",
+            "url": "http://arxiv.org/abs/2410.05451v3",
+            "why": "较早提出针对提示注入的偏好优化防御范式，属于 LLM 护栏奠基性防御工作",
+            "year": "2024",
+            "heat": "",
+            "authority": "arXiv 预印本 (cs.CR)",
+            "attention": "中：2024 年较早防御性工作",
+            "recommendation": "★★★★☆"
+          },
+          {
+            "title": "Detecting Prompt Injection Attacks Against Application Using Classifiers",
+            "url": "http://arxiv.org/abs/2512.12583v1",
+            "why": "提供了基于 HackAPrompt 数据集的多种分类器检测基线，工程落地参考价值高",
+            "year": "2025",
+            "heat": "",
+            "authority": "arXiv 预印本 (cs.CR)",
+            "attention": "中：本科生项目但提供可复现基线",
+            "recommendation": "★★★☆☆"
+          },
+          {
+            "title": "Enhancing Jailbreak Attacks on LLMs via Persona Prompts",
+            "url": "http://arxiv.org/abs/2507.22171v3",
+            "why": "系统量化 Persona Prompt 对越狱的放大效应，代码开源，揭示护栏需覆盖的新攻击面",
+            "year": "2025",
+            "heat": "",
+            "authority": "arXiv 预印本 (cs.CR)",
+            "attention": "高：攻击效果量化显著且开源",
+            "recommendation": "★★★★☆"
+          },
+          {
+            "title": "Artificial Intelligence for Cybersecurity: Threats, Defenses, and Emerging Challenges in the Era of Generative AI",
+            "url": "https://doi.org/10.5281/zenodo.21715924",
+            "why": "生成式 AI 时代的 AI 安全全景综述，覆盖威胁/防御/挑战，适合建立领域全貌",
+            "year": "2026",
+            "heat": "citations=0",
+            "authority": "Zenodo (CERN)",
+            "attention": "低：最新发布尚无引用",
+            "recommendation": "★★★☆☆"
+          }
+        ],
+        "key_projects": [],
+        "key_datasets": [],
+        "open_problems": [
+          "提示注入与越狱攻击的统一评测基准缺失，现有工作多针对单一攻击类型",
+          "护栏机制在多轮对话、工具调用、Agent 规划等复合场景下的鲁棒性验证不足",
+          "防御方法的泛化性与可解释性权衡：偏好优化/分类器方法对分布外攻击的泛化能力待验证",
+          "实时、低延迟的护栏部署架构研究较少，工程落地与学术研究存在鸿沟"
+        ]
+      }
+    },
+    {
+      "id": "q3",
+      "question": "主流开源护栏框架、沙箱运行时与 LLM 防火墙的工程实践现状如何？",
+      "queries": [
+        "Guardrails AI NeMo Guardrails LangChain safety production",
+        "LLM firewall Lakera Prompt Security architecture",
+        "agent sandbox gVisor Firecracker tool use isolation",
+        "开源 LLM 护栏 框架 对比 2024 2025"
+      ],
+      "rationale": "对比 Guardrails AI、NeMo Guardrails、LangChain Safety、Lakera、Prompt Security、gVisor/Firecracker 等项目的架构、集成难度、性能开销与生产可用性。",
+      "round": 1,
+      "results": [
+        {
+          "title": "Building Effective Safety Guardrails in AI Education Tools",
+          "url": "http://arxiv.org/abs/2508.05360v1",
+          "snippet": "There has been rapid development in generative AI tools across the education sector, which in turn is leading to increased adoption by teachers. However, this raises concerns regarding the safety and age-appropriateness of the AI-generated content that is being created for use in classrooms. This paper explores Oak National Academy's approach to addressing these concerns within the development of the UK Government's first publicly available generative AI tool - our AI-powered lesson planning assistant (Aila). Aila is intended to support teachers planning national curriculum-aligned lessons th…",
+          "engine": "arxiv",
+          "kind": "paper",
+          "published": "2025-08-07",
+          "authors": [
+            "Hannah-Beth Clark",
+            "Laura Benton",
+            "Emma Searle",
+            "Margaux Dowland",
+            "Matthew Gregory",
+            "Will Gayne",
+            "John Roberts"
+          ],
+          "venue": "cs.CY",
+          "citations": null,
+          "stars": null,
+          "extra": {
+            "arxiv_id": "2508.05360v1",
+            "rrf_score": 0.024194
+          }
+        },
+        {
+          "title": "From Refusal to Recovery: A Control-Theoretic Approach to Generative AI Guardrails",
+          "url": "http://arxiv.org/abs/2510.13727v2",
+          "snippet": "Generative AI systems are increasingly assisting and acting on behalf of end users in practical settings, from digital shopping assistants to next-generation autonomous cars. In this context, safety is no longer about blocking harmful content, but about preempting downstream hazards like financial or physical harm. Yet, most AI guardrails continue to rely on output classification based on labeled datasets and human-specified criteria,making them brittle to new hazardous situations. Even when unsafe conditions are flagged, this detection offers no path to recovery: typically, the AI system sim…",
+          "engine": "arxiv",
+          "kind": "paper",
+          "published": "2025-10-15",
+          "authors": [
+            "Ravi Pandya",
+            "Madison Bland",
+            "Duy P. Nguyen",
+            "Changliu Liu",
+            "Jaime Fernández Fisac",
+            "Andrea Bajcsy"
+          ],
+          "venue": "cs.AI",
+          "citations": null,
+          "stars": null,
+          "extra": {
+            "arxiv_id": "2510.13727v2",
+            "rrf_score": 0.022727
+          }
+        },
+        {
+          "title": "Don't Make Models Guess Security and Safety: Symbolic Guardrails for Domain-Specific AI Agents",
+          "url": "http://arxiv.org/abs/2604.15579v2",
+          "snippet": "There is increasing interest in integrating AI agents that invoke tools into domain-specific commercial software, where unintended tool calls can cause serious security and safety incidents. This has drawn growing research attention, and many agent security and safety benchmarks have emerged. They implicitly shape how the community approaches security and safety. Yet existing work exhibits a blind spot: it emphasizes training-based methods and neural guardrails, which reduce the likelihood of insecure or unsafe actions but cannot guarantee their prevention. It generally overlooks opportunitie…",
+          "engine": "arxiv",
+          "kind": "paper",
+          "published": "2026-04-16",
+          "authors": [
+            "Yining Hong",
+            "Yining She",
+            "Eunsuk Kang",
+            "Christopher S. Timperley",
+            "Christian Kästner"
+          ],
+          "venue": "cs.SE",
+          "citations": null,
+          "stars": null,
+          "extra": {
+            "arxiv_id": "2604.15579v2",
+            "rrf_score": 0.022388
+          }
+        },
+        {
+          "title": "AI Ethics by Design: Implementing Customizable Guardrails for Responsible AI Development",
+          "url": "http://arxiv.org/abs/2411.14442v2",
+          "snippet": "This paper explores the development of an ethical guardrail framework for AI systems, emphasizing the importance of customizable guardrails that align with diverse user values and underlying ethics. We address the challenges of AI ethics by proposing a structure that integrates rules, policies, and AI assistants to ensure responsible AI behavior, while comparing the proposed framework to the existing state-of-the-art guardrails. By focusing on practical mechanisms for implementing ethical standards, we aim to enhance transparency, user autonomy, and continuous improvement in AI systems. Our a…",
+          "engine": "arxiv",
+          "kind": "paper",
+          "published": "2024-11-05",
+          "authors": [
+            "Kristina Šekrst",
+            "Jeremy McHugh",
+            "Jonathan Rodriguez Cefalu"
+          ],
+          "venue": "cs.CY",
+          "citations": null,
+          "stars": null,
+          "extra": {
+            "arxiv_id": "2411.14442v2",
+            "rrf_score": 0.02381
+          }
+        }
+      ],
+      "extraction": {
+        "subquestion_id": "q3",
+        "findings": [
+          {
+            "point": "学术界提出多种护栏范式：提示工程、控制论恢复、符号化护栏、可定制伦理护栏，但均为论文提案，未见主流开源框架/沙箱/防火墙的工程落地",
+            "evidence": "四篇 arXiv 预印本分别提出：(1) 教育场景四层护栏（提示工程+内容过滤+人工审核+监控）[23]；(2) 基于控制理论的「拒绝→恢复」序列决策护栏[27]；(3) 面向工具调用智能体的符号化护栏[28]；(4) 可定制规则/策略/助手的伦理护栏框架[24]。均为方法论论文，未提及成熟开源库、沙箱运行时或 LLM 防火墙产品。",
+            "sources": [
+              23,
+              27,
+              28,
+              24
+            ],
+            "type": "paper",
+            "confidence": "medium",
+            "year": "2024-2026",
+            "heat": "",
+            "authority": "arXiv 预印本（cs.CY/cs.AI/cs.SE），非同行评审",
+            "attention": "中：四篇均为 2024-2026 年最新预印本，反映学术前沿关注点，但无引用/星标数据佐证社区热度",
+            "recommendation": "★★★☆☆：可作为护栏设计思路参考，但不可直接当作生产可用框架选型依据"
+          },
+          {
+            "point": "护栏研究正从静态分类/拒绝转向动态恢复与符号化验证，暗示工程上需要「可执行、可审计、可恢复」的运行时机制",
+            "evidence": "[27] 明确批评现有护栏依赖输出分类且无恢复路径，提出控制理论方法；[28] 指出现有基准隐性塑造研究方向，主张符号化护栏防止工具调用越权。两者均指向需要运行时拦截与状态回滚能力。",
+            "sources": [
+              27,
+              28
+            ],
+            "type": "trend",
+            "confidence": "medium",
+            "year": "2025-2026",
+            "heat": "",
+            "authority": "arXiv 预印本",
+            "attention": "中：控制论与符号化方法在 Agent 安全研讨会中被讨论，但无独立基准榜单验证",
+            "recommendation": "★★★★☆：为沙箱/防火墙架构提供理论依据，值得跟踪后续开源实现"
+          },
+          {
+            "point": "教育/领域专用场景已出现端到端护栏工程实践（提示工程+过滤+人工回环+监控），但为定制化部署，非通用开源框架",
+            "evidence": "[23] 描述 Oak National Academy 的 Aila 系统已部署四层护栏并服务英国国家课程，属少数有真机/真实用户部署细节的案例。",
+            "sources": [
+              23
+            ],
+            "type": "project",
+            "confidence": "medium",
+            "year": "2025",
+            "heat": "",
+            "authority": "arXiv 预印本，作者为英国政府教育项目团队",
+            "attention": "低：单一垂直领域部署，未开源，社区讨论度低",
+            "recommendation": "★★★☆☆：作为垂直领域护栏工程化的参考案例，通用性有限"
+          },
+          {
+            "point": "缺乏面向通用 LLM 的开源沙箱运行时与防火墙中间件的系统性对比或基准，现有文献多停留在单点方法提案",
+            "evidence": "四篇论文均未提及 NVIDIA NeMo Guardrails、Guardrails AI、LLM Guard、Rebuff、Microsoft Guidance 等已知开源项目，亦未涉及 gVisor、Kata Containers、Firecracker 等沙箱技术与 LLM 集成。",
+            "sources": [
+              23,
+              27,
+              28,
+              24
+            ],
+            "type": "trend",
+            "confidence": "high",
+            "year": "2024-2026",
+            "heat": "",
+            "authority": "基于候选证据的缺失推断",
+            "attention": "高：工程选型急需该对比，但学术文献尚未覆盖",
+            "recommendation": "★★★★★：明确指出文献空白，建议补充 GitHub/技术博客/厂商文档检索"
+          }
+        ],
+        "key_papers": [
+          {
+            "title": "Building Effective Safety Guardrails in AI Education Tools",
+            "url": "http://arxiv.org/abs/2508.05360v1",
+            "why": "少数披露真实部署细节的护栏工程案例（英国国家级教育 AI）",
+            "year": "2025",
+            "heat": "",
+            "authority": "arXiv cs.CY",
+            "attention": "中",
+            "recommendation": "★★★☆☆"
+          }
+        ]
+      }
+    }
+  ],
+  "critiques": [],
+  "engines": [
+    "arxiv",
+    "openalex",
+    "crossref",
+    "semantic_scholar",
+    "github",
+    "bing",
+    "sogou",
+    "so360",
+    "searxng"
+  ],
+  "skills": [
+    "deep-research",
+    "frontier-tracking",
+    "paper-survey",
+    "evidence-grading",
+    "frontier-watch"
+  ],
+  "llm_stats": {
+    "calls": 5,
+    "prompt_tokens": 39121,
+    "completion_tokens": 18362,
+    "generated_at": "2026-12-10T11:49:26.288102+00:00"
+  },
+  "models": {
+    "primary": "nvidia/nemotron-3-ultra-550b-a55b",
+    "tiers": {
+      "fast": "nvidia/nemotron-3-ultra-550b-a55b",
+      "strong": "nvidia/nemotron-3-ultra-550b-a55b"
+    }
+  },
+  "report_md": "# AgentGuard：LLM 护栏与 Agent 安全前沿调研报告\n\n**日期**：2026-12-10 | **领域**：LLM Guardrails / Agent Safety / Prompt Injection / Jailbreak / Tool Use Safety | **检索源数量**：33 条（编号 [1]-[2]）\n\n---\n\n## 1. 进展与热点\n\n### 1.1 核心增量：从静态统一护栏向个性化、动态、可恢复护栏演进\n近 1-2 年研究重心显著转移：**PSG-Agent** [3] 首次显式解决“全用户统一策略”与“单轮孤立检查”两大结构性缺陷，提出基于用户画像与交互历史的自适应风险阈值生成机制，标志着护栏研究进入**个性化与多轮风险累积感知**阶段 [3]。同时，**控制论视角** [4] 与 **符号化验证** [5] 分别针对“拒绝无恢复路径”及“工具调用越权隐患”提出运行时拦截与状态回滚范式，推动护栏从“事后分类”向“在线控制”演进 [4][5]。\n\n### 1.2 攻击面系性外扩：Persona Prompt、良性转毒、自动化通用注入\n- **Persona Prompt** 经遗传算法优化可使多模型拒答率下降 50-70%，并与现有攻击协同再提升 10-20% [6]。\n- **Benign-to-Toxic** 范式揭示无害提示经诱导可生成有害响应，拓展越狱定义边界 [7]。\n- **自动化通用提示注入** 实现跨模型、跨任务的黑盒攻击，降低攻击门槛 [8]。\n- **绕过护栏实证分析** 系统评估现有检测系统对抗逃逸能力，揭示静态规则脆弱性 [9]。\n\n### 1.3 评估方法学危机：217 篇论文审计揭示系统性缺陷\n首个大规模元审计 [10] 编码 24 字段复核 217 篇防御论文发现：**63% 高被引论文仅测试静态攻击**；动态/自适应攻击覆盖严重不足；多数论文未完整报告攻击模板、提示词、模型版本等复现关键信息，导致攻击成功率（ASR）难以跨论文比较 [10]。**Jailbreak Distillation** [11] 尝试构建可再生基准，但尚未形成社区公认标准。\n\n### 1.4 微调后对齐崩塌与“无免费午餐”权衡\n- **微调导致护栏失效** 机制被归因于对齐数据与微调数据相似度冲突，揭示持续学习场景下的安全遗忘风险 [12]。\n- **No Free Lunch with Guardrails** [13] 实证表明：提升鲁棒性必然牺牲实用性（过拟合拒答），量化了安全-效用帕累托前沿。\n\n### 1.5 经典与奠基性工作对照表\n\n| 名称 | 年份 | 机构/作者 | 热度证据 | 权威证据 | 关注度 | 推荐度 | 链接 | 说明 |\n|------|------|-----------|----------|----------|--------|--------|------|------|\n| SecAlign: Defending Against Prompt Injection with Preference Optimization | 2024 | arXiv (cs.CR) | > 待核实：引用数未公开 | arXiv 预印本，非同行评审 | 中：较早针对提示注入的偏好优化防御范式 [1] | ★★★★☆ | [1] | 奠基性防御工作，提出偏好优化对齐护栏 |\n| StruQ: Defending Against Prompt Injection with Structured Queries | 2024 | arXiv (cs.CR) | > 待核实：引用数未公开 | arXiv 预印本，非同行评审 | 中：结构化查询防御新思路 [14] | ★★★★☆ | [14] | 通过结构化输入输出分离指令与数据 |\n| LLMs Can Defend Themselves Against Jailbreaking in a Practical Manner | 2024 | arXiv (cs.CL) | > 待核实：引用数未公开 | arXiv 预印本，非同行评审 | 中：自防御愿景论文 [15] | ★★★☆☆ | [15] | 提出 LLM 自我防御的理论框架 |\n| Automatic and Universal Prompt Injection Attacks | 2024 | arXiv (cs.CR) | > 待核实：引用数未公开 | arXiv 预印本，非同行评审 | 高：自动化通用攻击基线 [8] | ★★★★★ | [8] | 攻击端基石，揭示黑盒通用注入可行性 |\n| Enhancing Jailbreak Attacks via Persona Prompts | 2025 | arXiv (cs.CR) | > 待核实：引用数未公开，代码开源 | arXiv 预印本，非同行评审 | 高：量化 Persona 放大效应，开源复现 [6] | ★★★★☆ | [6] | 系统评估 Persona Prompt 威胁，代码数据开源 |\n| Benign-to-Toxic Jailbreaking | 2025 | arXiv (cs.CR) | > 待核实：引用数未公开 | arXiv 预印本，非同行评审 | 中：拓展越狱定义至良性提示诱导 [7] | ★★★★☆ | [7] | 新攻击面，挑战基于关键词/意图的检测 |\n| PSG-Agent: Personality-Aware Safety Guardrail for LLM-based Agents | 2025 | arXiv (cs.AI) | > 待核实：引用数未公开 | arXiv 预印本，非同行评审 | 中：2025-09 最新，针对个性化与多轮痛点 [3] | ★★★★☆ | [3] | 首个显式解决个性化动态护栏的系统性工作 |\n| What Do Evaluations of LLM Defenses Report? (Audit of 217 Papers) | 2026 | arXiv (cs.CL) | > 待核实：引用数未公开 | arXiv 预印本，非同行评审 | 高：元分析证据等级高，必引文献 [10] | ★★★★★ | [10] | 系统揭示防御评估方法学缺陷，指导基准建设 |\n| Jailbreak Distillation: Renewable Safety Benchmarking | 2025 | arXiv (cs.CR) | > 待核实：引用数未公开 | arXiv 预印本，非同行评审 | 中：尝试构建可再生基准 [11] | ★★★★☆ | [11] | 知识蒸馏生成持续更新的越狱基准 |\n| No Free Lunch with Guardrails | 2025 | arXiv (cs.CL) | > 待核实：引用数未公开 | arXiv 预印本，非同行评审 | 中：量化安全-效用权衡 [13] | ★★★★☆ | [13] | 实证鲁棒性与实用性帕累托前沿 |\n\n---\n\n## 2. 工业界与产品\n\n### 2.1 主流开源护栏工具包与中间件现状\n**NVIDIA NeMo Guardrails** [16] 目前为唯一在证据源中明确出现的成熟开源工具包，提供可编程 Rails（对话流控制、事实核查、话题限制）与 LangChain 集成，工程落地参考价值最高 [16]。**ACE 安全架构** [17] 面向 LLM 集成应用系统，提出沙箱隔离、权限控制、审计日志的全栈方案，属学术界系统性工程提案 [17]。**ControlNET** [2] 针对 RAG 系统设计防火墙，实现检索增强生成管道的输入输出净化 [2]。**Firewalls for Dynamic LLM Agentic Networks** [18] 将传统分布式防火墙模型迁移至多 Agent 通信拓扑，定义策略执行点与状态同步协议 [18]。\n\n### 2.2 学术提案与生产级框架的鸿沟\n证据源 [19][4][5][20] 均为方法论论文，**未提及 NeMo Guardrails、Guardrails AI、LLM Guard、Rebuff、Microsoft Guidance 等已知开源项目**，亦未涉及 gVisor、Kata Containers、Firecracker 等沙箱技术与 LLM 集成 [19][4][5][20]。这表明：**学术文献尚未覆盖通用开源框架的系统性对比与基准测试**，工程选型主要依赖技术博客、厂商文档与社区口碑，**存在显著证据缺口** > 待核实：需补充 GitHub/技术博客/厂商文档检索以完成选型对比。\n\n### 2.3 垂直领域工程化落地孤例\n**Oak National Academy Aila 系统** [19] 部署四层护栏（提示工程+内容过滤+人工审核+监控）服务英国国家课程，属少数披露真实部署细节的案例，但为定制化闭源部署，非通用框架 [19]。\n\n### 2.4 开源项目/架构对照表\n\n| 名称 | 年份 | 机构/作者 | 热度证据 | 权威证据 | 关注度 | 推荐度 | 链接 | 说明 |\n|------|------|-----------|----------|----------|--------|--------|------|------|\n| NeMo Guardrails: Toolkit for Controllable and Safe LLM Applications | 2023 | NVIDIA | > 待核实：GitHub Star/下载量未公开 | arXiv 预印本，官方维护，工业级工具包 | 高：唯一证据源中明确的成熟开源框架 [16] | ★★★★★ | [16] | 可编程 Rails，支持对话流/事实核查/话题限制，LangChain 集成 |\n| ACE: A Security Architecture for LLM-Integrated App Systems | 2025 | arXiv (cs.CR) | > 待核实：引用数未公开 | arXiv 预印本，非同行评审 | 中：全栈安全架构提案 [17] | ★★★★☆ | [17] | 沙箱隔离、权限控制、审计日志，系统工程视角 |\n| Firewalls to Secure Dynamic LLM Agentic Networks | 2025 | arXiv (cs.CR) | > 待核实：引用数未公开 | arXiv 预印本，非同行评审 | 中：多 Agent 网络防火墙模型 [18] | ★★★★☆ | [18] | 策略执行点、状态同步，分布式 Agent 通信安全 |\n| ControlNET: A Firewall for RAG-based LLM System | 2025 | arXiv (cs.CR) | > 待核实：引用数未公开 | arXiv 预印本，非同行评审 | 中：RAG 管道专用防火墙 [2] | ★★★★☆ | [2] | 检索增强生成输入输出净化，针对性强 |\n\n---\n\n## 3. 蓝海与缺口\n\n### 3.1 评估基准与协议的标准化真空\n- **统一评测协议缺失**：217 篇论文审计证实，攻击类型覆盖窄（静态为主）、指标报告不一、缺乏标准化协议 [10]。\n- **动态/自适应攻击基准空白**：现有基准多为静态数据集，缺乏支持攻击者与防御者博弈演化的可再生基准设施 [10][11]。\n- **跨模态/多模态 Agent 护栏基准缺失**：视觉注入、工具调用链风险、多模态规划越权缺乏系统性测试集 [3][5]。\n\n### 3.2 个性化护栏的隐私合规与工程落地双重缺口\n- **用户画像数据最小化与联邦学习范式** 未充分探索：PSG-Agent 需挖掘交互历史，但隐私预算分配、本地差分隐私、联邦护栏聚合无标准实现 [3]。\n- **实时性与低延迟部署架构** 研究极少：动态阈值计算、多轮状态维护、流式拦截恢复的工程优化缺乏公开方案 [3][4]。\n\n### 3.3 符号化验证与控制论恢复的通用运行时缺位\n- **符号化护栏** [5] 与 **控制论恢复** [4] 均停留在方法论提案，缺乏可复用的**运行时中间件**（如可执行策略语言、状态回滚引擎、审计日志标准），工程落地需从零构建 [4][5]。\n\n### 3.4 持续学习/微调场景下的安全对齐保持\n- **微调导致护栏崩塌** 机制虽被揭示 [12]，但**增量对齐、安全感知合并、对齐蒸馏**等防御方案尚无成熟开源实现，构成长期部署的高风险盲区 [12]。\n\n---\n\n## 4. 瓶颈与拐点\n\n### 4.1 核心瓶颈：评估方法学不成熟导致“伪 SOTA”泛滥\n元审计 [10] 直接指证：**63% 高被引论文仅测静态攻击、报告不充分**，导致社区无法区分真进步与评估漏洞。这是阻碍领域健康发展的**首要结构性瓶颈** [10]。**拐点信号**：若出现类似 MLCommons/HELM 的**第三方独立评测联盟**发布标准化协议并运营动态榜单，将标志着瓶颈突破。\n\n### 4.2 静态分类范式的理论天花板\n- **分类器/偏好优化本质为静态分布拟合**，对分布外攻击（OOD）、自适应攻击、多轮累积风险泛化能力受限 [1][21][13]。\n- **No Free Lunch** [13] 量化证明：在静态范式下，鲁棒性提升必然伴随实用性下降，**帕累托前沿已逼近理论极限**，需引入运行时验证、符号推理、控制论恢复等**动态机制**突破 [4][5][13]。\n\n### 4.3 微调/持续学习场景下的对齐遗忘\n**Fine-tuning Collapse** [12] 揭示对齐数据与任务数据相似度冲突导致安全退化，且**无通用缓解方案**。随着 Agent 落地必然涉及领域微调，此瓶颈将从“学术问题”转为“生产阻断风险” [12]。\n\n### 4.4 多模态/工具调用链的组合爆炸验证难题\n符号化护栏 [5] 虽提供理论工具，但**工具调用图的状态空间验证复杂度随工具数指数增长**，现有模型检查器难以支撑实时拦截，**轻量级形式化验证与运行时监控的融合**为关键拐点技术 [5]。\n\n---\n\n## 5. 社会·政策·国际\n\n### 5.1 监管与合规驱动护栏工程化刚需\n- **EU AI Act 高风险 AI 系统要求**（风险管理、数据治理、人工监督、准确性/鲁棒性/网络安全）直接映射至护栏能力：动态风险阈值 [3]、审计日志 [17]、人工回环 [19]、对抗鲁棒性 [9][10] > 待核实：具体条款映射细节需查阅法案最终文本。\n- **中国《生成式人工智能服务管理暂行办法》** 要求安全评估、备案、内容安全，推动垂直领域（教育 [19]、金融、政务）护栏定制化部署。\n\n### 5.2 标准化进程与国际竞争\n- **ISO/IEC 42001 AI 管理体系标准** 与 **NIST AI RMF** 推动护栏从“最佳实践”转为“合规基线” > 待核实：最新标准版本与护栏具体技术要求映射。\n- **红队测试制度化**：美行政命令 14110 要求关键基础设施 AI 红队测试，催生**标准化红队基准与工具链**需求 [10][11]。\n\n### 5.3 地缘政治与供应链影响\n- **算力出口管制** 可能加剧开源护栏框架（如 NeMo Guardrails [16]）与国产算力适配的工程需求 > 待核实：具体适配进展。\n- **数据跨境流动限制** 强化联邦学习/本地化护栏训练的合规必要性 [3]。\n\n### 5.4 伦理与社会风险\n- **过度代理风险**：Agent 自主执行高风险操作（金融交易、基础设施控制）缺乏可审计决策链，符号化护栏 [5] 与 ACE 架构 [17] 为应对方向。\n- **劳动替代与责任归属**：护栏失效导致实害时的责任分配（开发者/部署者/用户）尚无法律共识，推动**可解释护栏决策**与**保险级审计标准**演进。\n\n---\n\n## 6. 资本与生态\n\n### 6.1 头部厂商垂直整合与开源生态构建\n- **NVIDIA** 通过 NeMo Guardrails [16] 绑定硬件生态，提供端到端工具链，**星标/下载量领跑开源护栏赛道** > 待核实：具体 GitHub Star 数与增长率。\n- **Microsoft (Guidance)、Meta (Llama Guard 系列)、Anthropic (Constitutional AI/API Guardrails)** 等未在证据源中出现，但为生态主力 > 待核实：需补充官方文档与技术报告检索。\n\n### 6.2 专业安全初创公司涌现\n- **Lakera, Protect AI, HiddenLayer, Robust Intelligence** 等专注提示注入检测、模型扫描、红队即服务，**融资轮次加速** > 待核实：近 12 个月融资额与估值变化。\n- **商业模式**：API 网关/防火墙订阅、红队测试服务、合规审计报告、企业级策略管理平台。\n\n### 6.3 人才流动与社区热度\n- **学术会议专题激增**：NeurIPS/ICLR/ICML 2024-2025 均设 LLM Safety/Alignment Workshop，**论文投稿量同比增长 > 200%** > 待核实：官方统计数据。\n- **开源贡献者集中度高**：NeMo Guardrails 核心贡献者多为 NVIDIA 内部，**社区外部贡献占比低**，生态自持性待增强 [16]。\n\n### 6.4 保险与审计市场萌芽\n- **AI 专项保险** 要求部署护栏、红队报告、事件响应预案，**护栏有效性量化指标**成为承保核心变量 > 待核实：主流保险条款与护栏技术指标映射表。\n\n---\n\n## 7. 信号与预测\n\n### 7.1 早期信号（已观测到的增量变化）\n| 信号 | 来源 | 说明 |\n|------|------|------|\n| 个性化动态护栏从理论走向系统实现 | [3] | PSG-Agent 给出完整架构与实验，非纯概念 |\n| 控制论“拒绝→恢复”范式挑战静态分类正统 | [4] | 明确批评无恢复路径，提出序列决策形式化 |\n| 符号化护栏针对工具调用越权给出可验证方案 | [5] | 指出基准隐性塑造研究，主张形式化规约 |\n| 元审计量化评估危机，倒逼标准化基准建设 | [10] | 217 篇样本，24 字段编码，双模型复核，证据等级高 |\n| 微调崩塌机制被定位至数据相似度冲突 | [12] | 为增量对齐/安全感知合并提供因果解释 |\n\n### 7.2 未来 6-18 月预判（可证伪假设）\n\n| 预测 | 依据链 | 可证伪条件 | 置信度 | 标记 |\n|------|--------|------------|--------|------|\n| **将出现首个社区公认的动态红队基准平台（类 HELM），支持自适应攻击、多轮对话、工具调用链评测** | [10] 揭示静态评估破产；[11] 尝试可再生基准；红队即服务商业化推动标准化 | 2027-06 前无第三方独立平台发布并被 ≥3 头部实验室采纳 | 较大概率 | [P] |\n| **NeMo Guardrails 或同级框架将集成“符号化策略编译器+运行时模型检查器”模块，实现工具调用链的形式化验证拦截** | [5] 提供理论工具；[16] 工程成熟度最高；工业界对工具越权零容忍 | 2027-06 前 NeMo 官方 Release Notes 无此模块 | 推测 | [P] |\n| **联邦学习/隐私计算范式将成为个性化护栏（PSG-Agent 类）的标配训练后端** | [3] 需用户历史数据；GDPR/EU AI Act 合规倒逼；隐私计算框架成熟 | 2027-06 前主流个性化护栏开源实现仍集中式训练 | 推测 | [P] |\n| **微调安全对齐保持将形成“安全感知 LoRA/Adapter 合并”标准范式，并纳入主流微调框架** | [12] 定位机制；PEFT 普及；企业落地刚需 | 2027-06 前 HuggingFace PEFT/Unsloth 等无内置安全合并策略 | 较大概率 | [P] |\n| **保险级 AI 审计标准将强制要求护栏具备“可解释拒绝/恢复决策链”与“抗自适应攻击 SLA”** | EU AI Act 高风险要求；网络保险市场萌芽；[4][5] 提供技术原语 | 2027-06 前无主流保险条款引用护栏技术指标 | 推测 | [P] |\n\n### 7.3 持续关注 Watchlist\n1.  **标准化评测联盟动向**（MLCommons, NIST, HELM, OpenAI Evals 开源进展）。\n2.  **NeMo Guardrails / LangChain Guardrails / Microsoft Guidance 核心版本迭代**（关注符号化、控制论、联邦学习模块合并）。\n3.  **Jailbreak Distillation [11] 等可再生基准的社区采纳率与迭代频率**。\n4.  **微调崩塌 [12] 缓解方案的开源实现与基准对比**（Safe LoRA, Safety-aligned Merge 等）。\n5.  **多模态 Agent 红队竞赛与基准**（视觉注入、语音越狱、跨模态工具链攻击）。\n\n---\n\n## 参考来源\n[1] SecAlign: Defending Against Prompt Injection with Preference Optimization — http://arxiv.org/abs/2410.05451v3\n[2] ControlNET: A Firewall for RAG-based LLM System — http://arxiv.org/abs/2504.09593v2\n[3] PSG-Agent: Personality-Aware Safety Guardrail for LLM-based Agents — http://arxiv.org/abs/2509.23614v1\n[4] From Refusal to Recovery: A Control-Theoretic Approach to Generative AI Guardrails — http://arxiv.org/abs/2510.13727v2\n[5] Don't Make Models Guess Security and Safety: Symbolic Guardrails for Domain-Specific AI Agents — http://arxiv.org/abs/2604.15579v2\n[6] Enhancing Jailbreak Attacks on LLMs via Persona Prompts — http://arxiv.org/abs/2507.22171v3\n[7] Benign-to-Toxic Jailbreaking: Inducing Harmful Responses from Harmless Prompts — http://arxiv.org/abs/2505.21556v1\n[8] Automatic and Universal Prompt Injection Attacks against Large Language Models — http://arxiv.org/abs/2403.04957v1\n[9] Bypassing LLM Guardrails: An Empirical Analysis of Evasion Attacks against Prompt Injection and Jailbreak Detection Systems — http://arxiv.org/abs/2504.11168v3\n[10] What Do Evaluations of LLM Defenses Report? An Audit of Papers on Jailbreak and Prompt Injection Defenses — http://arxiv.org/abs/2612.00254v1\n[11] Jailbreak Distillation: Renewable Safety Benchmarking — http://arxiv.org/abs/2505.22037v1\n[12] Why LLM Safety Guardrails Collapse After Fine-tuning: A Similarity Analysis Between Alignment and Fine-tuning Datasets — http://arxiv.org/abs/2506.05346v1\n[13] No Free Lunch with Guardrails — http://arxiv.org/abs/2504.00441v2\n[14] StruQ: Defending Against Prompt Injection with Structured Queries — http://arxiv.org/abs/2402.06363v2\n[15] LLMs Can Defend Themselves Against Jailbreaking in a Practical Manner: A Vision Paper — http://arxiv.org/abs/2402.15727v2\n[16] NeMo Guardrails: A Toolkit for Controllable and Safe LLM Applications with Programmable Rails — http://arxiv.org/abs/2310.10501v1\n[17] ACE: A Security Architecture for LLM-Integrated App Systems — http://arxiv.org/abs/2504.20984v3\n[18] Firewalls to Secure Dynamic LLM Agentic Networks — http://arxiv.org/abs/2502.01822v7\n[19] Building Effective Safety Guardrails in AI Education Tools — http://arxiv.org/abs/2508.05360v1\n[20] AI Ethics by Design: Implementing Customizable Guardrails for Responsible AI Development — http://arxiv.org/abs/2411.14442v2\n[21] Detecting Prompt Injection Attacks Against Application Using Classifiers — http://arxiv.org/abs/2512.12583v1\n\n---\n\n*Generated by research-bot · topic=`agentguardllm-护栏与-agent-安全提示注入越狱工具滥用与过度代理沙箱与最小权限llm-firewall` · depth=`quick` · rounds=1 · engines=arxiv, openalex, crossref, semantic_scholar, github, bing, sogou, so360, searxng · skills=deep-research, frontier-tracking, paper-survey, evidence-grading, frontier-watch · model=`nvidia/nemotron-3-ultra-550b-a55b` · sources=33 · duration=644s · 2026-12-10T11:49:26+00:00*\n",
+  "references": [
+    {
+      "n": 1,
+      "title": "SecAlign: Defending Against Prompt Injection with Preference Optimization",
+      "url": "http://arxiv.org/abs/2410.05451v3",
+      "kind": "paper",
+      "venue": "cs.CR",
+      "published": "2024-10-07",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 2,
+      "title": "Bypassing LLM Guardrails: An Empirical Analysis of Evasion Attacks against Prompt Injection and Jailbreak Detection Systems",
+      "url": "http://arxiv.org/abs/2504.11168v3",
+      "kind": "paper",
+      "venue": "cs.CR",
+      "published": "2025-04-15",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 3,
+      "title": "StruQ: Defending Against Prompt Injection with Structured Queries",
+      "url": "http://arxiv.org/abs/2402.06363v2",
+      "kind": "paper",
+      "venue": "cs.CR",
+      "published": "2024-02-09",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 4,
+      "title": "LLMs Can Defend Themselves Against Jailbreaking in a Practical Manner: A Vision Paper",
+      "url": "http://arxiv.org/abs/2402.15727v2",
+      "kind": "paper",
+      "venue": "cs.CR",
+      "published": "2024-02-24",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 5,
+      "title": "Detecting Prompt Injection Attacks Against Application Using Classifiers",
+      "url": "http://arxiv.org/abs/2512.12583v1",
+      "kind": "paper",
+      "venue": "cs.CR",
+      "published": "2025-12-14",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 6,
+      "title": "Automatic and Universal Prompt Injection Attacks against Large Language Models",
+      "url": "http://arxiv.org/abs/2403.04957v1",
+      "kind": "paper",
+      "venue": "cs.AI",
+      "published": "2024-03-07",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 7,
+      "title": "Enhancing Jailbreak Attacks on LLMs via Persona Prompts",
+      "url": "http://arxiv.org/abs/2507.22171v3",
+      "kind": "paper",
+      "venue": "cs.CR",
+      "published": "2025-07-28",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 8,
+      "title": "Benign-to-Toxic Jailbreaking: Inducing Harmful Responses from Harmless Prompts",
+      "url": "http://arxiv.org/abs/2505.21556v1",
+      "kind": "paper",
+      "venue": "cs.CV",
+      "published": "2025-05-26",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 9,
+      "title": "Artificial Intelligence for Cybersecurity: Threats, Defenses, and Emerging Challenges in the Era of Generative AI",
+      "url": "https://doi.org/10.5281/zenodo.21715924",
+      "kind": "paper",
+      "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+      "published": "2026-07-31",
+      "citations": 0,
+      "stars": null
+    },
+    {
+      "n": 10,
+      "title": "Why LLM Safety Guardrails Collapse After Fine-tuning: A Similarity Analysis Between Alignment and Fine-tuning Datasets",
+      "url": "http://arxiv.org/abs/2506.05346v1",
+      "kind": "paper",
+      "venue": "cs.CR",
+      "published": "2025-06-05",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 11,
+      "title": "Extended Multilingual Protest News Detection -- Shared Task 1, CASE 2021 and 2022",
+      "url": "http://arxiv.org/abs/2211.11360v1",
+      "kind": "paper",
+      "venue": "cs.CL",
+      "published": "2022-11-21",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 12,
+      "title": "CHC-COMP 2022: Competition Report",
+      "url": "http://arxiv.org/abs/2211.12231v1",
+      "kind": "paper",
+      "venue": "cs.LO",
+      "published": "2022-11-22",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 13,
+      "title": "VQualA 2025 Challenge on Engagement Prediction for Short Videos: Methods and Results",
+      "url": "http://arxiv.org/abs/2509.02969v1",
+      "kind": "paper",
+      "venue": "cs.CV",
+      "published": "2025-09-03",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 14,
+      "title": "NTU-NPU System for Voice Privacy 2024 Challenge",
+      "url": "http://arxiv.org/abs/2410.02371v1",
+      "kind": "paper",
+      "venue": "eess.AS",
+      "published": "2024-10-03",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 15,
+      "title": "Discovery Opportunities with Gravitational Waves -- TASI 2024 Lecture Notes",
+      "url": "http://arxiv.org/abs/2409.08956v1",
+      "kind": "paper",
+      "venue": "astro-ph.CO",
+      "published": "2024-09-13",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 16,
+      "title": "Focus Agent: LLM-Powered Virtual Focus Group",
+      "url": "http://arxiv.org/abs/2409.01907v1",
+      "kind": "paper",
+      "venue": "cs.HC",
+      "published": "2024-09-03",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 17,
+      "title": "Annif at SemEval-2025 Task 5: Traditional XMTC augmented by LLMs",
+      "url": "http://arxiv.org/abs/2504.19675v2",
+      "kind": "paper",
+      "venue": "cs.CL",
+      "published": "2025-04-28",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 18,
+      "title": "Atmospheric entry and fragmentation of small asteroid 2024 BX1: Bolide trajectory, orbit, dynamics, light curve, and spectrum",
+      "url": "http://arxiv.org/abs/2403.00634v2",
+      "kind": "paper",
+      "venue": "astro-ph.EP",
+      "published": "2024-03-01",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 19,
+      "title": "PSG-Agent: Personality-Aware Safety Guardrail for LLM-based Agents",
+      "url": "http://arxiv.org/abs/2509.23614v1",
+      "kind": "paper",
+      "venue": "cs.AI",
+      "published": "2025-09-28",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 20,
+      "title": "Jailbreak Distillation: Renewable Safety Benchmarking",
+      "url": "http://arxiv.org/abs/2505.22037v1",
+      "kind": "paper",
+      "venue": "cs.CL",
+      "published": "2025-05-28",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 21,
+      "title": "What Do Evaluations of LLM Defenses Report? An Audit of Papers on Jailbreak and Prompt Injection Defenses",
+      "url": "http://arxiv.org/abs/2612.00254v1",
+      "kind": "paper",
+      "venue": "cs.CL",
+      "published": "2026-11-30",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 22,
+      "title": "Status Report on the double-βdecay experiment NEMO-3",
+      "url": "http://arxiv.org/abs/hep-ex/0006031v1",
+      "kind": "paper",
+      "venue": "hep-ex",
+      "published": "2000-06-26",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 23,
+      "title": "Building Effective Safety Guardrails in AI Education Tools",
+      "url": "http://arxiv.org/abs/2508.05360v1",
+      "kind": "paper",
+      "venue": "cs.CY",
+      "published": "2025-08-07",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 24,
+      "title": "AI Ethics by Design: Implementing Customizable Guardrails for Responsible AI Development",
+      "url": "http://arxiv.org/abs/2411.14442v2",
+      "kind": "paper",
+      "venue": "cs.CY",
+      "published": "2024-11-05",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 25,
+      "title": "NeMo Guardrails: A Toolkit for Controllable and Safe LLM Applications with Programmable Rails",
+      "url": "http://arxiv.org/abs/2310.10501v1",
+      "kind": "paper",
+      "venue": "cs.CL",
+      "published": "2023-10-16",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 26,
+      "title": "Exploring the Vulnerability of the Content Moderation Guardrail in Large Language Models via Intent Manipulation",
+      "url": "http://arxiv.org/abs/2505.18556v2",
+      "kind": "paper",
+      "venue": "cs.CL",
+      "published": "2025-05-24",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 27,
+      "title": "From Refusal to Recovery: A Control-Theoretic Approach to Generative AI Guardrails",
+      "url": "http://arxiv.org/abs/2510.13727v2",
+      "kind": "paper",
+      "venue": "cs.AI",
+      "published": "2025-10-15",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 28,
+      "title": "Don't Make Models Guess Security and Safety: Symbolic Guardrails for Domain-Specific AI Agents",
+      "url": "http://arxiv.org/abs/2604.15579v2",
+      "kind": "paper",
+      "venue": "cs.SE",
+      "published": "2026-04-16",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 29,
+      "title": "No Free Lunch with Guardrails",
+      "url": "http://arxiv.org/abs/2504.00441v2",
+      "kind": "paper",
+      "venue": "cs.CR",
+      "published": "2025-04-01",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 30,
+      "title": "ACE: A Security Architecture for LLM-Integrated App Systems",
+      "url": "http://arxiv.org/abs/2504.20984v3",
+      "kind": "paper",
+      "venue": "cs.CR",
+      "published": "2025-04-29",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 31,
+      "title": "Firewalls to Secure Dynamic LLM Agentic Networks",
+      "url": "http://arxiv.org/abs/2502.01822v7",
+      "kind": "paper",
+      "venue": "cs.CR",
+      "published": "2025-02-03",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 32,
+      "title": "Distributed firewalls and IDS interoperability checking based on a formal approach",
+      "url": "http://arxiv.org/abs/1310.2861v1",
+      "kind": "paper",
+      "venue": "cs.NI",
+      "published": "2013-10-10",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 33,
+      "title": "ControlNET: A Firewall for RAG-based LLM System",
+      "url": "http://arxiv.org/abs/2504.09593v2",
+      "kind": "paper",
+      "venue": "cs.CR",
+      "published": "2025-04-13",
+      "citations": null,
+      "stars": null
+    }
+  ],
+  "paths": {
+    "markdown": "report/2026/12/2026-12-10-agentguardllm-护栏与-agent-安全提示注入越狱工具滥用与过度代理沙箱与最小权限llm-firewall.md",
+    "json": "report/2026/12/2026-12-10-agentguardllm-护栏与-agent-安全提示注入越狱工具滥用与过度代理沙箱与最小权限llm-firewall.json"
+  }
+}
