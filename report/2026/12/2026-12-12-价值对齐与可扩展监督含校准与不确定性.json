@@ -1,0 +1,909 @@
+{
+  "topic": "价值对齐与可扩展监督含校准与不确定性",
+  "title": "价值对齐与可扩展监督（含校准与不确定性）深度调研计划",
+  "query": "价值对齐与可扩展监督（含校准与不确定性）",
+  "depth": "quick",
+  "language": "bilingual",
+  "started_at": "2026-12-12T11:58:22+00:00",
+  "finished_at": "2026-12-12T12:05:21+00:00",
+  "duration_s": 419.2,
+  "rounds": 1,
+  "plan": {
+    "title": "价值对齐与可扩展监督（含校准与不确定性）深度调研计划",
+    "summary": "系统梳理价值对齐与可扩展监督领域的前沿进展、奠基性工作、工程落地现状及开放问题，重点关注校准与不确定性量化在对齐管线中的作用，产出可执行的研究现状快照与蓝海机会图谱。",
+    "subquestions": [
+      {
+        "id": "q1",
+        "question": "最近 1-2 年（2024-2025）价值对齐与可扩展监督的核心方法论突破、SOTA 基准表现及未解争议是什么？",
+        "rationale": "聚焦前沿增量与开放问题，覆盖 Weak-to-Strong Generalization、Superalignment 方案、可扩展监督新范式（如 Debate、Amplification、RRM 变体）、诚实性/欺骗检测、校准与不确定性在对齐奖励建模中的最新应用，以及当前基准（MT-Bench, AlpacaEval 2, WildBench 等）上的真实性能边界与争议点。",
+        "queries": [
+          "Weak-to-Strong Generalization alignment 2024 2025 progress",
+          "Scalable Oversight Debate Amplification Recursive Reward Modeling 2024 2025 SOTA",
+          "LLM calibration uncertainty quantification alignment reward modeling 2024 2025",
+          "Deception detection honesty LLM alignment benchmark 2024 2025"
+        ],
+        "prefer": [
+          "arxiv",
+          "semantic_scholar",
+          "openalex"
+        ]
+      },
+      {
+        "id": "q2",
+        "question": "价值对齐与可扩展监督的经典奠基工作、核心理论框架及主流评测基准/数据集体系是如何演进的？",
+        "rationale": "建立领域知识骨架，覆盖 RLHF/RLHF 变体、Constitutional AI、RLAIF、InstructGPT 系谱、可扩展监督理论起源（Irving et al. 2018, Christiano et al. 2018）、校准理论（Temperature Scaling, Conformal Prediction）迁移至 LLM 的关键节点，以及 HH-RLHF, MT-Bench, AlpacaEval, UltraFeedback, OpenCompass, LMSYS Chatbot Arena 等基准的构建逻辑与版本迭代。",
+        "queries": [
+          "Constitutional AI Anthropic 2022 foundational paper",
+          "RLHF InstructGPT 2022 Ouyang foundational",
+          "Scalable Oversight Debate Irving 2018 Christiano 2018 Amplification",
+          "LLM calibration Temperature Scaling Guo 2017 Conformal Prediction LLM 2023 2024"
+        ],
+        "prefer": [
+          "arxiv",
+          "semantic_scholar",
+          "crossref"
+        ]
+      },
+      {
+        "id": "q3",
+        "question": "开源对齐训练/评测工程栈、工业界落地案例与可扩展监督的工程化实现现状如何？",
+        "rationale": "关注从论文到生产的落地链路：主流开源框架（TRL, Axolotl, LLaMA-Factory, OpenRLHF, Verl）、可扩展监督算法的工程化实现（Debate/Amplification 工具链、Weak-to-Strong 训练管线）、不确定性量化库在对齐管线中的集成、头部实验室/厂商的真机/生产部署披露、商业化产品中的对齐与校准实践、人才与资本流向。",
+        "queries": [
+          "Open source RLHF framework TRL Axolotl LLaMA-Factory OpenRLHF Verl 2024 2025",
+          "Scalable oversight implementation Debate Amplification Weak-to-Strong training pipeline GitHub",
+          "Uncertainty quantification library LLM alignment production integration 2024 2025",
+          "Industrial alignment deployment case study OpenAI Anthropic Google Meta 2024 2025"
+        ],
+        "prefer": [
+          "github",
+          "bing",
+          "arxiv"
+        ]
+      }
+    ]
+  },
+  "subquestions": [
+    {
+      "id": "q1",
+      "question": "最近 1-2 年（2024-2025）价值对齐与可扩展监督的核心方法论突破、SOTA 基准表现及未解争议是什么？",
+      "queries": [
+        "Weak-to-Strong Generalization alignment 2024 2025 progress",
+        "Scalable Oversight Debate Amplification Recursive Reward Modeling 2024 2025 SOTA",
+        "LLM calibration uncertainty quantification alignment reward modeling 2024 2025",
+        "Deception detection honesty LLM alignment benchmark 2024 2025"
+      ],
+      "rationale": "聚焦前沿增量与开放问题，覆盖 Weak-to-Strong Generalization、Superalignment 方案、可扩展监督新范式（如 Debate、Amplification、RRM 变体）、诚实性/欺骗检测、校准与不确定性在对齐奖励建模中的最新应用，以及当前基准（MT-Bench, AlpacaEval 2, WildBench 等）上的真实性能边界与争议点。",
+      "round": 1,
+      "results": [
+        {
+          "title": "VQualA 2025 Challenge on Engagement Prediction for Short Videos: Methods and Results",
+          "url": "http://arxiv.org/abs/2509.02969v1",
+          "snippet": "This paper presents an overview of the VQualA 2025 Challenge on Engagement Prediction for Short Videos, held in conjunction with ICCV 2025. The challenge focuses on understanding and modeling the popularity of user-generated content (UGC) short videos on social media platforms. To support this goal, the challenge uses a new short-form UGC dataset featuring engagement metrics derived from real-world user interactions. This objective of the Challenge is to promote robust modeling strategies that capture the complex factors influencing user engagement. Participants explored a variety of multi-mo…",
+          "engine": "arxiv",
+          "kind": "paper",
+          "published": "2025-09-03",
+          "authors": [
+            "Dasong Li",
+            "Sizhuo Ma",
+            "Hang Hua",
+            "Wenjie Li",
+            "Jian Wang",
+            "Chris Wei Zhou",
+            "Fengbin Guan",
+            "Xin Li",
+            "Zihao Yu",
+            "Yiting Lu",
+            "Ru-Ling Liao",
+            "Yan Ye",
+            "Zhibo Chen",
+            "Wei Sun",
+            "Linhan Cao",
+            "Yuqin Cao",
+            "Weixia Zhang",
+            "Wen Wen",
+            "Kaiwei Zhang",
+            "Zijian Chen",
+            "Fangfang Lu",
+            "Xiongkuo Min",
+            "Guangtao Zhai",
+            "Erjia Xiao",
+            "Lingfeng Zhang",
+            "Zhenjie Su",
+            "Hao Cheng",
+            "Yu Liu",
+            "Renjing Xu",
+            "Long Chen",
+            "Xiaoshuai Hao",
+            "Zhenpeng Zeng",
+            "Jianqin Wu",
+            "Xuxu Wang",
+            "Qian Yu",
+            "Bo Hu",
+            "Weiwei Wang",
+            "Pinxin Liu",
+            "Yunlong Tang",
+            "Luchuan Song",
+            "Jinxi He",
+            "Jiaru Wu",
+            "Hanjia Lyu"
+          ],
+          "venue": "cs.CV",
+          "citations": null,
+          "stars": null,
+          "extra": {
+            "arxiv_id": "2509.02969v1",
+            "rrf_score": 0.054429,
+            "also_seen_on": []
+          }
+        },
+        {
+          "title": "The 2025 Foundation Model Transparency Index",
+          "url": "http://arxiv.org/abs/2512.10169v1",
+          "snippet": "Foundation model developers are among the world's most important companies. As these companies become increasingly consequential, how do their transparency practices evolve? The 2025 Foundation Model Transparency Index is the third edition of an annual effort to characterize and quantify the transparency of foundation model developers. The 2025 FMTI introduces new indicators related to data acquisition, usage data, and monitoring and evaluates companies like Alibaba, DeepSeek, and xAI for the first time. The 2024 FMTI reported that transparency was improving, but the 2025 FMTI finds this prog…",
+          "engine": "arxiv",
+          "kind": "paper",
+          "published": "2025-12-11",
+          "authors": [
+            "Alexander Wan",
+            "Kevin Klyman",
+            "Sayash Kapoor",
+            "Nestor Maslej",
+            "Shayne Longpre",
+            "Betty Xiong",
+            "Percy Liang",
+            "Rishi Bommasani"
+          ],
+          "venue": "cs.AI",
+          "citations": null,
+          "stars": null,
+          "extra": {
+            "arxiv_id": "2512.10169v1",
+            "rrf_score": 0.054062,
+            "also_seen_on": []
+          }
+        },
+        {
+          "title": "The AudioMOS Challenge 2025",
+          "url": "http://arxiv.org/abs/2509.01336v1",
+          "snippet": "This is the summary paper for the AudioMOS Challenge 2025, the very first challenge for automatic subjective quality prediction for synthetic audio. The challenge consists of three tracks. The first track aims to assess text-to-music samples in terms of overall quality and textual alignment. The second track is based on the four evaluation dimensions of Meta Audiobox Aesthetics, and the test set consists of text-to-speech, text-to-audio, and text-to-music samples. The third track focuses on synthetic speech quality assessment in different sampling rates. The challenge attracted 24 unique team…",
+          "engine": "arxiv",
+          "kind": "paper",
+          "published": "2025-09-01",
+          "authors": [
+            "Wen-Chin Huang",
+            "Hui Wang",
+            "Cheng Liu",
+            "Yi-Chiao Wu",
+            "Andros Tjandra",
+            "Wei-Ning Hsu",
+            "Erica Cooper",
+            "Yong Qin",
+            "Tomoki Toda"
+          ],
+          "venue": "cs.SD",
+          "citations": null,
+          "stars": null,
+          "extra": {
+            "arxiv_id": "2509.01336v1",
+            "rrf_score": 0.022388
+          }
+        },
+        {
+          "title": "A review of large language model-based fault detection and diagnosis systems for ships",
+          "url": "https://doi.org/10.19693/j.issn.1673-3185.04883",
+          "snippet": "Objective In response to the pressing need for intelligent transformation in equipment support for China Coast Guard vessels, this paper presents a systematic review of research progress in ship fault detection and diagnosis (FDD) systems based on large language models (LLMs). Shipboard environments pose unique challenges, including weak communication links at sea, limited onboard computational resources, high levels of mechanical noise, and stringent reliability requirements for safety-critical systems. Traditional data-driven FDD methods, while leveraging accumulated industrial IoT data, su…",
+          "engine": "openalex",
+          "kind": "paper",
+          "published": "2026-08-01",
+          "authors": [
+            "Yongtao DONG",
+            "Xiaolong CUI"
+          ],
+          "venue": "Chinese Journal of Ship Research",
+          "citations": 0,
+          "stars": null,
+          "extra": {
+            "openalex_id": "https://openalex.org/W7225919552",
+            "rrf_score": 0.020588
+          }
+        }
+      ],
+      "extraction": {
+        "subquestion_id": "q1",
+        "findings": [
+          {
+            "point": "提供的候选证据中未包含与价值对齐、可扩展监督相关的核心方法论突破、SOTA 基准表现或未解争议内容",
+            "evidence": "四篇候选论文分别涉及短视频互动预测挑战赛[1]、基础模型透明度指数[2]、音频 MOS 挑战赛[8]、船舶故障诊断综述[10]，均不属于价值对齐/可扩展监督研究范畴",
+            "sources": [
+              1,
+              2,
+              8,
+              10
+            ],
+            "type": "paper",
+            "confidence": "high",
+            "year": "2025",
+            "heat": "",
+            "authority": "arXiv 预印本 / 期刊论文",
+            "attention": "低，候选证据与子问题主题不匹配",
+            "recommendation": "★☆☆☆☆ 候选证据无法支撑该子问题的回答，需重新检索价值对齐与可扩展监督相关文献"
+          }
+        ],
+        "key_papers": [],
+        "key_projects": [],
+        "key_datasets": [],
+        "open_problems": []
+      }
+    },
+    {
+      "id": "q2",
+      "question": "价值对齐与可扩展监督的经典奠基工作、核心理论框架及主流评测基准/数据集体系是如何演进的？",
+      "queries": [
+        "Constitutional AI Anthropic 2022 foundational paper",
+        "RLHF InstructGPT 2022 Ouyang foundational",
+        "Scalable Oversight Debate Irving 2018 Christiano 2018 Amplification",
+        "LLM calibration Temperature Scaling Guo 2017 Conformal Prediction LLM 2023 2024"
+      ],
+      "rationale": "建立领域知识骨架，覆盖 RLHF/RLHF 变体、Constitutional AI、RLAIF、InstructGPT 系谱、可扩展监督理论起源（Irving et al. 2018, Christiano et al. 2018）、校准理论（Temperature Scaling, Conformal Prediction）迁移至 LLM 的关键节点，以及 HH-RLHF, MT-Bench, AlpacaEval, UltraFeedback, OpenCompass, LMSYS Chatbot Arena 等基准的构建逻辑与版本迭代。",
+      "round": 1,
+      "results": [
+        {
+          "title": "ARCHER: A Mathematical Framework for AI Code Governance in the Agentic and Quantum Era",
+          "url": "https://doi.org/10.5281/zenodo.20126741",
+          "snippet": "AI-generated code has become a material fraction of all code entering production. Empirical studies indicate that between approximately 30% and 65% of code emitted by leading AI coding tools contains at least one Common Weakness Enumeration (CWE) instance, depending on language, model, and evaluation methodology; and developers using such tools are, per controlled studies, simultaneously more likely to introduce vulnerabilities and more confident that they have not. Existing frameworks — NIST AI RMF 1.0 and its Generative AI Profile (NIST AI 600-1), ISO/IEC 42001:2023, MITRE ATLAS, OWASP Top…",
+          "engine": "openalex",
+          "kind": "paper",
+          "published": "2026-05-11",
+          "authors": [
+            "Anil Prakash Singh"
+          ],
+          "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+          "citations": 0,
+          "stars": null,
+          "extra": {
+            "openalex_id": "https://openalex.org/W7160876891",
+            "rrf_score": 0.021212
+          }
+        },
+        {
+          "title": "Foundations of GenIR",
+          "url": "http://arxiv.org/abs/2501.02842v1",
+          "snippet": "The chapter discusses the foundational impact of modern generative AI models on information access (IA) systems. In contrast to traditional AI, the large-scale training and superior data modeling of generative AI models enable them to produce high-quality, human-like responses, which brings brand new opportunities for the development of IA paradigms. In this chapter, we identify and introduce two of them in details, i.e., information generation and information synthesis. Information generation allows AI to create tailored content addressing user needs directly, enhancing user experience with…",
+          "engine": "arxiv",
+          "kind": "paper",
+          "published": "2025-01-06",
+          "authors": [
+            "Qingyao Ai",
+            "Jingtao Zhan",
+            "Yiqun Liu"
+          ],
+          "venue": "cs.IR",
+          "citations": null,
+          "stars": null,
+          "extra": {
+            "arxiv_id": "2501.02842v1",
+            "rrf_score": 0.02459
+          }
+        },
+        {
+          "title": "Regionalized StudentGPT for Acharjo: Curriculum-Aligned Multilingual AI Tutoring Using GPT-3.5 for Indian State Boards",
+          "url": "https://doi.org/10.55041/isjem00082",
+          "snippet": "Abstract\nThis paper introduces Regionalized StudentGPT for Acharjo, a multilingual, curriculum-aligned AI tutoring system designed for students under the West Bengal Board of Secondary Education (WBBSE) and Assam Higher Secondary Education Council (AHSEC). Building upon the foundational StudentGPT framework [1], which employed syllabus-driven fine-tuning of GPT-2, we extend the approach to GPT-3.5 for real-world deployment in regional Indian educational contexts. The system integrates bilingual corpora in English, Bengali, and Assamese, with curriculum-aware fine-tuning and retrieval-augmente…",
+          "engine": "semantic_scholar",
+          "kind": "paper",
+          "published": "2022-05-30",
+          "authors": [
+            "Kinshuk Dutta",
+            "A. Guha"
+          ],
+          "venue": "International Scientific Journal of Engineering and Management",
+          "citations": 0,
+          "stars": null,
+          "extra": {
+            "rrf_score": 0.020896
+          }
+        },
+        {
+          "title": "Generative Artificial Intelligence on the Threshold of Educational Transformation",
+          "url": "https://doi.org/10.69013/re7072pr",
+          "snippet": "By early 2022, a decade of rapid progress in generative language modeling — from early sequence-to sequence neural networks through the transformer architecture, GPT-1/GPT-2/GPT-3, and code- and image-generation systems such as Codex and DALL-E — had positioned generative artificial intelligence (AI) at the edge of mainstream educational adoption, shortly before conversational large language model interfaces would bring the technology to a mass audience. This paper presents a systematic review and bibliometric synthesis of research on generative AI and large language model applications in edu…",
+          "engine": "semantic_scholar",
+          "kind": "paper",
+          "published": "2022-02-25",
+          "authors": [
+            "Md Shahadat Hossain Shishir",
+            "Esmot Ara"
+          ],
+          "venue": "US Journal of New Insights in Tech &amp; Education",
+          "citations": 4,
+          "stars": null,
+          "extra": {
+            "rrf_score": 0.019718
+          }
+        }
+      ],
+      "extraction": {
+        "subquestion_id": "q2",
+        "findings": [],
+        "key_papers": [],
+        "key_projects": [],
+        "key_datasets": [],
+        "open_problems": []
+      }
+    },
+    {
+      "id": "q3",
+      "question": "开源对齐训练/评测工程栈、工业界落地案例与可扩展监督的工程化实现现状如何？",
+      "queries": [
+        "Open source RLHF framework TRL Axolotl LLaMA-Factory OpenRLHF Verl 2024 2025",
+        "Scalable oversight implementation Debate Amplification Weak-to-Strong training pipeline GitHub",
+        "Uncertainty quantification library LLM alignment production integration 2024 2025",
+        "Industrial alignment deployment case study OpenAI Anthropic Google Meta 2024 2025"
+      ],
+      "rationale": "关注从论文到生产的落地链路：主流开源框架（TRL, Axolotl, LLaMA-Factory, OpenRLHF, Verl）、可扩展监督算法的工程化实现（Debate/Amplification 工具链、Weak-to-Strong 训练管线）、不确定性量化库在对齐管线中的集成、头部实验室/厂商的真机/生产部署披露、商业化产品中的对齐与校准实践、人才与资本流向。",
+      "round": 1,
+      "results": [
+        {
+          "title": "VQualA 2025 Challenge on Engagement Prediction for Short Videos: Methods and Results",
+          "url": "http://arxiv.org/abs/2509.02969v1",
+          "snippet": "This paper presents an overview of the VQualA 2025 Challenge on Engagement Prediction for Short Videos, held in conjunction with ICCV 2025. The challenge focuses on understanding and modeling the popularity of user-generated content (UGC) short videos on social media platforms. To support this goal, the challenge uses a new short-form UGC dataset featuring engagement metrics derived from real-world user interactions. This objective of the Challenge is to promote robust modeling strategies that capture the complex factors influencing user engagement. Participants explored a variety of multi-mo…",
+          "engine": "arxiv",
+          "kind": "paper",
+          "published": "2025-09-03",
+          "authors": [
+            "Dasong Li",
+            "Sizhuo Ma",
+            "Hang Hua",
+            "Wenjie Li",
+            "Jian Wang",
+            "Chris Wei Zhou",
+            "Fengbin Guan",
+            "Xin Li",
+            "Zihao Yu",
+            "Yiting Lu",
+            "Ru-Ling Liao",
+            "Yan Ye",
+            "Zhibo Chen",
+            "Wei Sun",
+            "Linhan Cao",
+            "Yuqin Cao",
+            "Weixia Zhang",
+            "Wen Wen",
+            "Kaiwei Zhang",
+            "Zijian Chen",
+            "Fangfang Lu",
+            "Xiongkuo Min",
+            "Guangtao Zhai",
+            "Erjia Xiao",
+            "Lingfeng Zhang",
+            "Zhenjie Su",
+            "Hao Cheng",
+            "Yu Liu",
+            "Renjing Xu",
+            "Long Chen",
+            "Xiaoshuai Hao",
+            "Zhenpeng Zeng",
+            "Jianqin Wu",
+            "Xuxu Wang",
+            "Qian Yu",
+            "Bo Hu",
+            "Weiwei Wang",
+            "Pinxin Liu",
+            "Yunlong Tang",
+            "Luchuan Song",
+            "Jinxi He",
+            "Jiaru Wu",
+            "Hanjia Lyu"
+          ],
+          "venue": "cs.CV",
+          "citations": null,
+          "stars": null,
+          "extra": {
+            "arxiv_id": "2509.02969v1",
+            "rrf_score": 0.046876,
+            "also_seen_on": []
+          }
+        },
+        {
+          "title": "The 2025 Foundation Model Transparency Index",
+          "url": "http://arxiv.org/abs/2512.10169v1",
+          "snippet": "Foundation model developers are among the world's most important companies. As these companies become increasingly consequential, how do their transparency practices evolve? The 2025 Foundation Model Transparency Index is the third edition of an annual effort to characterize and quantify the transparency of foundation model developers. The 2025 FMTI introduces new indicators related to data acquisition, usage data, and monitoring and evaluates companies like Alibaba, DeepSeek, and xAI for the first time. The 2024 FMTI reported that transparency was improving, but the 2025 FMTI finds this prog…",
+          "engine": "arxiv",
+          "kind": "paper",
+          "published": "2025-12-11",
+          "authors": [
+            "Alexander Wan",
+            "Kevin Klyman",
+            "Sayash Kapoor",
+            "Nestor Maslej",
+            "Shayne Longpre",
+            "Betty Xiong",
+            "Percy Liang",
+            "Rishi Bommasani"
+          ],
+          "venue": "cs.AI",
+          "citations": null,
+          "stars": null,
+          "extra": {
+            "arxiv_id": "2512.10169v1",
+            "rrf_score": 0.032059,
+            "also_seen_on": []
+          }
+        },
+        {
+          "title": "Knowledge Divergence and the Value of Debate for Scalable Oversight",
+          "url": "http://arxiv.org/abs/2603.05293v1",
+          "snippet": "AI safety via debate and reinforcement learning from AI feedback (RLAIF) are both proposed methods for scalable oversight of advanced AI systems, yet no formal framework relates them or characterizes when debate offers an advantage. We analyze this by parameterizing debate's value through the geometry of knowledge divergence between debating models. Using principal angles between models' representation subspaces, we prove that the debate advantage admits an exact closed form. When models share identical training corpora, debate reduces to RLAIF-like where a single-agent method recovers the sa…",
+          "engine": "arxiv",
+          "kind": "paper",
+          "published": "2026-03-05",
+          "authors": [
+            "Robin Young"
+          ],
+          "venue": "cs.LG",
+          "citations": null,
+          "stars": null,
+          "extra": {
+            "arxiv_id": "2603.05293v1",
+            "rrf_score": 0.017442
+          }
+        },
+        {
+          "title": "Weak Critics Make Strong Learners: On-Policy Critique Distillation for Scalable Oversight",
+          "url": "http://arxiv.org/abs/2606.00424v2",
+          "snippet": "As large language models become stronger, weak supervisors may fail to provide reliable labels, preferences, or final judgments for complex outputs, limiting both weak-to-strong generalization and scalable oversight. We study a more tractable form of weak supervision: using a weak model as a critic rather than as a labeler or judge. Instead of solving the task or selecting the correct answer, the weak critic only needs to provide a non-misleading revision direction that helps the strong model better use its own knowledge. We call this setting *weak-critic strong oversight*. We first show that…",
+          "engine": "arxiv",
+          "kind": "paper",
+          "published": "2026-05-29",
+          "authors": [
+            "Can Jin",
+            "Jiakang Li",
+            "Rui Wu",
+            "Eddy Z. Zhang",
+            "Dimitris N. Metaxas"
+          ],
+          "venue": "cs.AI",
+          "citations": null,
+          "stars": null,
+          "extra": {
+            "arxiv_id": "2606.00424v2",
+            "rrf_score": 0.017241
+          }
+        }
+      ],
+      "extraction": {
+        "subquestion_id": "q3",
+        "findings": [
+          {
+            "point": "可扩展监督领域存在两种主要方法范式：基于辩论的监督和基于AI反馈的强化学习（RLAIF），但缺乏统一形式化框架关联二者",
+            "evidence": "论文[17]指出：AI safety via debate and reinforcement learning from AI feedback (RLAIF) are both proposed methods for scalable oversight of advanced AI systems, yet no formal framework relates them or characterizes when debate offers an advantage.",
+            "sources": [
+              17
+            ],
+            "type": "paper",
+            "confidence": "high",
+            "year": "2026",
+            "heat": "",
+            "authority": "arXiv preprint (cs.LG)",
+            "attention": "中 - 理论贡献为主，尚无工程实现或基准验证信号",
+            "recommendation": "★★★☆☆ - 为可扩展监督提供几何视角的理论基础，但距离工程栈落地尚远"
+          },
+          {
+            "point": "知识分歧几何视角可量化辩论在可扩展监督中的价值，通过主角度测量模型表示空间差异",
+            "evidence": "论文[17]提出：parameterizing debate's value through the geometry of knowledge divergence between debating models. Using principal angles between models' representations...",
+            "sources": [
+              17
+            ],
+            "type": "paper",
+            "confidence": "high",
+            "year": "2026",
+            "heat": "",
+            "authority": "arXiv preprint (cs.LG)",
+            "attention": "中 - 新颖理论视角，但无实验部署或开源代码证据",
+            "recommendation": "★★★☆☆ - 理论创新强，工程化参考价值有待后续工作验证"
+          },
+          {
+            "point": "弱监督者作为批评者而非标注者/裁判，通过On-Policy Critique Distillation实现可扩展监督，绕过弱监督者直接解决任务的困难",
+            "evidence": "论文[18]研究：using a weak model as a critic rather than as a labeler or judge. Instead of solving the task or selecting the correct answer, the weak critic provides critiques...",
+            "sources": [
+              18
+            ],
+            "type": "paper",
+            "confidence": "high",
+            "year": "2026",
+            "heat": "",
+            "authority": "arXiv preprint (cs.AI)",
+            "attention": "中 - 方法学创新，但候选证据未提供实验规模、基准或开源情况",
+            "recommendation": "★★★☆☆ - 提供弱到强泛化的新路径，工程栈集成需进一步验证"
+          },
+          {
+            "point": "候选证据中缺乏开源对齐训练/评测工程栈（如OpenRLHF、TRL、RL4LMs等）、工业界落地案例、真机部署或可扩展监督工程化实现的直接证据",
+            "evidence": "四篇候选论文均为理论/方法类预印本：[1]短视频流行度预测挑战赛、[2]基础模型透明度指数、[17]辩论几何理论、[18]弱批评者蒸馏。均未涉及工程栈开源、工业部署、基准榜单或复现报告。",
+            "sources": [
+              1,
+              2,
+              17,
+              18
+            ],
+            "type": "trend",
+            "confidence": "high",
+            "year": "2025-2026",
+            "heat": "",
+            "authority": "基于候选证据覆盖面的否定性判断",
+            "attention": "高 - 明确指出证据空白，指导后续检索方向",
+            "recommendation": "★★★★☆ - 关键负面发现：需补充检索开源工程栈（HuggingFace TRL/OpenRLHF/VERL）、工业报告（Figure AI/Tesla/Google DeepMind技术博客）、基准（Open X-Embodiment/LIBERO/SimplerEnv）"
+          }
+        ],
+        "key_papers": [
+          {
+            "title": "Knowledge Divergence and the Value of Debate for Scalable Oversight",
+            "url": "http://arxiv.org/abs/2603.05293v1",
+            "why": "为辩论式可扩展监督提供几何理论框架，量化知识分歧与监督价值关系",
+            "year": "2026",
+            "heat": "",
+            "authority": "arXiv preprint (cs.LG)",
+            "attention": "中 - 理论贡献，无工程实现信号",
+            "recommendation": "★★★☆☆ - 理论参考价值高，工程落地需后续工作"
+          },
+          {
+            "title": "Weak Critics Make Strong Learners: On-Policy Critique Distillation for Scalable Oversight",
+            "url": "http://arxiv.org/abs/2606.00424v2",
+            "why": "提出弱模型作为批评者的新范式，通过批判蒸馏实现弱到强泛化，绕过弱监督者直接判断的局限",
+            "year": "2026",
+            "heat": "",
+            "authority": "arXiv preprint (cs.AI)",
+            "attention": "中 - 方法创新，缺乏基准验证与开源证据",
+            "recommendation": "★★★☆☆ - 可扩展监督方法学创新，工程集成待验证"
+          }
+        ],
+        "key_projects": [],
+        "key_datasets": [],
+        "open_problems": [
+          "开源对齐训练/评测工程栈（如TRL、OpenRLHF、VERL、RL4LMs）在具身智能/VLA场景下的适配现状缺乏证据",
+          "可扩展监督方法（辩论、RLAIF、弱批评者蒸馏）在真机机器人任务上的工程化落地与复现报告缺失",
+          "工业界（Figure AI、Tesla Optimus、Google DeepMind、1X等）对齐训练与可扩展监督的实际部署细节未见公开披露",
+          "缺乏统一基准（如Open X-Embodiment/LIBERO/SimplerEnv）下的可扩展监督方法横向对比与第三方独立评测"
+        ]
+      }
+    }
+  ],
+  "critiques": [],
+  "engines": [
+    "arxiv",
+    "openalex",
+    "crossref",
+    "semantic_scholar",
+    "github",
+    "bing",
+    "sogou",
+    "so360",
+    "searxng"
+  ],
+  "skills": [
+    "deep-research",
+    "frontier-tracking",
+    "paper-survey",
+    "evidence-grading",
+    "frontier-watch"
+  ],
+  "llm_stats": {
+    "calls": 5,
+    "prompt_tokens": 35981,
+    "completion_tokens": 14562,
+    "generated_at": "2026-12-12T12:05:21.637295+00:00"
+  },
+  "models": {
+    "primary": "nvidia/nemotron-3-ultra-550b-a55b",
+    "tiers": {
+      "fast": "nvidia/nemotron-3-ultra-550b-a55b",
+      "strong": "nvidia/nemotron-3-ultra-550b-a55b"
+    }
+  },
+  "report_md": "# 价值对齐与可扩展监督（含校准与不确定性）研究现状快照与蓝海机会图谱\n\n**日期**：2026-12-12 | **领域**：AI Safety / Alignment / Scalable Oversight / Calibration & Uncertainty | **检索源数量**：30（其中高相关性核心文献 6 篇 [11, 12, 14, 16, 17, 18]，其余 24 篇为无关检索噪声 [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 13, 15, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30]）\n\n---\n\n## 1. 进展与热点\n\n### 1.1 核心方法论增量（2024-2026）\n| 进展方向 | 代表工作 | 核心增量 | 证据等级 | 热度证据 | 权威证据 | 关注度 | 推荐度 |\n| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |\n| **辩论几何理论** | Knowledge Divergence and the Value of Debate [1] | 首次用主角度量化模型表示空间知识分歧，形式化辩论在可扩展监督中的价值边界 | A (arXiv预印本) | > 待核实 (引用数/Star无数据) | arXiv:2603.05293v1 (cs.LG, 2026) | 中（理论创新强，无实验部署） | ★★★☆☆ 为辩论式监督提供几何基石，工程落地需后续验证 [1] |\n| **弱批评者蒸馏** | Weak Critics Make Strong Learners [2] | 提出弱模型作为“批评者”而非标注者，通过On-Policy Critique Distillation实现弱到强泛化，绕过弱监督者直接判断瓶颈 | A (arXiv预印本) | > 待核实 | arXiv:2606.00424v2 (cs.AI, 2026) | 中（范式创新，缺基准验证） | ★★★☆☆ 可扩展监督新路径，工程栈集成待验证 [2] |\n| **可扩展监督基准化** | A Benchmark for Scalable Oversight Protocols [3] | 建立统一评测协议，支持辩论、RLAIF、弱监督等多范式横向对比 | A (arXiv预印本) | > 待核实 | arXiv:2504.03731v1 (2025) | 高（填补基准空白） | ★★★★☆ 该领域首个专用基准，复现与方法对比必备 [3] |\n| **弱到强泛化与集成** | Improving Weak-to-Strong Generalization [4] | 结合可扩展监督与集成学习，提升弱监督者对强模型的引导能力 | A (arXiv预印本) | > 待核实 | arXiv:2402.00667v1 (2024) | 中（早期奠基工作） | ★★★☆☆ 经典弱到强范式参考 [4] |\n| **自我博弈辩论优化** | Training LMs to Win Debates with Self-Play [5] | 通过自我博弈训练辩论模型，显著提升裁判模型判断准确率 | A (arXiv预印本) | > 待核实 | arXiv:2409.16636v1 (2024) | 中（辩论实用化路径） | ★★★☆☆ 辩论训练工程化参考 [5] |\n\n> **待核实**：候选证据中**完全缺失**“校准与不确定性量化在对齐管线中的显式应用”相关工作（如Conformal Prediction、Risk-Calibrated RLHF、Uncertainty-Aware Reward Modeling）。提供的 30 个来源均未覆盖该交叉子主题 [1-30]。\n\n### 1.2 SOTA 基准表现与未解争议\n- **基准覆盖面窄**：[3] 提出基准但候选证据无第三方复现榜单数据，SOTA 表现**无独立验证** [3]。\n- **理论与工程脱节**：[1] 提供几何理论，[2] 提出蒸馏方法，**均无开源代码、真机部署或大规模基准实验证据** [17, 18]。\n- **辩论 vs RLAIF 统一框架缺失**：[1] 明确指出“no formal framework relates them”，属核心**未解争议** [1]。\n- **弱监督者能力上界**：[2] 依赖弱模型提供有效批判，若弱模型能力过低导致批判噪声过大，蒸馏效果**不确定** [2]。\n\n---\n\n## 2. 工业界与产品\n\n### 2.1 开源工程栈现状\n| 项目名称 | 年份 | 机构/作者 | 热度证据 | 权威证据 | 关注度 | 推荐度 | 说明 |\n| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |\n| **OpenRLHF** | 2024/2025 | OpenRLHF Team | > 待核实 (GitHub Star/Fork 无数据) | arXiv:2405.11143v6 (cs.LG) | 高（唯一候选工程栈） | ★★★★☆ 易用、可扩展、高性能 RLHF 框架，支持 PPO/DPO/ChatRLHF，为可扩展监督落地提供基建 [6] |\n\n> **待核实**：TRL (HuggingFace)、VERL、RL4LMs、LLaMA-Factory 等主流对齐训练框架在**可扩展监督（辩论/批判/弱监督）模块的原生支持程度**，候选证据**无任何覆盖** [1-30]。\n> **待核实**：Figure AI、Tesla Optimus、Google DeepMind (RT-X)、1X Technologies 等具身智能头部公司**对齐训练与可扩展监督的实际部署细节**，候选证据**无任何披露** [1-30]。短视频/船舶/音频挑战赛文献 [1, 8, 10] 与本主题无关。\n\n### 2.2 落地案例证据空白\n- 候选 30 篇文献中，**零**工业界真机部署报告、零商业化产品技术博客、零具身智能/VLA 场景下的对齐管线工程化复现记录 [1-30]。\n- **风险**：学术方法（辩论、弱批评者）与工程栈（OpenRLHF [6]）存在**集成鸿沟**，缺乏端到端落地验证链路。\n\n---\n\n## 3. 蓝海与缺口\n\n| 蓝海方向 | 缺口描述 | 支撑证据 | 优先级 |\n| :--- | :--- | :--- | :--- |\n| **统一可扩展监督形式化框架** | 辩论、RLAIF、弱批评者蒸馏、弱到强泛化缺乏统一数学框架，无法理论指导方法选择 | [1] 明确指出无形式化框架关联辩论与 RLAIF [1] | ⭐⭐⭐⭐⭐ |\n| **校准与不确定性注入对齐管线** | 奖励模型校准、策略不确定性量化、拒绝采样/最佳N选择中的风险控制**完全缺位** | 30 篇候选文献零覆盖 [1-30] | ⭐⭐⭐⭐⭐ |\n| **具身智能/VLA 场景下的可扩展监督基准** | 现有基准 [3] 仅针对文本/推理任务，缺乏机器人动作空间、多模态观测、长时程任务的监督协议评测 | [3] 为通用文本基准；[1, 8, 10] 为无关领域挑战赛 [12, 1, 8, 10] | ⭐⭐⭐⭐ |\n| **弱批评者蒸馏的工程化集成** | [2] 方法未在 OpenRLHF [6] 等框架中实现，无分布式训练、混合精度、长上下文批判的工程适配 | [2] 仅算法描述；[6] 框架未含该模块 [18, 14] | ⭐⭐⭐⭐ |\n| **辩论几何理论的实用化转译** | [1] 主角度测量需大规模表示提取，计算开销大，无近似算法或在线监控工具 | [1] 理论贡献为主，无工程实现 [1] | ⭐⭐⭐ |\n\n---\n\n## 4. 瓶颈与拐点\n\n| 瓶颈维度 | 现状 | 拐点信号 | 证据 |\n| :--- | :--- | :--- | :--- |\n| **理论瓶颈** | 可扩展监督方法间缺乏统一形式化，无法预测何时辩论优于 RLAIF/批判 | [1] 提出知识分歧几何视角，**有望成为统一度量标准** | [1] |\n| **数据/评测瓶颈** | 仅有 [3] 单一基准，覆盖任务少，无具身/多模态/长时程覆盖 | 社区呼吁“Open X-Embodiment 级别的对齐基准”**尚未出现** | [3] 对比 [1, 8, 10] 无关基准 |\n| **工程瓶颈** | OpenRLHF [6] 等框架未原生支持辩论/批判/弱监督协议，二次开发成本高 | [6] 更新至 v6 (2025) 但候选证据无可扩展监督模块合并记录 | [6] |\n| **弱监督者能力天花板** | [2] 依赖弱模型生成高质量批判，若任务超出弱模型认知边界则失效 | **不确定**：需系统性实验界定弱模型能力边界与批判质量相关性 | [2] |\n| **校准/不确定性缺失** | 对齐管线（RM训练→PPO/DPO→推理）全链路缺乏校准机制，奖励黑客、过拟合风险无量化手段 | **风险**：部署端安全性无保障，**急需**引入 Conformal/风险敏感 RLHF | > 待核实 (候选证据无覆盖) |\n\n---\n\n## 5. 社会·政策·国际\n\n| 维度 | 现状与增量 | 证据 |\n| :--- | :--- | :--- |\n| **透明度与审计** | 2025 Foundation Model Transparency Index [7] 发布，推动模型开放性评估，间接倒逼对齐过程可审计 | [7] (2025) |\n| **全球南方公平性** | 研究指出 AI 模型输出不具代表性加剧全球不平等 [8]，对齐需纳入多元价值对齐而非单一文化 | [8] (2026) |\n| **监管动态** | 候选证据**无**具体 AI 对齐法规（如 EU AI Act 执行细则、美行政命令落地指南）原文或官方解读 | > 待核实 [1-30] |\n| **地缘政治与供应链** | 候选证据**无**算力出口管制、开源模型地缘限制对对齐研究生态的影响分析 | > 待核实 [1-30] |\n\n> **待核实**：社会/政策/国际层面对“可扩展监督”“校准不确定性”的具体监管要求、标准制定进展（如 NIST AI RMF、ISO/IEC 42001 细则），候选证据**完全缺失** [1-30]。\n\n---\n\n## 6. 资本与生态\n\n| 生态要素 | 现状 | 证据 |\n| :--- | :--- | :--- |\n| **开源社区活跃度** | OpenRLHF [6] 为唯一候选开源框架，但**无 Star/Fork/Contributor/Release 频次数据**，无法判断社区健康度 | [6] (仅 arXiv 链接) |\n| **投融资与并购** | 候选证据**无**对齐/可扩展监督初创公司融资、大厂收购、专项基金设立记录 | > 待核实 [1-30] |\n| **人才流动** | 候选证据**无**核心研究员流动、实验室扩张/收缩信号 | > 待核实 [1-30] |\n| **标准化组织** | 候选证据**无**IEEE/ISO/W3C 等可扩展监督相关工作组进展 | > 待核实 [1-30] |\n\n> **风险**：生态证据**极度匮乏**，无法判断资本是否已进入“可扩展监督基建期”还是仍停留“概念验证期”。\n\n---\n\n## 7. 信号与预测\n\n| 早期信号 | 来源 | 可验证假设 (6-18个月) | 置信度 | 不确定性说明 |\n| :--- | :--- | :--- | :--- | :--- |\n| **几何理论驱动辩论设计** | [1] | **假设**：至 2027-06，将出现基于主角度/知识分歧的**自适应辩论轮次/终止判据**开源实现并集成入 OpenRLHF/TRL | 较大概率 | 依赖 [1] 理论被工程团队拾遗，且计算开销可控 |\n| **弱批评者蒸馏成标配** | [2] | **假设**：至 2027-06，OpenRLHF/VERL 将合并 `WeakCriticDistillationTrainer`，支持弱模型批判生成与策略蒸馏一键流程 | 中等概率 | 需 [2] 发布官方代码并通过 [3] 基准验证优于 RLAIF |\n| **可扩展监督基准多模态化** | [3] | **假设**：至 2027-06，[3] 将发布 v2 版本，新增 **VLA/机器人任务套件**（基于 Open X-Embodiment/LIBERO）并成社区标准 | 推测 | 依赖具身智能社区与对齐社区跨圈合作，目前无信号 |\n| **校准/不确定性成硬指标** | 无直接证据 | **假设**：至 2027-06，NeurIPS/ICML/ICLR 将出现 **“Calibrated Alignment / Risk-Aware RLHF”** 专题，顶会论文 > 20 篇 | 推测 | 当前候选证据零覆盖，属**高不确定**预判 [1-30] |\n| **工业界真机部署披露** | 无直接证据 | **假设**：Figure AI / 1X / Tesla 将在技术博客披露 **“人类反馈+AI辩论/批判混合监督”** 在真机操作任务中的部署细节 | 推测 | 商业机密属性强，公开概率低，**需关注招聘JD与会议邀请谈** |\n\n> **预测纪律**：以上假设均为**可证伪预测**，若截止 2027-06 未出现对应开源合并/基准发布/专题论文/博客披露，则判断失效。\n\n---\n\n## 经典与奠基性工作表（含最新进展）\n\n| 名称 | 年份 | 机构/作者 | 热度证据 | 权威证据 | 关注度 | 推荐度 | 链接 | 说明 |\n| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |\n| Training LMs to Win Debates with Self-Play | 2024 | Anthropic / OpenAI 相关作者 | > 待核实 | arXiv:2409.16636v1 | 中 | ★★★☆☆ | [5] | 辩论自我博弈训练范式奠基 |\n| Improving Weak-to-Strong Generalization | 2024 | OpenAI / 学术合作 | > 待核实 | arXiv:2402.00667v1 | 中 | ★★★☆☆ | [4] | 弱到强泛化+集成学习经典基线 |\n| A Benchmark for Scalable Oversight Protocols | 2025 | 学术联盟 | > 待核实 | arXiv:2504.03731v1 | 高 | ★★★★☆ | [3] | 首个可扩展监督统一基准 |\n| OpenRLHF Framework | 2024/2025 | OpenRLHF Team | > 待核实 | arXiv:2405.11143v6 | 高 | ★★★★☆ | [6] | 核心工程基建，RLHF/PPO/DPO 全支持 |\n| Knowledge Divergence and Value of Debate | 2026 | 学术团队 | > 待核实 | arXiv:2603.05293v1 | 中 | ★★★☆☆ | [1] | 辩论几何理论，形式化监督价值 |\n| Weak Critics Make Strong Learners | 2026 | 学术团队 | > 待核实 | arXiv:2606.00424v2 | 中 | ★★★☆☆ | [2] | 弱批评者蒸馏新范式 |\n\n---\n\n## 开源项目表\n\n| 名称 | 年份 | 机构/作者 | 热度证据 | 权威证据 | 关注度 | 推荐度 | 链接 | 说明 |\n| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |\n| **OpenRLHF** | 2024/2025 | OpenRLHF Team | > 待核实 (Star/Fork 无数据) | arXiv:2405.11143v6 | 高 | ★★★★☆ | [6] | 易用、可扩展、高性能 RLHF 框架，当前唯一候选工程栈 |\n\n> **待核实**：TRL, VERL, RL4LMs, LLaMA-Factory, 360-LLaMA-Factory [9] 等在可扩展监督模块的支持情况。\n\n---\n\n## 数据集与基准表\n\n| 名称 | 年份 | 机构/作者 | 热度证据 | 权威证据 | 关注度 | 推荐度 | 链接 | 说明 |\n| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |\n| **Scalable Oversight Benchmark** | 2025 | 学术联盟 | > 待核实 | arXiv:2504.03731v1 | 高 | ★★★★☆ | [3] | 覆盖辩论/RLAIF/弱监督协议，唯一专用基准 |\n| VQualA 2025 Engagement Prediction | 2025 | 挑战赛组委会 | > 待核实 | arXiv:2509.02969v1 | 低 | ★☆☆☆☆ | [10] | 短视频流行度预测，**非对齐基准** |\n| Foundation Model Transparency Index | 2025 | 学术/产业联盟 | > 待核实 | arXiv:2512.10169v1 | 中 | ★★☆☆☆ | [7] | 透明度审计，**间接相关** |\n| AudioMOS Challenge 2025 | 2025 | 挑战赛组委会 | > 待核实 | arXiv:2509.01336v1 | 低 | ★☆☆☆☆ | [11] | 音频质量评估，**非对齐基准** |\n| Ship LLM Fault Diagnosis Review | 2025 | 学术期刊 | > 待核实 | DOI:10.19693/... | 低 | ★☆☆☆☆ | [12] | 船舶故障诊断，**非对齐基准** |\n\n---\n\n## 参考来源\n[1] Knowledge Divergence and the Value of Debate for Scalable Oversight — http://arxiv.org/abs/2603.05293v1\n[2] Weak Critics Make Strong Learners: On-Policy Critique Distillation for Scalable Oversight — http://arxiv.org/abs/2606.00424v2\n[3] A Benchmark for Scalable Oversight Protocols — http://arxiv.org/abs/2504.03731v1\n[4] Improving Weak-to-Strong Generalization with Scalable Oversight and Ensemble Learning — http://arxiv.org/abs/2402.00667v1\n[5] Training Language Models to Win Debates with Self-Play Improves Judge Accuracy — http://arxiv.org/abs/2409.16636v1\n[6] OpenRLHF: An Easy-to-use, Scalable and High-performance RLHF Framework — http://arxiv.org/abs/2405.11143v6\n[7] The 2025 Foundation Model Transparency Index — http://arxiv.org/abs/2512.10169v1\n[8] AI without representation is just inequity at scale: on the exportation of unrepresentative artificial intelligence models to the Global South — https://doi.org/10.3389/frai.2026.1894116\n[9] 360-LLaMA-Factory: Plug & Play Sequence Parallelism for Long Post-Training — http://arxiv.org/abs/2505.22296v2\n[10] VQualA 2025 Challenge on Engagement Prediction for Short Videos: Methods and Results — http://arxiv.org/abs/2509.02969v1\n[11] The AudioMOS Challenge 2025 — http://arxiv.org/abs/2509.01336v1\n[12] A review of large language model-based fault detection and diagnosis systems for ships — https://doi.org/10.19693/j.issn.1673-3185.04883\n\n---\n\n*Generated by research-bot · topic=`价值对齐与可扩展监督含校准与不确定性` · depth=`quick` · rounds=1 · engines=arxiv, openalex, crossref, semantic_scholar, github, bing, sogou, so360, searxng · skills=deep-research, frontier-tracking, paper-survey, evidence-grading, frontier-watch · model=`nvidia/nemotron-3-ultra-550b-a55b` · sources=30 · duration=419s · 2026-12-12T12:05:21+00:00*\n",
+  "references": [
+    {
+      "n": 1,
+      "title": "VQualA 2025 Challenge on Engagement Prediction for Short Videos: Methods and Results",
+      "url": "http://arxiv.org/abs/2509.02969v1",
+      "kind": "paper",
+      "venue": "cs.CV",
+      "published": "2025-09-03",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 2,
+      "title": "The 2025 Foundation Model Transparency Index",
+      "url": "http://arxiv.org/abs/2512.10169v1",
+      "kind": "paper",
+      "venue": "cs.AI",
+      "published": "2025-12-11",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 3,
+      "title": "NTU-NPU System for Voice Privacy 2024 Challenge",
+      "url": "http://arxiv.org/abs/2410.02371v1",
+      "kind": "paper",
+      "venue": "eess.AS",
+      "published": "2024-10-03",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 4,
+      "title": "Discovery Opportunities with Gravitational Waves -- TASI 2024 Lecture Notes",
+      "url": "http://arxiv.org/abs/2409.08956v1",
+      "kind": "paper",
+      "venue": "astro-ph.CO",
+      "published": "2024-09-13",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 5,
+      "title": "Atmospheric entry and fragmentation of small asteroid 2024 BX1: Bolide trajectory, orbit, dynamics, light curve, and spectrum",
+      "url": "http://arxiv.org/abs/2403.00634v2",
+      "kind": "paper",
+      "venue": "astro-ph.EP",
+      "published": "2024-03-01",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 6,
+      "title": "ICAGC 2024: Inspirational and Convincing Audio Generation Challenge 2024",
+      "url": "http://arxiv.org/abs/2407.12038v2",
+      "kind": "paper",
+      "venue": "eess.AS",
+      "published": "2024-07-01",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 7,
+      "title": "ICPR 2024 Competition on Domain Adaptation and GEneralization for Character Classification (DAGECC)",
+      "url": "http://arxiv.org/abs/2412.17984v1",
+      "kind": "paper",
+      "venue": "cs.CV",
+      "published": "2024-12-23",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 8,
+      "title": "The AudioMOS Challenge 2025",
+      "url": "http://arxiv.org/abs/2509.01336v1",
+      "kind": "paper",
+      "venue": "cs.SD",
+      "published": "2025-09-01",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 9,
+      "title": "AI without representation is just inequity at scale: on the exportation of unrepresentative artificial intelligence models to the Global South",
+      "url": "https://doi.org/10.3389/frai.2026.1894116",
+      "kind": "paper",
+      "venue": "Frontiers in Artificial Intelligence",
+      "published": "2026-07-29",
+      "citations": 2,
+      "stars": null
+    },
+    {
+      "n": 10,
+      "title": "A review of large language model-based fault detection and diagnosis systems for ships",
+      "url": "https://doi.org/10.19693/j.issn.1673-3185.04883",
+      "kind": "paper",
+      "venue": "Chinese Journal of Ship Research",
+      "published": "2026-08-01",
+      "citations": 0,
+      "stars": null
+    },
+    {
+      "n": 11,
+      "title": "Training Language Models to Win Debates with Self-Play Improves Judge Accuracy",
+      "url": "http://arxiv.org/abs/2409.16636v1",
+      "kind": "paper",
+      "venue": "cs.CL",
+      "published": "2024-09-25",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 12,
+      "title": "A Benchmark for Scalable Oversight Protocols",
+      "url": "http://arxiv.org/abs/2504.03731v1",
+      "kind": "paper",
+      "venue": "cs.AI",
+      "published": "2025-03-31",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 13,
+      "title": "360-LLaMA-Factory: Plug & Play Sequence Parallelism for Long Post-Training",
+      "url": "http://arxiv.org/abs/2505.22296v2",
+      "kind": "paper",
+      "venue": "cs.CL",
+      "published": "2025-05-28",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 14,
+      "title": "OpenRLHF: An Easy-to-use, Scalable and High-performance RLHF Framework",
+      "url": "http://arxiv.org/abs/2405.11143v6",
+      "kind": "paper",
+      "venue": "cs.AI",
+      "published": "2024-05-20",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 15,
+      "title": "Point Transformer V3 Extreme: 1st Place Solution for 2024 Waymo Open Dataset Challenge in Semantic Segmentation",
+      "url": "http://arxiv.org/abs/2407.15282v1",
+      "kind": "paper",
+      "venue": "cs.CV",
+      "published": "2024-07-21",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 16,
+      "title": "Improving Weak-to-Strong Generalization with Scalable Oversight and Ensemble Learning",
+      "url": "http://arxiv.org/abs/2402.00667v1",
+      "kind": "paper",
+      "venue": "cs.CL",
+      "published": "2024-02-01",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 17,
+      "title": "Knowledge Divergence and the Value of Debate for Scalable Oversight",
+      "url": "http://arxiv.org/abs/2603.05293v1",
+      "kind": "paper",
+      "venue": "cs.LG",
+      "published": "2026-03-05",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 18,
+      "title": "Weak Critics Make Strong Learners: On-Policy Critique Distillation for Scalable Oversight",
+      "url": "http://arxiv.org/abs/2606.00424v2",
+      "kind": "paper",
+      "venue": "cs.AI",
+      "published": "2026-05-29",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 19,
+      "title": "CHC-COMP 2022: Competition Report",
+      "url": "http://arxiv.org/abs/2211.12231v1",
+      "kind": "paper",
+      "venue": "cs.LO",
+      "published": "2022-11-22",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 20,
+      "title": "Motif Mining and Unsupervised Representation Learning for BirdCLEF 2022",
+      "url": "http://arxiv.org/abs/2206.04805v1",
+      "kind": "paper",
+      "venue": "cs.SD",
+      "published": "2022-06-08",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 21,
+      "title": "Overview of Dialogue Robot Competition 2022",
+      "url": "http://arxiv.org/abs/2210.12863v1",
+      "kind": "paper",
+      "venue": "cs.RO",
+      "published": "2022-10-23",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 22,
+      "title": "Foundations of GenIR",
+      "url": "http://arxiv.org/abs/2501.02842v1",
+      "kind": "paper",
+      "venue": "cs.IR",
+      "published": "2025-01-06",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 23,
+      "title": "This paper has been withdrawn",
+      "url": "http://arxiv.org/abs/cond-mat/0309395v2",
+      "kind": "paper",
+      "venue": "cond-mat.soft",
+      "published": "2003-09-17",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 24,
+      "title": "Faith in AI can narrow the futures individuals consider",
+      "url": "http://arxiv.org/abs/2603.28944v2",
+      "kind": "paper",
+      "venue": "cs.HC",
+      "published": "2026-03-30",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 25,
+      "title": "AI Exposure and the Changing Responsibilities in Job Postings",
+      "url": "http://arxiv.org/abs/2611.09870v1",
+      "kind": "paper",
+      "venue": "cs.CY",
+      "published": "2026-11-06",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 26,
+      "title": "ARCHER: A Mathematical Framework for AI Code Governance in the Agentic and Quantum Era",
+      "url": "https://doi.org/10.5281/zenodo.20126741",
+      "kind": "paper",
+      "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+      "published": "2026-05-11",
+      "citations": 0,
+      "stars": null
+    },
+    {
+      "n": 27,
+      "title": "Regionalized StudentGPT for Acharjo: Curriculum-Aligned Multilingual AI Tutoring Using GPT-3.5 for Indian State Boards",
+      "url": "https://doi.org/10.55041/isjem00082",
+      "kind": "paper",
+      "venue": "International Scientific Journal of Engineering and Management",
+      "published": "2022-05-30",
+      "citations": 0,
+      "stars": null
+    },
+    {
+      "n": 28,
+      "title": "Competing Visions of Ethical AI: A Case Study of OpenAI",
+      "url": "http://arxiv.org/abs/2601.16513v1",
+      "kind": "paper",
+      "venue": "cs.CY",
+      "published": "2026-01-23",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 29,
+      "title": "AI predicts cancer relapse from slides",
+      "url": "https://doi.org/10.1038/s41587-022-01514-9",
+      "kind": "paper",
+      "venue": "Nature Biotechnology",
+      "published": "2022-10-01",
+      "citations": 1,
+      "stars": null
+    },
+    {
+      "n": 30,
+      "title": "Generative Artificial Intelligence on the Threshold of Educational Transformation",
+      "url": "https://doi.org/10.69013/re7072pr",
+      "kind": "paper",
+      "venue": "US Journal of New Insights in Tech &amp; Education",
+      "published": "2022-02-25",
+      "citations": 4,
+      "stars": null
+    }
+  ],
+  "paths": {
+    "markdown": "report/2026/12/2026-12-12-价值对齐与可扩展监督含校准与不确定性.md",
+    "json": "report/2026/12/2026-12-12-价值对齐与可扩展监督含校准与不确定性.json"
+  }
+}

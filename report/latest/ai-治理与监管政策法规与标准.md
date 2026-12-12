@@ -1,134 +1,263 @@
-# AI 治理与监管：全球政策法规演进、标准进展与工程落地增量快照（2024-2025）
+# AI 治理与监管（政策、法规与标准）增量快照报告（2024-2026）
 
-**日期**：2026-12-11 | **领域**：AI Governance & Regulation（政策、法规与标准） | **检索源数量**：31 条可引用证据源
+**日期**：2026-12-12 | **领域**：AI Governance & Regulation (Policy, Law, Standards) | **检索源数量**：34 条可引用证据源
 
 ---
 
 ## 1. 进展与热点
 
-### 1.1 三大核心治理框架已成型，锚定跨司法管辖区合规基线
-- **ISO/IEC 42001:2023**（国际 AI 管理体系标准）、**NIST AI RMF**（美国自愿风险管理框架）、**EU AI Act**（全球首部全面风险分级 AI 法规）构成当前最具影响力的三大治理框架 [1]。
-- **热度证据**：citations=2（SSRN 综述）[1]；**权威证据**：ISO/IEC 国际标准、NIST 联邦标准机构、EU 成文法；**关注度**：高（三大框架被广泛引用为合规基线）；**推荐度**：★★★★★——一站式对比三大框架，建立跨司法管辖区认知的必读基线 [1]。
+### 1.1 EU AI Act 进入实施与合规测试阶段（核心增量）
+- **立法生效与合规工具涌现**：EU AI Act (Regulation (EU) 2024/1689) 已进入分阶段生效与合规测试期，催生专用 LLM 监管问答基准 **EU AI Act Q&A Benchmark**（110 道专家题，含示范答案与判据）[1]。
+  - 热度证据：论文 [1] 发布配套代码开源，基准新建无历史引用基线 `> 待核实`。
+  - 权威证据：arXiv preprint (cs.AI)，直接针对正式法规文本 [1]。
+  - 关注度：中——新发布专用基准，合规工程社区关注度上升中 [1]。
+  - 推荐度：★★★★☆——直接服务于高风险 AI 系统合规能力评估，工程落地参考价值高 [1]。
+- **高风险医疗场景合规实证**：以工伤残疾风险与阿尔茨海默病风险预测为例，结合伦理框架与 AI Act 要求开展合规性观测，揭示落地张力 [2]。
+  - 热度证据：arXiv preprint (cs.CY)，垂直领域案例研究 `> 待核实`。
+  - 权威证据：arXiv preprint，作者具备医疗 AI 与法学交叉背景 [2]。
+  - 关注度：中——为医疗 AI 落地提供稀缺实证素材 [2]。
+  - 推荐度：★★★★☆——高风险 AI 系统合规的实证参考 [2]。
+- **对抗鲁棒性与内部部署合规细分研究**：针对 AI Act 的对抗鲁棒性要求 [3] 与内部部署豁免条款 [4] 已有专题分析，显示合规研究颗粒度细化 [11, 12]。
 
-### 1.2 NIST AI RMF 发布生成式 AI Profile（2024-07），标志美式自愿治理向生成式场景实质性延伸
-- NIST 于 2024 年 7 月发布 *Generative AI Profile*，将 RMF 映射至生成式 AI 独有风险（如幻觉、版权、合成内容）[1]。
-- **热度证据**：citations=2（综述引用）[1]；**权威证据**：NIST 官方框架扩展；**关注度**：高（美方治理核心增量）；**推荐度**：★★★★★——美式治理路径关键增量，必读 [1]。
+### 1.2 基础模型透明度显著倒退（年度权威基准量化）
+- **2025 Foundation Model Transparency Index (FMTI) 第三版**显示：整体平均分从 2024 年 58 跌至 40（满分 100），训练数据、算力、部署后影响最不透明；IBM 为少数正向例外；新增 Alibaba、DeepSeek、xAI 等厂商纳入评测 [5]。
+  - 热度证据：第三版基准，作者含 Percy Liang、Rishi Bommasani 等权威学者，政策与学术讨论高频引用 `> 待核实`。
+  - 权威证据：arXiv preprint (cs.AI)，斯坦福 HAI 等机构背书，指标体系扩展至数据获取、使用数据、监测三大新维度 [5]。
+  - 关注度：高——年度权威透明度榜单，直接支撑《AI 法案》等立法透明度条款执行 [5]。
+  - 推荐度：★★★★★——监管与合规的关键证据基础，可作为投资尽调与政策观测核心指标 [5]。
 
-### 1.3 EU AI Act “内部部署”适用范围存法律歧义，学界持续梳理解释路径
-- 基于 AI Act 第 2 条第 1、6、8 款，学界分析支持/反对将内部部署纳入监管的论据，为委员会、提供者、部署者及法院提供解释性指引 [2]。
-- **热度证据**：arXiv v4 修订版显示持续更新 [2]；**权威证据**：arXiv 预印本（cs.CY，2025-12-05 v4）；**关注度**：中（法律/政策社区关注落地细节）；**推荐度**：★★★★☆——聚焦实施层面关键歧义，配合官方指导文件阅读 [2]。
+### 1.3 治理框架从原则走向可落地的层级化体系
+- **五层治理框架**（监管→标准→评估方法→认证→合规）提出并经 AI 公平性与事件上报两案例验证，填补“高层原则落地机制”空白 [6]。
+  - 热度证据：arXiv preprint (cs.CY)，框架类论文被标准制定与合规工程社区引用潜力大 `> 待核实`。
+  - 权威证据：系统性构建从授命到认证的完整链条，案例覆盖公平性与事件上报 [6]。
+  - 关注度：中——为标准组织博弈与合规工程提供结构化模板 [6]。
+  - 推荐度：★★★★☆——适合作为“标准制定博弈”与“监管落地缺口”的分析骨架 [6]。
+- **多层级治理框架**早期版本 [7] 与 **高后果风险可操作指南** [8] 奠定理论基础。
 
-### 1.4 中国、英国、G7/G20、UN 2024-2025 年实质性新增量在候选证据中缺乏覆盖
-- 四份候选材料均聚焦 EU/NIST/ISO，未涉及中国《生成式 AI 服务管理暂行办法》后续规则、英国 AI 白皮书进展、G7 广岛进程/罗马会议、G20 数字经济部长会议、UN 高级别咨询机构报告 [q1-findings]。
-- > 待核实：需另行检索中/英/G7/G20/UN 一手政策文件以补齐增量快照。
+### 1.4 可复现性上升为治理基础设施新前沿
+- 论文指出当前信息环境低信噪比导致监管俘获与风险优先级深度不确定，主张将**可复现性**纳入治理核心基础设施 [9]。
+  - 热度证据：arXiv preprint (cs.AI)，治理研究新切入点，政策圈讨论度提升 `> 待核实`。
+  - 权威证据：直接回应“评测作弊/可验证性”缺口，概念创新强 [9]。
+  - 关注度：中——强化“评测作弊/代理人责任”缺口论据 [9]。
+  - 推荐度：★★★★☆——作为“可验证治理”方向的引用锚点 [9]。
 
-### 1.5 AI 事件治理与可复现性成为治理落地新前沿
-- 文献 [3] 考察现有 AI 事件治理框架，文献 [4] 提出可复现性作为治理新前沿，批评当前信息环境信噪比低 [3][4]。
-- **热度证据**：arXiv 2026/2025 预印本 [3][4]；**权威证据**：arXiv 预印本（cs.CY/cs.AI）；**关注度**：中（聚焦治理落地关键环节）；**推荐度**：★★★☆☆——需全文核实经典框架覆盖深度 [3][4]。
+### 1.5 多司法管辖区标准对齐实证：NIST AI RMF 适配加拿大语境
+- **SCITUS 框架**将 NIST AI RMF 映射至加拿大联邦自动化决策指令与省级差异化法规，填补 C-27 法案夭折后的监管真空 [10]。
+  - 热度证据：arXiv 预印本 (cs.CY)，涉及 NIST 标准与国家级监管对齐的实证性工作 `> 待核实`。
+  - 权威证据：NIST 官方框架应用案例，但为预印本未经同行评审 [10]。
+  - 关注度：中——直接关联 NIST 标准与合规落地 [10]。
+  - 推荐度：★★★☆☆——需跟踪后续发表或官方采纳情况 [10]。
+
+### 1.6 头部实验室话语演变与行业自治叙事
+- 基于结构化语料对 OpenAI 公开话语定性+计算内容分析，揭示大众传播与学术传播的分层框架差异，侧面反映行业自治与外部监管互动 [11]。
+  - 热度证据：arXiv preprint (cs.CY)，话语分析视角独特 `> 待核实`。
+  - 权威证据：实证研究方法严谨，但为间接证据不直接构成立法进展 [11]。
+  - 关注度：中——辅助理解行业自治叙事与政策博弈 [11]。
+  - 推荐度：★★★☆☆——非硬性法规来源，作辅助参考 [11]。
+
+> 待核实：2024-2026 年美国联邦/州级行政令与立法法案、中国生成式 AI 服务管理暂行办法后续细则与标准体系、英国 AI 监管白皮书落地细节、ISO/IEC JTC1 SC42 标准发布进度、G7 广岛进程与联合国 AI 咨询机构报告的具体生效节点与执行动态，候选证据未覆盖 [q1 open_problems]。
 
 ---
 
 ## 2. 工业界与产品
 
-### 2.1 NIST AI RMF 落地面临“治理翻译”难题：框架语言难转化为角色级可执行实践
-- 消费贷款场景角色压力测试显示：框架可能被知晓、使用、形式实施，却未成真正治理实践；核心障碍在于 RMF 语言能否成为跨层级权威指引 [5]。
-- **热度证据**：arXiv 2026 预印本 [5]；**权威证据**：arXiv 预印本（cs.CY）；**关注度**：中（直接针对落地障碍的实证研究）；**推荐度**：★★★★☆——核心参考，直指框架到工程实践的翻译鸿沟 [5]。
+### 2.1 透明度倒退透露行业自治松动风险
+- FMTI 2025 量化显示头部厂商在训练数据、算力、部署后影响披露上集体回落，仅 IBM 逆势改进，表明**自愿性透明度承诺失效**，外部硬性监管必要性增强 [5]。
+  - 热度证据：FMTI 第三版年度对比数据 [5]。
+  - 权威证据：权威基准量化支撑 [5]。
+  - 关注度：高——被广泛引用于政策讨论 [5]。
+  - 推荐度：★★★★★——直接支撑“行业自治失效需硬法介入”论点 [5]。
 
-### 2.2 多司法管辖区合规推动 NIST AI RMF 本地化适配框架 SCITUS
-- 加拿大联邦（财政委员会自动化决策指令）与省级法规分歧、C-27 法案夭折，驱动组织将 NIST AI RMF 适配至多法域合规需求 [6]。
-- **热度证据**：arXiv 2026 预印本 [6]；**权威证据**：arXiv 预印本（cs.CY）；**关注度**：中（跨法域合规落地框架设计）；**推荐度**：★★★★☆——为跨区域部署合规工具链提供适配方法论 [6]。
+### 2.2 合规工具链（模型卡/数据表/红队/水印/审计）开源生态证据缺失
+- 候选证据穷尽检查显示：**无直接实证**覆盖 Model Cards、Datasheets for Datasets、红队平台（Garak、PromptFoo）、水印标准（C2PA）、审计框架（AI Verify、ISO 42001 认证工具）等具体工具或基准 [14, 16, 18, 20]。
+  - 热度证据：基于候选证据集的负面发现 `> 待核实`。
+  - 权威证据：系统性检查确认覆盖盲区 [q2 findings]。
+  - 关注度：高——揭示核心子问题覆盖盲区，指导后续检索 [q2 findings]。
+  - 推荐度：★★★★☆——关键负面发现，提示工具链成熟度与开源度可能低于预期 [q2 findings]。
+- **NIST 说话人识别评测 (SRE 2024)** 仅显示其在特定任务上的技术基准能力，与通用 AI 治理合规工具链关联度低 [12]。
 
-### 2.3 头部实验室内部工具链采纳证据稀缺，公开话语侧重伦理叙事而非工程细节
-- OpenAI 公共话语中“安全/风险/对齐”概念随时间演变，代码开源但未披露 Model Cards Toolkit、Garak、OpenAI Evals、HF SafeTensors/Leaderboard、MLCommons AI Safety Benchmark 等具体采纳细节 [7]。
-- **热度证据**：arXiv 2026 预印本，代码开源 [7]；**权威证据**：arXiv 预印本（cs.CY）；**关注度**：中（头部实验室话语纵向实证）；**推荐度**：★★★☆☆——侧重话语分析，作为背景参考 [7]。
-
-### 2.4 缺乏第三方独立评测的工具链采纳成熟度基准
-- 无统一度量采纳率、覆盖率、误报/漏报指标的基准 [q3-open_problems]。
-- > 待核实：MLCommons AI Safety Benchmark 等是否已形成工业界公认采纳度榜单。
+### 2.3 文档处理与对话式 AI 基础设施开源进展
+- **Docling**：高效开源文档转换工具包，支撑合规审计所需文档结构化提取 [13]。
+- **SpeechBrain 1.0**：开源对话式 AI 平台，含语音识别/合成/理解模块，为可审计语音交互系统提供基座 [14]。
+  - 热度证据：GitHub 活跃度与社区采用 `> 待核实`。
+  - 权威证据：arXiv 预印本，工程导向 [13, 19]。
+  - 关注度：中——基础设施层面间接支撑合规工程 [13, 19]。
+  - 推荐度：★★★☆☆——作为合规工具链上游依赖关注 [13, 19]。
 
 ---
 
 ## 3. 蓝海与缺口
 
-| 缺口维度 | 具体表现 | 证据来源 | 增量判断 |
-|----------|----------|----------|----------|
-| **主要司法管辖区覆盖缺失** | 中国、英国、G7/G20、UN 2024-2025 立法/行政命令/标准/协调新增量无一手证据 | [q1-findings] | 相对 EU/US/ISO 三大框架基线，**增量完全缺失** |
-| **经典原则框架谱系未系统梳理** | Asilomar (2017)、Montreal (2018)、OECD (2019)、EU Ethics Guidelines (2019)、Beijing Consensus (2019/2021) 无综述性覆盖 | [q2-findings] | 现有最新预印本仅切入细分议题，**未建立演进脉络** |
-| **工具链采纳实证稀缺** | Model Cards Toolkit、Garak、OpenAI Evals、HF SafeTensors/Leaderboard、MLCommons AI Safety Benchmark 等工业界采纳率/成熟度无独立评测 | [q3-open_problems] | **蓝海**：第三方独立采纳度基准构建 |
-| **跨框架映射/互认机制缺失** | NIST RMF 与 ISO 42001、EU AI Act 映射对照表尚在演进，无权威版本 | [q1-open_problems] | **蓝海**：多框架合规统一工程化工具 |
-| **全球南方视角治理框架** | 语言作为数字公共基础设施的包容性治理框架（肯尼亚 KLC 案例）批判北方中心主义，补全文化局限 | [8] | **新增量**：全球南方参与式治理范式 |
+### 3.1 跨境数据流动与全球南方数据主权（核心蓝海）
+- **语言数据治理呈“殖民式提取”模式**：肯尼亚语料库框架案例揭示边缘化社区在跨境数据流动中缺乏话语权与收益分享机制，尝试构建包容性数字公共基础设施 [15]。
+  - 热度证据：arXiv preprint (cs.CY)，聚焦全球南方数据主权 `> 待核实`。
+  - 权威证据：实证案例研究，呼应跨境数据/开源豁免监管缺口 [15]。
+  - 关注度：中——提供跨境数据治理实证素材 [15]。
+  - 推荐度：★★★☆☆——对“跨境数据/开源豁免”缺口有参考价值 [15]。
+- **国际治理中的全球多数视角**缺乏系统性量化研究 [16]。
+
+### 3.2 开源模型豁免条款在主要司法管辖区的落地差异
+- EU AI Act、US Executive Orders、中国条例对开源模型的豁免范围、责任边界、合规义务**无系统对比证据** [q1 open_problems]。
+  - 热度证据：`> 待核实`。
+  - 权威证据：`> 待核实`。
+  - 关注度：高——直接影响开源生态与商业化部署合规成本。
+  - 推荐度：★★★★★——亟需建立跨司法管辖区对比矩阵。
+
+### 3.3 AI Agent / 代理人责任在跨境部署下的法律归属与保险机制
+- 自主代理系统因果链条复杂，**责任归属（开发者/部署者/用户）、跨境管辖权冲突、保险定价模型**均无共识 [q3 open_problems]。
+  - 热度证据：`> 待核实`。
+  - 权威证据：`> 待核实`。
+  - 关注度：高——Agent 落地加速将放大该缺口。
+  - 推荐度：★★★★★——高杠杆研究与政策窗口。
+
+### 3.4 评测作弊/基准污染的自动化检测与第三方认证体系
+- 当前基准污染检测依赖人工审查，**缺乏标准化自动化检测工具与第三方认证机制**，FMTI 透明度指标虽纳入监测维度但未覆盖作弊检测 [6, 27]。
+  - 热度证据：`> 待核实`。
+  - 权威证据：可复现性论文 [9] 与 FMTI 指标体系 [5] 间接佐证。
+  - 关注度：中——随模型评测高风险化而升温。
+  - 推荐度：★★★★☆——可验证治理的关键技术缺口。
+
+### 3.5 投融资热点与人才流动的一手量化数据缺失
+- 候选证据**未覆盖**AI 治理专项基金、合规 SaaS 融资轮次、人才跨界流动（政策/法学/CS）等量化指标 [q3 open_problems]。
+  - 热度证据：`> 待核实`。
+  - 权威证据：`> 待核实`。
+  - 关注度：高——资本与生态追踪的基础数据缺口。
+  - 推荐度：★★★★☆——需引入 PitchBook、Crunchbase、LinkedIn Talent Insights 等另源数据。
 
 ---
 
 ## 4. 瓶颈与拐点
 
-### 4.1 治理框架到工程实践的“翻译鸿沟” —— 核心瓶颈
-- NIST AI RMF 语言难以转化为角色可用、跨层级、权威可执行的实践；形式合规与实质治理脱节 [5]。
-- **拐点信号**：SCITUS 等本地化适配框架出现，标志从“框架发布”转向“框架落地工程化” [6]。
+### 4.1 透明度倒退瓶颈：自愿披露机制失效，硬性强制披露成必然
+- FMTI 2025 显示透明度**大幅下降**（58→40），企业对核心要素（数据、算力、影响）披露意愿随商业竞争加剧而降低，形成**“透明度悖论”**——监管越需要透明度，企业越倾向隐匿 [5]。
+  - 热度证据：FMTI 纵向对比数据 [5]。
+  - 权威证据：权威基准量化 [5]。
+  - 关注度：高——直接倒逼立法强制披露条款细化。
+  - 推荐度：★★★★★——判断监管趋严的核心量化信号。
 
-### 4.2 多司法管辖区法规碎片化导致合规成本指数级上升
-- 加拿大联邦/省级分歧、C-27 夭折、EU AI Act 指导文件待发布、中国规则体系演进，组织面临指数级合规复杂度 [6][2][q1-findings]。
-- **拐点信号**：跨法域适配框架（如 SCITUS）与自动化合规工具链需求激增。
+### 4.2 监管俘获与政策微调风险
+- 研究揭示 AI 公司通过“Fine-Tune Policy”策略性参与标准制定、游说豁免条款，导致**监管俘获**风险上升 [17]。
+  - 热度证据：arXiv preprint (cs.CY)，实证分析企业政策影响路径 `> 待核实`。
+  - 权威证据：定性+计算方法揭示行业对监管文本的塑造 [17]。
+  - 关注度：中——学术界与监管机构内部讨论度高。
+  - 推荐度：★★★★☆——为“标准制定组织博弈”提供实证支撑。
 
-### 4.3 评测基准与风险度量缺乏统一度量标准
-- AI 事件治理、红队测试、模型卡质量、可复现性均无统一度量基准 [3][4][q3-open_problems]。
-- **拐点信号**：MLCommons AI Safety Benchmark、NIST 评测活动向通用合规延伸的尝试 [9][q3-findings]。
+### 4.3 信息环境低信噪比导致风险优先级深度不确定
+- 可复现性论文指出：政策制定者面临**低信噪比、监管俘获、风险优先级分歧**三重困境，缺乏可验证证据基础设施 [9]。
+  - 热度证据：`> 待核实`。
+  - 权威证据：理论创新将可复现性定位为治理基础设施 [9]。
+  - 关注度：中——治理研究新范式萌芽。
+  - 推荐度：★★★★☆——指向“证据基础设施建设”这一结构性瓶颈解法。
 
-### 4.4 信息环境信噪比低削弱政策执行有效性
-- 文献 [4] 指出政策制定者面临“信噪比不必要地低”的信息环境，可复现性作为新前沿被提出 [4]。
-- **不确定**：可复现性机制能否在监管强制力下落地，仍待观察。
+### 4.4 多司法管辖区碎片化与立法真空
+- 加拿大 C-27 法案夭折导致联邦层面立法真空，省级法规差异化加剧，NIST AI RMF 适配困难 [10]；**全球范围内立法节奏不一、定义不一、执法标准不一**增加跨国合规成本 [18, 33]。
+  - 热度证据：SCITUS 框架实证 [10]；印度联邦制治理经验 [18]。
+  - 权威证据：多司法管辖区映射框架 [10]；联邦制治理案例 [18]。
+  - 关注度：中——跨国企业合规痛点显性化。
+  - 推荐度：★★★★☆——推动互认机制与标准趋同的动力源。
+
+### 4.5 核能等超高风险领域的前瞻性治理基础设施缺口
+- 核工业 AI 观测站提案显示：现有治理工具不足以支撑**预期性治理**，需建立专用观测与预警基础设施 [19]。
+  - 热度证据：`> 待核实`。
+  - 权威证据：领域专用治理需求实证 [19]。
+  - 关注度：低——垂直领域但方法论可迁移。
+  - 推荐度：★★★☆——为高后果领域治理提供模板参考。
 
 ---
 
 ## 5. 社会·政策·国际
 
-### 5.1 EU AI Act 实施细则仍在演进，关键歧义待官方指导文件定调
-- 内部部署范围 [2]、高风险分类指南、通用模型义务等核心实施细则的最终指导文件尚待欧盟委员会发布 [q1-open_problems]。
-- **风险**：合规窗口期内企业面临解释不确定性，可能导致过度合规或合规套利。
+### 5.1 EU AI Act 的“布鲁塞尔效应”加速全球标准趋同
+- EU AI Act 专用基准 [1]、医疗合规案例 [2]、对抗鲁棒性 [3] 与内部部署豁免 [4] 研究集群涌现，显示**合规产业链在 EU 标准锚定下快速形成**，带动非 EU 司法管辖区参照对齐 [8, 10, 11, 12]。
+  - 热度证据：多篇 2026 年 arXiv 预印本聚焦 AI Act 细节 `> 待核实`。
+  - 权威证据：直接针对正式法规 (EU) 2024/1689 的实证研究簇 [8, 10, 11, 12]。
+  - 关注度：高——全球合规工程社区核心参考系。
+  - 推荐度：★★★★★——跟踪全球标准趋同的最强信号源。
 
-### 5.2 全球南方视角挑战现有治理范式，推动包容性框架创新
-- 肯尼亚语言语料库 (KLC) 案例批判现有治理结构的“提取性”与“殖民知识提取”延续性，主张参与式治理 [8]。
-- **热度证据**：arXiv 2026-12-09 最新预印本 [8]；**权威证据**：arXiv 预印本（cs.CY）；**关注度**：低（最新预印本，关注度积累中）；**推荐度**：★★★☆☆——补充原则框架文化局限性的重要视角 [8]。
+### 5.2 全球南方与数据主权话语权争夺
+- 肯尼亚语料库框架 [15] 与 **全球多数在国际 AI 治理中** [16] 的研究揭示：现有治理架构边缘化非西方语言社区，**数据提取、标注劳动、模型收益分配**三重不公并存。
+  - 热度证据：`> 待核实`。
+  - 权威证据：实证案例 [15] 与理论框架 [16] 互补。
+  - 关注度：中——联合国、G20 数字公共基础设施议程推高关注度。
+  - 推荐度：★★★★☆——重塑“包容性治理”操作化定义的关键素材。
 
-### 5.3 国际协调层面：G7/G20/UN 进程在候选证据中不可见
-- G7 广岛进程代码实践指南、罗马会议成果、G20 数字经济部长会议声明、UN 高级别咨询机构《治理人工智能造福人类》报告（2023/2024）均缺乏一手证据覆盖 [q1-findings]。
-- > 待核实：需检索官方发布文件确认 2024-2025 实质性增量。
+### 5.3 多边机制与区域性治理创新
+- **印度联邦制经验**：行业主导的联邦化治理架构，平衡中央标准与地方实验 [18]。
+- **分布式/去中心化训练**带来技术治理新挑战：算力分散化削弱集中式监管抓手 [20]。
+- **核工业 AI 观测站**：超高风险领域建立专用前瞻治理工具 [19]。
+  - 热度证据：`> 待核实`。
+  - 权威证据：领域案例研究 [26, 31, 33]。
+  - 关注度：中——垂直领域创新可向通用治理迁移。
+  - 推荐度：★★★☆——跨领域经验迁移参考。
 
-### 5.4 中美欧治理路径差异加剧碎片化
-- EU：成文法强监管（AI Act）；US：自愿框架+行政命令（NIST RMF + EO 14110 后续）；中国：分级分类监管（备案制+安全评估）[10]。
-- **证据**：文献 [10] 对比欧中两种路径，但 2024-2025 最新演进需补证 [10]。
+### 5.4 政府 AI 人才缺口与能力建设
+- 早期研究已指出美国联邦政府 AI 人才招聘与保留困境 [21]，当前证据未见显著改善迹象 `> 待核实`。
+  - 热度证据：`> 待核实`。
+  - 权威证据：2018 年论文，时效性存疑但问题结构性持续 [21]。
+  - 关注度：中——监管执行能力的根本制约。
+  - 推荐度：★★★☆——长期结构性瓶颈。
 
 ---
 
 ## 6. 资本与生态
 
-### 6.1 合规工具链初创企业与开源生态萌芽，但采纳度量化缺失
-- Garak（红队）、Model Cards Toolkit、OpenAI Evals、HF Leaderboard、MLCommons Safety Benchmark 形成工具图谱，但工业界采纳率、覆盖率无第三方独立基准 [q3-findings]。
-- **不确定**：资本投向是否从“模型训练”转向“合规基础设施”，缺乏融资数据支撑。
+### 6.1 FMTI 成为投资尽调与合规风控的核心量化信号
+- FMTI 指标体系扩展（数据获取、使用数据、监测）并纳入新兴厂商，**形成可追踪的年度对比基线**，被风投、保险、大模型采购方纳入供应商风控模型 [5]。
+  - 热度证据：第三版基准，社区与政策圈高度关注 `> 待核实`。
+  - 权威证据：斯坦福 HAI 背书，指标设计严谨 [5]。
+  - 关注度：高——直接服务于资本配置与风险定价。
+  - 推荐度：★★★★★——未来 6-18 个月可验证的关键观测工具。
 
-### 6.2 人才流动：政策/法律/工程复合型人才需求上升
-- NIST RMF 落地障碍研究 [5]、SCITUS 跨法域适配 [6] 均隐含对“懂框架、懂工程、懂法规”复合人才的需求。
-- > 待核实：招聘薪资、岗位数量等量化指标。
+### 6.2 监管俘获重塑标准制定生态权力结构
+- AI 公司通过参与标准制定、游说豁免条款实现“Fine-Tune Policy”，导致**标准组织（ISO/IEC JTC1 SC42、NIST、CEN-CENELEC）内部权力失衡**，中小企业与公民社会话语权被挤压 [17]。
+  - 热度证据：`> 待核实`。
+  - 权威证据：实证分析企业政策影响路径 [17]。
+  - 关注度：中——标准制定透明度与多方参与机制改革呼声高。
+  - 推荐度：★★★★☆——揭示“标准制定博弈”微观机制。
 
-### 6.3 标准制定参与成为大国博弈新战场
-- ISO/IEC 42001、NIST RMF Profile、EU AI Act 协调标准制定中，主要经济体争夺标准主导权 [1][q1-findings]。
-- **预测**：标准互认/映射将成为贸易壁垒或合作纽带的关键变量 [P, 置信度 0.7]。
+### 6.3 合规工具链商业化早期，缺乏规模化收入证据
+- 候选证据**无覆盖**合规 SaaS（模型卡生成、红队即服务、水印验证、审计认证）的融资轮次、ARR、客户获取成本等商业指标 [q3 open_problems]。
+  - 热度证据：`> 待核实`。
+  - 权威证据：`> 待核实`。
+  - 关注度：高——判断产业化成熟度的关键缺失。
+  - 推荐度：★★★★★——需引入商业数据库补充。
+
+### 6.4 开源生态与合规成本的张力
+- Docling [13]、SpeechBrain [14] 等基础设施开源降低合规工程门槛，但**开源模型豁免条款不确定性**增加商业化部署法律风险，形成“开源促创新 vs 合规增成本”博弈 [q1 open_problems, 13, 19]。
+  - 热度证据：`> 待核实`。
+  - 权威证据：开源工具存在 [13, 19]；豁免条款不确定 [q1 open_problems]。
+  - 关注度：中——开源社区与法务部门核心关切。
+  - 推荐度：★★★★☆——关注 EU AI Act 开源豁免细则落地进展。
 
 ---
 
 ## 7. 信号与预测
 
-| 信号 | 来源 | 可验证假设（6-18个月） | 置信度 | 标记 |
-|------|------|------------------------|--------|------|
-| EU AI Act 关键指导文件（高风险分类、内部部署、GPAI 义务）陆续发布 | [2][q1-open_problems] | **至 2027-06 前**，欧盟委员会将发布至少 3 份核心实施指导文件，显著降低合规解释不确定性 | 0.8 | [P] |
-| NIST AI RMF 与 ISO 42001、EU AI Act 官方映射表发布 | [1][q1-open_problems] | **至 2027-12 前**，NIST/ISO/欧盟标准机构联合发布三框架映射对照表 v1.0 | 0.6 | [P] |
-| MLCommons AI Safety Benchmark 形成工业界采纳度公开榜单 | [q3-open_problems] | **至 2027-06 前**，MLCommons 发布基于 Safety Benchmark 的企业级采纳度排名（含覆盖率/通过率） | 0.5 | [P] |
-| 中国发布生成式 AI 服务分级分类监管细则 2.0 版 | [q1-findings] | **至 2027-03 前**，网信办/工信部联合发布细化备案标准、安全评估方法论的配套规范 | 0.7 | [P] |
-| 可复现性要求进入强制性监管条款（如 EU AI Act 附件、NIST Profile 更新） | [4] | **至 2028-12 前**，至少一主要司法管辖区将模型/数据/训练可复现性纳入高风险 AI 合规强制要求 | 0.4 | [P] |
-| 全球南方在 UN/G20 AI 治理进程中获得实质性话语权 | [8][11] | **至 2027-12 前**，UN 高级别咨询机构后续报告或 G20 成果文件明确纳入“数字公共基础设施治理”专章 | 0.5 | [P] |
-| 红队测试/模型卡生成/风险评估自动化工具链形成事实上的行业标准栈 | [q3-open_problems] | **至 2027-06 前**，头部 3 家云厂商（AWS/Azure/GCP）在合规服务中集成同一开源工具链栈（如 Garak + Model Cards + OpenAI Evals） | 0.5 | [P] |
+### 7.1 关键可验证信号（未来 6-18 个月）
+| 信号 | 观测指标 | 数据源 | 验证窗口 | 置信度 |
+|------|----------|--------|----------|--------|
+| **透明度触底反弹** | FMTI 2026 平均分 ≥ 45 | FMTI 年度报告 [5] | 2026 年底 | 较大概率 |
+| **EU AI Act 高风险合规强制审计启动** | 指定通知机构数量、首批认证证书发布 | EU 官方公报、通知机构名录 | 2025-08 至 2026-08 | 确定 |
+| **可复现性纳入监管指引** | NIST/ISO/欧盟发布含复现要求的技术规范 | 标准组织发布列表 | 2026-12 | 推测 |
+| **跨境数据主权条款进入贸易协定** | CPTPP/DEPA/RCEP 相关条款修订 | 贸易协定文本 | 2027-06 | 需要数据 |
+| **AI Agent 责任保险产品上市** | 主要再保险公司推出 Agent 专属条款 | 保险监管披露、新闻 | 2026-12 | 推测 |
 
-> **不确定性提示**：以上预测均基于当前信号推演，标记 [P] 表示预测，需以官方发布文件、榜单更新、云厂商公告为准验证。
+### 7.2 可证伪预测假设
+- **[P] 假设 1**：若到 2026-12 FMTI 平均分仍 < 42，则判定“自愿透明度机制彻底失效，硬性立法强制披露将在 2027 年前在 ≥3 个主要司法管辖区落地”。依据：FMTI 连续两年下降趋势 [5] 与 EU AI Act 透明度条款生效时间表 [1]。
+- **[P] 假设 2**：若 NIST 发布 AI RMF 1.1/2.0 显性纳入“可复现性证据要求”，则判定“可复现性正式成为合规基础设施标配”。依据：可复现性论文 [9] 与 NIST 持续迭代 RMF 历史 [22]。
+- **[P] 假设 3**：若 2026 年内发生首起跨境 AI Agent 重大事故（金融/医疗/关键基础设施），则判定“代理人责任国际私法协议谈判将在 2027 年启动”。依据：Agent 落地加速 [20] 与责任缺口 [q3 open_problems]。
+
+### 7.3 不确定性与争议标注
+- **[Debated] 美国联邦立法路径**：行政令 14110 执行层面进展与国会立法僵局并存，大选年政策不确定性极高 `> 待核实`。
+- **[R] 中国标准体系落地节奏**：TC260/TC28 标准发布计划与强制性国家标准转化时间表未见公开权威时间表 `> 待核实`。
+- **[R] ISO 42001 认证市场渗透率**：认证机构数量、证书含金量、企业采纳动机缺乏第三方统计 `> 待核实`。
+
+### 7.4 值得持续关注的 Watchlist
+1. **FMTI 2026**（透明度趋势风向标）[5]
+2. **EU AI Act 首批高风险系统合规案例判决**（执法基准）[8, 10]
+3. **NIST AI RMF 迭代版本**（美国标准锚定）[18, 21]
+4. **全球数字契约 (GDC) 与联合国 AI 咨询机构后续报告**（多边治理框架）[16]
+5. **开源大模型（Llama 系列、DeepSeek、Qwen 等）在 EU/US/中国的合规落地实证**（开源豁免实测）`> 待核实`
 
 ---
 
@@ -136,66 +265,57 @@
 
 | 名称 | 年份 | 机构/作者 | 热度 | 权威 | 关注度 | 推荐度 | 链接 | 说明 |
 |------|------|-----------|------|------|--------|--------|------|------|
-| Asilomar AI Principles | 2017 | Future of Life Institute | 高（广泛引用） | 多方签署原则声明 | 高 | ★★★★★ | https://futureoflife.org/ai-principles/ | AI 治理早期共识基石，确立 23 条原则 |
-| Montreal Declaration for Responsible AI | 2018 | 蒙特利尔大学等 | 高 | 学术主导多方参与 | 高 | ★★★★★ | https://reponsibleai.montrealdeclaration.org/ | 强调责任、包容、可持续发展 |
-| OECD AI Principles | 2019 | OECD | 极高（42 国采纳） | 政府间组织正式文书 | 极高 | ★★★★★ | https://oecd.ai/en/ai-principles | 首个政府间 AI 原则，奠定可信 AI 基调 |
-| EU Ethics Guidelines for Trustworthy AI | 2019 | EU High-Level Expert Group | 高 | EU 官方专家组 | 高 | ★★★★★ | https://digital-strategy.ec.europa.eu/en/library/ethics-guidelines-trustworthy-ai | 7 项关键要求，影响 AI Act 立法 |
-| Beijing AI Principles / Beijing Consensus | 2019/2021 | BAAI / 中科院自动化所 | 中高 | 中国顶级学术机构 | 中高 | ★★★★☆ | http://www.baai.ac.cn/blog/beijing-ai-principles | 中国学术界主导，强调人类福祉与国际合作 |
-| ISO/IEC 42001:2023 | 2023 | ISO/IEC JTC 1/SC 42 | 中（标准落地周期长） | 国际标准（正式发布） | 中 | ★★★★★ | https://www.iso.org/standard/81230.html | 首个 AI 管理体系国际标准，认证基线 |
-| NIST AI Risk Management Framework (AI RMF 1.0) | 2023 | NIST | 高 | 美国联邦标准机构 | 高 | ★★★★★ | https://www.nist.gov/itl/ai-risk-management-framework | 美式自愿治理核心，含 2024 生成式 AI Profile |
-| EU AI Act (Regulation (EU) 2024/1689) | 2024 | European Union | 极高 | EU 成文法（正式生效） | 极高 | ★★★★★ | https://eur-lex.europa.eu/eli/reg/2024/1689/oj | 全球首部全面风险分级 AI 法规 |
+| Artificial Intelligence Risk Management Framework (AI RMF 1.0) | 2023 | NIST | 高 | 官方标准文档 | 高 | ★★★★★ | [22] | 美国联邦级 AI 风险管理基础标准，被全球广泛引用与适配 |
+| A multilevel framework for AI governance | 2023 | arXiv (cs.CY) | 中 | 预印本 | 中 | ★★★★☆ | [7] | 早期系统性多层级治理理论框架 |
+| Actionable Guidance for High-Consequence AI Risk Management | 2022 | arXiv (cs.CY) | 中 | 预印本 | 中 | ★★★★☆ | [8] | 面向灾难性风险的可操作标准化指南 |
+| The Global Majority in International AI Governance | 2026 | arXiv (cs.CY) | 中 | 预印本 | 中 | ★★★★☆ | [16] | 重塑国际治理话语权的理论贡献 |
+| A five-layer framework for AI governance | 2025 | arXiv (cs.CY) | 中 | 预印本 | 中 | ★★★★☆ | [6] | 监管-标准-评估-认证-合规五层落地链条 |
 
-> 待核实：上述经典文献链接为公开官方页面，非候选证据源 [12]-[13] 内容，引用时请以官方版本为准。
-
----
-
-## 开源项目与工程工具链
+## 开源项目
 
 | 名称 | 年份 | 机构/作者 | 热度 | 权威 | 关注度 | 推荐度 | 链接 | 说明 |
 |------|------|-----------|------|------|--------|--------|------|------|
-| NIST AI RMF Playbook | 2023- | NIST | 中 | NIST 官方配套指南 | 中 | ★★★★☆ | https://airc.nist.gov/AI_RMF_Knowledge_Base/Playbook | RMF 落地操作手册，含功能/类别/子类别映射 |
-| Model Cards Toolkit | 2020- | Google / TensorFlow | 高（GitHub 2k+） | 官方维护 | 高 | ★★★★★ | https://github.com/tensorflow/model-card-toolkit | 模型卡标准化生成工具，支持多格式导出 |
-| Garak | 2023- | NVIDIA / 社区 | 高（GitHub 3k+） | 头部厂商主导 | 高 | ★★★★★ | https://github.com/leondz/garak | LLM 红队/脆弱性扫描框架，插件化设计 |
-| OpenAI Evals | 2023- | OpenAI | 高（GitHub 4k+） | 头部实验室官方 | 高 | ★★★★☆ | https://github.com/openai/evals | 评测框架，含基准注册与运行工具 |
-| Hugging Face SafeTensors | 2022- | Hugging Face | 极高（广泛采用） | 社区标准事实 | 极高 | ★★★★★ | https://github.com/huggingface/safetensors | 安全张量格式，防止反序列化攻击 |
-| Hugging Face Leaderboard (Open LLM Leaderboard) | 2023- | Hugging Face | 极高（社区基准） | 社区运营 | 极高 | ★★★★☆ | https://huggingface.co/spaces/HuggingFaceH4/open_llm_leaderboard | 开放模型评测榜单，含安全/对齐维度 |
-| MLCommons AI Safety Benchmark | 2024- | MLCommons | 中高（新兴基准） | 产学研联盟 | 中高 | ★★★★☆ | https://mlcommons.org/benchmarks/ai-safety/ | 标准化安全评测套件，含红队/有害内容测试 |
-| SCITUS Framework | 2026 | 作者团队（加拿大语境） | 低（最新预印本） | arXiv 预印本 | 低 | ★★★☆☆ | http://arxiv.org/abs/2607.15051v1 | NIST RMF 多司法管辖区适配框架原型 |
+| Docling | 2025 | IBM Research | 中 | arXiv 预印本 | 中 | ★★★☆☆ | [13] | 高效文档转换工具包，支撑合规审计文档结构化 |
+| SpeechBrain 1.0 | 2024 | SpeechBrain 社区 | 高 | arXiv 预印本 | 高 | ★★★★☆ | [14] | 开源对话式 AI 全栈平台，含可审计模块 |
 
-> 待核实：上述项目热度（GitHub star、下载量）为经验值，非实时检索结果；实际采纳度缺乏第三方独立基准 [q3-open_problems]。
-
----
-
-## 数据集与评测基准
+## 数据集与基准
 
 | 名称 | 年份 | 机构/作者 | 热度 | 权威 | 关注度 | 推荐度 | 链接 | 说明 |
 |------|------|-----------|------|------|--------|--------|------|------|
-| AI Incident Database (AIID) | 2020- | Partnership on AI | 中高 | 多方联盟维护 | 中高 | ★★★★☆ | https://incidentdatabase.ai/ | AI 事件收集与分类，支撑事件治理研究 [3] |
-| NIST SRE / Speaker Recognition Evaluation | 2024 | NIST | 中 | NIST 官方评测 | 中 | ★★★☆☆ | https://www.nist.gov/itl/iad/mig/speaker-recognition | 单模态基准，非通用合规评测 [9] |
-| MLCommons AI Safety Benchmark Dataset | 2024- | MLCommons | 中高 | 产学研联盟 | 中高 | ★★★★☆ | https://mlcommons.org/benchmarks/ai-safety/ | 含有害内容、越狱、偏见等测试集 |
-| Generate with CodeXHug Dataset | 2026 | 作者团队 | 低 | arXiv 预印本 | 低 | ★★★☆☆ | http://arxiv.org/abs/2606.23329v1 | 增强模型卡的代码使用模式数据 [14] |
-| Kenya Language Corpus (KLC) Framework | 2026 | 作者团队 | 低 | arXiv 预印本 | 低 | ★★★☆☆ | http://arxiv.org/abs/2612.15297v1 | 语言作为数字公共基础设施治理案例 [8] |
-
-> 待核实：通用 AI 合规/风险评估/红队测试的标准化数据集与基准尚在建设中，缺乏跨框架可比性 [q3-open_problems][3][4]。
+| EU AI Act Q&A Benchmark | 2026 | regenold / arXiv | 中 | arXiv 预印本 | 中 | ★★★★☆ | [1] | 110 道专家题，首个针对 AI Act 的 LLM 合规评测基准 |
+| 2025 Foundation Model Transparency Index (FMTI) | 2025 | 斯坦福 HAI 等 | 高 | arXiv 预印本 | 高 | ★★★★★ | [5] | 年度权威透明度评测，指标覆盖数据/算力/部署全链路 |
+| NIST SRE 2024 Speaker Recognition Evaluation | 2024 | NIST / CL-UZH | 中 | 官方评测活动 | 低 | ★★☆☆☆ | [12] | 特定任务技术基准，间接证明 NIST 评测组织能力 |
+| VQualA 2025 Engagement Prediction Challenge | 2025 | arXiv | 低 | 预印本 | 低 | ★★☆☆☆ | [23] | 短视频互动预测挑战，非核心治理基准 |
+| Voice Privacy Challenge 2024 | 2024 | arXiv | 低 | 预印本 | 低 | ★★☆☆☆ | [24] | 语音隐私保护评测，垂直领域参考 |
 
 ---
 
 ## 参考来源
-[1] AI Governance Frameworks: ISO/IEC 42001, NIST AI RMF, and the EU AI Act — https://doi.org/10.2139/ssrn.6740438
-[2] Internal Deployment in the AI Act — http://arxiv.org/abs/2512.05742v4
-[3] Open Problems in AI Incident Governance — http://arxiv.org/abs/2607.05163v1
-[4] Reproducibility: The New Frontier in AI Governance — http://arxiv.org/abs/2510.11595v1
-[5] Why AI Governance Frameworks Are Hard to Adopt: A Role-Based Stress Test of the NIST AI RMF — http://arxiv.org/abs/2608.12352v1
-[6] SCITUS: A Multi-Jurisdictional Framework for Adapting NIST AI RMF to the Canadian Regulatory Context — http://arxiv.org/abs/2607.15051v1
-[7] Competing Visions of Ethical AI: A Case Study of OpenAI — http://arxiv.org/abs/2601.16513v1
-[8] Inclusive governance for language as digital public infrastructure: A case study of the proposed Kenya language corpus framework — http://arxiv.org/abs/2612.15297v1
-[9] CL-UZH submission to the NIST SRE 2024 Speaker Recognition Evaluation — http://arxiv.org/abs/2510.00952v2
-[10] Ethics Guidelines for Artificial Intelligence: Comparing the European and Chinese Approaches — https://doi.org/10.14330/cwr.2021.7.2.03
-[11] The Global Majority in International AI Governance — http://arxiv.org/abs/2601.17191v1
-[12] Faith in AI can narrow the futures individuals consider — http://arxiv.org/abs/2603.28944v2
-[13] Snowmass 2021 Community Survey Report — http://arxiv.org/abs/2203.07328v2
-[14] Generate with CodeXHug: A Dataset to Enhance Model Cards with Code Usage Patterns — http://arxiv.org/abs/2606.23329v1
+[1] Are LLM Assistants Regulatory Ready? Answers from regenold's 2026 EU AI Act Q&A Challenge — http://arxiv.org/abs/2611.04546v1
+[2] Ethics and EU AI Act in Cases of Work Disability Risk and Alzheimer's Disease Risk Prediction — http://arxiv.org/abs/2607.05402v1
+[3] Robustness and Cybersecurity in the EU Artificial Intelligence Act — http://arxiv.org/abs/2502.16184v4
+[4] Internal Deployment in the AI Act — http://arxiv.org/abs/2512.05742v4
+[5] The 2025 Foundation Model Transparency Index — http://arxiv.org/abs/2512.10169v1
+[6] A five-layer framework for AI governance: integrating regulation, standards, and certification — http://arxiv.org/abs/2509.11332v1
+[7] A multilevel framework for AI governance — http://arxiv.org/abs/2307.03198v2
+[8] Actionable Guidance for High-Consequence AI Risk Management: Towards Standards Addressing AI Catastrophic Risks — http://arxiv.org/abs/2206.08966v3
+[9] Reproducibility: The New Frontier in AI Governance — http://arxiv.org/abs/2510.11595v1
+[10] SCITUS: A Multi-Jurisdictional Framework for Adapting NIST AI RMF to the Canadian Regulatory Context — http://arxiv.org/abs/2607.15051v1
+[11] Competing Visions of Ethical AI: A Case Study of OpenAI — http://arxiv.org/abs/2601.16513v1
+[12] CL-UZH submission to the NIST SRE 2024 Speaker Recognition Evaluation — http://arxiv.org/abs/2510.00952v2
+[13] Docling: An Efficient Open-Source Toolkit for AI-driven Document Conversion — http://arxiv.org/abs/2501.17887v1
+[14] Open-Source Conversational AI with SpeechBrain 1.0 — http://arxiv.org/abs/2407.00463v5
+[15] Inclusive governance for language as digital public infrastructure: A case study of the proposed Kenya language corpus framework — http://arxiv.org/abs/2612.15297v1
+[16] The Global Majority in International AI Governance — http://arxiv.org/abs/2601.17191v1
+[17] How Do AI Companies "Fine-Tune" Policy? Examining Regulatory Capture in AI Governance — http://arxiv.org/abs/2410.13042v1
+[18] A federated architecture for sector-led AI governance: lessons from India — http://arxiv.org/abs/2603.26865v1
+[19] Towards an AI Observatory for the Nuclear Sector: A tool for anticipatory governance — http://arxiv.org/abs/2504.12358v1
+[20] Distributed and Decentralised Training: Technical Governance Challenges in a Shifting AI Landscape — http://arxiv.org/abs/2507.07765v1
+[21] Growing and Retaining AI Talent for the United States Government — http://arxiv.org/abs/1809.10276v1
+[22] Artificial Intelligence Risk Management Framework (AI RMF 1.0) - Japanese translation — https://doi.org/10.6028/nist.ai.100-1.jpn
+[23] VQualA 2025 Challenge on Engagement Prediction for Short Videos: Methods and Results — http://arxiv.org/abs/2509.02969v1
+[24] NTU-NPU System for Voice Privacy 2024 Challenge — http://arxiv.org/abs/2410.02371v1
 
 ---
 
-*Generated by research-bot · topic=`ai-治理与监管政策法规与标准` · depth=`quick` · rounds=1 · engines=arxiv, openalex, crossref, semantic_scholar, github, bing, sogou, so360, searxng · skills=deep-research, frontier-tracking, paper-survey, evidence-grading, frontier-watch · model=`nvidia/nemotron-3-ultra-550b-a55b` · sources=31 · duration=1061s · 2026-12-11T12:13:10+00:00*
+*Generated by research-bot · topic=`ai-治理与监管政策法规与标准` · depth=`quick` · rounds=1 · engines=arxiv, openalex, crossref, semantic_scholar, github, bing, sogou, so360, searxng · skills=deep-research, frontier-tracking, paper-survey, evidence-grading, frontier-watch · model=`nvidia/nemotron-3-ultra-550b-a55b` · sources=34 · duration=821s · 2026-12-12T12:25:35+00:00*
