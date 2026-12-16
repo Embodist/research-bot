@@ -1,68 +1,121 @@
 {
   "topic": "机器人操作与世界模型",
-  "title": "机器人操作与世界模型：领域增量追踪深度调研计划",
-  "generated_at": "2026-12-15T15:58:07+00:00",
-  "run_url": "https://github.com/Embodist/research-bot/actions/runs/49580779434",
-  "report_path": "report/2026/12/2026-12-15-机器人操作与世界模型.md",
+  "title": "机器人操作与世界模型 — 领域增量追踪深度调研计划",
+  "generated_at": "2026-12-16T09:59:32+00:00",
+  "run_url": "https://github.com/Embodist/research-bot/actions/runs/49766074358",
+  "report_path": "report/2026/12/2026-12-16-机器人操作与世界模型.md",
   "increment": {
-    "new": 13,
-    "updated": 3,
+    "new": 15,
+    "updated": 6,
     "known": 0,
-    "changed": 16
+    "changed": 21
   },
-  "new_works": [],
+  "new_works": [
+    {
+      "key": "lip-a-single-step-latent-interaction-prior-from-frozen-video-world-models-for-robot-manipulation",
+      "title": "LIP: A Single-Step Latent Interaction Prior from Frozen Video World Models for Robot Manipulation",
+      "kind": "paper",
+      "url": "http://arxiv.org/abs/2607.04652v2",
+      "year": "2026",
+      "_year": 2026,
+      "why": "首次展示冻结视频世界模型的单步响应可直接作为机器人操作的交互先验，避免了迭代生成开销",
+      "heat": "",
+      "authority": "arXiv cs.RO",
+      "attention": "中等：2026 年最新预印本，直接对应世界模型与机器人操作结合的前沿",
+      "recommendation": "★★★☆☆：核心贡献明确，工程开销低，建议关注后续真机实验与开源释放"
+    }
+  ],
   "new_findings": [
     {
-      "key": "2025-年出现针对通用机器人操作策略的-sim-to-real-迁移基准评测方法论强调高视觉保真仿真系统性任务复杂度与扰动评测以及仿真-真机性能对齐量化三大准则",
-      "text": "2025 年出现针对通用机器人操作策略的 Sim-to-Real 迁移基准评测方法论，强调高视觉保真仿真、系统性任务复杂度与扰动评测、以及仿真-真机性能对齐量化三大准则。",
-      "evidence": "论文提出三大设计准则：1) 利用高视觉保真仿真提升迁移效果；2) 通过系统增加任务复杂度与场景扰动评估鲁棒性；3) 量化真机性能与仿真对应性的对齐度。该作为 RSS 2025 Workshop 论文，属于基准评测方法论而非具体 SOTA 模型。"
+      "key": "lip-方法提出利用冻结的视频世界模型flow-matching-视频模型的单步潜在交互先验直接指导机器人操作无需迭代视频生成或机器人专用适配",
+      "text": "LIP 方法提出利用冻结的视频世界模型（Flow Matching 视频模型）的单步潜在交互先验直接指导机器人操作，无需迭代视频生成或机器人专用适配",
+      "evidence": "给定初始观测和任务指令，提取冻结视频模型在噪声端点的首个条件速度预测作为 LIP，经轻量级 Perceiver 压缩为 8 个 token 与视觉/本体感知 token 拼接后送入下游策略；每个 episode 仅需一次视频模型前向"
     },
     {
-      "key": "提供的候选证据中不包含-2020-年前至-2023-年的经典奠基性工作仅包含-2022-2026-年的近期论文",
-      "text": "提供的候选证据中不包含 2020 年前至 2023 年的经典/奠基性工作，仅包含 2022-2026 年的近期论文",
-      "evidence": "候选证据包含：[20] GEM-4D (2026)、[22] OC-GWAM (2026)、[13] Dialogue Robot Competition 2023 (2023)、[14] Dialogue Robot Competition 2022 (2022)。均不属于 2020 年前的奠基性工作。"
+      "key": "推理时注意力引导技术被应用于视觉-语言-动作-vla-驾驶模型可在不重新训练的情况下将注意力重定向至安全关键交通参与者",
+      "text": "推理时注意力引导技术被应用于视觉-语言-动作 (VLA) 驾驶模型，可在不重新训练的情况下将注意力重定向至安全关键交通参与者",
+      "evidence": "在 Alpamayo-R1 的 Qwen3-VL 主干上，对检测器定位的交通参与者视觉 token 施加有界加性 pre-softmax 注意力偏置，实现推理时的安全注意力干预"
     },
     {
-      "key": "dialogue-robot-competition-2022-2023-系列是面向类人机器人交互对话的竞赛基准而非具身操作运动学vla-的核心奠基性工作",
-      "text": "Dialogue Robot Competition 2022-2023 系列是面向类人机器人交互对话的竞赛基准，而非具身操作/运动学/VLA 的核心奠基性工作",
-      "evidence": "[13] DRC2023 为第三届面向类人机器人交互能力的竞赛；[14] DRC2022 为第二届，2020 年首届。两者聚焦对话系统与类人机器人交互，非机器人操作/运动学/VLA 主线。"
+      "key": "当前视觉基础的机器人仿真基准虽显著推动了操作研究但真机泛化评测滞后缺乏面向通用策略的真实世界基准体系",
+      "text": "当前视觉基础的机器人仿真基准虽显著推动了操作研究，但真机泛化评测滞后，缺乏面向通用策略的真实世界基准体系",
+      "evidence": "论文指出：当前视觉基础的机器人仿真基准已显著推动机器人操作研究，但机器人学本质是真实世界问题，针对真实世界应用的通用策略评测仍滞后"
     },
     {
-      "key": "gem-4d-提出了一种几何增强的视频世界模型用于机器人操作解决了视频世界模型在时间上难以一致追踪物理点的问题为真机部署提供了更具物理一致性的视频生成基础",
-      "text": "GEM-4D 提出了一种几何增强的视频世界模型，用于机器人操作，解决了视频世界模型在时间上难以一致追踪物理点的问题，为真机部署提供了更具物理一致性的视频生成基础。",
-      "evidence": "论文指出视频世界模型虽能生成逼真未来，但常无法在时间上一致追踪同一物理点，导致缺乏可靠动作执行所需的物理 grounding；GEM-4D 通过几何 grounding 解决此限制。"
+      "key": "libero-perm-引入首个面向个性化机器人操作的基准将任务完成与偏好满足解耦填补了家庭场景下偏好学习的评测空白",
+      "text": "LIBERO-PeRM 引入首个面向个性化机器人操作的基准，将任务完成与偏好满足解耦，填补了家庭场景下偏好学习的评测空白",
+      "evidence": "论文提出 LIBERO-PeRM，旨在为具身偏好学习提供受控基准，分离任务完成度与偏好满足度，解决通用机器人进入家庭环境的实用性问题"
     },
     {
-      "key": "direct-experience-world-model-optimization-dewo-提出在部署后通过直接经验优化世界模型而非仅改进动作模仿旨在解决灵巧操作中微小执行误差在高维动作空间累积导致策略改进受阻的问题",
-      "text": "Direct Experience World-Model Optimization (DEWO) 提出在部署后通过直接经验优化世界模型，而非仅改进动作模仿，旨在解决灵巧操作中微小执行误差在高维动作空间累积导致策略改进受阻的问题。",
-      "evidence": "论文指出当前部署后学习范式通常改进行为而不要求更好的世界预测；DEWO 耦合动作生成与物理交互预测，通过直接经验优化世界模型以应对复合误差。"
+      "key": "通用机器人操作策略的真机评测缺乏统一基准导致不同方法难以在真实世界性能上进行公平对比",
+      "text": "通用机器人操作策略的真机评测缺乏统一基准，导致不同方法难以在真实世界性能上进行公平对比",
+      "evidence": "论文讨论了设计通用机器人操作策略基准的挑战与需求，目标是实现真实世界应用的评测"
+    },
+    {
+      "key": "个性化机器人操作需区分完成任务与满足用户偏好两个维度现有基准多忽略偏好维度",
+      "text": "个性化机器人操作需区分“完成任务”与“满足用户偏好”两个维度，现有基准多忽略偏好维度",
+      "evidence": "LIBERO-PeRM 专门设计用于分离任务完成与偏好满足，指出通用机器人进入家庭需同时满足二者"
+    },
+    {
+      "key": "icassp-2026-radar-acoustic-speech-enhancement-rase-challenge",
+      "text": "ICASSP 2026 Radar Acoustic Speech Enhancement (RASE) Challenge",
+      "evidence": "This paper presents the ICASSP 2026 Radar Acoustic Speech Enhancement (RASE) Grand Challenge, the first community challenge dedicated to benchmarking speech enhancement from millimeter-wave (mmWave) radar vibrometry. The challenge targets realistic through-glass sensing scenarios where microphones…"
+    },
+    {
+      "key": "ntire-2026-rip-current-detection-and-segmentation-ripdetseg-challenge-report",
+      "text": "NTIRE 2026 Rip Current Detection and Segmentation (RipDetSeg) Challenge Report",
+      "evidence": "This report presents the NTIRE 2026 Rip Current Detection and Segmentation (RipDetSeg) Challenge, which targets automatic rip current understanding in images. Rip currents are hazardous nearshore flows that cause many beach-related fatalities worldwide, yet remain difficult to identify because thei…"
     }
   ],
   "trending": [
-    {
-      "key": "gem-4d-geometry-enhanced-video-world-models-for-robot-manipulation",
-      "title": "GEM-4D: Geometry-Enhanced Video World Models for Robot Manipulation",
-      "kind": "paper",
-      "url": "http://arxiv.org/abs/2605.22882v4",
-      "seen_count": 85,
-      "why": "针对视频世界模型在机器人操作中缺乏几何一致性的关键问题，提出几何增强方案，对真机部署的物理 grounding 有直接相关性"
-    },
     {
       "key": "robot-policy-evaluation-for-sim-to-real-transfer-a-benchmarking-perspective",
       "title": "Robot Policy Evaluation for Sim-to-Real Transfer: A Benchmarking Perspective",
       "kind": "paper",
       "url": "http://arxiv.org/abs/2508.11117v1",
-      "seen_count": 30,
-      "why": "系统梳理通用机器人操作策略 Sim-to-Real 迁移的基准评测设计准则，填补了通用策略真机评测滞后于仿真基准的空白。"
+      "seen_count": 31,
+      "why": "系统梳理仿真基准向真机泛化评测的缺口与挑战，为构建通用策略真机基准提供问题定义"
     },
     {
-      "key": "direct-experience-world-model-optimization-learning-the-world-beyond-action-imitation",
-      "title": "Direct Experience World-Model Optimization: Learning the World Beyond Action Imitation",
+      "key": "the-2025-foundation-model-transparency-index",
+      "title": "The 2025 Foundation Model Transparency Index",
+      "kind": "finding",
+      "url": "",
+      "seen_count": 28,
+      "why": ""
+    },
+    {
+      "key": "vquala-2025-challenge-on-engagement-prediction-for-short-videos-methods-and-results",
+      "title": "VQualA 2025 Challenge on Engagement Prediction for Short Videos: Methods and Results",
+      "kind": "finding",
+      "url": "",
+      "seen_count": 26,
+      "why": ""
+    },
+    {
+      "key": "libero-perm-benchmarking-personalized-robotic-manipulation",
+      "title": "LIBERO-PeRM: Benchmarking Personalized Robotic Manipulation",
       "kind": "paper",
-      "url": "http://arxiv.org/abs/2609.37398v1",
-      "seen_count": 3,
-      "why": "提出部署后通过直接经验优化世界模型的新范式，针对灵巧操作中误差累积问题，对长期真机部署与持续学习有方法论意义"
+      "url": "http://arxiv.org/abs/2610.22372v1",
+      "seen_count": 9,
+      "why": "首个面向个性化机器人操作的基准，分离任务完成与偏好满足，填补家庭场景评测空白"
+    },
+    {
+      "key": "inference-time-attention-steering-for-vision-language-action-driving-models",
+      "title": "Inference-Time Attention Steering for Vision-Language-Action Driving Models",
+      "kind": "paper",
+      "url": "http://arxiv.org/abs/2608.17095v1",
+      "seen_count": 4,
+      "why": "提出免训练的推理时注意力干预机制，提升 VLA 模型对安全关键目标的关注"
+    },
+    {
+      "key": "libero-perm",
+      "title": "LIBERO-PeRM",
+      "kind": "dataset",
+      "url": "http://arxiv.org/abs/2610.22372v1",
+      "seen_count": 4,
+      "why": "首个个性化机器人操作基准数据集，支持任务完成度与偏好满足度的解耦评测"
     }
   ],
-  "sources": 29
+  "sources": 28
 }
