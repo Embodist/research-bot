@@ -1,56 +1,46 @@
 {
   "topic": "具身智能与视觉-语言-动作vla前沿",
-  "title": "具身智能与视觉-语言-动作（VLA）前沿 — 深度调研计划",
-  "generated_at": "2026-12-16T09:49:04+00:00",
-  "run_url": "https://github.com/Embodist/research-bot/actions/runs/49766074358",
-  "report_path": "report/2026/12/2026-12-16-具身智能与视觉-语言-动作vla前沿.md",
+  "title": "具身智能与视觉-语言-动作（VLA）前沿深度调研计划",
+  "generated_at": "2026-12-17T02:13:11+00:00",
+  "run_url": "https://github.com/Embodist/research-bot/actions/runs/49955064768",
+  "report_path": "report/2026/12/2026-12-17-具身智能与视觉-语言-动作vla前沿.md",
   "increment": {
-    "new": 17,
+    "new": 13,
     "updated": 5,
     "known": 0,
-    "changed": 22
+    "changed": 18
   },
   "new_works": [],
   "new_findings": [
     {
-      "key": "vla-驾驶模型采用推理阶段-扩散轨迹解码器架构但在推理时缺乏直接机制将注意力重定向至安全关键交通参与者需在不重训练条件下实现注意力干预",
-      "text": "VLA 驾驶模型采用推理阶段 + 扩散轨迹解码器架构，但在推理时缺乏直接机制将注意力重定向至安全关键交通参与者，需在不重训练条件下实现注意力干预",
-      "evidence": "论文研究了在 Alpamayo-R1 的 Qwen3-VL 主干上，对检测器定位的交通参与者视觉 token 施加有界加性 pre-softmax 注意力偏置，作为推理时注意力转向方法"
+      "key": "vla驾驶模型可在推理时通过有界加性pre-softmax注意力偏置引导视觉注意力无需重训练即可实现安全关键目标的关注",
+      "text": "VLA驾驶模型可在推理时通过有界加性pre-softmax注意力偏置引导视觉注意力，无需重训练即可实现安全关键目标的关注",
+      "evidence": "在Alpamayo-R1的Qwen3-VL骨干网上应用fail-open前向pre-hook，对检测器定位的交通参与者视觉token施加注意力偏置；在Physical AI World Model Synthetic数据集的50个变道场景中显示单调剂量反应，平均位移约17cm，最大侧向位移达~140cm"
     },
     {
-      "key": "vla-模型在导航任务中展现出对复杂语言指令与视觉上下文的推理能力但受根本性的视觉推理幻觉阻碍导致轨迹偏离",
-      "text": "VLA 模型在导航任务中展现出对复杂语言指令与视觉上下文的推理能力，但受根本性的视觉推理幻觉阻碍，导致轨迹偏离",
-      "evidence": "论文指出 VLA 模型在导航中表现强，但视觉推理幻觉会导致轨迹偏离，传统解法需训练外部分类器"
+      "key": "组合式上下文微调ccft将装配动作分解为语义元素verb-object-tool适配vlm实现精细手-物交互理解",
+      "text": "组合式上下文微调(CCFT)将装配动作分解为语义元素(Verb, Object, Tool)，适配VLM实现精细手-物交互理解",
+      "evidence": "将复杂装配动作分解为动词、物体、工具三个语义维度，通过组合式上下文微调增强VLM对细微动作和精细手-物交互的理解能力"
     },
     {
-      "key": "vla-模型内部已存在可用于路径偏离检测的注意力头无需训练外部分类器即可实现幻觉监测",
-      "text": "VLA 模型内部已存在可用于路径偏离检测的注意力头，无需训练外部分类器即可实现幻觉监测",
-      "evidence": "论文发现 VLA 模型已有注意力头可检测路径偏离，为解决视觉推理幻觉提供零额外训练方案"
+      "key": "vla导航模型内在已存在可用于路径偏差检测的注意力头无需训练外部分类器即可缓解视觉推理幻觉",
+      "text": "VLA导航模型内在已存在可用于路径偏差检测的注意力头，无需训练外部分类器即可缓解视觉推理幻觉",
+      "evidence": "发现VLA模型中特定注意力头与轨迹偏差高度相关，可直接利用这些内在注意力头进行路径偏差检测，解决视觉推理幻觉导致的轨迹偏移问题"
     },
     {
-      "key": "近期-vla-前沿呈现推理时干预与内部机制挖掘双轨并进前者通过注意力偏置引导安全行为后者通过注意力头分析实现免训练幻觉检测",
-      "text": "近期 VLA 前沿呈现“推理时干预”与“内部机制挖掘”双轨并进：前者通过注意力偏置引导安全行为，后者通过注意力头分析实现免训练幻觉检测",
-      "evidence": "综合 [20] 的推理时注意力转向与 [21] 的注意力头路径偏离检测，反映 2026 年 VLA 安全性研究从事后训练转向推理时零样本干预"
+      "key": "2026年出现vla推理时干预研究趋势从训练时优化转向推理时注意力引导与内在机制利用旨在解决幻觉与安全性",
+      "text": "2026年出现VLA推理时干预研究趋势：从训练时优化转向推理时注意力引导与内在机制利用，旨在解决幻觉与安全性",
+      "evidence": "[3]提出推理时注意力偏置引导；[7]发现模型内在注意力头可检测路径偏差；两项工作均为2026年arXiv预印本，代表该方向最新探索"
     },
     {
-      "key": "pi0-级多视角-vla-已实现单张消费级-gpu-上-30hz-帧率最高-480hz-轨迹频率的实时推理并在抓取下落笔任务中达到-100-成功率",
-      "text": "pi0 级多视角 VLA 已实现单张消费级 GPU 上 30Hz 帧率、最高 480Hz 轨迹频率的实时推理，并在抓取下落笔任务中达到 100% 成功率",
-      "evidence": "论文提出一组消除模型推理开销的策略，实现 pi0-level multi-view VLA 在单张消费级 GPU 上 30Hz 帧率、最高 480Hz 轨迹频率；真机实验显示抓取下落笔任务 100% 成功率"
+      "key": "lerobot-是一个面向端到端机器人学习的开源库提供代码数据集与训练评测流程旨在降低机器人学习的开发门槛",
+      "text": "LeRobot 是一个面向端到端机器人学习的开源库，提供代码、数据集与训练/评测流程，旨在降低机器人学习的开发门槛。",
+      "evidence": "论文标题为 \"LeRobot: An Open-Source Library for End-to-End Robot Learning\"，指出近期机器人学习因低成本遥操作系统、大规模开放数据集与可扩展学习方法而加速发展，LeRobot 作为开源库支持这一生态。"
     },
     {
-      "key": "lingbot-vla-20-通过约-60000-小时数据含-50000-小时跨-20-种机器人配置的轨迹-10000-小时人类自我中心视频大幅提升跨任务本体泛化并扩展动作空间支持双臂平台",
-      "text": "LingBot-VLA 2.0 通过约 60,000 小时数据（含 50,000 小时跨 20 种机器人配置的轨迹 + 10,000 小时人类自我中心视频）大幅提升跨任务/本体泛化，并扩展动作空间支持双臂平台",
-      "evidence": "重构数据处理流水线，预训练数据约 60,000 小时：50,000 小时机器人轨迹覆盖 20 种本体，10,000 小时人类自我中心视频；扩展动作空间适配双臂硬件"
-    },
-    {
-      "key": "vla-自动驾驶模型可在推理阶段通过有界加性-pre-softmax-注意力偏向将视觉注意力重定向至安全关键交通参与者无需重新训练",
-      "text": "VLA 自动驾驶模型可在推理阶段通过有界加性 pre-softmax 注意力偏向，将视觉注意力重定向至安全关键交通参与者，无需重新训练",
-      "evidence": "在 Alpamayo-R1 的 Qwen3-VL 主干上，对检测器定位的交通参与者视觉 token 施加有界加性 pre-softmax attention bias，实现推理时注意力引导"
-    },
-    {
-      "key": "提供的候选证据中不包含任何关于主流开源-vlavision-language-action项目工程实践可复现性或部署门槛的信息",
-      "text": "提供的候选证据中不包含任何关于主流开源 VLA（Vision-Language-Action）项目、工程实践、可复现性或部署门槛的信息。",
-      "evidence": "四篇候选论文分别涉及：RowHammer 内存安全攻击 [3]、ROS2 控制器模块化架构 [5]、Sim-to-Real 策略评测基准 [6]、2021 年灵巧手抓取规划竞赛 [1]；均未涉及 VLA 模型、开源 VLA 代码库、部署工程化或复现性分析。"
+      "key": "现有候选证据中缺乏对主流-vla-项目如-openvlart-xoctogr-1roboflamingo-等的工程成熟度ros2仿真集成现状与复现难度的直接描述",
+      "text": "现有候选证据中缺乏对主流 VLA 项目（如 OpenVLA、RT-X、Octo、GR-1、RoboFlamingo 等）的工程成熟度、ROS2/仿真集成现状与复现难度的直接描述。",
+      "evidence": "候选块 [1]、[25]、[26] 分别关于短视频互动预测挑战、基础模型透明度指数、机器人学习综述教程，均未覆盖 VLA 开源项目的工程化细节。"
     }
   ],
   "trending": [
@@ -59,16 +49,16 @@
       "title": "Inference-Time Attention Steering for Vision-Language-Action Driving Models",
       "kind": "paper",
       "url": "http://arxiv.org/abs/2608.17095v1",
-      "seen_count": 78,
-      "why": "提出免重训练的推理时注意力引导机制，增强 VLA 驾驶模型对安全关键目标的关注"
+      "seen_count": 77,
+      "why": "提出VLA推理时注意力引导新范式，无需重训练即可干预模型行为，解决安全关键场景下的注意力分配问题"
     },
     {
-      "key": "running-vlas-at-real-time-speed",
-      "title": "Running VLAs at Real-time Speed",
+      "key": "compositional-context-fine-tuning-vision-language-model-for-complex-assembly-action-understanding-from-videos",
+      "title": "Compositional Context Fine-Tuning Vision-Language Model for Complex Assembly Action Understanding from Videos",
       "kind": "paper",
-      "url": "http://arxiv.org/abs/2510.26742v1",
-      "seen_count": 16,
-      "why": "首次在单张消费级 GPU 上实现 pi0 级 VLA 实时推理（30Hz/480Hz），解决 VLA 部署核心瓶颈"
+      "url": "http://arxiv.org/abs/2607.10797v1",
+      "seen_count": 30,
+      "why": "提出组合式上下文微调(CCFT)，将复杂动作分解为语义元素，为VLA处理精细操作任务提供新的训练范式"
     },
     {
       "key": "your-vision-language-action-model-already-has-attention-heads-for-path-deviation-detection",
@@ -76,16 +66,24 @@
       "kind": "paper",
       "url": "http://arxiv.org/abs/2603.13782v1",
       "seen_count": 15,
-      "why": "发现 VLA 模型内部注意力头天然具备路径偏离检测能力，提供免训练的幻觉监测方案，显著降低安全监测部署成本"
+      "why": "发现VLA模型内在注意力头可用于路径偏差检测，揭示模型内部机制可直接服务于安全性增强，无需额外训练"
     },
     {
-      "key": "from-foundation-to-application-improving-vla-models-in-practice",
-      "title": "From Foundation to Application: Improving VLA Models in Practice",
+      "key": "lerobot-an-open-source-library-for-end-to-end-robot-learning",
+      "title": "LeRobot: An Open-Source Library for End-to-End Robot Learning",
       "kind": "paper",
-      "url": "http://arxiv.org/abs/2607.06403v1",
-      "seen_count": 4,
-      "why": "展示 60,000 小时大规模异构数据预训练显著提升 VLA 跨本体/任务泛化，并支持双臂动作空间"
+      "url": "http://arxiv.org/abs/2602.22818v1",
+      "seen_count": 13,
+      "why": "系统介绍 LeRobot 库的设计目标、架构与生态定位，是了解当前开源机器人学习基础设施的关键文献"
+    },
+    {
+      "key": "lerobot",
+      "title": "LeRobot",
+      "kind": "project",
+      "url": "https://github.com/huggingface/lerobot",
+      "seen_count": 8,
+      "why": "Hugging Face 维护的端到端机器人学习开源库，提供统一数据格式、策略训练、评测与真机部署脚本，覆盖 VLA 典型工程链路"
     }
   ],
-  "sources": 32
+  "sources": 33
 }
