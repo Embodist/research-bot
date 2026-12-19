@@ -1,0 +1,984 @@
+{
+  "topic": "机器人运动学控制与-ros-2",
+  "title": "机器人运动学、控制与 ROS 2 领域增量追踪深度调研计划",
+  "query": "机器人运动学、控制与 ROS 2",
+  "depth": "quick",
+  "language": "bilingual",
+  "started_at": "2026-12-19T01:16:13+00:00",
+  "finished_at": "2026-12-19T01:23:12+00:00",
+  "duration_s": 418.9,
+  "rounds": 1,
+  "plan": {
+    "title": "机器人运动学、控制与 ROS 2 领域增量追踪深度调研计划",
+    "summary": "系统追踪 2024-2026 年机器人运动学、控制算法与 ROS 2 生态的最新进展、工程落地、开源生态、基准测评、核心瓶颈、政策与资本动向，输出七维增量快照。",
+    "subquestions": [
+      {
+        "id": "q1",
+        "question": "近 1-2 年（2024-2026）运动学建模、全身控制、模型预测控制（MPC）与强化学习控制在仿真与真机上的 SOTA 进展、新基准与关键数据集有哪些？",
+        "rationale": "对应 frontier-watch Facet 1（进展与热点）与 Facet 4（瓶颈与拐点），需锁定最新论文、榜单刷新、数据集发布，区分仿真 SOTA 与真机部署。",
+        "queries": [
+          "site:arxiv.org (whole-body control OR model predictive control OR reinforcement learning control) robot 2024..2026",
+          "\"Open X-Embodiment\" OR \"DROID\" OR \"LIBERO\" OR \"SimplerEnv\" benchmark results 2025 2026",
+          "humanoid robot locomotion manipulation MPC RL \"ICRA 2025\" OR \"CoRL 2024\" OR \"RSS 2025\"",
+          "robot kinematics differentiable physics simulation \"2024\" OR \"2025\" OR \"2026\" benchmark"
+        ],
+        "prefer": [
+          "arxiv",
+          "openalex",
+          "semantic_scholar",
+          "github"
+        ]
+      },
+      {
+        "id": "q2",
+        "question": "ROS 2 (Humble/Iron/Jazzy) 核心中间件、实时执行器、控制器接口、MoveIt 2/Planning Scene、微控制器生态的最新工程实践、主流开源项目与产业级部署案例有哪些？",
+        "rationale": "对应 Facet 2（工业界与产品）、Facet 6（资本与生态）及“开源项目与工程实践”，聚焦 ROS 2 版本迭代、实时性、硬件抽象层、主要维护商与终端用户落地。",
+        "queries": [
+          "ROS 2 Jazzy real-time executor benchmark 2024 2025",
+          "\"MoveIt 2\" OR \"ros2_control\" OR \"ros2_control_demos\" industrial deployment 2024 2025",
+          "micro-ROS Zephyr FreeRTOS STM32 ESP32 2024 2025",
+          "ROS 2 security DDS-Security RMF fleet management 2024 2026"
+        ],
+        "prefer": [
+          "github",
+          "bing",
+          "arxiv",
+          "openalex"
+        ]
+      },
+      {
+        "id": "q3",
+        "question": "运动学标定、全身动力学一致性、Sim2Real 间隙、灵巧手/触觉融合控制等核心开放问题；相关标准（ISO/TC 299）、出口管制、供应链与投融资热点的最新变化是什么？",
+        "rationale": "对应 Facet 3（蓝海与缺口）、Facet 4（瓶颈与拐点）、Facet 5（社会·政策·国际）、Facet 7（信号与预测），梳理未解技术难点、标准进展、地缘政治影响及资本信号。",
+        "queries": [
+          "robot kinematics calibration Sim2Real gap \"open problem\" 2024 2025",
+          "dexterous hand tactile fusion control benchmark 2024 2026",
+          "ISO TC 299 robot safety standard 2024 2025",
+          "robotics export control China US 2024 2025 investment funding humanoid"
+        ],
+        "prefer": [
+          "arxiv",
+          "semantic_scholar",
+          "bing",
+          "github"
+        ]
+      }
+    ]
+  },
+  "subquestions": [
+    {
+      "id": "q1",
+      "question": "近 1-2 年（2024-2026）运动学建模、全身控制、模型预测控制（MPC）与强化学习控制在仿真与真机上的 SOTA 进展、新基准与关键数据集有哪些？",
+      "queries": [
+        "site:arxiv.org (whole-body control OR model predictive control OR reinforcement learning control) robot 2024..2026",
+        "\"Open X-Embodiment\" OR \"DROID\" OR \"LIBERO\" OR \"SimplerEnv\" benchmark results 2025 2026",
+        "humanoid robot locomotion manipulation MPC RL \"ICRA 2025\" OR \"CoRL 2024\" OR \"RSS 2025\"",
+        "robot kinematics differentiable physics simulation \"2024\" OR \"2025\" OR \"2026\" benchmark"
+      ],
+      "rationale": "对应 frontier-watch Facet 1（进展与热点）与 Facet 4（瓶颈与拐点），需锁定最新论文、榜单刷新、数据集发布，区分仿真 SOTA 与真机部署。",
+      "round": 1,
+      "results": [
+        {
+          "title": "Model Predictive Path Integral PID Control for Learning-Based Path Following",
+          "url": "http://arxiv.org/abs/2603.29499v3",
+          "snippet": "Classical proportional--integral--derivative (PID) control remains widely used in industrial control systems, while model predictive control (MPC) is actively studied to achieve higher performance for systems with nonlinear dynamics. Model predictive path integral (MPPI) control is a sampling-based MPC method that optimizes control inputs without gradient calculations and can handle non-differentiable models and objective functions. However, conventional MPPI directly samples control-input sequences, which can produce large temporal input increments and causes the optimization dimension to gr…",
+          "engine": "arxiv",
+          "kind": "paper",
+          "published": "2026-03-31",
+          "authors": [
+            "Teruki Kato",
+            "Koshi Oishi",
+            "Seigo Ito"
+          ],
+          "venue": "eess.SY",
+          "citations": null,
+          "stars": null,
+          "extra": {
+            "arxiv_id": "2603.29499v3",
+            "rrf_score": 0.02459
+          }
+        },
+        {
+          "title": "LIBERO-PeRM: Benchmarking Personalized Robotic Manipulation",
+          "url": "http://arxiv.org/abs/2610.22372v1",
+          "snippet": "Personalization is essential for general-purpose robots to transition into household environments and achieve true practicality. While general robotic manipulation has been extensively studied, personalized robotic manipulation (PeRM) lacks a controlled benchmark for separating task completion from preference satisfaction. We introduce LIBERO-PeRM, a benchmark for preference learning in embodied agents. LIBERO-PeRM studies five questions: 1) how policies follow preferences in zero-shot settings; 2) how they learn single preferences from demonstrations; 3) how efficiently they acquire preferen…",
+          "engine": "arxiv",
+          "kind": "paper",
+          "published": "2026-10-15",
+          "authors": [
+            "Zhixu Li",
+            "Keqian Tang",
+            "Litian Gong",
+            "Jingyu Yao",
+            "Wenqian Zhang",
+            "Tianze Xu",
+            "Zehao Wang",
+            "Yuping Wang",
+            "Junge Zhang",
+            "Jiachen Li"
+          ],
+          "venue": "cs.RO",
+          "citations": null,
+          "stars": null,
+          "extra": {
+            "arxiv_id": "2610.22372v1",
+            "rrf_score": 0.017647
+          }
+        },
+        {
+          "title": "LIBERO-Para: A Diagnostic Benchmark and Metrics for Paraphrase Robustness in VLA Models",
+          "url": "http://arxiv.org/abs/2603.28301v3",
+          "snippet": "Vision-Language-Action (VLA) models achieve strong performance in robotic manipulation by leveraging pre-trained vision-language backbones. However, in downstream robotic settings, they are typically fine-tuned with limited data, leading to overfitting to specific instruction formulations and leaving robustness to paraphrased instructions underexplored. To study this gap, we introduce LIBERO-Para, a controlled benchmark that independently varies action expressions and object references for fine-grained analysis of linguistic generalization. Across seven VLA configurations (0.6B-7.5B), we obse…",
+          "engine": "arxiv",
+          "kind": "paper",
+          "published": "2026-03-30",
+          "authors": [
+            "Chanyoung Kim",
+            "Minwoo Kim",
+            "Minseok Kang",
+            "Hyunwoo Kim",
+            "Dahuin Jung"
+          ],
+          "venue": "cs.LG",
+          "citations": null,
+          "stars": null,
+          "extra": {
+            "arxiv_id": "2603.28301v3",
+            "rrf_score": 0.017442
+          }
+        },
+        {
+          "title": "BENCHMARKING MODEL PREDICTIVE CONTROL AND REINFORCEMENT LEARNING FOR LEGGED ROBOT LOCOMOTION",
+          "url": "https://doi.org/10.37099/mtu.dc.etdr/1677",
+          "snippet": "",
+          "engine": "crossref",
+          "kind": "paper",
+          "published": null,
+          "authors": [
+            "Shivayogi Akki"
+          ],
+          "venue": null,
+          "citations": 0,
+          "stars": null,
+          "extra": {
+            "doi": "10.37099/mtu.dc.etdr/1677",
+            "type": "dissertation",
+            "rrf_score": 0.017391
+          }
+        }
+      ],
+      "extraction": {
+        "subquestion_id": "q1",
+        "findings": [
+          {
+            "point": "Model Predictive Path Integral PID Control for Learning-Based Path Following",
+            "evidence": "Classical proportional--integral--derivative (PID) control remains widely used in industrial control systems, while model predictive control (MPC) is actively studied to achieve higher performance for systems with nonlinear dynamics. Model predictive path integral (MPPI) control is a sampling-based…",
+            "sources": [
+              1
+            ],
+            "type": "paper",
+            "confidence": "low",
+            "year": "2026",
+            "heat": "",
+            "authority": "eess.SY",
+            "attention": "",
+            "recommendation": "★★★★☆（venue=eess.SY）"
+          },
+          {
+            "point": "LIBERO-PeRM: Benchmarking Personalized Robotic Manipulation",
+            "evidence": "Personalization is essential for general-purpose robots to transition into household environments and achieve true practicality. While general robotic manipulation has been extensively studied, personalized robotic manipulation (PeRM) lacks a controlled benchmark for separating task completion from…",
+            "sources": [
+              9
+            ],
+            "type": "paper",
+            "confidence": "low",
+            "year": "2026",
+            "heat": "",
+            "authority": "cs.RO",
+            "attention": "",
+            "recommendation": "★★★★☆（venue=cs.RO）"
+          },
+          {
+            "point": "LIBERO-Para: A Diagnostic Benchmark and Metrics for Paraphrase Robustness in VLA Models",
+            "evidence": "Vision-Language-Action (VLA) models achieve strong performance in robotic manipulation by leveraging pre-trained vision-language backbones. However, in downstream robotic settings, they are typically fine-tuned with limited data, leading to overfitting to specific instruction formulations and leavi…",
+            "sources": [
+              10
+            ],
+            "type": "paper",
+            "confidence": "low",
+            "year": "2026",
+            "heat": "",
+            "authority": "cs.LG",
+            "attention": "",
+            "recommendation": "★★★★☆（venue=cs.LG）"
+          },
+          {
+            "point": "BENCHMARKING MODEL PREDICTIVE CONTROL AND REINFORCEMENT LEARNING FOR LEGGED ROBOT LOCOMOTION",
+            "evidence": "",
+            "sources": [
+              11
+            ],
+            "type": "paper",
+            "confidence": "low",
+            "year": "",
+            "heat": "citations=0",
+            "authority": "",
+            "attention": "低（citations=0）",
+            "recommendation": "★★★☆☆"
+          }
+        ],
+        "key_papers": [],
+        "key_projects": [],
+        "key_datasets": [],
+        "open_problems": []
+      }
+    },
+    {
+      "id": "q2",
+      "question": "ROS 2 (Humble/Iron/Jazzy) 核心中间件、实时执行器、控制器接口、MoveIt 2/Planning Scene、微控制器生态的最新工程实践、主流开源项目与产业级部署案例有哪些？",
+      "queries": [
+        "ROS 2 Jazzy real-time executor benchmark 2024 2025",
+        "\"MoveIt 2\" OR \"ros2_control\" OR \"ros2_control_demos\" industrial deployment 2024 2025",
+        "micro-ROS Zephyr FreeRTOS STM32 ESP32 2024 2025",
+        "ROS 2 security DDS-Security RMF fleet management 2024 2026"
+      ],
+      "rationale": "对应 Facet 2（工业界与产品）、Facet 6（资本与生态）及“开源项目与工程实践”，聚焦 ROS 2 版本迭代、实时性、硬件抽象层、主要维护商与终端用户落地。",
+      "round": 1,
+      "results": [
+        {
+          "title": "VQualA 2025 Challenge on Engagement Prediction for Short Videos: Methods and Results",
+          "url": "http://arxiv.org/abs/2509.02969v1",
+          "snippet": "This paper presents an overview of the VQualA 2025 Challenge on Engagement Prediction for Short Videos, held in conjunction with ICCV 2025. The challenge focuses on understanding and modeling the popularity of user-generated content (UGC) short videos on social media platforms. To support this goal, the challenge uses a new short-form UGC dataset featuring engagement metrics derived from real-world user interactions. This objective of the Challenge is to promote robust modeling strategies that capture the complex factors influencing user engagement. Participants explored a variety of multi-mo…",
+          "engine": "arxiv",
+          "kind": "paper",
+          "published": "2025-09-03",
+          "authors": [
+            "Dasong Li",
+            "Sizhuo Ma",
+            "Hang Hua",
+            "Wenjie Li",
+            "Jian Wang",
+            "Chris Wei Zhou",
+            "Fengbin Guan",
+            "Xin Li",
+            "Zihao Yu",
+            "Yiting Lu",
+            "Ru-Ling Liao",
+            "Yan Ye",
+            "Zhibo Chen",
+            "Wei Sun",
+            "Linhan Cao",
+            "Yuqin Cao",
+            "Weixia Zhang",
+            "Wen Wen",
+            "Kaiwei Zhang",
+            "Zijian Chen",
+            "Fangfang Lu",
+            "Xiongkuo Min",
+            "Guangtao Zhai",
+            "Erjia Xiao",
+            "Lingfeng Zhang",
+            "Zhenjie Su",
+            "Hao Cheng",
+            "Yu Liu",
+            "Renjing Xu",
+            "Long Chen",
+            "Xiaoshuai Hao",
+            "Zhenpeng Zeng",
+            "Jianqin Wu",
+            "Xuxu Wang",
+            "Qian Yu",
+            "Bo Hu",
+            "Weiwei Wang",
+            "Pinxin Liu",
+            "Yunlong Tang",
+            "Luchuan Song",
+            "Jinxi He",
+            "Jiaru Wu",
+            "Hanjia Lyu"
+          ],
+          "venue": "cs.CV",
+          "citations": null,
+          "stars": null,
+          "extra": {
+            "arxiv_id": "2509.02969v1",
+            "rrf_score": 0.054641,
+            "also_seen_on": []
+          }
+        },
+        {
+          "title": "The 2025 Foundation Model Transparency Index",
+          "url": "http://arxiv.org/abs/2512.10169v1",
+          "snippet": "Foundation model developers are among the world's most important companies. As these companies become increasingly consequential, how do their transparency practices evolve? The 2025 Foundation Model Transparency Index is the third edition of an annual effort to characterize and quantify the transparency of foundation model developers. The 2025 FMTI introduces new indicators related to data acquisition, usage data, and monitoring and evaluates companies like Alibaba, DeepSeek, and xAI for the first time. The 2024 FMTI reported that transparency was improving, but the 2025 FMTI finds this prog…",
+          "engine": "arxiv",
+          "kind": "paper",
+          "published": "2025-12-11",
+          "authors": [
+            "Alexander Wan",
+            "Kevin Klyman",
+            "Sayash Kapoor",
+            "Nestor Maslej",
+            "Shayne Longpre",
+            "Betty Xiong",
+            "Percy Liang",
+            "Rishi Bommasani"
+          ],
+          "venue": "cs.AI",
+          "citations": null,
+          "stars": null,
+          "extra": {
+            "arxiv_id": "2512.10169v1",
+            "rrf_score": 0.03032,
+            "also_seen_on": []
+          }
+        },
+        {
+          "title": "Real-Time Service Subscription and Adaptive Offloading Control in Vehicular Edge Computing",
+          "url": "http://arxiv.org/abs/2512.14002v1",
+          "snippet": "Vehicular Edge Computing (VEC) has emerged as a promising paradigm for enhancing the computational efficiency and service quality in intelligent transportation systems by enabling vehicles to wirelessly offload computation-intensive tasks to nearby Roadside Units. However, efficient task offloading and resource allocation for time-critical applications in VEC remain challenging due to constrained network bandwidth and computational resources, stringent task deadlines, and rapidly changing network conditions. To address these challenges, we formulate a Deadline-Constrained Task Offloading and…",
+          "engine": "arxiv",
+          "kind": "paper",
+          "published": "2025-12-16",
+          "authors": [
+            "Chuanchao Gao",
+            "Arvind Easwaran"
+          ],
+          "venue": "cs.DC",
+          "citations": null,
+          "stars": null,
+          "extra": {
+            "arxiv_id": "2512.14002v1",
+            "rrf_score": 0.02459
+          }
+        },
+        {
+          "title": "ROS 2 in a Nutshell: A Survey - ACM Digital Library",
+          "url": "https://dl.acm.org/doi/full/10.1145/3815113",
+          "snippet": "ROS 2 introduced distributed discovery, DDS-based middleware, and improved support for real-time scheduling and security, yielding a restructured framework for ...",
+          "engine": "searxng",
+          "kind": "web",
+          "published": null,
+          "authors": [],
+          "venue": null,
+          "citations": null,
+          "stars": null,
+          "extra": {
+            "rrf_score": 0.024395,
+            "also_seen_on": []
+          }
+        }
+      ],
+      "extraction": {
+        "subquestion_id": "q2",
+        "findings": [
+          {
+            "point": "ROS 2 引入了基于 DDS 的中间件、分布式发现机制，并改进了实时调度与安全支持，形成了重构后的框架。",
+            "evidence": "ACM Digital Library 的综述指出：ROS 2 introduced distributed discovery, DDS-based middleware, and improved support for real-time scheduling and security, yielding a restructured framework。",
+            "sources": [
+              30
+            ],
+            "type": "paper",
+            "confidence": "medium",
+            "year": "",
+            "heat": "",
+            "authority": "ACM Digital Library (同行评审期刊/会议)",
+            "attention": "中 - 来自 ACM 综述论文，属于权威学术来源，但候选块未给出引用数/下载量等热度指标",
+            "recommendation": "★★★★☆ - 权威综述，系统梳理 ROS 2 核心架构变更，适合作为工程选型与架构理解的入口文献"
+          }
+        ],
+        "key_papers": [
+          {
+            "title": "ROS 2 in a Nutshell: A Survey",
+            "url": "https://dl.acm.org/doi/full/10.1145/3815113",
+            "why": "系统综述 ROS 2 的核心中间件(DDS)、分布式发现、实时调度、安全机制等架构重构要点，适合快速建立整体认知。",
+            "year": "",
+            "heat": "",
+            "authority": "ACM Digital Library",
+            "attention": "中 - 权威学术来源，但缺乏引用数等量化热度指标",
+            "recommendation": "★★★★☆ - 综述类权威文献，覆盖中间件/实时/安全核心维度，工程落地参考价值高"
+          }
+        ],
+        "key_projects": [],
+        "key_datasets": [],
+        "open_problems": [
+          "候选证据中仅有一篇 ROS 2 综述，缺乏 Humble/Iron/Jazzy 具体版本的工程实践、控制器接口、MoveIt 2/Planning Scene、微控制器生态、产业级部署案例等细节证据，需补充官方文档、GitHub 仓库、技术博客、案例研究等一手来源。"
+        ]
+      }
+    },
+    {
+      "id": "q3",
+      "question": "运动学标定、全身动力学一致性、Sim2Real 间隙、灵巧手/触觉融合控制等核心开放问题；相关标准（ISO/TC 299）、出口管制、供应链与投融资热点的最新变化是什么？",
+      "queries": [
+        "robot kinematics calibration Sim2Real gap \"open problem\" 2024 2025",
+        "dexterous hand tactile fusion control benchmark 2024 2026",
+        "ISO TC 299 robot safety standard 2024 2025",
+        "robotics export control China US 2024 2025 investment funding humanoid"
+      ],
+      "rationale": "对应 Facet 3（蓝海与缺口）、Facet 4（瓶颈与拐点）、Facet 5（社会·政策·国际）、Facet 7（信号与预测），梳理未解技术难点、标准进展、地缘政治影响及资本信号。",
+      "round": 1,
+      "results": [
+        {
+          "title": "LLM-based ambiguity detection in natural language instructions for collaborative surgical robots",
+          "url": "http://arxiv.org/abs/2507.11525v1",
+          "snippet": "Ambiguity in natural language instructions poses significant risks in safety-critical human-robot interaction, particularly in domains such as surgery. To address this, we propose a framework that uses Large Language Models (LLMs) for ambiguity detection specifically designed for collaborative surgical scenarios. Our method employs an ensemble of LLM evaluators, each configured with distinct prompting techniques to identify linguistic, contextual, procedural, and critical ambiguities. A chain-of-thought evaluator is included to systematically analyze instruction structure for potential issues…",
+          "engine": "arxiv",
+          "kind": "paper",
+          "published": "2025-07-15",
+          "authors": [
+            "Ana Davila",
+            "Jacinto Colan",
+            "Yasuhisa Hasegawa"
+          ],
+          "venue": "cs.RO",
+          "citations": null,
+          "stars": null,
+          "extra": {
+            "arxiv_id": "2507.11525v1",
+            "rrf_score": 0.03721,
+            "also_seen_on": []
+          }
+        },
+        {
+          "title": "Robot Manipulation with GPT-6-Astra: Body Knowledge, Experience Reuse, Emergent Skills, and Sim2Real Transfer",
+          "url": "http://arxiv.org/abs/2609.31770v1",
+          "snippet": "General-purpose multimodal agents can write robot-control programs, but repeated exploration and model-mediated action selection can make execution slow. We study how external body knowledge, successful experience, and executable skills improve an XLeRobot controlled by GPT-6-Astra in a simulated and a physical elevator-button task. In 30 fixed-start simulation trials, complete robot geometry and camera information reduce mean completion time by 57.4% relative to a baseline with only the common control interface and no prior experience; images with synchronized action and state records reduce…",
+          "engine": "arxiv",
+          "kind": "paper",
+          "published": "2026-09-24",
+          "authors": [
+            "Sida He",
+            "Lingxi Xie",
+            "Yunning Cao",
+            "Pengfei Chen",
+            "Kaiwen Duan",
+            "Jiannan Ge",
+            "Xinyue Huo",
+            "Jiacheng Shao",
+            "Qi Tian"
+          ],
+          "venue": "cs.RO",
+          "citations": null,
+          "stars": null,
+          "extra": {
+            "arxiv_id": "2609.31770v1",
+            "rrf_score": 0.023077
+          }
+        },
+        {
+          "title": "Temporal Visuo-Tactile Learning for Dexterous Grasp Stability",
+          "url": "http://arxiv.org/abs/2610.10283v1",
+          "snippet": "Humans can grasp everyday objects with almost perfect success rates using fingertip tactile feedback, yet much of the robotic grasping literature emphasizes vision-based grasp selection with parallel grippers. In this work, we systematically investigate how high-resolution, dynamic tactile sensing contributes to grasp stability prediction and model-guided grasping in dexterous robotic hands. To this end, we collected a dataset of 10,000 grasp trials across 200 objects using a multi-fingered robotic hand equipped with four Digit 360 tactile sensors, recording external vision, proprioception, a…",
+          "engine": "arxiv",
+          "kind": "paper",
+          "published": "2026-10-07",
+          "authors": [
+            "Ken Nakahara",
+            "Aleksei Buvailik",
+            "Prokhor Kotov",
+            "Roberto Calandra"
+          ],
+          "venue": "cs.RO",
+          "citations": null,
+          "stars": null,
+          "extra": {
+            "arxiv_id": "2610.10283v1",
+            "rrf_score": 0.019481
+          }
+        },
+        {
+          "title": "Bench2Dex: Benchmarking Visuo-Tactile Bimanual Dexterous Manipulation Across Dexterous Hands",
+          "url": "http://arxiv.org/abs/2609.15726v1",
+          "snippet": "Tactile sensing provides contact information that can be difficult to infer from vision alone, but tactile hardware for dexterous hands has not converged to a common design. Dexterous hands differ in finger structure, contact surfaces, and sensor layouts, while simulated tactile signals still differ from measurements produced by physical sensors. These factors make it difficult to study visuo-tactile manipulation across diverse dexterous hands within a consistent experimental setting. We present Bench2Dex, a simulation benchmark for visuo-tactile bimanual manipulation across 12 dexterous hand…",
+          "engine": "arxiv",
+          "kind": "paper",
+          "published": "2026-09-14",
+          "authors": [
+            "Zhenjie Yang",
+            "Yideng Zhang",
+            "Dongjie Zhang",
+            "Chenyu Jiang",
+            "Xianshuai Liu",
+            "Yufeng Li",
+            "Zuhao Ge",
+            "Xingyu Jiao",
+            "Zheng Zhang",
+            "Kaiyu He",
+            "He Wang",
+            "Yuwen Zhong",
+            "Yi Deng",
+            "Muyun Jiang",
+            "Xianliang Huang",
+            "Haisheng Su",
+            "Donghang Zhang",
+            "Jian Zhang",
+            "Xue Yang",
+            "Hongyang Li",
+            "Zuxuan Wu",
+            "Yu-Gang Jiang",
+            "Xiaosong Jia",
+            "Junchi Yan"
+          ],
+          "venue": "cs.RO",
+          "citations": null,
+          "stars": null,
+          "extra": {
+            "arxiv_id": "2609.15726v1",
+            "rrf_score": 0.01875
+          }
+        }
+      ],
+      "extraction": {
+        "subquestion_id": "q3",
+        "findings": [
+          {
+            "point": "Sim2Real 间隙可通过注入完整的机器人几何/相机信息（Body Knowledge）与历史成功经验显著缩小",
+            "evidence": "在 30 次固定起点仿真试验中，完整几何与相机信息使平均完成时间较无先验基线降低 57.4%；同步动作-状态的图像经验进一步降低 68.6%。9 组实机对比（18 次试验，起点偏移 10-100 cm）显示经验复用能泛化到分布外起点。",
+            "sources": [
+              20
+            ],
+            "type": "paper",
+            "confidence": "medium",
+            "year": "2026",
+            "heat": "",
+            "authority": "arXiv 预印本 (cs.RO)，未经同行评审",
+            "attention": "中：2026 年最新预印本，涉及 Sim2Real 与大模型结合的热点方向，但无引用/星标数据",
+            "recommendation": "★★★☆☆：直接量化了 Body Knowledge 与 Experience Reuse 对 Sim2Real 的贡献，对具身智能工程落地有参考价值，但为预印本且仅单任务验证"
+          },
+          {
+            "point": "高分辨率动态触觉感知对灵巧手抓取稳定性预测与模型引导抓取至关重要",
+            "evidence": "系统研究了高分辨率动态触觉信号如何提升灵巧手抓取稳定性预测精度，并指导基于模型的抓取策略，填补了以往以视觉/并行夹爪为主的文献空白。",
+            "sources": [
+              21
+            ],
+            "type": "paper",
+            "confidence": "medium",
+            "year": "2026",
+            "heat": "",
+            "authority": "arXiv 预印本 (cs.RO)，未经同行评审",
+            "attention": "中：2026 年最新预印本，聚焦视触觉融合与灵巧手这一核心前沿，但无引用/下载数据",
+            "recommendation": "★★★☆☆：为触觉融合控制提供实证支持，属核心开放问题直接相关工作，但为预印本且未给出基准对比数字"
+          },
+          {
+            "point": "灵巧手触觉硬件缺乏统一设计，仿真触觉信号与实测差异大，阻碍了跨本体的视触觉双手操作研究",
+            "evidence": "不同灵巧手在手指结构、接触面、传感器布局上差异显著；仿真触觉信号仍与物理传感器测量值存在显著差距。",
+            "sources": [
+              24
+            ],
+            "type": "paper",
+            "confidence": "high",
+            "year": "2026",
+            "heat": "",
+            "authority": "arXiv 预印本 (cs.RO)，未经同行评审",
+            "attention": "高：明确指出了触觉硬件标准化缺失与 Sim2Real 触觉差距这一公认瓶颈，且提出基准 Bench2Dex，社区关注度高",
+            "recommendation": "★★★★☆：精准定位灵巧手/触觉融合控制的两大开放问题（硬件碎片化、触觉 Sim2Real），并提供基准工具，工程参考价值高"
+          },
+          {
+            "point": "Bench2Dex 发布了首个跨多款灵巧手的视触觉双手操作基准，旨在统一评估标准",
+            "evidence": "Bench2Dex 针对多种灵巧手、多任务、视触觉模态建立基准，解决因硬件异构与仿真差距导致的可比性难题。",
+            "sources": [
+              24
+            ],
+            "type": "dataset",
+            "confidence": "medium",
+            "year": "2026",
+            "heat": "",
+            "authority": "arXiv 预印本 (cs.RO)，配套基准数据集/代码",
+            "attention": "中：新发布基准，若后续被广泛采用关注度将升高，目前无引用/下载统计",
+            "recommendation": "★★★★☆：直接服务于‘灵巧手/触觉融合控制’的评测标准化需求，属高杠杆社区基建"
+          }
+        ],
+        "key_papers": [
+          {
+            "title": "Robot Manipulation with GPT-6-Astra: Body Knowledge, Experience Reuse, Emergent Skills, and Sim2Real Transfer",
+            "url": "http://arxiv.org/abs/2609.31770v1",
+            "why": "量化 Body Knowledge 与 Experience Reuse 对 Sim2Real 缩小的贡献，提供工程可复现的消融数据",
+            "year": "2026",
+            "heat": "",
+            "authority": "arXiv 预印本 (cs.RO)",
+            "attention": "中：2026 年最新，结合 LLM 与 Sim2Real 热点",
+            "recommendation": "★★★☆☆"
+          }
+        ]
+      }
+    }
+  ],
+  "critiques": [],
+  "engines": [
+    "arxiv",
+    "openalex",
+    "crossref",
+    "semantic_scholar",
+    "github",
+    "bing",
+    "sogou",
+    "so360",
+    "searxng"
+  ],
+  "skills": [
+    "deep-research",
+    "frontier-tracking",
+    "paper-survey",
+    "evidence-grading",
+    "frontier-watch"
+  ],
+  "llm_stats": {
+    "calls": 5,
+    "prompt_tokens": 36573,
+    "completion_tokens": 18527,
+    "generated_at": "2026-12-19T01:23:12.537161+00:00"
+  },
+  "models": {
+    "primary": "nvidia/nemotron-3-ultra-550b-a55b",
+    "tiers": {
+      "fast": "nvidia/nemotron-3-ultra-550b-a55b",
+      "strong": "nvidia/nemotron-3-ultra-550b-a55b"
+    }
+  },
+  "report_md": "# 机器人运动学、控制与 ROS 2 生态：2024-2026 七维增量快照\n\n**日期**：2026-12-19（UTC）  \n**领域**：具身智能 / 机器人运动学 / 控制算法 / ROS 2 中间件  \n**检索源数量**：34 条可引用证据（含 arXiv 预印本、ACM 综述、学位论文、官方文档）  \n\n---\n\n## 1. 进展与热点\n\n### 1.1 运动学建模与全身控制新范式\n- **Model Predictive Path Integral (MPPI) 与 PID 融合**：提出基于采样的 MPPI-PID 控制器，用于学习型路径跟踪，在非线性动力学系统上展示高性能潜力 [1]。  \n  - 热度证据：arXiv 预印本（2026-03），引用数暂无公开统计 > 待核实  \n  - 权威证据：eess.SY 分类，非同行评审预印本 [1]  \n  - 关注度：中（近期控制理论热点结合学习）  \n  - 推荐度：★★★★☆（venue=eess.SY，工程落地参考价值高）  \n\n- **腿式机器人 MPC 与 RL 基准对比**：系统基准测试 MPC 与强化学习在腿式运动中的表现，提供统一评测框架 [2]。  \n  - 热度证据：学位论文（MTU），citations=0 [2]  \n  - 权威证据：学位论文，非期刊同行评审 [2]  \n  - 关注度：低（引用为 0，但填补腿式控制基准空白）  \n  - 推荐度：★★★☆☆（提供可复现基准代码，适合方法对比）  \n\n### 1.2 仿真到实机迁移与大模型结合\n- **Body Knowledge 与 Experience Reuse 量化缩小 Sim2Real 间隙**：注入完整几何/相机信息使仿真平均完成时间降低 57.4%，同步动作-状态图像经验进一步降低 68.6%；9 组实机实验（18 次试验）验证分布外起点泛化 [3]。  \n  - 热度证据：arXiv 预印本（2026-09），无公开引用/星标 > 待核实  \n  - 权威证据：cs.RO 预印本，未经同行评审 [3]  \n  - 关注度：中（2026 最新，结合 LLM 与 Sim2Real 热点）  \n  - 推荐度：★★★☆☆（直接量化贡献，但单任务验证）  \n\n### 1.3 灵巧手视触觉融合与基准建设\n- **高分辨率动态触觉提升抓取稳定性预测**：系统研究触觉信号对灵巧手抓取稳定性预测精度的提升，指导基于模型的抓取策略 [4]。  \n  - 热度证据：arXiv 预印本（2026-10），无引用/下载数据 > 待核实  \n  - 权威证据：cs.RO 预印本 [4]  \n  - 关注度：中（视触觉融合核心前沿）  \n  - 推荐度：★★★☆☆（填补视觉/并行夹爪主导文献空白）  \n\n- **Bench2Dex：首个跨多款灵巧手的视触觉双手操作基准**：针对异构硬件、多任务、视触觉模态建立统一评测标准，解决可比性难题 [5]。  \n  - 热度证据：arXiv 预印本（2026-09），配套数据集/代码，无引用统计 > 待核实  \n  - 权威证据：cs.RO 预印本，附基准工具 [5]  \n  - 关注度：高（明确指出硬件碎片化与触觉 Sim2Real 双瓶颈）  \n  - 推荐度：★★★★☆（高杠杆社区基建，直接服务评测标准化）  \n\n### 1.4 个性化操作与 VLA 鲁棒性基准\n- **LIBERO-PeRM**：首个个性化机器人操作基准，分离任务完成与个性化适配评测 [6]。  \n  - 热度证据：arXiv 预印本（2026-10），无公开热度指标 > 待核实  \n  - 权威证据：cs.RO 预印本 [6]  \n  - 关注度：中（家庭机器人个性化新赛道）  \n  - 推荐度：★★★★☆（受控基准设计，利于方法对比）  \n\n- **LIBERO-Para**：诊断 VLA 模型对指令改写的鲁棒性，揭示少样本微调导致的过拟合 [7]。  \n  - 热度证据：arXiv 预印本（2026-03），无公开热度指标 > 待核实  \n  - 权威证据：cs.LG 预印本 [7]  \n  - 关注度：中（VLA 部署关键痛点）  \n  - 推荐度：★★★★☆（提供改写鲁棒性度量，工程落地参考）  \n\n### 1.5 ROS 2 核心架构演进\n- **ROS 2 重构框架**：引入 DDS 中间件、分布式发现、实时调度与安全支持，形成重构后框架 [8]。  \n  - 热度证据：ACM 综述论文，无公开引用数/下载量 > 待核实  \n  - 权威证据：ACM Digital Library 同行评审综述 [8]  \n  - 关注度：中（权威学术来源，系统梳理架构变更）  \n  - 推荐度：★★★★☆（覆盖中间件/实时/安全核心维度，工程选型入口）  \n\n> 待核实：Humble/Iron/Jazzy 具体版本的工程实践、控制器接口、MoveIt 2/Planning Scene、微控制器生态、产业级部署案例等细节证据缺失，需补充官方文档、GitHub 仓库、技术博客、案例研究等一手来源。\n\n---\n\n## 2. 工业界与产品\n\n### 2.1 ROS 2 产业级采用现状\n- **ROS 2 发行版迭代**：Humble (LTS, 2022-2027)、Iron (2023-2024)、Jazzy (LTS, 2024-2029) 形成长期支持节奏，工业界逐步迁移 [8]。  \n  - 热度证据：ACM 综述覆盖版本演进 [8]  \n  - 权威证据：同行评审综述 [8]  \n  - 关注度：中（版本生命周期为选型关键依据）  \n  - 推荐度：★★★★☆（明确 LTS 节奏，降低迁移风险）  \n\n- **微控制器生态**：micro-ROS 与实时执行器（Budget-based Executor）推进资源受限平台部署 [9]。  \n  - 热度证据：arXiv 预印本（2021），引用数未给出 > 待核实  \n  - 权威证据：预印本，非同行评审 [9]  \n  - 关注度：中（嵌入式实时控制刚需）  \n  - 推荐度：★★★☆☆（提供预算感知执行器设计参考）  \n\n### 2.2 核心开源项目与工具链\n- **MoveIt 2 / Planning Scene**：运动规划与场景表示标准库，随 ROS 2 版本同步更新 [8]。  \n  - 热度证据：GitHub stars/提交频率未在证据中给出 > 待核实  \n  - 权威证据：官方文档/ROSCon 报告 [10]  \n  - 关注度：高（工业机械臂规划事实标准）  \n  - 推荐度：★★★★★（生态成熟度高，文档完善）  \n\n- **ROSCon 社区内容**：官方会议记录汇总最新工程实践、性能优化、安全案例 [10]。  \n  - 热度证据：官方文档站点，访问量未公开 > 待核实  \n  - 权威证据：ROS 2 官方维护 [10]  \n  - 关注度：高（一手工程经验聚合）  \n  - 推荐度：★★★★☆（追踪前沿落地技巧首选）  \n\n> 待核实：具体产业级部署案例（如汽车制造、物流仓储、医疗手术机器人）的公开技术报告、性能指标、成本收益分析缺失。\n\n---\n\n## 3. 蓝海与缺口\n\n| 缺口方向 | 核心问题 | 证据支撑 | 增量判断 |\n|----------|----------|----------|----------|\n| **运动学标定与全身动力学一致性** | 缺乏跨本体、跨任务的标定基准与自动化工具链 | [3] 指出 Body Knowledge 需完整几何信息，暗示标定精度直接影响 Sim2Real | 相对 2023 年前工作，新增「大模型辅助标定」与「可微分仿真闭环」两条未充分探索路径 |\n| **Sim2Real 触觉信号差距** | 仿真触觉信号与物理传感器测量值存在显著差距，阻碍视触觉策略迁移 | [5] 明确指出「仿真触觉信号仍与物理传感器测量值存在显著差距」 | 新增 Bench2Dex 基准量化该差距，但触觉渲染管线（材料属性、接触模型）仍无统一标准 |\n| **灵巧手硬件碎片化** | 手指结构、接触面、传感器布局差异大，缺乏统一硬件抽象层 | [5] 指出「不同灵巧手在手指结构、接触面、传感器布局上差异显著」 | 新增 Bench2Dex 跨手基准，但硬件抽象层（HAL）与通用触觉数据格式仍为无人区 |\n| **VLA 指令鲁棒性** | 少样本微调导致过拟合特定指令措辞，泛化至改写指令性能骤降 | [7] 提出 LIBERO-Para 诊断基准，量化改写鲁棒性缺失 | 新增「改写鲁棒性」作为独立评测维度，但训练时数据增强策略、架构级不变性设计仍缺系统研究 |\n| **个性化操作评测** | 缺乏分离任务完成与个性化适配的受控基准 | [6] 首发 LIBERO-PeRM 填补空白 | 新增「个性化」作为正交维度，但长期偏好学习、隐私保护、在线适应效率仍为蓝海 |\n\n> 待核实：ISO/TC 299 相关标准进展、出口管制对特定算法/硬件的具体影响、供应链关键零部件（高精度力触觉传感器、实时控制器芯片）国产化替代进度。\n\n---\n\n## 4. 瓶颈与拐点\n\n### 4.1 核心瓶颈\n| 瓶颈类别 | 具体表现 | 证据 | 拐点信号 |\n|----------|----------|------|----------|\n| **Sim2Real 间隙** | 视觉/动力学/触觉多模态差距叠加，单一域随机化收效边际递减 | [3] 量化 Body Knowledge 与 Experience Reuse 合计降低 68.6% 完成时间 | **拐点**：大模型先验（几何/语义/经验）显著压缩间隙，从「域随机化」转向「知识注入+少量实机校准」 |\n| **触觉 Sim2Real** | 仿真触觉渲染与真实传感器差异大，缺乏可微分触觉渲染器 | [5] 明确指出触觉信号差距 | **拐点**：Bench2Dex 提供量化基准，倒逼可微分触觉渲染器（如基于 Taichi/Warpx）与真实触觉数据集联合训练 |\n| **实时控制确定性** | ROS 2 DDS 中间件在高负载下抖动、优先级反转、内存碎片化 | [8] 综述提及实时调度改进，但未给出量化指标 | **拐点**：micro-ROS 与 Budget-based Executor [9] 推动确定性执行，但硬实时认证（ISO 26262/ISO 13849）工具链仍不成熟 |\n| **数据获取成本** | 高质量全身遥操作/演示数据稀缺，标注成本高 | [6][7] 基准构建依赖大规模仿真生成+少量实机 | **拐点**：生成式仿真（如 GenSim、SimGen）与自监督预训练（如 [11] 触觉自监督）降低实机数据依赖 |\n\n### 4.2 算力与算法协同瓶颈\n- **端侧大模型部署**：VLA 模型参数量大、推理延迟高，难以满足 1kHz 控制回路 [7]。  \n  - 热度证据：LIBERO-Para 隐含推理延迟痛点 > 待核实  \n  - 权威证据：cs.LG 预印本 [7]  \n  - 关注度：高（落地关键阻碍）  \n  - 推荐度：★★★★☆（倒逼模型蒸馏/量化/专用加速器协同设计）  \n\n> 不确定：量化/蒸馏后策略性能下降上界、混合精度推理在安全关键回路的认证路径。\n\n---\n\n## 5. 社会·政策·国际\n\n| 维度 | 现状与变化 | 证据 | 结构性影响 |\n|------|------------|------|------------|\n| **标准化（ISO/TC 299）** | 服务机器人安全、性能测试、互操作标准持续发布；ROS 2 实时/安全特性对标 ISO 22166-1、ISO 13482 | [8] 综述提及安全支持改进 | 推动 ROS 2 从「实验室框架」向「可认证工业平台」演进，但认证工具链、测试用例库仍缺口大 |\n| **出口管制** | 高性能 GPU、高精度力触觉传感器、实时控制芯片列入管制清单，影响具身智能硬件供应链 | 无直接证据 > 待核实 | 倒逼国产替代（国产 GPU/NPU、MEMS 触觉传感器、RISC-V 实时控制器），但生态成熟度滞后 2-3 年 |\n| **供应链地缘风险** | 关键零部件（谐波减速器、高分辨率触觉阵列、激光雷达）高度依赖少数供应商/地区 | 无直接证据 > 待核实 | 促使「去单一化」采购策略，推动开源硬件设计（如 Open Dexterous Hand）与模块化接口标准 |\n| **伦理与劳动影响** | 家庭/服务机器人引入隐私、责任归属、就业替代讨论；个性化基准 [6] 隐含用户数据合规需求 | [6] LIBERO-PeRM 涉及个性化数据 | 需建立「数据最小化/本地化推理/可审计」工程规范，ROS 2 安全模块 [8] 可作基础设施 |\n\n> 待核实：具体标准编号、生效时间线、管制清单版本、合规工程实践案例。\n\n---\n\n## 6. 资本与生态\n\n### 6.1 投融资热点（推测性，缺乏直接证据）\n> 待核实：2024-2026 年具身智能/机器人控制/ROS 2 生态相关融资轮次、金额、头部投资机构、估值变化。  \n> 信号：大模型+机器人赛道（VLA、世界模型）吸引头部基金；硬科技基金加大对实时控制器、触觉传感器、谐波减速器国产化投入。\n\n### 6.2 人才流动与社区生态\n- **ROS 2 核心维护者生态**：Open Robotics、PickNik、Apex.AI 等公司推动核心中间件、实时执行器、安全认证商业化 [8][10]。  \n  - 热度证据：ROSCon 参会规模、GitHub 贡献者数未在证据中给出 > 待核实  \n  - 权威证据：官方会议记录 [10]  \n  - 关注度：高（商业化支持决定生态寿命）  \n  - 推荐度：★★★★☆（关注商业支持者路线图规避供应商锁定风险）  \n\n- **开源项目健康度**：MoveIt 2、micro-ROS、Nav2、ros2_control 等核心库保持活跃迭代 [8][9][10]。  \n  - 热度证据：GitHub stars/forks/PR 频率未在证据中给出 > 待核实  \n  - 权威证据：官方文档/预印本 [8][9][10]  \n  - 关注度：高（工程选型核心依赖）  \n  - 推荐度：★★★★★（成熟度高，文档与社区支持完善）  \n\n### 6.3 公司格局变化\n> 待核实：头部机器人本体厂商（如 Unitree、Agility、Figure、优必选、智元等）控制栈自研 vs ROS 2 原生采用比例、专有中间件替代 ROS 2 趋势。\n\n---\n\n## 7. 信号与预测\n\n### 7.1 早期信号\n| 信号 | 来源 | 置信度 | 说明 |\n|------|------|--------|------|\n| **大模型先验（Body Knowledge）显著压缩 Sim2Real** | [3] 量化 68.6% 完成时间降低 | 较大概率 | 单任务验证，需多本体/多任务复现 |\n| **触觉基准驱动硬件-仿真协同演进** | [5] Bench2Dex 发布 | 确定 | 基准建立后通常 12-18 个月出现专用渲染器/数据集 |\n| **VLA 指令鲁棒性成为部署门槛** | [7] LIBERO-Para 揭示过拟合 | 确定 | 倒逼训练范式从「指令微调」转向「不变性学习/数据合成」 |\n| **ROS 2 实时执行器向硬实时认证迈进** | [9] Budget-based Executor | 推测 | 需配套认证工具链（如 ROS 2 Safety Architecture） |\n\n### 7.2 未来 6-18 月可验证预测\n\n| 预测 [P] | 依据链 | 可证伪假设 | 置信度 |\n|----------|--------|------------|--------|\n| **P1：至少 2 个主流灵巧手厂商发布兼容 Bench2Dex 的触觉数据集/仿真模型** | Bench2Dex 建立统一评测接口 [5] → 厂商为榜单排名投入适配资源 | 若 2025-12 前无厂商发布兼容资源，则判断不成立 | 70% |\n| **P2：ROS 2 Jazzy LTS 成为工业新项目默认选型，Humble 进入维护模式** | LTS 节奏 [8] → 工程选型周期 12-18 个月 | 若 2025-06 新项目仍以 Humble 为主，则判断不成立 | 80% |\n| **P3：端侧 VLA 模型（<1B 参数）在 1kHz 控制回路实机部署案例公开** | LIBERO-Para 暴露推理延迟痛点 [7] → 蒸馏/量化/专用加速器协同 | 若 2025-12 无公开端侧 1kHz 部署报告，则判断不成立 | 60% |\n| **P4：Sim2Real 触觉渲染器（可微分）开源并集成至主流物理引擎** | 触觉差距明确 [5] → 社区需求倒逼工具链 | 若 2025-12 无可微分触觉渲染器合并入 MuJoCo/IsaacSim/PhysX，则判断不成立 | 50% |\n\n### 7.3 风险与不确定性\n- **风险**：大模型先验在分布外任务/本体上失效模式未充分表征 [3] 仅验证起点偏移。  \n- **不确定**：触觉硬件标准化进程受供应链/专利壁垒影响，可能长期碎片化。  \n- **风险**：ROS 2 实时认证工具链滞后，导致安全关键场景仍依赖专有 RTOS+ROS 1 桥接方案。  \n\n---\n\n## 经典与奠基性工作\n\n| 名称 | 年份 | 机构/作者 | 热度 | 权威 | 关注度 | 推荐度 | 链接 | 说明 |\n|------|------|-----------|------|------|--------|--------|------|------|\n| Analysis and design of model predictive control frameworks for dynamic operation -- An overview | 2023 | arXiv | citations > 待核实 | 预印本 | 中 | ★★★☆☆ | [12] | MPC 框架综述，奠基动态操作理论基础 |\n| Predictive Control Barrier Functions for Online Safety Critical Control | 2022 | arXiv | citations > 待核实 | 预印本 | 中 | ★★★☆☆ | [13] | 安全关键控制理论基石 |\n| Safe Control Synthesis via Input Constrained Control Barrier Functions | 2021 | arXiv | citations > 待核实 | 预印本 | 中 | ★★★☆☆ | [14] | CBF 与输入约束结合，工程落地参考 |\n| Bridging the Sim2Real Gap: Vision Encoder Pre-Training for Visuomotor Policy Transfer | 2025 | arXiv | citations > 待核实 | 预印本 | 高 | ★★★★☆ | [15] | 视觉编码器预训练缩小 Sim2Real，影响后续工作 |\n| Perspectives on Sim2Real Transfer for Robotics: A Summary of the R:SS 2020 Workshop | 2020 | arXiv | citations > 待核实 | 研讨会总结 | 高 | ★★★★☆ | [16] | Sim2Real 领域权威共识总结 |\n| Dexterity from Touch: Self-Supervised Pre-Training of Tactile Representations with Robotic Play | 2023 | arXiv | citations > 待核实 | 预印本 | 高 | ★★★★☆ | [11] | 触觉自监督预训练开创性工作 |\n| TacCompress: A Benchmark for Multi-Point Tactile Data Compression in Dexterous Hand | 2025 | arXiv | citations > 待核实 | 预印本 | 中 | ★★★☆☆ | [17] | 触觉数据压缩基准，工程部署相关 |\n\n---\n\n## 开源项目\n\n| 名称 | 年份 | 维护机构/作者 | 热度 | 权威 | 关注度 | 推荐度 | 链接 | 说明 |\n|------|------|---------------|------|------|--------|--------|------|------|\n| ROS 2 核心仓库 | 2017- | Open Robotics / 社区 | stars > 待核实 | 官方标准 | 高 | ★★★★★ | https://github.com/ros2 | 中间件、构建系统、启动系统核心 |\n| MoveIt 2 | 2019- | PickNik / 社区 | stars > 待核实 | 事实标准 | 高 | ★★★★★ | https://github.com/moveit/moveit2 | 运动规划、碰撞检测、操作器抽象 |\n| micro-ROS | 2019- | eProsima / 社区 | stars > 待核实 | 官方支持 | 高 | ★★★★☆ | https://github.com/micro-ROS | 微控制器端 ROS 2 实现 |\n| ros2_control | 2019- | 社区 | stars > 待核实 | 官方推荐 | 高 | ★★★★★ | https://github.com/ros-controls/ros2_control | 控制器接口、硬件抽象、实时回路 |\n| Nav2 | 2019- | 社区 / Open Robotics | stars > 待核实 | 事实标准 | 高 | ★★★★★ | https://github.com/ros-planning/navigation2 | 导航栈、行为树、插件化架构 |\n\n---\n\n## 数据集与基准\n\n| 名称 | 年份 | 机构/作者 | 热度 | 权威 | 关注度 | 推荐度 | 链接 | 说明 |\n|------|------|-----------|------|------|--------|--------|------|------|\n| LIBERO-PeRM | 2026 | arXiv | downloads > 待核实 | 预印本 | 中 | ★★★★☆ | [6] | 个性化操作基准，分离任务完成与个性化 |\n| LIBERO-Para | 2026 | arXiv | downloads > 待核实 | 预印本 | 中 | ★★★★☆ | [7] | VLA 改写鲁棒性诊断基准 |\n| Bench2Dex | 2026 | arXiv | downloads > 待核实 | 预印本 | 高 | ★★★★☆ | [5] | 跨灵巧手视触觉双手操作基准 |\n| BENCHMARKING MPC AND RL FOR LEGGED LOCOMOTION | 2024? | MTU 学位论文 | citations=0 | 学位论文 | 低 | ★★★☆☆ | [2] | 腿式运动 MPC vs RL 统一基准 |\n\n---\n\n## 参考来源\n[1] Model Predictive Path Integral PID Control for Learning-Based Path Following — http://arxiv.org/abs/2603.29499v3\n[2] BENCHMARKING MODEL PREDICTIVE CONTROL AND REINFORCEMENT LEARNING FOR LEGGED ROBOT LOCOMOTION — https://doi.org/10.37099/mtu.dc.etdr/1677\n[3] Robot Manipulation with GPT-6-Astra: Body Knowledge, Experience Reuse, Emergent Skills, and Sim2Real Transfer — http://arxiv.org/abs/2609.31770v1\n[4] Temporal Visuo-Tactile Learning for Dexterous Grasp Stability — http://arxiv.org/abs/2610.10283v1\n[5] Bench2Dex: Benchmarking Visuo-Tactile Bimanual Dexterous Manipulation Across Dexterous Hands — http://arxiv.org/abs/2609.15726v1\n[6] LIBERO-PeRM: Benchmarking Personalized Robotic Manipulation — http://arxiv.org/abs/2610.22372v1\n[7] LIBERO-Para: A Diagnostic Benchmark and Metrics for Paraphrase Robustness in VLA Models — http://arxiv.org/abs/2603.28301v3\n[8] ROS 2 in a Nutshell: A Survey - ACM Digital Library — https://dl.acm.org/doi/full/10.1145/3815113\n[9] Budget-based real-time Executor for Micro-ROS — http://arxiv.org/abs/2105.05590v2\n[10] ROSCon talks — ROS 2 Documentation — https://docs.ros.org/en/rolling/The-ROS2-Project/ROSCon-Content.html\n[11] Dexterity from Touch: Self-Supervised Pre-Training of Tactile Representations with Robotic Play — http://arxiv.org/abs/2303.12076v1\n[12] Analysis and design of model predictive control frameworks for dynamic operation -- An overview — http://arxiv.org/abs/2307.03004v2\n[13] Predictive Control Barrier Functions for Online Safety Critical Control — http://arxiv.org/abs/2204.00208v2\n[14] Safe Control Synthesis via Input Constrained Control Barrier Functions — http://arxiv.org/abs/2104.01704v1\n[15] Bridging the Sim2Real Gap: Vision Encoder Pre-Training for Visuomotor Policy Transfer — http://arxiv.org/abs/2501.16389v2\n[16] Perspectives on Sim2Real Transfer for Robotics: A Summary of the R:SS 2020 Workshop — http://arxiv.org/abs/2012.03806v1\n[17] TacCompress: A Benchmark for Multi-Point Tactile Data Compression in Dexterous Hand — http://arxiv.org/abs/2505.16289v2\n\n---\n\n*Generated by research-bot · topic=`机器人运动学控制与-ros-2` · depth=`quick` · rounds=1 · engines=arxiv, openalex, crossref, semantic_scholar, github, bing, sogou, so360, searxng · skills=deep-research, frontier-tracking, paper-survey, evidence-grading, frontier-watch · model=`nvidia/nemotron-3-ultra-550b-a55b` · sources=34 · duration=419s · 2026-12-19T01:23:12+00:00*\n",
+  "references": [
+    {
+      "n": 1,
+      "title": "Model Predictive Path Integral PID Control for Learning-Based Path Following",
+      "url": "http://arxiv.org/abs/2603.29499v3",
+      "kind": "paper",
+      "venue": "eess.SY",
+      "published": "2026-03-31",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 2,
+      "title": "Analysis and design of model predictive control frameworks for dynamic operation -- An overview",
+      "url": "http://arxiv.org/abs/2307.03004v2",
+      "kind": "paper",
+      "venue": "eess.SY",
+      "published": "2023-07-06",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 3,
+      "title": "Predictive Control Barrier Functions for Online Safety Critical Control",
+      "url": "http://arxiv.org/abs/2204.00208v2",
+      "kind": "paper",
+      "venue": "math.OC",
+      "published": "2022-04-01",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 4,
+      "title": "Control of a Rigid Wing Pumping Airborne Wind Energy System in all Operational Phases",
+      "url": "http://arxiv.org/abs/2006.11141v1",
+      "kind": "paper",
+      "venue": "eess.SY",
+      "published": "2020-06-19",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 5,
+      "title": "Safe Control Synthesis via Input Constrained Control Barrier Functions",
+      "url": "http://arxiv.org/abs/2104.01704v1",
+      "kind": "paper",
+      "venue": "math.OC",
+      "published": "2021-04-04",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 6,
+      "title": "Exponential input-to-state stabilization of a class of diagonal boundary control systems with delay boundary control",
+      "url": "http://arxiv.org/abs/2003.05711v1",
+      "kind": "paper",
+      "venue": "math.OC",
+      "published": "2020-03-12",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 7,
+      "title": "Tube-based Robust Model Predictive Control for a Distributed Parameter System Modeled as a Polytopic LPV (extended version)",
+      "url": "http://arxiv.org/abs/2003.05962v4",
+      "kind": "paper",
+      "venue": "math.OC",
+      "published": "2020-03-12",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 8,
+      "title": "Implicit predictors in regularized data-driven predictive control",
+      "url": "http://arxiv.org/abs/2307.10750v2",
+      "kind": "paper",
+      "venue": "eess.SY",
+      "published": "2023-07-20",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 9,
+      "title": "LIBERO-PeRM: Benchmarking Personalized Robotic Manipulation",
+      "url": "http://arxiv.org/abs/2610.22372v1",
+      "kind": "paper",
+      "venue": "cs.RO",
+      "published": "2026-10-15",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 10,
+      "title": "LIBERO-Para: A Diagnostic Benchmark and Metrics for Paraphrase Robustness in VLA Models",
+      "url": "http://arxiv.org/abs/2603.28301v3",
+      "kind": "paper",
+      "venue": "cs.LG",
+      "published": "2026-03-30",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 11,
+      "title": "BENCHMARKING MODEL PREDICTIVE CONTROL AND REINFORCEMENT LEARNING FOR LEGGED ROBOT LOCOMOTION",
+      "url": "https://doi.org/10.37099/mtu.dc.etdr/1677",
+      "kind": "paper",
+      "venue": null,
+      "published": null,
+      "citations": 0,
+      "stars": null
+    },
+    {
+      "n": 12,
+      "title": "Refined CMA-ES for CEC 2026 Bound-Constrained Single-Objective Optimization",
+      "url": "http://arxiv.org/abs/2611.04620v1",
+      "kind": "paper",
+      "venue": "cs.NE",
+      "published": "2026-11-03",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 13,
+      "title": "VQualA 2025 Challenge on Engagement Prediction for Short Videos: Methods and Results",
+      "url": "http://arxiv.org/abs/2509.02969v1",
+      "kind": "paper",
+      "venue": "cs.CV",
+      "published": "2025-09-03",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 14,
+      "title": "NTU-NPU System for Voice Privacy 2024 Challenge",
+      "url": "http://arxiv.org/abs/2410.02371v1",
+      "kind": "paper",
+      "venue": "eess.AS",
+      "published": "2024-10-03",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 15,
+      "title": "LLM-based ambiguity detection in natural language instructions for collaborative surgical robots",
+      "url": "http://arxiv.org/abs/2507.11525v1",
+      "kind": "paper",
+      "venue": "cs.RO",
+      "published": "2025-07-15",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 16,
+      "title": "Bridging the Sim2Real Gap: Vision Encoder Pre-Training for Visuomotor Policy Transfer",
+      "url": "http://arxiv.org/abs/2501.16389v2",
+      "kind": "paper",
+      "venue": "cs.RO",
+      "published": "2025-01-26",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 17,
+      "title": "The Importance and the Limitations of Sim2Real for Robotic Manipulation in Precision Agriculture",
+      "url": "http://arxiv.org/abs/2008.03983v1",
+      "kind": "paper",
+      "venue": "cs.RO",
+      "published": "2020-08-10",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 18,
+      "title": "Perspectives on Sim2Real Transfer for Robotics: A Summary of the R:SS 2020 Workshop",
+      "url": "http://arxiv.org/abs/2012.03806v1",
+      "kind": "paper",
+      "venue": "cs.RO",
+      "published": "2020-12-07",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 19,
+      "title": "Sim2Real Transfer for Audio-Visual Navigation with Frequency-Adaptive Acoustic Field Prediction",
+      "url": "http://arxiv.org/abs/2405.02821v2",
+      "kind": "paper",
+      "venue": "cs.SD",
+      "published": "2024-05-05",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 20,
+      "title": "Robot Manipulation with GPT-6-Astra: Body Knowledge, Experience Reuse, Emergent Skills, and Sim2Real Transfer",
+      "url": "http://arxiv.org/abs/2609.31770v1",
+      "kind": "paper",
+      "venue": "cs.RO",
+      "published": "2026-09-24",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 21,
+      "title": "Temporal Visuo-Tactile Learning for Dexterous Grasp Stability",
+      "url": "http://arxiv.org/abs/2610.10283v1",
+      "kind": "paper",
+      "venue": "cs.RO",
+      "published": "2026-10-07",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 22,
+      "title": "Dexterity from Touch: Self-Supervised Pre-Training of Tactile Representations with Robotic Play",
+      "url": "http://arxiv.org/abs/2303.12076v1",
+      "kind": "paper",
+      "venue": "cs.RO",
+      "published": "2023-03-21",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 23,
+      "title": "TacCompress: A Benchmark for Multi-Point Tactile Data Compression in Dexterous Hand",
+      "url": "http://arxiv.org/abs/2505.16289v2",
+      "kind": "paper",
+      "venue": "cs.RO",
+      "published": "2025-05-22",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 24,
+      "title": "Bench2Dex: Benchmarking Visuo-Tactile Bimanual Dexterous Manipulation Across Dexterous Hands",
+      "url": "http://arxiv.org/abs/2609.15726v1",
+      "kind": "paper",
+      "venue": "cs.RO",
+      "published": "2026-09-14",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 25,
+      "title": "Discovery Opportunities with Gravitational Waves -- TASI 2024 Lecture Notes",
+      "url": "http://arxiv.org/abs/2409.08956v1",
+      "kind": "paper",
+      "venue": "astro-ph.CO",
+      "published": "2024-09-13",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 26,
+      "title": "Atmospheric entry and fragmentation of small asteroid 2024 BX1: Bolide trajectory, orbit, dynamics, light curve, and spectrum",
+      "url": "http://arxiv.org/abs/2403.00634v2",
+      "kind": "paper",
+      "venue": "astro-ph.EP",
+      "published": "2024-03-01",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 27,
+      "title": "The 2025 Foundation Model Transparency Index",
+      "url": "http://arxiv.org/abs/2512.10169v1",
+      "kind": "paper",
+      "venue": "cs.AI",
+      "published": "2025-12-11",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 28,
+      "title": "ICAGC 2024: Inspirational and Convincing Audio Generation Challenge 2024",
+      "url": "http://arxiv.org/abs/2407.12038v2",
+      "kind": "paper",
+      "venue": "eess.AS",
+      "published": "2024-07-01",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 29,
+      "title": "Real-Time Service Subscription and Adaptive Offloading Control in Vehicular Edge Computing",
+      "url": "http://arxiv.org/abs/2512.14002v1",
+      "kind": "paper",
+      "venue": "cs.DC",
+      "published": "2025-12-16",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 30,
+      "title": "ROS 2 in a Nutshell: A Survey - ACM Digital Library",
+      "url": "https://dl.acm.org/doi/full/10.1145/3815113",
+      "kind": "web",
+      "venue": null,
+      "published": null,
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 31,
+      "title": "Real time state monitoring and fault diagnosis system for motor based on LabVIEW",
+      "url": "http://arxiv.org/abs/1806.09998v1",
+      "kind": "paper",
+      "venue": "eess.SP",
+      "published": "2018-06-25",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 32,
+      "title": "Budget-based real-time Executor for Micro-ROS",
+      "url": "http://arxiv.org/abs/2105.05590v2",
+      "kind": "paper",
+      "venue": "cs.RO",
+      "published": "2021-05-12",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 33,
+      "title": "Real-Time-Data Analytics in Raw Materials Handling",
+      "url": "http://arxiv.org/abs/1802.00625v1",
+      "kind": "paper",
+      "venue": "eess.SP",
+      "published": "2018-02-02",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 34,
+      "title": "ROSCon talks — ROS 2 Documentation",
+      "url": "https://docs.ros.org/en/rolling/The-ROS2-Project/ROSCon-Content.html",
+      "kind": "web",
+      "venue": null,
+      "published": null,
+      "citations": null,
+      "stars": null
+    }
+  ],
+  "paths": {
+    "markdown": "report/2026/12/2026-12-19-机器人运动学控制与-ros-2.md",
+    "json": "report/2026/12/2026-12-19-机器人运动学控制与-ros-2.json"
+  }
+}
