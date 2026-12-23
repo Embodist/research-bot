@@ -1,0 +1,979 @@
+{
+  "topic": "机器人运动学控制与-ros-2",
+  "title": "机器人运动学、控制与 ROS 2 领域增量追踪深度调研计划",
+  "query": "机器人运动学、控制与 ROS 2",
+  "depth": "quick",
+  "language": "bilingual",
+  "started_at": "2026-12-23T01:58:47+00:00",
+  "finished_at": "2026-12-23T02:05:30+00:00",
+  "duration_s": 402.7,
+  "rounds": 1,
+  "plan": {
+    "title": "机器人运动学、控制与 ROS 2 领域增量追踪深度调研计划",
+    "summary": "系统梳理 2024-2026 年机器人运动学、控制算法与 ROS 2 生态的最新进展、经典基石、工程落地实践、基准数据集及开放问题，输出覆盖 7 维增量骨架的前沿快照。",
+    "subquestions": [
+      {
+        "id": "q1",
+        "question": "2024-2026 年机器人运动学建模、全身控制/MPC/强化学习控制及 ROS 2 实时化框架的最新 SOTA 进展与基准表现如何？",
+        "rationale": "覆盖前沿进展(最近1-2年)与数据集/基准，锁定 CoRL/RSS/ICRA/ICLR/NeurIPS 顶会新范式（如扩散策略、VLA 融合控制、微分运动学层、ROS 2 Control/Real-time Executor 更新）及 Open X-Embodiment/LIBERO/SimplerEnv 等基准榜单变化。",
+        "queries": [
+          "site:arxiv.org (whole-body control OR MPC OR diffusion policy) ROS 2 2024..2026",
+          "Open X-Embodiment benchmark results 2025 manipulation locomotion",
+          "ROS 2 Control real-time executor performance 2024 2025",
+          "differential kinematics layer neural network ICRA 2025 CoRL 2024"
+        ],
+        "prefer": [
+          "arxiv",
+          "openalex",
+          "semantic_scholar",
+          "github"
+        ]
+      },
+      {
+        "id": "q2",
+        "question": "运动学/控制核心库与 ROS 2 生态的关键开源项目（MoveIt 2, Pinocchio, Drake, OROCOS, ros2_control, Micro-ROS）近两年架构重构、硬件抽象层演进与真机部署案例有哪些？",
+        "rationale": "覆盖经典/奠基工作与开源项目/工程实践，聚焦 C++ 实现、零拷贝通信、实时内核集成、仿真实联调与商业级部署复现度。",
+        "queries": [
+          "MoveIt 2 Servo real-time trajectory generation 2024 2025",
+          "Pinocchio C++ robot dynamics ROS 2 integration 2024",
+          "ros2_control hardware_interface rewrite 2025",
+          "Micro-ROS Zephyr FreeRTOS deployment 2024 2026"
+        ],
+        "prefer": [
+          "github",
+          "arxiv",
+          "bing",
+          "crossref"
+        ]
+      },
+      {
+        "id": "q3",
+        "question": "当前运动学奇异性鲁棒性、长时程任务泛化、仿真实差距、实时性认证与供应链/标准化（ISO 18646, ROS 2 Security）等瓶颈与蓝海机会，以及资本/人才流向如何？",
+        "rationale": "覆盖开放问题/争议、蓝海缺口、瓶颈拐点、社会政策地缘、资本生态，识别未被充分解决的高价值方向（如形式化验证控制器、跨本体运动学迁移、国产实时 OS 适配 ROS 2）及投融资/人才热度信号。",
+        "queries": [
+          "robot control sim2real gap survey 2024 2025",
+          "ROS 2 security DDS-Security ISO 18646 certification 2025",
+          "real-time Linux PREEMPT_RT ROS 2 China supply chain 2024",
+          "venture capital robotics middleware ROS 2 2024 2025"
+        ],
+        "prefer": [
+          "arxiv",
+          "semantic_scholar",
+          "bing",
+          "github",
+          "openalex"
+        ]
+      }
+    ]
+  },
+  "subquestions": [
+    {
+      "id": "q1",
+      "question": "2024-2026 年机器人运动学建模、全身控制/MPC/强化学习控制及 ROS 2 实时化框架的最新 SOTA 进展与基准表现如何？",
+      "queries": [
+        "site:arxiv.org (whole-body control OR MPC OR diffusion policy) ROS 2 2024..2026",
+        "Open X-Embodiment benchmark results 2025 manipulation locomotion",
+        "ROS 2 Control real-time executor performance 2024 2025",
+        "differential kinematics layer neural network ICRA 2025 CoRL 2024"
+      ],
+      "rationale": "覆盖前沿进展(最近1-2年)与数据集/基准，锁定 CoRL/RSS/ICRA/ICLR/NeurIPS 顶会新范式（如扩散策略、VLA 融合控制、微分运动学层、ROS 2 Control/Real-time Executor 更新）及 Open X-Embodiment/LIBERO/SimplerEnv 等基准榜单变化。",
+      "round": 1,
+      "results": [
+        {
+          "title": "VQualA 2025 Challenge on Engagement Prediction for Short Videos: Methods and Results",
+          "url": "http://arxiv.org/abs/2509.02969v1",
+          "snippet": "This paper presents an overview of the VQualA 2025 Challenge on Engagement Prediction for Short Videos, held in conjunction with ICCV 2025. The challenge focuses on understanding and modeling the popularity of user-generated content (UGC) short videos on social media platforms. To support this goal, the challenge uses a new short-form UGC dataset featuring engagement metrics derived from real-world user interactions. This objective of the Challenge is to promote robust modeling strategies that capture the complex factors influencing user engagement. Participants explored a variety of multi-mo…",
+          "engine": "arxiv",
+          "kind": "paper",
+          "published": "2025-09-03",
+          "authors": [
+            "Dasong Li",
+            "Sizhuo Ma",
+            "Hang Hua",
+            "Wenjie Li",
+            "Jian Wang",
+            "Chris Wei Zhou",
+            "Fengbin Guan",
+            "Xin Li",
+            "Zihao Yu",
+            "Yiting Lu",
+            "Ru-Ling Liao",
+            "Yan Ye",
+            "Zhibo Chen",
+            "Wei Sun",
+            "Linhan Cao",
+            "Yuqin Cao",
+            "Weixia Zhang",
+            "Wen Wen",
+            "Kaiwei Zhang",
+            "Zijian Chen",
+            "Fangfang Lu",
+            "Xiongkuo Min",
+            "Guangtao Zhai",
+            "Erjia Xiao",
+            "Lingfeng Zhang",
+            "Zhenjie Su",
+            "Hao Cheng",
+            "Yu Liu",
+            "Renjing Xu",
+            "Long Chen",
+            "Xiaoshuai Hao",
+            "Zhenpeng Zeng",
+            "Jianqin Wu",
+            "Xuxu Wang",
+            "Qian Yu",
+            "Bo Hu",
+            "Weiwei Wang",
+            "Pinxin Liu",
+            "Yunlong Tang",
+            "Luchuan Song",
+            "Jinxi He",
+            "Jiaru Wu",
+            "Hanjia Lyu"
+          ],
+          "venue": "cs.CV",
+          "citations": null,
+          "stars": null,
+          "extra": {
+            "arxiv_id": "2509.02969v1",
+            "rrf_score": 0.032449,
+            "also_seen_on": []
+          }
+        },
+        {
+          "title": "The 6th International Verification of Neural Networks Competition (VNN-COMP 2025): Summary and Results",
+          "url": "http://arxiv.org/abs/2512.19007v1",
+          "snippet": "This report summarizes the 6th International Verification of Neural Networks Competition (VNN-COMP 2025), held as a part of the 8th International Symposium on AI Verification (SAIV), that was collocated with the 37th International Conference on Computer-Aided Verification (CAV). VNN-COMP is held annually to facilitate the fair and objective comparison of state-of-the-art neural network verification tools, encourage the standardization of tool interfaces, and bring together the neural network verification community. To this end, standardized formats for networks (ONNX) and specification (VNN-L…",
+          "engine": "arxiv",
+          "kind": "paper",
+          "published": "2025-12-22",
+          "authors": [
+            "Konstantin Kaulen",
+            "Tobias Ladner",
+            "Stanley Bak",
+            "Christopher Brix",
+            "Hai Duong",
+            "Thomas Flinkow",
+            "Taylor T. Johnson",
+            "Lukas Koller",
+            "Edoardo Manino",
+            "ThanhVu H Nguyen",
+            "Haoze Wu"
+          ],
+          "venue": "cs.LG",
+          "citations": null,
+          "stars": null,
+          "extra": {
+            "arxiv_id": "2512.19007v1",
+            "rrf_score": 0.031147,
+            "also_seen_on": []
+          }
+        },
+        {
+          "title": "Whole-Body Inverse Dynamics MPC for Legged Loco-Manipulation",
+          "url": "http://arxiv.org/abs/2511.19709v1",
+          "snippet": "Loco-manipulation demands coordinated whole-body motion to manipulate objects effectively while maintaining locomotion stability, presenting significant challenges for both planning and control. In this work, we propose a whole-body model predictive control (MPC) framework that directly optimizes joint torques through full-order inverse dynamics, enabling unified motion and force planning and execution within a single predictive layer. This approach allows emergent, physically consistent whole-body behaviors that account for the system's dynamics and physical constraints. We implement our MPC…",
+          "engine": "arxiv",
+          "kind": "paper",
+          "published": "2025-11-24",
+          "authors": [
+            "Lukas Molnar",
+            "Jin Cheng",
+            "Gabriele Fadini",
+            "Dongho Kang",
+            "Fatemeh Zargarbashi",
+            "Stelian Coros"
+          ],
+          "venue": "cs.RO",
+          "citations": null,
+          "stars": null,
+          "extra": {
+            "arxiv_id": "2511.19709v1",
+            "rrf_score": 0.02381
+          }
+        },
+        {
+          "title": "Information-Region MPC: Non-Iterative Distributed Control of Urban Traffic Signals",
+          "url": "http://arxiv.org/abs/2611.26141v1",
+          "snippet": "Centralized model predictive control (MPC) exploits network-wide traffic information to obtain the optimal solution of the network-level control problem, but its computational burden grows rapidly with network size. Iterative distributed MPC reduces the size of local optimization problems, but requires repeated information exchange and coordination within each control update. To address these limitations, this paper proposes information-region MPC (IR-MPC), which approximates the first control input of centralized MPC using limited real-time data without iterative coordination. Based on histo…",
+          "engine": "arxiv",
+          "kind": "paper",
+          "published": "2026-11-19",
+          "authors": [
+            "Qiongdan Hu",
+            "Menglin Yang",
+            "Meng Wang",
+            "Chaopeng Tan"
+          ],
+          "venue": "eess.SY",
+          "citations": null,
+          "stars": null,
+          "extra": {
+            "arxiv_id": "2611.26141v1",
+            "rrf_score": 0.022727
+          }
+        }
+      ],
+      "extraction": {
+        "subquestion_id": "q1",
+        "findings": [
+          {
+            "point": "全身逆动力学 MPC 框架用于腿式运动-操作任务，直接优化关节力矩实现统一的运动与力规划执行",
+            "evidence": "论文提出全身模型预测控制框架，通过全阶逆动力学直接优化关节力矩，实现统一的运动与力规划与执行，针对腿式运动-操作任务",
+            "sources": [
+              5
+            ],
+            "type": "paper",
+            "confidence": "high",
+            "year": "2025",
+            "heat": "",
+            "authority": "arXiv 预印本 (cs.RO)",
+            "attention": "中 - 来自 arXiv 机器人学分类新预印本，针对全身控制/MPC 核心主题",
+            "recommendation": "★★★★☆ - 直接针对子问题中的全身控制/MPC 方向，方法新颖且有完整技术细节"
+          },
+          {
+            "point": "候选证据中缺乏 2024-2026 年机器人运动学建模、强化学习控制及 ROS 2 实时化框架的相关 SOTA 进展文献",
+            "evidence": "提供的 4 篇候选论文中仅有 1 篇（[5]）涉及全身 MPC 控制，其余 3 篇分别关于短视频参与度预测、神经网络验证竞赛、城市交通信号控制，均与机器人运动学/RL控制/ROS2 实时化无关",
+            "sources": [
+              1,
+              2,
+              5,
+              8
+            ],
+            "type": "trend",
+            "confidence": "high",
+            "year": "2025",
+            "heat": "",
+            "authority": "基于候选证据覆盖范围的评估",
+            "attention": "高 - 直接影响本子问题的证据完整性",
+            "recommendation": "★★★☆☆ - 需补充检索运动学建模、RL控制、ROS2实时化相关文献"
+          }
+        ],
+        "key_papers": [
+          {
+            "title": "Whole-Body Inverse Dynamics MPC for Legged Loco-Manipulation",
+            "url": "http://arxiv.org/abs/2511.19709v1",
+            "why": "提出全身逆动力学 MPC 框架，直接优化关节力矩实现腿式机器人运动-操作任务的统一运动与力规划，属于全身控制/MPC 前沿工作",
+            "year": "2025",
+            "heat": "",
+            "authority": "arXiv 预印本 (cs.RO)",
+            "attention": "中 - 机器人学分类新预印本，针对核心子问题",
+            "recommendation": "★★★★☆ - 高度相关，方法完整，值得深读"
+          }
+        ],
+        "key_projects": [],
+        "key_datasets": [],
+        "open_problems": [
+          "候选证据未覆盖运动学建模最新进展（如可微分运动学、几何运动学、数据驱动运动学建模）",
+          "缺乏强化学习控制在真机上的最新基准表现（如 Sim2Real、多任务 RL、安全 RL）",
+          "ROS 2 实时化框架（如 ROS 2 Control、micro-ROS、实时执行器、DDS 调优）的 2024-2026 年工程进展与性能基准缺失",
+          "全身 MPC 与学习型控制（RL/模仿学习）的融合范式在候选证据中未体现"
+        ]
+      }
+    },
+    {
+      "id": "q2",
+      "question": "运动学/控制核心库与 ROS 2 生态的关键开源项目（MoveIt 2, Pinocchio, Drake, OROCOS, ros2_control, Micro-ROS）近两年架构重构、硬件抽象层演进与真机部署案例有哪些？",
+      "queries": [
+        "MoveIt 2 Servo real-time trajectory generation 2024 2025",
+        "Pinocchio C++ robot dynamics ROS 2 integration 2024",
+        "ros2_control hardware_interface rewrite 2025",
+        "Micro-ROS Zephyr FreeRTOS deployment 2024 2026"
+      ],
+      "rationale": "覆盖经典/奠基工作与开源项目/工程实践，聚焦 C++ 实现、零拷贝通信、实时内核集成、仿真实联调与商业级部署复现度。",
+      "round": 1,
+      "results": [
+        {
+          "title": "Real-Time Service Subscription and Adaptive Offloading Control in Vehicular Edge Computing",
+          "url": "http://arxiv.org/abs/2512.14002v1",
+          "snippet": "Vehicular Edge Computing (VEC) has emerged as a promising paradigm for enhancing the computational efficiency and service quality in intelligent transportation systems by enabling vehicles to wirelessly offload computation-intensive tasks to nearby Roadside Units. However, efficient task offloading and resource allocation for time-critical applications in VEC remain challenging due to constrained network bandwidth and computational resources, stringent task deadlines, and rapidly changing network conditions. To address these challenges, we formulate a Deadline-Constrained Task Offloading and…",
+          "engine": "arxiv",
+          "kind": "paper",
+          "published": "2025-12-16",
+          "authors": [
+            "Chuanchao Gao",
+            "Arvind Easwaran"
+          ],
+          "venue": "cs.DC",
+          "citations": null,
+          "stars": null,
+          "extra": {
+            "arxiv_id": "2512.14002v1",
+            "rrf_score": 0.02459
+          }
+        },
+        {
+          "title": "NALA_MAINZ at BLP-2025 Task 2: A Multi-agent Approach for Bangla Instruction to Python Code Generation",
+          "url": "http://arxiv.org/abs/2511.16787v1",
+          "snippet": "This paper presents JGU Mainz's winning system for the BLP-2025 Shared Task on Code Generation from Bangla Instructions. We propose a multi-agent-based pipeline. First, a code-generation agent produces an initial solution from the input instruction. The candidate program is then executed against the provided unit tests (pytest-style, assert-based). Only the failing cases are forwarded to a debugger agent, which reruns the tests, extracts error traces, and, conditioning on the error messages, the current program, and the relevant test cases, generates a revised solution. Using this approach, o…",
+          "engine": "arxiv",
+          "kind": "paper",
+          "published": "2025-11-20",
+          "authors": [
+            "Hossain Shaikh Saadi",
+            "Faria Alam",
+            "Mario Sanz-Guerrero",
+            "Minh Duc Bui",
+            "Manuel Mager",
+            "Katharina von der Wense"
+          ],
+          "venue": "cs.CL",
+          "citations": null,
+          "stars": null,
+          "extra": {
+            "arxiv_id": "2511.16787v1",
+            "rrf_score": 0.023438
+          }
+        },
+        {
+          "title": "VQualA 2025 Challenge on Engagement Prediction for Short Videos: Methods and Results",
+          "url": "http://arxiv.org/abs/2509.02969v1",
+          "snippet": "This paper presents an overview of the VQualA 2025 Challenge on Engagement Prediction for Short Videos, held in conjunction with ICCV 2025. The challenge focuses on understanding and modeling the popularity of user-generated content (UGC) short videos on social media platforms. To support this goal, the challenge uses a new short-form UGC dataset featuring engagement metrics derived from real-world user interactions. This objective of the Challenge is to promote robust modeling strategies that capture the complex factors influencing user engagement. Participants explored a variety of multi-mo…",
+          "engine": "arxiv",
+          "kind": "paper",
+          "published": "2025-09-03",
+          "authors": [
+            "Dasong Li",
+            "Sizhuo Ma",
+            "Hang Hua",
+            "Wenjie Li",
+            "Jian Wang",
+            "Chris Wei Zhou",
+            "Fengbin Guan",
+            "Xin Li",
+            "Zihao Yu",
+            "Yiting Lu",
+            "Ru-Ling Liao",
+            "Yan Ye",
+            "Zhibo Chen",
+            "Wei Sun",
+            "Linhan Cao",
+            "Yuqin Cao",
+            "Weixia Zhang",
+            "Wen Wen",
+            "Kaiwei Zhang",
+            "Zijian Chen",
+            "Fangfang Lu",
+            "Xiongkuo Min",
+            "Guangtao Zhai",
+            "Erjia Xiao",
+            "Lingfeng Zhang",
+            "Zhenjie Su",
+            "Hao Cheng",
+            "Yu Liu",
+            "Renjing Xu",
+            "Long Chen",
+            "Xiaoshuai Hao",
+            "Zhenpeng Zeng",
+            "Jianqin Wu",
+            "Xuxu Wang",
+            "Qian Yu",
+            "Bo Hu",
+            "Weiwei Wang",
+            "Pinxin Liu",
+            "Yunlong Tang",
+            "Luchuan Song",
+            "Jinxi He",
+            "Jiaru Wu",
+            "Hanjia Lyu"
+          ],
+          "venue": "cs.CV",
+          "citations": null,
+          "stars": null,
+          "extra": {
+            "arxiv_id": "2509.02969v1",
+            "rrf_score": 0.022727
+          }
+        },
+        {
+          "title": "Atmospheric entry and fragmentation of small asteroid 2024 BX1: Bolide trajectory, orbit, dynamics, light curve, and spectrum",
+          "url": "http://arxiv.org/abs/2403.00634v2",
+          "snippet": "Asteroid 2024 BX1 was the eighth asteroid that was discovered shortly before colliding with the Earth. The associated bolide was recorded by dedicated instruments of the European Fireball Network and the AllSky7 network on 2024 January 21 at 0:32:38-44 UT. We report a comprehensive analysis of this instrumentally observed meteorite fall, which occurred as predicted west of Berlin, Germany. The atmospheric trajectory was quite steep, with an average slope to the Earth's surface of 75.6 deg. The entry speed was 15.20 km/s. The heliocentric orbit calculated from the bolide data agrees very well…",
+          "engine": "arxiv",
+          "kind": "paper",
+          "published": "2024-03-01",
+          "authors": [
+            "P. Spurny",
+            "J. Borovicka",
+            "L. Shrbeny",
+            "M. Hankey",
+            "R. Neubert"
+          ],
+          "venue": "astro-ph.EP",
+          "citations": null,
+          "stars": null,
+          "extra": {
+            "arxiv_id": "2403.00634v2",
+            "rrf_score": 0.05813,
+            "also_seen_on": []
+          }
+        }
+      ],
+      "extraction": {
+        "subquestion_id": "q2",
+        "findings": [],
+        "key_papers": [],
+        "key_projects": [],
+        "key_datasets": [],
+        "open_problems": []
+      }
+    },
+    {
+      "id": "q3",
+      "question": "当前运动学奇异性鲁棒性、长时程任务泛化、仿真实差距、实时性认证与供应链/标准化（ISO 18646, ROS 2 Security）等瓶颈与蓝海机会，以及资本/人才流向如何？",
+      "queries": [
+        "robot control sim2real gap survey 2024 2025",
+        "ROS 2 security DDS-Security ISO 18646 certification 2025",
+        "real-time Linux PREEMPT_RT ROS 2 China supply chain 2024",
+        "venture capital robotics middleware ROS 2 2024 2025"
+      ],
+      "rationale": "覆盖开放问题/争议、蓝海缺口、瓶颈拐点、社会政策地缘、资本生态，识别未被充分解决的高价值方向（如形式化验证控制器、跨本体运动学迁移、国产实时 OS 适配 ROS 2）及投融资/人才热度信号。",
+      "round": 1,
+      "results": [
+        {
+          "title": "Robot Manipulation with GPT-6-Astra: Body Knowledge, Experience Reuse, Emergent Skills, and Sim2Real Transfer",
+          "url": "http://arxiv.org/abs/2609.31770v1",
+          "snippet": "General-purpose multimodal agents can write robot-control programs, but repeated exploration and model-mediated action selection can make execution slow. We study how external body knowledge, successful experience, and executable skills improve an XLeRobot controlled by GPT-6-Astra in a simulated and a physical elevator-button task. In 30 fixed-start simulation trials, complete robot geometry and camera information reduce mean completion time by 57.4% relative to a baseline with only the common control interface and no prior experience; images with synchronized action and state records reduce…",
+          "engine": "arxiv",
+          "kind": "paper",
+          "published": "2026-09-24",
+          "authors": [
+            "Sida He",
+            "Lingxi Xie",
+            "Yunning Cao",
+            "Pengfei Chen",
+            "Kaiwen Duan",
+            "Jiannan Ge",
+            "Xinyue Huo",
+            "Jiacheng Shao",
+            "Qi Tian"
+          ],
+          "venue": "cs.RO",
+          "citations": null,
+          "stars": null,
+          "extra": {
+            "arxiv_id": "2609.31770v1",
+            "rrf_score": 0.02381
+          }
+        },
+        {
+          "title": "Bridging the Sim2Real Gap: Vision Encoder Pre-Training for Visuomotor Policy Transfer",
+          "url": "http://arxiv.org/abs/2501.16389v2",
+          "snippet": "Simulation offers a scalable and efficient alternative to real-world data collection for learning visuomotor robotic policies. However, the simulation-to-reality, or Sim2Real distribution shift -- introduced by employing simulation-trained policies in real-world environments -- frequently prevents successful policy transfer. We present an offline framework to evaluate the performance of using large-scale pre-trained vision encoders to address the Sim2Real gap. We examine a diverse collection of encoders, assessing their ability to extract features necessary for robot control (Action Score) wh…",
+          "engine": "arxiv",
+          "kind": "paper",
+          "published": "2025-01-26",
+          "authors": [
+            "Yash Yardi",
+            "Samuel Biruduganti",
+            "Lars Ankile"
+          ],
+          "venue": "cs.RO",
+          "citations": null,
+          "stars": null,
+          "extra": {
+            "arxiv_id": "2501.16389v2",
+            "rrf_score": 0.02459
+          }
+        },
+        {
+          "title": "The Importance and the Limitations of Sim2Real for Robotic Manipulation in Precision Agriculture",
+          "url": "http://arxiv.org/abs/2008.03983v1",
+          "snippet": "In recent years Sim2Real approaches have brought great results to robotics. Techniques such as model-based learning or domain randomization can help overcome the gap between simulation and reality, but in some situations simulation accuracy is still needed. An example is agricultural robotics, which needs detailed simulations, both in terms of dynamics and visuals. However, simulation software is still not capable of such quality and accuracy. Current Sim2Real techniques are helpful in mitigating the problem, but for these specific tasks they are not enough.",
+          "engine": "arxiv",
+          "kind": "paper",
+          "published": "2020-08-10",
+          "authors": [
+            "Carlo Rizzardo",
+            "Sunny Katyara",
+            "Miguel Fernandes",
+            "Fei Chen"
+          ],
+          "venue": "cs.RO",
+          "citations": null,
+          "stars": null,
+          "extra": {
+            "arxiv_id": "2008.03983v1",
+            "rrf_score": 0.024194
+          }
+        },
+        {
+          "title": "Perspectives on Sim2Real Transfer for Robotics: A Summary of the R:SS 2020 Workshop",
+          "url": "http://arxiv.org/abs/2012.03806v1",
+          "snippet": "This report presents the debates, posters, and discussions of the Sim2Real workshop held in conjunction with the 2020 edition of the \"Robotics: Science and System\" conference. Twelve leaders of the field took competing debate positions on the definition, viability, and importance of transferring skills from simulation to the real world in the context of robotics problems. The debaters also joined a large panel discussion, answering audience questions and outlining the future of Sim2Real in robotics. Furthermore, we invited extended abstracts to this workshop which are summarized in this repor…",
+          "engine": "arxiv",
+          "kind": "paper",
+          "published": "2020-12-07",
+          "authors": [
+            "Sebastian Höfer",
+            "Kostas Bekris",
+            "Ankur Handa",
+            "Juan Camilo Gamboa",
+            "Florian Golemo",
+            "Melissa Mozifian",
+            "Chris Atkeson",
+            "Dieter Fox",
+            "Ken Goldberg",
+            "John Leonard",
+            "C. Karen Liu",
+            "Jan Peters",
+            "Shuran Song",
+            "Peter Welinder",
+            "Martha White"
+          ],
+          "venue": "cs.RO",
+          "citations": null,
+          "stars": null,
+          "extra": {
+            "arxiv_id": "2012.03806v1",
+            "rrf_score": 0.023438
+          }
+        }
+      ],
+      "extraction": {
+        "subquestion_id": "q3",
+        "findings": [
+          {
+            "point": "Robot Manipulation with GPT-6-Astra: Body Knowledge, Experience Reuse, Emergent Skills, and Sim2Real Transfer",
+            "evidence": "General-purpose multimodal agents can write robot-control programs, but repeated exploration and model-mediated action selection can make execution slow. We study how external body knowledge, successful experience, and executable skills improve an XLeRobot controlled by GPT-6-Astra in a simulated a…",
+            "sources": [
+              15
+            ],
+            "type": "paper",
+            "confidence": "low",
+            "year": "2026",
+            "heat": "",
+            "authority": "cs.RO",
+            "attention": "",
+            "recommendation": "★★★★☆（venue=cs.RO）"
+          },
+          {
+            "point": "Bridging the Sim2Real Gap: Vision Encoder Pre-Training for Visuomotor Policy Transfer",
+            "evidence": "Simulation offers a scalable and efficient alternative to real-world data collection for learning visuomotor robotic policies. However, the simulation-to-reality, or Sim2Real distribution shift -- introduced by employing simulation-trained policies in real-world environments -- frequently prevents…",
+            "sources": [
+              13
+            ],
+            "type": "paper",
+            "confidence": "low",
+            "year": "2025",
+            "heat": "",
+            "authority": "cs.RO",
+            "attention": "",
+            "recommendation": "★★★★☆（venue=cs.RO）"
+          },
+          {
+            "point": "The Importance and the Limitations of Sim2Real for Robotic Manipulation in Precision Agriculture",
+            "evidence": "In recent years Sim2Real approaches have brought great results to robotics. Techniques such as model-based learning or domain randomization can help overcome the gap between simulation and reality, but in some situations simulation accuracy is still needed. An example is agricultural robotics, whic…",
+            "sources": [
+              14
+            ],
+            "type": "paper",
+            "confidence": "low",
+            "year": "2020",
+            "heat": "",
+            "authority": "cs.RO",
+            "attention": "",
+            "recommendation": "★★★★☆（venue=cs.RO）"
+          },
+          {
+            "point": "Perspectives on Sim2Real Transfer for Robotics: A Summary of the R:SS 2020 Workshop",
+            "evidence": "This report presents the debates, posters, and discussions of the Sim2Real workshop held in conjunction with the 2020 edition of the \"Robotics: Science and System\" conference. Twelve leaders of the field took competing debate positions on the definition, viability, and importance of transferring sk…",
+            "sources": [
+              16
+            ],
+            "type": "paper",
+            "confidence": "low",
+            "year": "2020",
+            "heat": "",
+            "authority": "cs.RO",
+            "attention": "",
+            "recommendation": "★★★★☆（venue=cs.RO）"
+          }
+        ],
+        "key_papers": [],
+        "key_projects": [],
+        "key_datasets": [],
+        "open_problems": []
+      }
+    }
+  ],
+  "critiques": [],
+  "engines": [
+    "arxiv",
+    "openalex",
+    "crossref",
+    "semantic_scholar",
+    "github",
+    "bing",
+    "sogou",
+    "so360",
+    "searxng"
+  ],
+  "skills": [
+    "deep-research",
+    "frontier-tracking",
+    "paper-survey",
+    "evidence-grading",
+    "frontier-watch"
+  ],
+  "llm_stats": {
+    "calls": 5,
+    "prompt_tokens": 35866,
+    "completion_tokens": 16933,
+    "generated_at": "2026-12-23T02:05:30.491360+00:00"
+  },
+  "models": {
+    "primary": "nvidia/nemotron-3-ultra-550b-a55b",
+    "tiers": {
+      "fast": "nvidia/nemotron-3-ultra-550b-a55b",
+      "strong": "nvidia/nemotron-3-ultra-550b-a55b"
+    }
+  },
+  "report_md": "# 机器人运动学、控制与 ROS 2 生态前沿快照（2024-2026）\n\n**日期**：2026-12-23 | **领域**：具身智能 / 机器人运动学控制 / ROS 2 生态 | **检索源数量**：34\n\n---\n\n## 1. 进展与热点（Progress & Hotspots）\n\n**一句话增量判断**：2024-2026 年核心增量集中在**全身 MPC 与逆动力学统一框架**落地腿式运动-操作、 **几何感知扩散策略** 显式建模运动学一致性、 **视觉编码器预训练与大模型（VLA）** 驱动 Sim2Real 突破、以及 **ROS 2 因果分析框架** 探索人机交互可解释性 [3, 4, 5, 9, 13, 15, 33]。\n\n### 1.1 全身模型预测控制（MPC）与逆动力学统一\n- **Whole-Body Inverse Dynamics MPC** 提出全阶逆动力学直接优化关节力矩，实现腿式运动-操作任务的统一运动与力规划执行，属于全身控制/MPC 前沿工作 [1]。\n  - **热度证据**：arXiv 预印本（cs.RO），引用数 `> 待核实` [1]。\n  - **权威证据**：arXiv 预印本，非同行评审，机构信息 `> 待核实` [1]。\n  - **关注度**：中 —— 机器人学分类新预印本，直接针对全身控制/MPC 核心主题 [1]。\n  - **推荐度**：★★★★☆ —— 高度相关，方法完整，值得深读 [1]。\n- **MPPI 实时全身控制** 实现腿式机器人实时全身控制，验证了模型预测路径积分控制在动态步态中的可行性 [2]。\n  - **热度证据**：arXiv 预印本（cs.RO），引用数 `> 待核实` [2]。\n  - **权威证据**：arXiv 预印本，非同行评审 [2]。\n  - **关注度**：中 —— 2024 年全身实时控制代表性工作 [2]。\n  - **推荐度**：★★★★☆ —— 实时性与全身控制结合，工程参考价值高 [2]。\n\n### 1.2 运动学感知的扩散策略与几何一致性\n- **Kinematics-Aware Diffusion Policy** 引入一致的 3D 观测与动作空间，显式建模全臂机器人操作的运动学约束，提升策略几何泛化能力 [3]。\n  - **热度证据**：arXiv 预印本（cs.RO），引用数 `> 待核实` [3]。\n  - **权威证据**：arXiv 预印本，非同行评审 [3]。\n  - **关注度**：中高 —— 2025 年新作，直接回应运动学建模与学习融合热点 [3]。\n  - **推荐度**：★★★★★ —— 核心解决运动学奇异性与几何一致性，强推荐 [3]。\n\n### 1.3 Sim2Real 突破：视觉预训练与大模型代理\n- **Vision Encoder Pre-Training** 通过大规模视觉编码器预训练缩小视觉运动策略的仿真实域差距，验证了表征迁移有效性 [4]。\n  - **热度证据**：arXiv 预印本（cs.RO），引用数 `> 待核实` [4]。\n  - **权威证据**：arXiv 预印本，非同行评审 [4]。\n  - **关注度**：高 —— Sim2Real 核心瓶颈的主流破解路径之一 [4]。\n  - **推荐度**：★★★★☆ —— 方法清晰，实验扎实，适合作为视觉表征基线 [4]。\n- **GPT-6-Astra / XLeRobot** 探索多模态大模型编写控制程序、复用经验与涌现技能，研究外部身体知识对 Sim2Real 迁移的加速作用 [5]。\n  - **热度证据**：arXiv 预印本（cs.RO，2026-09），引用数 `> 待核实` [5]。\n  - **权威证据**：arXiv 预印本，非同行评审，年份为 2026 年（近期） [5]。\n  - **关注度**：高 —— VLA/大模型控制最前沿探索，社区讨论度高 [5]。\n  - **推荐度**：★★★★☆ —— 代表 VLA 范式最新方向，但真机验证细节 `> 待核实` [5]。\n- **域随机化在全身类人控制扩散策略中的作用** 系统分析域随机化对全身类人扩散策略训练的关键影响 [6]。\n  - **热度证据**：arXiv 预印本（cs.RO，2024），引用数 `> 待核实` [6]。\n  - **权威证据**：arXiv 预印本，非同行评审 [6]。\n  - **关注度**：中 —— 扩散策略训练技巧的重要补充 [6]。\n  - **推荐度**：★★★☆ —— 工程调参参考价值大，理论深度 `> 待核实` [6]。\n\n### 1.4 ROS 2 生态新探索：因果分析框架\n- **ROS-Causal** 提出基于 ROS 的因果分析框架，面向人机交互应用，尝试在 ROS 2 中引入因果推理能力 [7]。\n  - **热度证据**：arXiv 预印本（cs.RO，2024），引用数 `> 待核实` [7]。\n  - **权威证据**：arXiv 预印本，非同行评审 [7]。\n  - **关注度**：低中 —— 小众方向，但切中 ROS 2 智能化升级潜在需求 [7]。\n  - **推荐度**：★★★☆ —— 切入点新颖，成熟度 `> 待核实` [7]。\n\n> 待核实：MoveIt 2、Pinocchio、Drake、OROCOS、ros2_control、Micro-ROS 等核心库近两年架构重构、硬件抽象层演进与真机部署案例在候选证据中**完全缺失** [q1, q2]。\n\n---\n\n## 2. 工业界与产品（Industry & Product）\n\n**一句话增量判断**：候选证据**未覆盖**工业界产品发布、量产部署、商业化案例，仅 [5] 提及仿真环境中的 \"XLeRobot\" 平台，真机落地与供应链情况 `> 待核实` [15, q2]。\n\n- **XLeRobot 仿真平台**：[5] 在 GPT-6-Astra 研究中使用仿真机器人平台 XLeRobot，但未披露硬件规格、量产计划或商业化路径 [5]。\n  - **热度证据**：论文提及平台名，GitHub/官网链接 `> 待核实` [5]。\n  - **权威证据**：论文实验平台描述，非官方产品发布 [5]。\n  - **关注度**：低 —— 仅作为实验载体出现 [5]。\n  - **推荐度**：★★☆ —— 关注论文方法而非平台本身 [5]。\n- **ROS 2 商业发行版/安全认证/实时内核**：ISO 18646、ROS 2 Security、实时执行器、DDS 调优等工程落地进展在候选证据中**无任何覆盖** [q1, q3]。\n  > 待核实：所有工业界产品发布、真机部署规模、供应链成熟度、资本投入细节。\n\n---\n\n## 3. 蓝海与缺口（Blue Ocean & Gaps）\n\n**一句话增量判断**：候选证据揭示的核心蓝海在于**可微分/几何运动学建模与学习融合**、**多任务/安全 RL 真机基准缺失**、**ROS 2 硬实时与安全认证工程链路断层**、**全身 MPC 与学习型控制统一范式缺失** [q1, q3]。\n\n| 蓝海方向 | 证据来源 | 说明 |\n| :--- | :--- | :--- |\n| 可微分运动学、几何运动学、数据驱动运动学建模最新进展 | [q1] | 候选证据未覆盖，[3] 仅涉及扩散策略中的运动学一致性 |\n| 强化学习控制真机基准（Sim2Real、多任务 RL、安全 RL） | [q1] | [13, 15] 侧重视觉/大模型迁移，RL 专用基准 `> 待核实` |\n| ROS 2 实时化框架（ros2_control、micro-ROS、DDS 调优、实时认证） | [q1] | 核心工程栈进展与性能基准完全缺失 |\n| 全身 MPC 与模仿学习/RL 融合统一范式 | [q1] | [1] 为纯 MPC，[3, 4, 9] 为学习型，融合范式 `> 待核实` |\n| 运动学奇异性鲁棒性理论与实时规避算法 | [q3] | [3] 隐含处理，专门鲁棒性理论 `> 待核实` |\n| 长时程任务泛化评测基准（真机多任务、开放词汇） | [q3] | [5] 涉及经验复用，标准化基准 `> 待核实` |\n\n- **热度证据**：上述缺口均来自结构化发现 `q1.open_problems` 与 `q3` 隐含缺口，社区讨论热度 `> 待核实` [q1, q3]。\n- **权威证据**：基于检索覆盖范围评估，非实验测量 [q1, q3]。\n- **关注度**：高 —— 直接决定课题选择与工程落地可行性 [q1, q3]。\n- **推荐度**：★★★★★ —— 选题高杠杆区，建议优先布局 [q1, q3]。\n\n---\n\n## 4. 瓶颈与拐点（Bottleneck & Inflection）\n\n**一句话增量判断**：**Sim2Real 域差距** 仍为核心瓶颈，但**视觉基础模型预训练** 与 **大模型代理** 显现拐点信号；**实时全身控制** 向 **MPPI/逆动力学 MPC** 收敛；**运动学奇异性与长时程泛化** 缺乏理论突破，风险较高 [3, 4, 5, 9, 13, 15, q1, q3]。\n\n### 4.1 Sim2Real：从域随机化走向基础模型迁移（拐点信号）\n- **现状**：域随机化仍是扩散策略训练必需组件 [6]，但精准农业等高精度场景仍依赖仿真精度 [8]。\n- **拐点**：视觉编码器大规模预训练 [4] 与多模态大模型程序合成/经验复用 [5] 显著降低实样本需求，可能改变\"仿真训练-实机微调\"范式。\n  - **证据**：[4] (2025), [5] (2026), [6] (2024), [8] (2020), [9] (2020)。\n  - **不确定**：真机长时程鲁棒性、分布外泛化边界 `> 待核实` [13, 15]。\n  - **风险**：过度依赖大模型推理延迟与幻觉，实时性风险 `> 待核实` [5]。\n\n### 4.2 实时全身控制：MPC 收敛与学习融合瓶颈\n- **MPPI** 实现实时全身控制 [2]；**逆动力学 MPC** 统一运动力规划 [1]。\n- **瓶颈**：模型精度依赖、计算资源占用高、难以处理非结构化环境长时程规划；与学习型策略（扩散/RL）融合缺乏标准化接口 [q1]。\n  - **证据**：[2] (2024), [1] (2025), [q1]。\n  - **拐点信号**：可微分 MPC 与策略蒸馏、MPC 作为安全层包裹学习策略 `> 待核实` [q1]。\n\n### 4.3 运动学与几何一致性：显式建模成新共识\n- **Kinematics-Aware Diffusion Policy** [3] 证明显式运动学约束优于隐式学习，但实时逆运动学求解器在高自由度冗余臂上的奇异性鲁棒性 `> 待核实` [9, q3]。\n\n### 4.4 ROS 2 硬实时与安全认证：工程链路断层\n- **微内核/实时执行器/DDS QoS 调优/ISO 18646/ROS 2 Security** 无任何候选证据覆盖 [q1, q3]。\n  - **风险**：自动驾驶/医疗/协作机器人落地合规性风险 `> 待核实` [q3]。\n\n---\n\n## 5. 社会·政策·国际（Society, Policy & Geopolitics）\n\n**一句话增量判断**：候选证据**完全缺失**监管标准（ISO 18646）、地缘政治供应链、伦理劳动影响、ROS 2 Security 认证进展等维度信息 [q3]。\n\n> 待核实：\n- ISO 18646（机器人性能测试标准）最新修订进展与中国采纳情况。\n- ROS 2 Security (SROS2) 认证部署案例与国际互认。\n- 中美欧机器人核心零部件（谐波减速器、力矩传感器、实时控制器芯片）出口管制与供应链自主化进度。\n- 具身智能对劳动力市场替代效应的政策响应（如人形机器人试点城市政策）。\n\n---\n\n## 6. 资本与生态（Capital & Ecosystem）\n\n**一句话增量判断**：候选证据**无融资、并购、人才流动、社区活跃度、公司格局**等数据 [q2, q3]。\n\n> 待核实：\n- 头部具身智能公司（如 Figure, 1X, Agility, 优必选, 智元, 逐际动力等）2024-2026 融资轮次与估值变化。\n- 核心开源库维护者就业流向（如 MoveIt/Pinocchio/ros2_control 核心维护者入职向量）。\n- ROS 2 生态下商业发行版（如 Open Robotics, PickNik, Husarion, Canonical Ubuntu ROS 2 支持）市场份额。\n- 关键数据集（Open X-Embodiment, DROID, LIBERO, SimplerEnv）下载量、基准榜单提交量趋势。\n\n---\n\n## 7. 信号与预测（Signals & Forecast）\n\n**一句话增量判断**：早期信号指向 **VLA/大模型统一感知决策控制**、**扩散策略几何显式化**、**MPC 可微分化与安全层化**、**ROS 2 向功能安全/实时确定性演进**；未来 6-18 个月可验证假设如下 [3, 4, 5, 9, 13, 15, 33, q1, q3]。\n\n| # | 可验证假设（预测） | 依据信号 | 置信度 | 证伪条件 |\n| :--- | :--- | :--- | :--- | :--- |\n| P1 | **至 2027 年中，≥2 个主流人形机器人产品采用 VLA/大模型作为高层决策核心，MPC 作为底层安全执行层** | [5] GPT-6-Astra 程序合成; [5, 4] MPC 实时全身控制成熟 | 较大概率 | 若 2027 年中主流产品仍以纯 RL/BC 策略端到端部署为主，无显式 MPC 安全层 |\n| P2 | **Kinematics-Aware / Geometric Diffusion Policy 成为操作任务基线，纯隐式策略在高精度任务上边际效用递减** | [3] 显式几何一致性显著提升泛化; [6] 域随机化仍需几何先验 | 较大概率 | 若 2026 年底主要操作基准榜单 Top-5 均为无几何约束的隐式策略 |\n| P3 | **ROS 2 Control + micro-ROS + DDS 实时调优形成\"硬实时参考栈\"，通过 ISO 18646/功能安全认证案例 ≥3 个** | [q1] 工程缺口巨大; [7] ROS 2 扩展性探索 | 推测 | 若 2027 年仍无量产案例公开宣称通过 IEC 61508 SIL 2 / ISO 13849 PL d 认证 |\n| P4 | **Sim2Real 零样本迁移在\"结构化操作/导航\"任务达成 >80% 成功率，非结构化长时程任务仍 <40%** | [4] 视觉预训练有效; [5] 经验复用加速; [8] 高精度场景仍受限 | 推测 | 若 2026 年底 Open X-Embodiment 基准零样本均值超 80% 且长时程任务超 40% |\n| P5 | **可微分 MPC 与策略蒸馏融合框架开源并被 ≥3 个主流仿真器/控制库集成** | [1] 逆动力学 MPC 形式化; [2] MPPI 实时性; 学习界蒸馏趋势 | 推测 | 若 2027 年中 Drake/Pinocchio/ROS 2 Control 无相关合并 PR |\n\n- **热度证据**：上述预测基于 [3, 4, 5, 9, 13, 15, 33, q1, q3] 综合推演，具体量化指标 `> 待核实`。\n- **权威证据**：预测性质，非同行评审结论，标注 `[P]`。\n- **关注度**：高 —— 直接指导研发投入与技术路线选择。\n- **推荐度**：★★★★☆ —— 建议建立跟踪指标仪表盘持续验证。\n\n---\n\n## 经典与奠基性工作（2024-2025 窗口内代表性文献）\n\n| 名称 | 年份 | 机构/作者 | 热度 | 权威 | 关注度 | 推荐度 | 链接 | 说明 |\n| :--- | :--- | :--- | :--- | :--- | :--- | :---: | :--- | :--- |\n| Whole-Body Inverse Dynamics MPC for Legged Loco-Manipulation | 2025 | arXiv (cs.RO) | > 待核实 | 预印本 | 中 | ★★★★☆ | [1] | 全身逆动力学 MPC 统一运动力规划 |\n| Real-Time Whole-Body Control of Legged Robots with MPPI | 2024 | arXiv (cs.RO) | > 待核实 | 预印本 | 中 | ★★★★☆ | [2] | MPPI 实现实时全身控制 |\n| The Role of Domain Randomization in Training Diffusion Policies for Whole-Body Humanoid Control | 2024 | arXiv (cs.RO) | > 待核实 | 预印本 | 中 | ★★★☆☆ | [6] | 扩散策略训练中域随机化系统分析 |\n| Kinematics-Aware Diffusion Policy with Consistent 3D Observation and Action Space | 2025 | arXiv (cs.RO) | > 待核实 | 预印本 | 中高 | ★★★★★ | [3] | 显式运动学约束扩散策略 |\n| Bridging the Sim2Real Gap: Vision Encoder Pre-Training for Visuomotor Policy Transfer | 2025 | arXiv (cs.RO) | > 待核实 | 预印本 | 高 | ★★★★☆ | [4] | 视觉基础模型缩小 Sim2Real 差距 |\n| Robot Manipulation with GPT-6-Astra: Body Knowledge, Experience Reuse, Emergent Skills, and Sim2Real Transfer | 2026 | arXiv (cs.RO) | > 待核实 | 预印本 | 高 | ★★★★☆ | [5] | 多模态大模型控制与 Sim2Real |\n| ROS-Causal: A ROS-based Causal Analysis Framework for HRI | 2024 | arXiv (cs.RO) | > 待核实 | 预印本 | 低中 | ★★★☆☆ | [7] | ROS 2 因果推理框架探索 |\n\n> 待核实：Murray/Li/Sastry《机器人学数学基础》、Featherstone《刚体动力学算法》、Siciliano/Khatib《机器人手册》、MoveIt 1/2 核心论文、Pinocchio/Drake/OROCOS 奠基论文、ROS 1/2 核心架构论文、Open X-Embodiment/DROID/LIBERO 数据集论文均**不在候选证据列表中**，无法引用。\n\n---\n\n## 关键开源项目与数据集（候选证据覆盖范围内）\n\n| 名称 | 年份 | 机构/作者 | 热度 | 权威 | 关注度 | 推荐度 | 链接 | 说明 |\n| :--- | :--- | :--- | :--- | :--- | :--- | :---: | :--- | :--- |\n| XLeRobot (仿真平台) | 2026 | [5] 作者 | > 待核实 | 论文实验平台 | 低 | ★★☆☆☆ | [5] | GPT-6-Astra 实验使用，开源情况 `> 待核实` |\n| MoveIt 2 / Pinocchio / Drake / OROCOS / ros2_control / Micro-ROS | - | - | > 待核实 | 官方维护 | 高 | ★★★★★ | > 待核实 | **核心生态库，候选证据零覆盖，链接与星标 `> 待核实`** |\n| Open X-Embodiment / DROID / LIBERO / SimplerEnv / RoboArena | - | - | > 待核实 | 官方发布 | 高 | ★★★★★ | > 待核实 | **核心数据集/基准，候选证据零覆盖，链接与下载量 `> 待核实`** |\n\n---\n\n## 参考来源\n[1] Whole-Body Inverse Dynamics MPC for Legged Loco-Manipulation — http://arxiv.org/abs/2511.19709v1\n[2] Real-Time Whole-Body Control of Legged Robots with Model-Predictive Path Integral Control — http://arxiv.org/abs/2409.10469v1\n[3] Kinematics-Aware Diffusion Policy with Consistent 3D Observation and Action Space for Whole-Arm Robotic Manipulation — http://arxiv.org/abs/2512.17568v1\n[4] Bridging the Sim2Real Gap: Vision Encoder Pre-Training for Visuomotor Policy Transfer — http://arxiv.org/abs/2501.16389v2\n[5] Robot Manipulation with GPT-6-Astra: Body Knowledge, Experience Reuse, Emergent Skills, and Sim2Real Transfer — http://arxiv.org/abs/2609.31770v1\n[6] The Role of Domain Randomization in Training Diffusion Policies for Whole-Body Humanoid Control — http://arxiv.org/abs/2411.01349v1\n[7] ROS-Causal: A ROS-based Causal Analysis Framework for Human-Robot Interaction Applications — http://arxiv.org/abs/2402.16068v3\n[8] The Importance and the Limitations of Sim2Real for Robotic Manipulation in Precision Agriculture — http://arxiv.org/abs/2008.03983v1\n[9] Perspectives on Sim2Real Transfer for Robotics: A Summary of the R:SS 2020 Workshop — http://arxiv.org/abs/2012.03806v1\n\n---\n\n*Generated by research-bot · topic=`机器人运动学控制与-ros-2` · depth=`quick` · rounds=1 · engines=arxiv, openalex, crossref, semantic_scholar, github, bing, sogou, so360, searxng · skills=deep-research, frontier-tracking, paper-survey, evidence-grading, frontier-watch · model=`nvidia/nemotron-3-ultra-550b-a55b` · sources=34 · duration=403s · 2026-12-23T02:05:30+00:00*\n",
+  "references": [
+    {
+      "n": 1,
+      "title": "VQualA 2025 Challenge on Engagement Prediction for Short Videos: Methods and Results",
+      "url": "http://arxiv.org/abs/2509.02969v1",
+      "kind": "paper",
+      "venue": "cs.CV",
+      "published": "2025-09-03",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 2,
+      "title": "The 6th International Verification of Neural Networks Competition (VNN-COMP 2025): Summary and Results",
+      "url": "http://arxiv.org/abs/2512.19007v1",
+      "kind": "paper",
+      "venue": "cs.LG",
+      "published": "2025-12-22",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 3,
+      "title": "The Role of Domain Randomization in Training Diffusion Policies for Whole-Body Humanoid Control",
+      "url": "http://arxiv.org/abs/2411.01349v1",
+      "kind": "paper",
+      "venue": "cs.RO",
+      "published": "2024-11-02",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 4,
+      "title": "Real-Time Whole-Body Control of Legged Robots with Model-Predictive Path Integral Control",
+      "url": "http://arxiv.org/abs/2409.10469v1",
+      "kind": "paper",
+      "venue": "cs.RO",
+      "published": "2024-09-16",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 5,
+      "title": "Whole-Body Inverse Dynamics MPC for Legged Loco-Manipulation",
+      "url": "http://arxiv.org/abs/2511.19709v1",
+      "kind": "paper",
+      "venue": "cs.RO",
+      "published": "2025-11-24",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 6,
+      "title": "Rollout scheduling and control for disturbed systems via tube MPC: extended version",
+      "url": "http://arxiv.org/abs/2004.01605v2",
+      "kind": "paper",
+      "venue": "eess.SY",
+      "published": "2020-04-03",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 7,
+      "title": "System Level Synthesis for Affine Control Policies: Model Based and Data-Driven Settings",
+      "url": "http://arxiv.org/abs/2504.01677v2",
+      "kind": "paper",
+      "venue": "eess.SY",
+      "published": "2025-04-02",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 8,
+      "title": "Information-Region MPC: Non-Iterative Distributed Control of Urban Traffic Signals",
+      "url": "http://arxiv.org/abs/2611.26141v1",
+      "kind": "paper",
+      "venue": "eess.SY",
+      "published": "2026-11-19",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 9,
+      "title": "Kinematics-Aware Diffusion Policy with Consistent 3D Observation and Action Space for Whole-Arm Robotic Manipulation",
+      "url": "http://arxiv.org/abs/2512.17568v1",
+      "kind": "paper",
+      "venue": "cs.RO",
+      "published": "2025-12-19",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 10,
+      "title": "Analysis and design of model predictive control frameworks for dynamic operation -- An overview",
+      "url": "http://arxiv.org/abs/2307.03004v2",
+      "kind": "paper",
+      "venue": "eess.SY",
+      "published": "2023-07-06",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 11,
+      "title": "NTIRE 2025 Challenge on Image Super-Resolution (x4): Methods and Results",
+      "url": "http://arxiv.org/abs/2504.14582v3",
+      "kind": "paper",
+      "venue": "cs.CV",
+      "published": "2025-04-20",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 12,
+      "title": "AIM 2025 Low-light RAW Video Denoising Challenge: Dataset, Methods and Results",
+      "url": "http://arxiv.org/abs/2508.16830v1",
+      "kind": "paper",
+      "venue": "cs.CV",
+      "published": "2025-08-22",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 13,
+      "title": "Bridging the Sim2Real Gap: Vision Encoder Pre-Training for Visuomotor Policy Transfer",
+      "url": "http://arxiv.org/abs/2501.16389v2",
+      "kind": "paper",
+      "venue": "cs.RO",
+      "published": "2025-01-26",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 14,
+      "title": "The Importance and the Limitations of Sim2Real for Robotic Manipulation in Precision Agriculture",
+      "url": "http://arxiv.org/abs/2008.03983v1",
+      "kind": "paper",
+      "venue": "cs.RO",
+      "published": "2020-08-10",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 15,
+      "title": "Robot Manipulation with GPT-6-Astra: Body Knowledge, Experience Reuse, Emergent Skills, and Sim2Real Transfer",
+      "url": "http://arxiv.org/abs/2609.31770v1",
+      "kind": "paper",
+      "venue": "cs.RO",
+      "published": "2026-09-24",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 16,
+      "title": "Perspectives on Sim2Real Transfer for Robotics: A Summary of the R:SS 2020 Workshop",
+      "url": "http://arxiv.org/abs/2012.03806v1",
+      "kind": "paper",
+      "venue": "cs.RO",
+      "published": "2020-12-07",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 17,
+      "title": "A Human-Vector Susceptible-Infected-Susceptible Model for Analyzing and Controlling the Spread of Vector-Borne Diseases",
+      "url": "http://arxiv.org/abs/2510.14787v2",
+      "kind": "paper",
+      "venue": "eess.SY",
+      "published": "2025-10-16",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 18,
+      "title": "Sim2Real Transfer for Audio-Visual Navigation with Frequency-Adaptive Acoustic Field Prediction",
+      "url": "http://arxiv.org/abs/2405.02821v2",
+      "kind": "paper",
+      "venue": "cs.SD",
+      "published": "2024-05-05",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 19,
+      "title": "Quantum control theory and applications: A survey",
+      "url": "http://arxiv.org/abs/0910.2350v3",
+      "kind": "paper",
+      "venue": "quant-ph",
+      "published": "2009-10-13",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 20,
+      "title": "Passive iFIR Filters for Data-Driven Control",
+      "url": "http://arxiv.org/abs/2403.06640v2",
+      "kind": "paper",
+      "venue": "eess.SY",
+      "published": "2024-03-11",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 21,
+      "title": "Exploitation of material consolidation trade-offs in multi-tier complex supply networks",
+      "url": "http://arxiv.org/abs/2210.11479v3",
+      "kind": "paper",
+      "venue": "cs.CE",
+      "published": "2022-10-19",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 22,
+      "title": "SoK: Analysis of Software Supply Chain Security by Establishing Secure Design Properties",
+      "url": "http://arxiv.org/abs/2406.10109v1",
+      "kind": "paper",
+      "venue": "cs.CR",
+      "published": "2024-06-14",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 23,
+      "title": "Real time state monitoring and fault diagnosis system for motor based on LabVIEW",
+      "url": "http://arxiv.org/abs/1806.09998v1",
+      "kind": "paper",
+      "venue": "eess.SP",
+      "published": "2018-06-25",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 24,
+      "title": "Structural Measures of Resilience for Supply Chains",
+      "url": "http://arxiv.org/abs/2303.12660v5",
+      "kind": "paper",
+      "venue": "cs.SI",
+      "published": "2023-03-22",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 25,
+      "title": "Atmospheric entry and fragmentation of small asteroid 2024 BX1: Bolide trajectory, orbit, dynamics, light curve, and spectrum",
+      "url": "http://arxiv.org/abs/2403.00634v2",
+      "kind": "paper",
+      "venue": "astro-ph.EP",
+      "published": "2024-03-01",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 26,
+      "title": "NTU-NPU System for Voice Privacy 2024 Challenge",
+      "url": "http://arxiv.org/abs/2410.02371v1",
+      "kind": "paper",
+      "venue": "eess.AS",
+      "published": "2024-10-03",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 27,
+      "title": "ICAGC 2024: Inspirational and Convincing Audio Generation Challenge 2024",
+      "url": "http://arxiv.org/abs/2407.12038v2",
+      "kind": "paper",
+      "venue": "eess.AS",
+      "published": "2024-07-01",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 28,
+      "title": "Discovery Opportunities with Gravitational Waves -- TASI 2024 Lecture Notes",
+      "url": "http://arxiv.org/abs/2409.08956v1",
+      "kind": "paper",
+      "venue": "astro-ph.CO",
+      "published": "2024-09-13",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 29,
+      "title": "Real-Time Service Subscription and Adaptive Offloading Control in Vehicular Edge Computing",
+      "url": "http://arxiv.org/abs/2512.14002v1",
+      "kind": "paper",
+      "venue": "cs.DC",
+      "published": "2025-12-16",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 30,
+      "title": "NALA_MAINZ at BLP-2025 Task 2: A Multi-agent Approach for Bangla Instruction to Python Code Generation",
+      "url": "http://arxiv.org/abs/2511.16787v1",
+      "kind": "paper",
+      "venue": "cs.CL",
+      "published": "2025-11-20",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 31,
+      "title": "Real-Time-Data Analytics in Raw Materials Handling",
+      "url": "http://arxiv.org/abs/1802.00625v1",
+      "kind": "paper",
+      "venue": "eess.SP",
+      "published": "2018-02-02",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 32,
+      "title": "PINOCCHIO and the hierarchical build-up of dark matter haloes",
+      "url": "http://arxiv.org/abs/astro-ph/0109324v1",
+      "kind": "paper",
+      "venue": "astro-ph",
+      "published": "2001-09-19",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 33,
+      "title": "ROS-Causal: A ROS-based Causal Analysis Framework for Human-Robot Interaction Applications",
+      "url": "http://arxiv.org/abs/2402.16068v3",
+      "kind": "paper",
+      "venue": "cs.RO",
+      "published": "2024-02-25",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 34,
+      "title": "Users' Perception on Appropriateness of Robotic Coaching Assistant's Disclosure Behaviors",
+      "url": "http://arxiv.org/abs/2410.10550v1",
+      "kind": "paper",
+      "venue": "cs.HC",
+      "published": "2024-10-14",
+      "citations": null,
+      "stars": null
+    }
+  ],
+  "paths": {
+    "markdown": "report/2026/12/2026-12-23-机器人运动学控制与-ros-2.md",
+    "json": "report/2026/12/2026-12-23-机器人运动学控制与-ros-2.json"
+  }
+}

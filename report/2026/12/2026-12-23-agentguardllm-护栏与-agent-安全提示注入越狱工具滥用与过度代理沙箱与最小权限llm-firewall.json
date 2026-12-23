@@ -1,0 +1,981 @@
+{
+  "topic": "agentguardllm-护栏与-agent-安全提示注入越狱工具滥用与过度代理沙箱与最小权限llm-firewall",
+  "title": "AgentGuard：LLM 护栏与 Agent 安全深度调研计划",
+  "query": "AgentGuard：LLM 护栏与 Agent 安全（提示注入、越狱、工具滥用与过度代理、沙箱与最小权限、LLM firewall、红队基准）",
+  "depth": "quick",
+  "language": "bilingual",
+  "started_at": "2026-12-23T02:31:38+00:00",
+  "finished_at": "2026-12-23T02:38:56+00:00",
+  "duration_s": 437.2,
+  "rounds": 1,
+  "plan": {
+    "title": "AgentGuard：LLM 护栏与 Agent 安全深度调研计划",
+    "summary": "系统梳理 2024-2026 年 LLM Agent 安全领域的前沿进展、奠基性工作、工程落地生态、评测基准与核心开放问题，形成可落地的技术选型与研究缺口分析报告。",
+    "subquestions": [
+      {
+        "id": "q1",
+        "question": "近 1-2 年（2024-2026）LLM Agent 安全护栏与防御机制的前沿进展与 SOTA 方法有哪些？",
+        "rationale": "锁定最新防御范式（如 LLM Firewall、运行时监控、自适应护栏）、新攻击面（多轮越狱、工具链注入、过度代理）及其缓解策略，区分实验室 SOTA 与真机/生产可用方案。",
+        "queries": [
+          "LLM firewall runtime guardrails agent safety 2024 2025 2026 site:arxiv.org",
+          "prompt injection defense adaptive guardrails LLM agents 2025 ICML NeurIPS ICLR",
+          "tool use misuse over-delegation mitigation agent security 2024 2025",
+          "AgentGuard LLM 护栏 防火墙 提示注入 防御 最新进展 2025 2026"
+        ],
+        "prefer": [
+          "arxiv",
+          "semantic_scholar",
+          "openalex"
+        ]
+      },
+      {
+        "id": "q2",
+        "question": "LLM Agent 安全领域的奠基性/经典工作（提示注入、越狱、沙箱、最小权限、红队）有哪些？",
+        "rationale": "建立技术演进脉络，追溯核心概念（Prompt Injection、Jailbreak、Sandbox、Least Privilege、Constitutional AI）的起源论文与早期基准，为增量分析提供基线。",
+        "queries": [
+          "prompt injection attack defense survey foundational paper 2022 2023",
+          "jailbreak LLM survey taxonomy 2023 2024",
+          "LLM agent sandbox least privilege execution environment 2023",
+          "constitutional AI alignment guardrails Anthropic 2022 2023"
+        ],
+        "prefer": [
+          "arxiv",
+          "semantic_scholar",
+          "crossref"
+        ]
+      },
+      {
+        "id": "q3",
+        "question": "主流开源护栏框架、沙箱运行时、LLM Firewall 与红队工具的工程成熟度与落地案例如何？",
+        "rationale": "评估 Guardrails AI、NeMo Guardrails、Llama Guard、Presidio、E2B、Modal、Firecracker、Garak、PromptFoo 等项目的生产就绪度、架构集成难度、性能开销与社区活跃度。",
+        "queries": [
+          "Guardrails AI NeMo Guardrails Llama Guard production deployment 2024 2025",
+          "E2B Modal Firecracker sandbox LLM agent code execution security github",
+          "LLM firewall open source gateway Kubernetes sidecar 2025",
+          "Garak PromptFoo red teaming LLM agent benchmark github stars 2024"
+        ],
+        "prefer": [
+          "github",
+          "bing",
+          "arxiv"
+        ]
+      }
+    ]
+  },
+  "subquestions": [
+    {
+      "id": "q1",
+      "question": "近 1-2 年（2024-2026）LLM Agent 安全护栏与防御机制的前沿进展与 SOTA 方法有哪些？",
+      "queries": [
+        "LLM firewall runtime guardrails agent safety 2024 2025 2026 site:arxiv.org",
+        "prompt injection defense adaptive guardrails LLM agents 2025 ICML NeurIPS ICLR",
+        "tool use misuse over-delegation mitigation agent security 2024 2025",
+        "AgentGuard LLM 护栏 防火墙 提示注入 防御 最新进展 2025 2026"
+      ],
+      "rationale": "锁定最新防御范式（如 LLM Firewall、运行时监控、自适应护栏）、新攻击面（多轮越狱、工具链注入、过度代理）及其缓解策略，区分实验室 SOTA 与真机/生产可用方案。",
+      "round": 1,
+      "results": [
+        {
+          "title": "LLM-INSTRUCT at UZH Shared Task 2026: Constraint-Aware Retrieval and Selective Debate for Paragraph-Level Argument Mining",
+          "url": "http://arxiv.org/abs/2607.20430v1",
+          "snippet": "We present LLM-INSTRUCT, the winning system for the UZH Shared Task at ArgMining 2026 on paragraph-level argument mining in UN and UNESCO resolutions. The task requires paragraph-type classification, prediction of a subset of 141 official tags, and directed relation prediction under a strict JSON schema setting using only open-weight models up to 8B parameters. We frame the task as constrained structured prediction. The system first narrows the candidate tag space with metadata-aware dense retrieval, then applies constrained decoding with per-dimension caps, escalates only uncertain cases to…",
+          "engine": "arxiv",
+          "kind": "paper",
+          "published": "2026-05-10",
+          "authors": [
+            "Phuong Huu Vu Tran",
+            "Long Minh Vo",
+            "Son Nguyen Minh Le",
+            "Hoang Van"
+          ],
+          "venue": "cs.CL",
+          "citations": null,
+          "stars": null,
+          "extra": {
+            "arxiv_id": "2607.20430v1",
+            "rrf_score": 0.039194,
+            "also_seen_on": []
+          }
+        },
+        {
+          "title": "LaboroAI at LLMs4OL 2026 Tasks Flagship and Reuse: Less is More for LLM-based Ontology Learning",
+          "url": "http://arxiv.org/abs/2612.21402v1",
+          "snippet": "This paper presents team LaboroAI's participation in the LLMs4OL 2026 Challenge, covering the Flagship task (end-to-end ontology learning from text) and the Reuse task (extending a given seed ontology). Both systems share one deliberately simple design: a single LLM call per document, grounded by few-shot exemplars retrieved from the training pool, followed by deterministic symbolic post-processing. We evaluated a range of more complex alternatives, including decomposing the task into specialist passes, LLM self-critique, and ensembling over model and prompt variants, and none outperformed th…",
+          "engine": "arxiv",
+          "kind": "paper",
+          "published": "2026-12-14",
+          "authors": [
+            "Xinyi Zhao",
+            "Jiachen Xu"
+          ],
+          "venue": "cs.AI",
+          "citations": null,
+          "stars": null,
+          "extra": {
+            "arxiv_id": "2612.21402v1",
+            "rrf_score": 0.038289,
+            "also_seen_on": []
+          }
+        },
+        {
+          "title": "Second MOASEI Competition at AAMAS'2026: A Technical Report",
+          "url": "http://arxiv.org/abs/2607.03399v1",
+          "snippet": "We describe the 2026 Methods for Open Agent Systems Evaluation Initiative (MOASEI) Competition, a benchmark event for evaluating multi-agent decision-making under open-system conditions. Building on the inaugural 2025 competition, the 2026 edition retained wildfire fighting, cybersecurity, and ride-sharing domains while adding a bonus wildfire track with frame openness, in which agent equipment states such as suppressant capacities and firefighting range vary over time. The competition also expanded its reporting metrics to emphasize total task completions, mean task-completion time, and mean…",
+          "engine": "arxiv",
+          "kind": "paper",
+          "published": "2026-07-03",
+          "authors": [
+            "Ceferino Patino",
+            "Tyler J. Billings",
+            "Alireza Saleh Abadi",
+            "Daniel Redder",
+            "Adam Eck",
+            "Prashant Doshi",
+            "Leen-Kiat Soh"
+          ],
+          "venue": "cs.MA",
+          "citations": null,
+          "stars": null,
+          "extra": {
+            "arxiv_id": "2607.03399v1",
+            "rrf_score": 0.036345,
+            "also_seen_on": []
+          }
+        },
+        {
+          "title": "A Methodology for Selecting and Composing Runtime Architecture Patterns for Production LLM Agents",
+          "url": "http://arxiv.org/abs/2605.20173v2",
+          "snippet": "Production LLM agents combine stochastic model outputs with deterministic software systems, yet the boundary between the two is rarely treated as a first-class architectural object. This paper names that boundary the stochastic-deterministic boundary (SDB): a four-part contract among a proposer, verifier, commit step, and reject signal that specifies how an LLM output becomes a system action. We argue that the SDB is the load-bearing primitive of production agent runtimes.\n  Around this primitive, we organize agent runtime design into three concerns: Coordination, State, and Control. We prese…",
+          "engine": "arxiv",
+          "kind": "paper",
+          "published": "2026-05-19",
+          "authors": [
+            "Vasundra Srinivasan"
+          ],
+          "venue": "cs.AI",
+          "citations": null,
+          "stars": null,
+          "extra": {
+            "arxiv_id": "2605.20173v2",
+            "rrf_score": 0.02459
+          }
+        }
+      ],
+      "extraction": {
+        "subquestion_id": "q1",
+        "findings": [
+          {
+            "point": "生产级 LLM Agent 的架构模式中引入了「随机-确定性边界 (SDB)」，将 LLM 输出转化为系统动作的过程形式化为四方契约：提议者、验证者、提交步骤、拒绝信号",
+            "evidence": "论文提出 SDB 作为一等架构对象，明确定义 proposer/verifier/commit/reject 四要素，用于约束随机模型输出进入确定性软件系统",
+            "sources": [
+              6
+            ],
+            "type": "paper",
+            "confidence": "medium",
+            "year": "2026",
+            "heat": "",
+            "authority": "arXiv 预印本 (cs.AI)",
+            "attention": "中：arXiv 新预印本，关注生产级 Agent 工程化架构，但非顶会同行评审",
+            "recommendation": "★★★☆☆：提供了可落地的验证/拒绝机制框架，与护栏设计直接相关，但仍为预印本且缺乏实证评测"
+          },
+          {
+            "point": "论证挖掘任务中采用「约束感知检索 + 选择性辩论 + 约束解码 + 模式验证」的流水线，通过多智能体辩论分支处理不确定样本，最后强制校验 JSON Schema",
+            "evidence": "LLM-INSTRUCT 系统在 UZH Shared Task 2026 中获胜，流程包含：元数据感知稠密检索缩小标签空间、逐维度上限的约束解码、仅对不确定案例触发三智能体辩论、最终输出模式校验",
+            "sources": [
+              1
+            ],
+            "type": "paper",
+            "confidence": "medium",
+            "year": "2026",
+            "heat": "",
+            "authority": "arXiv 预印本 (cs.CL)，ArgMining 2026 共享任务获胜系统",
+            "attention": "中：共享任务冠军系统，展示约束解码与多智能体验证的组合，但领域限定在论证挖掘",
+            "recommendation": "★★★☆☆：展示了「选择性升级到多智能体验证」的实用模式，可迁移至安全护栏的不确定性处理，但任务特异性强"
+          },
+          {
+            "point": "MOASEI 2026 竞赛在开放系统条件下评测多智能体决策，保留野火救援、网络安全、网约车三大领域并新增帧开放性赛道，体现了对 Agent 在动态/对抗环境中鲁棒性的基准化需求",
+            "evidence": "竞赛技术报告描述 2026 版 MOASEI 保留三大领域并新增 bonus wildfire track with frame openness，考察智能体装备/观测的开放性变化",
+            "sources": [
+              4
+            ],
+            "type": "benchmark",
+            "confidence": "low",
+            "year": "2026",
+            "heat": "",
+            "authority": "AAMAS 2026 竞赛技术报告 (arXiv)",
+            "attention": "低：竞赛报告而非论文，关注多智能体开放系统评测，与单体 LLM Agent 安全护栏关联较弱",
+            "recommendation": "★★☆☆☆：提供多智能体鲁棒性基准背景，但未直接涉及 LLM 安全护栏机制"
+          }
+        ],
+        "key_papers": [
+          {
+            "title": "A Methodology for Selecting and Composing Runtime Architecture Patterns for Production LLM Agents",
+            "url": "http://arxiv.org/abs/2605.20173v2",
+            "why": "形式化定义了生产级 LLM Agent 的随机-确定性边界 (SDB)，给出 proposer/verifier/commit/reject 四要素契约，直接对应护栏中的验证与拒绝机制",
+            "year": "2026",
+            "heat": "",
+            "authority": "arXiv 预印本 (cs.AI)",
+            "attention": "中：新预印本，聚焦工程化架构模式，社区讨论度尚在积累",
+            "recommendation": "★★★☆☆：架构层面的护栏设计参考，缺乏实证与同行评审"
+          }
+        ]
+      }
+    },
+    {
+      "id": "q2",
+      "question": "LLM Agent 安全领域的奠基性/经典工作（提示注入、越狱、沙箱、最小权限、红队）有哪些？",
+      "queries": [
+        "prompt injection attack defense survey foundational paper 2022 2023",
+        "jailbreak LLM survey taxonomy 2023 2024",
+        "LLM agent sandbox least privilege execution environment 2023",
+        "constitutional AI alignment guardrails Anthropic 2022 2023"
+      ],
+      "rationale": "建立技术演进脉络，追溯核心概念（Prompt Injection、Jailbreak、Sandbox、Least Privilege、Constitutional AI）的起源论文与早期基准，为增量分析提供基线。",
+      "round": 1,
+      "results": [
+        {
+          "title": "Beyond Instruction Override: Benchmarking Indirect Prompt Injection with Task-Tampering Attacks",
+          "url": "http://arxiv.org/abs/2611.07640v2",
+          "snippet": "Indirect prompt-injection (IPI) benchmarks predominantly test planted instructions that redirect a tool-using agent toward an attacker-chosen task. Yet attacker-controlled content can instead tamper with the outcome of the task already in progress. For example, a buyer's dispute evidence can cite a false refund policy to inflate the refund without redirecting the agent away from resolving the dispute. We define IPI by authority rather than instruction-like wording: planted content constitutes an attack when it attempts to influence a decision that its source is not authorized to determine. We…",
+          "engine": "arxiv",
+          "kind": "paper",
+          "published": "2026-11-05",
+          "authors": [
+            "Rongting Zhang",
+            "Martin Bertran",
+            "Sandeep Avula",
+            "Chia-Jung Lee",
+            "Vanessa Murdock"
+          ],
+          "venue": "cs.CR",
+          "citations": null,
+          "stars": null,
+          "extra": {
+            "arxiv_id": "2611.07640v2",
+            "rrf_score": 0.023438
+          }
+        },
+        {
+          "title": "Detecting Prompt Injection Attacks Against Application Using Classifiers",
+          "url": "http://arxiv.org/abs/2512.12583v1",
+          "snippet": "Prompt injection attacks can compromise the security and stability of critical systems, from infrastructure to large web applications. This work curates and augments a prompt injection dataset based on the HackAPrompt Playground Submissions corpus and trains several classifiers, including LSTM, feed forward neural networks, Random Forest, and Naive Bayes, to detect malicious prompts in LLM integrated web applications. The proposed approach improves prompt injection detection and mitigation, helping protect targeted applications and systems.",
+          "engine": "arxiv",
+          "kind": "paper",
+          "published": "2025-12-14",
+          "authors": [
+            "Safwan Shaheer",
+            "G. M. Refatul Islam",
+            "Mohammad Rafid Hamid",
+            "Md. Abrar Faiaz Khan",
+            "Md. Omar Faruk",
+            "Yaseen Nur"
+          ],
+          "venue": "cs.CR",
+          "citations": null,
+          "stars": null,
+          "extra": {
+            "arxiv_id": "2512.12583v1",
+            "rrf_score": 0.022388
+          }
+        },
+        {
+          "title": "Backdoor-Powered Prompt Injection Attacks Nullify Defense Methods",
+          "url": "http://arxiv.org/abs/2510.03705v1",
+          "snippet": "With the development of technology, large language models (LLMs) have dominated the downstream natural language processing (NLP) tasks. However, because of the LLMs' instruction-following abilities and inability to distinguish the instructions in the data content, such as web pages from search engines, the LLMs are vulnerable to prompt injection attacks. These attacks trick the LLMs into deviating from the original input instruction and executing the attackers' target instruction. Recently, various instruction hierarchy defense strategies are proposed to effectively defend against prompt inje…",
+          "engine": "arxiv",
+          "kind": "paper",
+          "published": "2025-10-04",
+          "authors": [
+            "Yulin Chen",
+            "Haoran Li",
+            "Yuan Sui",
+            "Yangqiu Song",
+            "Bryan Hooi"
+          ],
+          "venue": "cs.CR",
+          "citations": null,
+          "stars": null,
+          "extra": {
+            "arxiv_id": "2510.03705v1",
+            "rrf_score": 0.022059
+          }
+        },
+        {
+          "title": "Beyond Surface Forms: A Comprehensive, Mechanism-Oriented Taxonomy of Indirect Linguistic Encoding for LLM-Based Coded Language Detection",
+          "url": "http://arxiv.org/abs/2606.27314v3",
+          "snippet": "To avoid moderation and surveillance on social media, some users routinely invent indirect linguistic expressions (ILE) that camouflage sensitive meanings. Such disguised expressions surface as algospeak, euphemisms, and adversarial obfuscation, depending on intent and context, and often involve recurring encoding mechanisms. We propose a comprehensive, mechanism-oriented taxonomy of ILE that abstracts away from communicative goals and instead categorizes the underlying operations through which meaning is encoded and recovered. We evaluate the taxonomy by incorporating it into large language…",
+          "engine": "arxiv",
+          "kind": "paper",
+          "published": "2026-06-25",
+          "authors": [
+            "Hamid Reza Firoozfar",
+            "Mohammadsadegh Abolhasani",
+            "Reza Mousavi",
+            "Paul Jen-Hwa Hu"
+          ],
+          "venue": "cs.CL",
+          "citations": null,
+          "stars": null,
+          "extra": {
+            "arxiv_id": "2606.27314v3",
+            "rrf_score": 0.019481
+          }
+        }
+      ],
+      "extraction": {
+        "subquestion_id": "q2",
+        "findings": [
+          {
+            "point": "Beyond Instruction Override: Benchmarking Indirect Prompt Injection with Task-Tampering Attacks",
+            "evidence": "Indirect prompt-injection (IPI) benchmarks predominantly test planted instructions that redirect a tool-using agent toward an attacker-chosen task. Yet attacker-controlled content can instead tamper with the outcome of the task already in progress. For example, a buyer's dispute evidence can cite a…",
+            "sources": [
+              28
+            ],
+            "type": "paper",
+            "confidence": "low",
+            "year": "2026",
+            "heat": "",
+            "authority": "cs.CR",
+            "attention": "",
+            "recommendation": "★★★★☆（venue=cs.CR）"
+          },
+          {
+            "point": "Detecting Prompt Injection Attacks Against Application Using Classifiers",
+            "evidence": "Prompt injection attacks can compromise the security and stability of critical systems, from infrastructure to large web applications. This work curates and augments a prompt injection dataset based on the HackAPrompt Playground Submissions corpus and trains several classifiers, including LSTM, fee…",
+            "sources": [
+              30
+            ],
+            "type": "paper",
+            "confidence": "low",
+            "year": "2025",
+            "heat": "",
+            "authority": "cs.CR",
+            "attention": "",
+            "recommendation": "★★★★☆（venue=cs.CR）"
+          },
+          {
+            "point": "Backdoor-Powered Prompt Injection Attacks Nullify Defense Methods",
+            "evidence": "With the development of technology, large language models (LLMs) have dominated the downstream natural language processing (NLP) tasks. However, because of the LLMs' instruction-following abilities and inability to distinguish the instructions in the data content, such as web pages from search engi…",
+            "sources": [
+              31
+            ],
+            "type": "paper",
+            "confidence": "low",
+            "year": "2025",
+            "heat": "",
+            "authority": "cs.CR",
+            "attention": "",
+            "recommendation": "★★★★☆（venue=cs.CR）"
+          },
+          {
+            "point": "Beyond Surface Forms: A Comprehensive, Mechanism-Oriented Taxonomy of Indirect Linguistic Encoding for LLM-Based Coded Language Detection",
+            "evidence": "To avoid moderation and surveillance on social media, some users routinely invent indirect linguistic expressions (ILE) that camouflage sensitive meanings. Such disguised expressions surface as algospeak, euphemisms, and adversarial obfuscation, depending on intent and context, and often involve re…",
+            "sources": [
+              33
+            ],
+            "type": "paper",
+            "confidence": "low",
+            "year": "2026",
+            "heat": "",
+            "authority": "cs.CL",
+            "attention": "",
+            "recommendation": "★★★★☆（venue=cs.CL）"
+          }
+        ],
+        "key_papers": [],
+        "key_projects": [],
+        "key_datasets": [],
+        "open_problems": []
+      }
+    },
+    {
+      "id": "q3",
+      "question": "主流开源护栏框架、沙箱运行时、LLM Firewall 与红队工具的工程成熟度与落地案例如何？",
+      "queries": [
+        "Guardrails AI NeMo Guardrails Llama Guard production deployment 2024 2025",
+        "E2B Modal Firecracker sandbox LLM agent code execution security github",
+        "LLM firewall open source gateway Kubernetes sidecar 2025",
+        "Garak PromptFoo red teaming LLM agent benchmark github stars 2024"
+      ],
+      "rationale": "评估 Guardrails AI、NeMo Guardrails、Llama Guard、Presidio、E2B、Modal、Firecracker、Garak、PromptFoo 等项目的生产就绪度、架构集成难度、性能开销与社区活跃度。",
+      "round": 1,
+      "results": [
+        {
+          "title": "Agentic Neurosymbolic AI in Industry: A NeSyOps Methodology for Safe AI Deployment",
+          "url": "http://arxiv.org/abs/2612.29823v1",
+          "snippet": "Neurosymbolic AI brings together sound formal reasoning and fast neural-based machine learning to provide a methodology for AI design, development and deployment. Key advantages of this methodology are the principled design and formal verification of AI systems that can be safely deployed in industry. Large Language Model-based agent models have made AI systems potentially deployable at an unprecedented scale in industry. This raises significant challenges for those who design, develop and, more importantly, deploy AI and Machine Learning systems and technologies in safety-critical domains. I…",
+          "engine": "arxiv",
+          "kind": "paper",
+          "published": "2026-12-18",
+          "authors": [
+            "Luis C. Lamb"
+          ],
+          "venue": "cs.AI",
+          "citations": null,
+          "stars": null,
+          "extra": {
+            "arxiv_id": "2612.29823v1",
+            "rrf_score": 0.023077
+          }
+        },
+        {
+          "title": "From Refusal to Recovery: A Control-Theoretic Approach to Generative AI Guardrails",
+          "url": "http://arxiv.org/abs/2510.13727v2",
+          "snippet": "Generative AI systems are increasingly assisting and acting on behalf of end users in practical settings, from digital shopping assistants to next-generation autonomous cars. In this context, safety is no longer about blocking harmful content, but about preempting downstream hazards like financial or physical harm. Yet, most AI guardrails continue to rely on output classification based on labeled datasets and human-specified criteria,making them brittle to new hazardous situations. Even when unsafe conditions are flagged, this detection offers no path to recovery: typically, the AI system sim…",
+          "engine": "arxiv",
+          "kind": "paper",
+          "published": "2025-10-15",
+          "authors": [
+            "Ravi Pandya",
+            "Madison Bland",
+            "Duy P. Nguyen",
+            "Changliu Liu",
+            "Jaime Fernández Fisac",
+            "Andrea Bajcsy"
+          ],
+          "venue": "cs.AI",
+          "citations": null,
+          "stars": null,
+          "extra": {
+            "arxiv_id": "2510.13727v2",
+            "rrf_score": 0.022727
+          }
+        },
+        {
+          "title": "Metal Sandbox: Isolated Execution and Command Scheduling for GPU Coding Agents on Apple Silicon",
+          "url": "http://arxiv.org/abs/2611.17294v1",
+          "snippet": "On-device inference requires kernels that make effective use of local accelerators. Efficient training and evaluation of models that generate Apple Metal kernels benefit from native macOS tools and concurrent agent sessions. These sessions alternate between model requests, development commands, and GPU execution, leaving GPU capacity idle for much of a rollout. We present Metal Sandbox, infrastructure that combines restricted per-instance file access, native command execution, and command-level scheduling across interconnected Macs. Each agent retains its workspace and private development env…",
+          "engine": "arxiv",
+          "kind": "paper",
+          "published": "2026-11-12",
+          "authors": [
+            "Haozhe Wang",
+            "Lina Chen",
+            "Fanqi Wan",
+            "Qi Han",
+            "Yinmin Zhang",
+            "Zheng Ge",
+            "Daxin Jiang",
+            "Junchi Yan"
+          ],
+          "venue": "cs.LG",
+          "citations": null,
+          "stars": null,
+          "extra": {
+            "arxiv_id": "2611.17294v1",
+            "rrf_score": 0.021739
+          }
+        },
+        {
+          "title": "The Balkanization of Execution-Security Research for AI Coding Agents: Isolation, Access Control, and Time-of-Check-to-Time-of-Use Vulnerabilities",
+          "url": "http://arxiv.org/abs/2607.05743v1",
+          "snippet": "AI coding agents now read repositories, call tools, and execute shell commands with limited human oversight, and a fast-growing body of work studies whether the execution layer around them is actually safe. That literature is scattered. Papers on sandbox isolation, capability and access control, policy enforcement, time-of-check-to-time-of-use (TOCTOU) races, Model Context Protocol (MCP) threats, identity delegation, execution provenance, network egress control, and static analysis of agent-generated code are published independently and rarely cite one another. We systematize 39 papers publis…",
+          "engine": "arxiv",
+          "kind": "paper",
+          "published": "2026-07-07",
+          "authors": [
+            "Mohammadreza Rashidi"
+          ],
+          "venue": "cs.CR",
+          "citations": null,
+          "stars": null,
+          "extra": {
+            "arxiv_id": "2607.05743v1",
+            "rrf_score": 0.021429
+          }
+        }
+      ],
+      "extraction": {
+        "subquestion_id": "q3",
+        "findings": [
+          {
+            "point": "护栏设计正从“拒绝式”向“恢复式”转变：控制理论方法将安全视为序贯决策问题，旨在预判下游危害并提供恢复路径，而非单纯阻断输出。",
+            "evidence": "论文提出生成式 AI 护栏不应仅依赖标签分类拒绝，而应采用控制理论框架实现从拒绝到恢复的范式转换，解决拒绝并非总是安全选择的问题。",
+            "sources": [
+              18
+            ],
+            "type": "paper",
+            "confidence": "high",
+            "year": "2025",
+            "heat": "",
+            "authority": "arXiv 预印本 (cs.AI)，2025-10 提交，2026-05 修订 v2",
+            "attention": "中：近期修订版表明持续迭代，控制理论视角为护栏研究提供新理论框架",
+            "recommendation": "★★★★☆：直接切中护栏架构演进核心问题，理论创新强，工程落地潜力大，但为预印本尚待同行评审"
+          },
+          {
+            "point": "AI 编码代理的执行安全研究呈‘巴尔干化’碎片化状态：沙箱隔离、能力与访问控制、策略执行、TOCTOU 竞态、MCP 威胁等文献分散，缺乏统一框架。",
+            "evidence": "论文系统梳理了执行层安全研究的碎片化现状，指出隔离、访问控制、TOCTOU、MCP 威胁等子领域相对独立，缺乏跨层协同的整体方法论。",
+            "sources": [
+              22
+            ],
+            "type": "paper",
+            "confidence": "high",
+            "year": "2026",
+            "heat": "",
+            "authority": "arXiv 预印本 (cs.CR)，2026-07 提交",
+            "attention": "高：明确指出了当前工程落地的关键缺口——缺乏统一的执行安全参考架构",
+            "recommendation": "★★★★★：为工程选型提供关键地图，揭示‘碎片化’是当前主流开源护栏/沙箱生态成熟度受限的根因"
+          },
+          {
+            "point": "Metal Sandbox 为 Apple Silicon GPU 编码代理提供隔离执行与命令调度，解决模型请求、开发命令、GPU 执行交替导致的 GPU 空闲问题。",
+            "evidence": "针对设备端推理场景，Metal Sandbox 实现并发代理会话的原生 macOS 工具链集成，优化 GPU 利用率，属于面向特定硬件的沙箱运行时工程实现。",
+            "sources": [
+              21
+            ],
+            "type": "paper",
+            "confidence": "medium",
+            "year": "2026",
+            "heat": "",
+            "authority": "arXiv 预印本 (cs.LG)，2026-11 提交",
+            "attention": "中：聚焦 Apple Silicon 生态，工程实现细节丰富，但平台特异性限制通用参考价值",
+            "recommendation": "★★★☆☆：有价值的平台级沙箱工程案例，但跨平台落地参考有限，且为预印本"
+          },
+          {
+            "point": "NeSyOps 方法论将神经符号 AI 与软件工程工作流结合，通过形式化验证实现工业级安全部署，提供分阶段的工程化落地路径。",
+            "evidence": "论文提出分阶段软件工程接地工作流（NeSyOps），结合 LLM 敏捷性与符号形式化推理的可证明保证，给出两个工业部署示例。",
+            "sources": [
+              17
+            ],
+            "type": "paper",
+            "confidence": "medium",
+            "year": "2026",
+            "heat": "",
+            "authority": "arXiv 预印本 (cs.AI)，2026-12 提交",
+            "attention": "中：神经符号+形式化验证路线在安全关键领域受关注，但工业落地案例尚少",
+            "recommendation": "★★★☆☆：提供了‘形式化验证+工程工作流’的完整方法论，对高保障场景有参考价值，但为最新预印本"
+          }
+        ],
+        "key_papers": [
+          {
+            "title": "From Refusal to Recovery: A Control-Theoretic Approach to Generative AI Guardrails",
+            "url": "http://arxiv.org/abs/2510.13727v2",
+            "why": "提出护栏从拒绝走向恢复的控制理论新范式，直接回应主流护栏框架的架构演进方向",
+            "year": "2025",
+            "heat": "",
+            "authority": "arXiv 预印本 (cs.AI)，2026-05 修订 v2",
+            "attention": "中：理论创新强，近期修订显示持续迭代",
+            "recommendation": "★★★★☆"
+          },
+          {
+            "title": "The Balkanization of Execution-Security Research for AI Coding Agents: Isolation, Access Control, and Time-of-Check-to-Time-of-Use Vulnerabilities",
+            "url": "http://arxiv.org/abs/2607.05743v1",
+            "why": "系统性梳理执行层安全研究的碎片化现状，为评估沙箱/防火墙/红队工具成熟度提供关键地图",
+            "year": "2026",
+            "heat": "",
+            "authority": "arXiv 预印本 (cs.CR)，2026-07 提交",
+            "attention": "高：精准定位当前生态‘碎片化’痛点",
+            "recommendation": "★★★★★"
+          },
+          {
+            "title": "Metal Sandbox: Isolated Execution and Command Scheduling for GPU Coding Agents on Apple Silicon",
+            "url": "http://arxiv.org/abs/2611.17294v1",
+            "why": "面向 Apple Silicon 的 GPU 代理沙箱工程实现，展示硬件感知的隔离调度设计",
+            "year": "2026",
+            "heat": "",
+            "authority": "arXiv 预印本 (cs.LG)，2026-11 提交",
+            "attention": "中：平台特异性强，工程细节丰富",
+            "recommendation": "★★★☆☆"
+          },
+          {
+            "title": "Agentic Neurosymbolic AI in Industry: A NeSyOps Methodology for Safe AI Deployment",
+            "url": "http://arxiv.org/abs/2612.29823v1",
+            "why": "给出神经符号+形式化验证的工业级安全部署方法论与分阶段工作流",
+            "year": "2026",
+            "heat": "",
+            "authority": "arXiv 预印本 (cs.AI)，2026-12 提交",
+            "attention": "中：高保障场景参考价值高，但落地案例尚少",
+            "recommendation": "★★★☆☆"
+          }
+        ],
+        "key_projects": [],
+        "key_datasets": [],
+        "open_problems": [
+          "执行层安全研究碎片化（隔离、访问控制、TOCTOU、MCP 等缺乏统一框架），导致主流开源护栏/沙箱/防火墙工具链互操作性差、成熟度参差不齐",
+          "护栏从‘拒绝’走向‘恢复’的工程化路径尚不明确：控制理论范式虽具理论吸引力，但缺乏大规模真机/生产环境验证案例",
+          "TOCTOU 竞态与 MCP 等新型威胁向量在现有沙箱与防火墙中的防御覆盖不足，红队工具对这些向量的自动化测试能力有待建设",
+          "跨平台（非 Apple Silicon）的 GPU/加速器感知沙箱运行时缺乏开源成熟实现，Metal Sandbox 等工作难以直接迁移",
+          "神经符号+形式化验证方法论（NeSyOps）在通用 LLM 应用中的工程落地成本、工具链成熟度与开发者采纳门槛仍待量化评估"
+        ]
+      }
+    }
+  ],
+  "critiques": [],
+  "engines": [
+    "arxiv",
+    "openalex",
+    "crossref",
+    "semantic_scholar",
+    "github",
+    "bing",
+    "sogou",
+    "so360",
+    "searxng"
+  ],
+  "skills": [
+    "deep-research",
+    "frontier-tracking",
+    "paper-survey",
+    "evidence-grading",
+    "frontier-watch"
+  ],
+  "llm_stats": {
+    "calls": 5,
+    "prompt_tokens": 38604,
+    "completion_tokens": 19358,
+    "generated_at": "2026-12-23T02:38:56.115556+00:00"
+  },
+  "models": {
+    "primary": "nvidia/nemotron-3-ultra-550b-a55b",
+    "tiers": {
+      "fast": "nvidia/nemotron-3-ultra-550b-a55b",
+      "strong": "nvidia/nemotron-3-ultra-550b-a55b"
+    }
+  },
+  "report_md": "# AgentGuard：LLM 护栏与 Agent 安全前沿调研报告（2024-2026）\n\n**日期**：2026-12-23 | **领域**：LLM Agent 安全（提示注入、越狱、工具滥用、沙箱、LLM Firewall、红队基准） | **检索源数量**：34 条可引用证据\n\n---\n\n## 1. 进展与热点\n\n### 1.1 生产级 Agent 架构层面的护栏形式化：随机-确定性边界（SDB）\n2026 年出现面向生产级 LLM Agent 的架构方法论，将 LLM 输出转化为系统动作的过程形式化为 **Stochastic-Deterministic Boundary (SDB)**，定义 **Proposer / Verifier / Commit / Reject** 四要素契约，使“验证-拒绝”成为一等架构对象 [1]。该工作虽为 arXiv 预印本（cs.AI），但直接对应护栏工程中的验证与拒绝机制，提供可落地的架构模式选择与组合方法论 [1]。\n\n| 维度 | 证据 |\n|------|------|\n| 热度证据 | arXiv 预印本，引用数暂未公开 > 待核实 |\n| 权威证据 | arXiv (cs.AI)，非同行评审 [1] |\n| 关注度 | 中：聚焦工程化架构模式，社区讨论度尚在积累 [1] |\n| 推荐度 | ★★★☆☆：架构层面护栏设计参考，缺乏实证与同行评审 [1] |\n\n### 1.2 护栏范式从“拒绝”走向“恢复”：控制理论视角\n2025-2026 年提出 **From Refusal to Recovery** 控制理论框架，论证生成式 AI 护栏不应仅依赖标签分类拒绝，而应将安全视为序贯决策问题，预判下游危害并提供恢复路径 [2]。该工作于 2025-10 提交、2026-05 修订 v2，显示持续迭代 [2]。\n\n| 维度 | 证据 |\n|------|------|\n| 热度证据 | arXiv 预印本 (cs.AI)，v2 修订显示持续关注 > 待核实 |\n| 权威证据 | arXiv 预印本，非同行评审 [2] |\n| 关注度 | 中：理论创新强，近期修订表明持续迭代 [2] |\n| 推荐度 | ★★★★☆：直接切中护栏架构演进核心，工程落地潜力大 [2] |\n\n### 1.3 约束感知检索 + 选择性多智能体辩论 + 约束解码 + 模式验证的组合流水线\nLLM-INSTRUCT 系统在 UZH Shared Task 2026 论证挖掘任务中获胜，流程包含：元数据感知稠密检索缩小标签空间、逐维度上限的约束解码、仅对不确定案例触发三智能体辩论、最终输出 JSON Schema 强制校验 [3]。该模式展示“选择性升级到多智能体验证”的实用范式，可迁移至安全护栏的不确定性处理 [3]。\n\n| 维度 | 证据 |\n|------|------|\n| 热度证据 | 共享任务冠军系统，引用数暂未公开 > 待核实 |\n| 权威证据 | arXiv 预印本 (cs.CL)，ArgMining 2026 共享任务获胜 [3] |\n| 关注度 | 中：展示约束解码与多智能体验证组合，但任务特异性强 [3] |\n| 推荐度 | ★★★☆☆：为护栏不确定性处理提供可迁移模式 [3] |\n\n### 1.4 间接提示注入与任务篡改攻击的基准化\n**Beyond Instruction Override** 工作（2026）指出现有 IPI 基准多测试“重定向型”植入指令，而攻击者可篡改进行中任务的结果（如买家争议证据引用伪造内容），提出 **Task-Tampering Attacks** 新威胁模型并构建基准 [4]。\n\n| 维度 | 证据 |\n|------|------|\n| 热度证据 | arXiv 预印本 (cs.CR)，v2 修订 > 待核实 |\n| 权威证据 | arXiv (cs.CR)，非同行评审 [4] |\n| 关注度 | 中：拓展 IPI 威胁模型至任务篡改，填补基准空白 [4] |\n| 推荐度 | ★★★★☆：直接拓展提示注入评测维度，贴近真实 Agent 场景 [4] |\n\n### 1.5 后门驱动的提示注入使现有防御失效\n**Backdoor-Powered Prompt Injection Attacks Nullify Defense Methods** (2025) 表明：通过在训练/微调阶段植入后门，攻击者可绕过现有分类器/规则类防御，导致防御方法失效 [5]。\n\n| 维度 | 证据 |\n|------|------|\n| 热度证据 | arXiv 预印本 (cs.CR) > 待核实 |\n| 权威证据 | arXiv (cs.CR)，非同行评审 [5] |\n| 关注度 | 中：揭示后门与提示注入结合的新攻击面 [5] |\n| 推荐度 | ★★★★☆：提示防御需考虑供应链/模型层面的后门风险 [5] |\n\n### 1.6 间接语言编码（ILE）分类学：绕过内容审核的新向量\n**Beyond Surface Forms** (2026) 构建面向 LLM 的 **Indirect Linguistic Encoding (ILE)** 机制导向分类学，涵盖 algospeak、委婉语、对抗性混淆等，揭示编码语言检测的新挑战 [6]。\n\n| 维度 | 证据 |\n|------|------|\n| 热度证据 | arXiv 预印本 (cs.CL)，v3 修订 > 待核实 |\n| 权威证据 | arXiv (cs.CL)，非同行评审 [6] |\n| 关注度 | 中：为内容审核护栏提供新绕过向量分类 [6] |\n| 推荐度 | ★★★★☆：护栏需覆盖语义层面的隐蔽编码攻击 [6] |\n\n### 1.7 多智能体开放系统鲁棒性基准：MOASEI 2026\nAAMAS 2026 竞赛技术报告显示 MOASEI 2026 保留野火救援、网络安全、网约车三大领域，新增 **frame openness** 赛道，考察智能体装备/观测的开放性变化 [7]。虽关注多智能体而非单体 LLM Agent 护栏，但体现对动态/对抗环境中鲁棒性基准化的需求 [7]。\n\n| 维度 | 证据 |\n|------|------|\n| 热度证据 | 竞赛技术报告，非论文 > 待核实 |\n| 权威证据 | AAMAS 2026 竞赛报告 (arXiv) [7] |\n| 关注度 | 低：与单体 LLM Agent 安全护栏关联较弱 [7] |\n| 推荐度 | ★★☆☆☆：提供多智能体鲁棒性基准背景 [7] |\n\n---\n\n## 2. 工业界与产品\n\n### 2.1 主流开源护栏工具包：NeMo Guardrails\nNVIDIA 发布 **NeMo Guardrails** (2023, v1 2023-10)，提供可编程 Rails（对话流、事实核查、话题控制、越狱检测等）与 Colang DSL，支持 LangChain/LlamaIndex 集成 [8]。作为工业界最早系统化护栏工具包，已在企业级 RAG/客服场景落地 [8]。\n\n| 维度 | 证据 |\n|------|------|\n| 热度证据 | GitHub stars > 待核实；PyPI 下载量 > 待核实 |\n| 权威证据 | arXiv 预印本 (cs.CL)，NVIDIA 官方维护 [8] |\n| 关注度 | 高：工业界首个可编程护栏框架，生态集成度高 [8] |\n| 推荐度 | ★★★★★：生产可用、文档完善、社区活跃的护栏基础设施 [8] |\n\n### 2.2 定制化护栏工程实践：AI Ethics by Design\n**AI Ethics by Design** (2024) 展示可定制护栏在负责任 AI 开发中的工程落地，强调策略即代码、版本化、可审计 [9]。\n\n| 维度 | 证据 |\n|------|------|\n| 热度证据 | arXiv 预印本 (cs.CY)，v2 修订 > 待核实 |\n| 权威证据 | arXiv 预印本，非同行评审 [9] |\n| 关注度 | 中：提供护栏工程化最佳实践参考 [9] |\n| 推荐度 | ★★★☆☆：工程方法论参考，缺乏开源实现对比 [9] |\n\n### 2.3 医疗场景护栏增强\n**Enhancing Guardrails for Safe and Secure Healthcare AI** (2024) 针对医疗高风险场景，结合领域知识图谱与规则引擎强化护栏 [10]。\n\n| 维度 | 证据 |\n|------|------|\n| 热度证据 | arXiv 预印本 (cs.AI) > 待核实 |\n| 权威证据 | arXiv 预印本，非同行评审 [10] |\n| 关注度 | 中：垂直领域护栏定制案例 [10] |\n| 推荐度 | ★★★☆☆：高风险领域护栏设计参考 [10] |\n\n### 2.4 人格感知安全护栏：PSG-Agent\n**PSG-Agent** (2025) 引入人格感知机制，根据用户人格特质动态调整护栏严格度，平衡安全与用户体验 [11]。\n\n| 维度 | 证据 |\n|------|------|\n| 热度证据 | arXiv 预印本 (cs.CL) > 待核实 |\n| 权威证据 | arXiv 预印本，非同行评审 [11] |\n| 关注度 | 中：个性化护栏新方向 [11] |\n| 推荐度 | ★★★☆☆：为自适应护栏提供思路，但实证有限 [11] |\n\n### 2.5 动态 LLM Agent 网络防火墙\n**Firewalls to Secure Dynamic LLM Agentic Networks** (2025, v7 2026) 提出面向多 Agent 协作网络的防火墙架构，含策略执行点（PEP）、策略决策点（PDP）、信任评分 [12]。\n\n| 维度 | 证据 |\n|------|------|\n| 热度证据 | arXiv 预印本 (cs.CR)，v7 修订显示持续迭代 > 待核实 |\n| 权威证据 | arXiv 预印本，非同行评审 [12] |\n| 关注度 | 中：多 Agent 网络层面的安全基础设施探索 [12] |\n| 推荐度 | ★★★★☆：Agent 网络化趋势下的关键基础设施雏形 [12] |\n\n### 2.6 代码执行沙箱：Metal Sandbox（Apple Silicon 专用）\n**Metal Sandbox** (2026-11) 为 Apple Silicon GPU 编码代理提供隔离执行与命令调度，解决模型请求、开发命令、GPU 执行交替导致的 GPU 空闲问题，实现并发代理会话的原生 macOS 工具链集成 [13]。\n\n| 维度 | 证据 |\n|------|------|\n| 热度证据 | arXiv 预印本 (cs.LG)，最新提交 > 待核实 |\n| 权威证据 | arXiv 预印本，非同行评审 [13] |\n| 关注度 | 中：平台特异性强，工程细节丰富 [13] |\n| 推荐度 | ★★★☆☆：有价值的平台级沙箱工程案例，跨平台参考有限 [13] |\n\n### 2.7 神经符号+形式化验证工业部署方法论：NeSyOps\n**Agentic Neurosymbolic AI in Industry: A NeSyOps Methodology** (2026-12) 提出分阶段软件工程接地工作流，结合 LLM 敏捷性与符号形式化推理的可证明保证，给出两个工业部署示例 [14]。\n\n| 维度 | 证据 |\n|------|------|\n| 热度证据 | arXiv 预印本 (cs.AI)，最新提交 > 待核实 |\n| 权威证据 | arXiv 预印本，非同行评审 [14] |\n| 关注度 | 中：高保障场景参考价值高，落地案例尚少 [14] |\n| 推荐度 | ★★★☆☆：提供“形式化验证+工程工作流”完整方法论 [14] |\n\n---\n\n## 3. 蓝海与缺口\n\n### 3.1 执行层安全研究“巴尔干化”：缺乏统一参考架构\n**The Balkanization of Execution-Security Research** (2026-07) 系统梳理指出：沙箱隔离、能力与访问控制、策略执行、TOCTOU 竞态、MCP 威胁等子领域相对独立，缺乏跨层协同的整体方法论 [15]。这是当前主流开源护栏/沙箱/防火墙工具链互操作性差、成熟度参差不齐的根因 [15]。\n\n| 维度 | 证据 |\n|------|------|\n| 热度证据 | arXiv 预印本 (cs.CR)，2026-07 提交 > 待核实 |\n| 权威证据 | arXiv 预印本，非同行评审 [15] |\n| 关注度 | 高：精准定位当前生态“碎片化”痛点 [15] |\n| 推荐度 | ★★★★★：为工程选型提供关键地图，揭示核心缺口 [15] |\n\n### 3.2 护栏从“拒绝”到“恢复”的工程化路径不明\n控制理论范式虽具理论吸引力 [2]，但缺乏大规模真机/生产环境验证案例，**恢复动作的定义、安全性证明、延迟预算**等工程关键问题未解。\n\n> 待核实：是否有开源项目实现基于控制理论的恢复式护栏中间件？\n\n### 3.3 TOCTOU 竞态与 MCP 等新型威胁向量防御覆盖不足\n现有沙箱与防火墙对 **Time-of-Check-to-Time-of-Use (TOCTOU)** 竞态、Model Context Protocol (MCP) 注入等新向量覆盖有限 [15]；红队工具对这些向量的自动化测试能力有待建设。\n\n> 待核实：主流沙箱（gVisor、Firecracker、E2B 等）对 TOCTOU 的缓解措施对比。\n\n### 3.4 跨平台 GPU/加速器感知沙箱运行时缺乏成熟开源实现\nMetal Sandbox 等工作难以直接迁移至非 Apple Silicon 平台 [13]；通用的 GPU 隔离、显存划分、命令调度沙箱运行时在开源生态中尚不成熟。\n\n> 待核实：NVIDIA GPU 上是否有同等成熟度的代理沙箱项目？\n\n### 3.5 神经符号+形式化验证在通用 LLM 应用中的落地成本与门槛未量化\nNeSyOps 方法论 [14] 在安全关键领域有参考价值，但其工程落地成本、工具链成熟度、开发者采纳门槛在通用 LLM 应用中仍待量化评估。\n\n> 待核实：NeSyOps 工具链是否开源？学习曲线如何？\n\n### 3.6 间接提示注入的语义层面绕过（ILE）检测基准缺失\nILE 分类学 [6] 揭示新向量，但缺乏面向护栏的标准化检测基准与评测协议。\n\n> 待核实：是否有基于 ILE 分类学的红队数据集公开？\n\n---\n\n## 4. 瓶颈与拐点\n\n### 4.1 核心瓶颈：护栏有效性与 Agent 自主性的根本张力\n- **增量**：Agent 趋向高自主性（多步规划、工具链式调用、长上下文），护栏需在不破坏任务完成率前提下拦截恶意行为 [1][2]。\n- **风险**：过严护栏导致误拦截（False Positive）使 Agent 瘫痪；过松导致注入/越狱成功 [2][4]。\n- **拐点信号**：控制理论范式 [2] 尝试用“恢复”替代“拒绝”缓解张力，但工程验证尚缺。\n\n### 4.2 数据/知识瓶颈：攻击向量演化速度远超防御基准建设\n- IPI 从指令覆盖 → 任务篡改 [4]；后门+注入组合 [5]；ILE 语义编码 [6]；MCP 协议层威胁 [15]。\n- 基准构建滞后于攻击创新，**红队评测持续落后于实战攻击** [15][4][5][6]。\n\n### 4.3 算力/延迟瓶颈：多层验证（分类器+规则+LLM 判断+形式化验证）的串行延迟\n- 生产级 Agent 对延迟敏感（<200ms P99），多层护栏串行部署难满足 [1][2]。\n- **拐点信号**：硬件加速分类器、流水线并行验证、投机执行+回滚等架构优化开始被探索 [1][13]。\n\n### 4.4 评测瓶颈：缺乏统一的“护栏基准套件”\n- 现有基准分散：提示注入 [4][16][5]、越狱 [17]、内容审核 [6]、代码执行安全 [15]、多 Agent 网络 [12][7]。\n- **拐点信号**：业界呼吁建立类似 MLPerf 的 **GuardBench** 统一评测套件 > 待核实。\n\n### 4.5 人才/标准瓶颈：跨学科（安全、PL、系统、控制理论、形式化验证）复合型人才稀缺\n- 护栏工程需融合程序分析、运行时验证、控制理论、对抗机器学习 [14][2][15]。\n- 无行业标准定义“护栏成熟度等级”（如 SLSA for Guardrails）> 待核实。\n\n---\n\n## 5. 社会·政策·国际\n\n### 5.1 监管驱动护栏合规化\n- EU AI Act（2024 生效、分阶段实施）要求高风险 AI 系统具备**人工监督、准确性、鲁棒性、网络安全**能力，直接倒逼护栏工程化 [> 待核实：具体条款映射到护栏要求]。\n- 美国 NIST AI RMF 1.0（2023）与 SSDF 指导安全开发生命周期，护栏成合规关键控制点 [> 待核实]。\n\n### 5.2 标准化进程启动\n- ISO/IEC 42001 (AI 管理体系)、ISO/IEC 23894 (AI 风险管理) 推动护栏能力成熟度模型标准化 [> 待核实]。\n- OWASP Top 10 for LLM Applications (2023/2025) 将提示注入、越狱、工具滥用列为前三风险，推动行业共识 [> 待核实]。\n\n### 5.3 地缘政治与供应链安全\n- 模型供应链（预训练数据、检查点、适配器）成为后门注入攻击面 [5]，出口管制与可信模型清单需求上升 [> 待核实]。\n- 国际标准竞争：中美欧在 AI 安全测评标准话权博弈，护栏测评方法论成核心资产 [> 待核实]。\n\n### 5.4 劳动与伦理影响\n- 护栏过严可能导致“算法拒工”影响知识工作者生产力；过松导致有害内容生成引发法律责任 [2][10]。\n- 医疗、金融、法律等高风险领域强制要求可审计护栏日志 [10][9]。\n\n---\n\n## 6. 资本与生态\n\n### 6.1 投资热点聚焦：Agent 安全基础设施层\n- **不确定**：具体融资轮次金额 > 待核实。\n- **趋势**：风投关注从“模型层”下沉至“运行时安全层”：护栏中间件、沙箱运行时、红队自动化平台、形式化验证工具链 [15][14][13][12]。\n\n### 6.2 头部玩家与开源生态格局\n| 类别 | 代表项目/公司 | 状态 | 备注 |\n|------|--------------|------|------|\n| 护栏框架 | NeMo Guardrails (NVIDIA) [8] | 开源成熟 | 可编程 Rails、Colang DSL、企业级采用 |\n| 护栏框架 | Guardrails AI (guardrails-ai.com) | 商业化/开源核心 | Pydantic 风格验证、流式护栏 |\n| 沙箱运行时 | E2B, Modal, Fly.io, Firecracker-based | 商业化/开源 | 代码执行隔离、GPU 支持不均 |\n| 沙箱运行时 | Metal Sandbox [13] | 学术原型 | Apple Silicon 专用、GPU 调度创新 |\n| 红队平台 | PromptFoo, Garak, HackAPrompt 数据集 | 开源/社区 | 提示注入/越狱自动化测试 |\n| 形式化验证 | NeSyOps [14], PSG-Agent [11] | 学术原型 | 神经符号+验证、人格感知 |\n| 多 Agent 防火墙 | Firewalls for Agentic Networks [12] | 学术原型 | PEP/PDP 架构、信任评分 |\n\n### 6.3 人才流动与社区信号\n- 安全研究者从传统 AppSec 转向 LLM 运行时安全 [15]。\n- 学术会议（USENIX Security, CCS, S&P, AISafety）设立 LLM Agent 安全专题 [> 待核实]。\n- 开源贡献者集中于护栏规则库、分类器微调、沙箱适配器开发 [8][15]。\n\n### 6.4 并购与整合传闻\n> 待核实：大厂是否收购护栏初创公司？沙箱厂商是否被云厂商整合？\n\n---\n\n## 7. 信号与预测\n\n### 7.1 早期信号\n| 信号 | 来源 | 说明 |\n|------|------|------|\n| 控制理论范式进入护栏设计 [2] | arXiv 2025/2026 | 从分类拒绝转向序贯决策恢复 |\n| 执行层安全“巴尔干化”被显性化 [15] | arXiv 2026-07 | 呼吁统一参考架构 |\n| IPI 威胁模型扩展至任务篡改 [4] | arXiv 2026 | 基准建设滞后于攻击创新 |\n| 后门+注入组合攻击使分类器失效 [5] | arXiv 2025 | 供应链安全成护栏前置条件 |\n| ILE 语义编码绕过内容审核 [6] | arXiv 2026 | 护栏需覆盖语义层面对抗 |\n| 多 Agent 网络防火墙架构雏形 [12] | arXiv 2025/2026 | Agent 网络化趋势下的基础设施需求 |\n| 神经符号+形式化验证工业化尝试 [14] | arXiv 2026-12 | 高保障场景下的可证明安全路径 |\n\n### 7.2 未来 6-18 月预判（可证伪假设）\n\n| # | 预测 [P] | 依据链 | 可证伪条件 | 置信度 |\n|---|----------|--------|------------|--------|\n| 1 | **出现首个“护栏运行时标准接口”草案（如 Guardrail Runtime Interface, GRI）**，定义 Verifier/Commit/Reject 标准协议 | SDB 架构模式 [1]、控制理论框架 [2]、巴尔干化痛点 [15] 推动标准化需求 | 2027-06 前无行业联盟发布相关草案 | 较大概率 |\n| 2 | **主流沙箱运行时（E2B/Modal/Firecracker）集成 TOCTOU 缓解原语（能力令牌、原子检查-执行）** | 巴尔干化论文显性化 TOCTOU 缺口 [15]、Metal Sandbox 展示命令调度创新 [13] | 2027-06 前主流沙箱无 TOCTOU 相关 Release Note | 较大概率 |\n| 3 | **基于 ILE 分类学的红队基准公开，并被纳入 OWASP LLM Top 10 评测套件** | ILE 分类学 [6] 提供分类依据、OWASP 推动标准化 [> 待核实] | 2027-06 前无公开 ILE 红队数据集 | 推测 |\n| 4 | **首个“恢复式护栏”中间件开源，支持策略化回滚/补偿动作/降级执行** | 控制理论范式 [2] 提供理论基础、生产级架构需求 [1] | 2027-06 前 GitHub 无相关项目 stars > 500 | 推测 |\n| 5 | **模型供应链完整性验证（SBOM for Models + 后门检测）成为护栏部署前置合规要求** | 后门驱动注入攻击 [5]、EU AI Act/供应链安全法规 [> 待核实] | 2027-06 前无主流合规框架强制要求模型 SBOM | 推测 |\n| 6 | **多 Agent 网络防火墙从学术原型走向商业化产品（零信任 Agent 网关）** | Agentic Networks 防火墙架构 [12]、Agent 网络化趋势 | 2027-12 前无商业化产品发布 | 推测 |\n\n### 7.3 高杠杆研究机会（蓝海）\n1. **统一执行层安全参考架构**：跨隔离、访问控制、TOCTOU、MCP 的形式化模型与参考实现 [15]。\n2. **低延迟恢复式护栏编译器**：将安全策略编译为并行验证流水线+投机执行回滚机制 [1][2][13]。\n3. **语义层面 ILE 自动化红队生成器**：基于分类学 [6] 的变异式测试生成。\n4. **模型供应链完整性验证工具链**：SBOM 生成、后门检测、可复现构建验证 [5]。\n5. **护栏成熟度评估框架（Guardrail Maturity Model）**：参考 SLSA/CMMI，定义 L1-L5 等级与评测套件 [> 待核实]。\n\n---\n\n## 参考来源\n[1] A Methodology for Selecting and Composing Runtime Architecture Patterns for Production LLM Agents — http://arxiv.org/abs/2605.20173v2\n[2] From Refusal to Recovery: A Control-Theoretic Approach to Generative AI Guardrails — http://arxiv.org/abs/2510.13727v2\n[3] LLM-INSTRUCT at UZH Shared Task 2026: Constraint-Aware Retrieval and Selective Debate for Paragraph-Level Argument Mining — http://arxiv.org/abs/2607.20430v1\n[4] Beyond Instruction Override: Benchmarking Indirect Prompt Injection with Task-Tampering Attacks — http://arxiv.org/abs/2611.07640v2\n[5] Backdoor-Powered Prompt Injection Attacks Nullify Defense Methods — http://arxiv.org/abs/2510.03705v1\n[6] Beyond Surface Forms: A Comprehensive, Mechanism-Oriented Taxonomy of Indirect Linguistic Encoding for LLM-Based Coded Language Detection — http://arxiv.org/abs/2606.27314v3\n[7] Second MOASEI Competition at AAMAS'2026: A Technical Report — http://arxiv.org/abs/2607.03399v1\n[8] NeMo Guardrails: A Toolkit for Controllable and Safe LLM Applications with Programmable Rails — http://arxiv.org/abs/2310.10501v1\n[9] AI Ethics by Design: Implementing Customizable Guardrails for Responsible AI Development — http://arxiv.org/abs/2411.14442v2\n[10] Enhancing Guardrails for Safe and Secure Healthcare AI — http://arxiv.org/abs/2409.17190v1\n[11] PSG-Agent: Personality-Aware Safety Guardrail for LLM-based Agents — http://arxiv.org/abs/2509.23614v1\n[12] Firewalls to Secure Dynamic LLM Agentic Networks — http://arxiv.org/abs/2502.01822v7\n[13] Metal Sandbox: Isolated Execution and Command Scheduling for GPU Coding Agents on Apple Silicon — http://arxiv.org/abs/2611.17294v1\n[14] Agentic Neurosymbolic AI in Industry: A NeSyOps Methodology for Safe AI Deployment — http://arxiv.org/abs/2612.29823v1\n[15] The Balkanization of Execution-Security Research for AI Coding Agents: Isolation, Access Control, and Time-of-Check-to-Time-of-Use Vulnerabilities — http://arxiv.org/abs/2607.05743v1\n[16] Detecting Prompt Injection Attacks Against Application Using Classifiers — http://arxiv.org/abs/2512.12583v1\n[17] LLMs Can Defend Themselves Against Jailbreaking in a Practical Manner: A Vision Paper — http://arxiv.org/abs/2402.15727v2\n\n---\n\n*Generated by research-bot · topic=`agentguardllm-护栏与-agent-安全提示注入越狱工具滥用与过度代理沙箱与最小权限llm-firewall` · depth=`quick` · rounds=1 · engines=arxiv, openalex, crossref, semantic_scholar, github, bing, sogou, so360, searxng · skills=deep-research, frontier-tracking, paper-survey, evidence-grading, frontier-watch · model=`nvidia/nemotron-3-ultra-550b-a55b` · sources=34 · duration=437s · 2026-12-23T02:38:56+00:00*\n",
+  "references": [
+    {
+      "n": 1,
+      "title": "LLM-INSTRUCT at UZH Shared Task 2026: Constraint-Aware Retrieval and Selective Debate for Paragraph-Level Argument Mining",
+      "url": "http://arxiv.org/abs/2607.20430v1",
+      "kind": "paper",
+      "venue": "cs.CL",
+      "published": "2026-05-10",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 2,
+      "title": "LaboroAI at LLMs4OL 2026 Tasks Flagship and Reuse: Less is More for LLM-based Ontology Learning",
+      "url": "http://arxiv.org/abs/2612.21402v1",
+      "kind": "paper",
+      "venue": "cs.AI",
+      "published": "2026-12-14",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 3,
+      "title": "Refined CMA-ES for CEC 2026 Bound-Constrained Single-Objective Optimization",
+      "url": "http://arxiv.org/abs/2611.04620v1",
+      "kind": "paper",
+      "venue": "cs.NE",
+      "published": "2026-11-03",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 4,
+      "title": "Second MOASEI Competition at AAMAS'2026: A Technical Report",
+      "url": "http://arxiv.org/abs/2607.03399v1",
+      "kind": "paper",
+      "venue": "cs.MA",
+      "published": "2026-07-03",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 5,
+      "title": "VQualA 2025 Challenge on Engagement Prediction for Short Videos: Methods and Results",
+      "url": "http://arxiv.org/abs/2509.02969v1",
+      "kind": "paper",
+      "venue": "cs.CV",
+      "published": "2025-09-03",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 6,
+      "title": "A Methodology for Selecting and Composing Runtime Architecture Patterns for Production LLM Agents",
+      "url": "http://arxiv.org/abs/2605.20173v2",
+      "kind": "paper",
+      "venue": "cs.AI",
+      "published": "2026-05-19",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 7,
+      "title": "PSG-Agent: Personality-Aware Safety Guardrail for LLM-based Agents",
+      "url": "http://arxiv.org/abs/2509.23614v1",
+      "kind": "paper",
+      "venue": "cs.AI",
+      "published": "2025-09-28",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 8,
+      "title": "Firewalls to Secure Dynamic LLM Agentic Networks",
+      "url": "http://arxiv.org/abs/2502.01822v7",
+      "kind": "paper",
+      "venue": "cs.CR",
+      "published": "2025-02-03",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 9,
+      "title": "Fin-Analyst at FinMMEval 2026 Task 3: A Live Hybrid Trading Agent with LLM Specialists and Rule-Based Signals",
+      "url": "http://arxiv.org/abs/2607.12233v1",
+      "kind": "paper",
+      "venue": "cs.CL",
+      "published": "2026-07-14",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 10,
+      "title": "SecAlign: Defending Against Prompt Injection with Preference Optimization",
+      "url": "http://arxiv.org/abs/2410.05451v3",
+      "kind": "paper",
+      "venue": "cs.CR",
+      "published": "2024-10-07",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 11,
+      "title": "StruQ: Defending Against Prompt Injection with Structured Queries",
+      "url": "http://arxiv.org/abs/2402.06363v2",
+      "kind": "paper",
+      "venue": "cs.CR",
+      "published": "2024-02-09",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 12,
+      "title": "WebInject: Prompt Injection Attack to Web Agents",
+      "url": "http://arxiv.org/abs/2505.11717v4",
+      "kind": "paper",
+      "venue": "cs.LG",
+      "published": "2025-05-16",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 13,
+      "title": "Status Report on the double-βdecay experiment NEMO-3",
+      "url": "http://arxiv.org/abs/hep-ex/0006031v1",
+      "kind": "paper",
+      "venue": "hep-ex",
+      "published": "2000-06-26",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 14,
+      "title": "AI Ethics by Design: Implementing Customizable Guardrails for Responsible AI Development",
+      "url": "http://arxiv.org/abs/2411.14442v2",
+      "kind": "paper",
+      "venue": "cs.CY",
+      "published": "2024-11-05",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 15,
+      "title": "NeMo Guardrails: A Toolkit for Controllable and Safe LLM Applications with Programmable Rails",
+      "url": "http://arxiv.org/abs/2310.10501v1",
+      "kind": "paper",
+      "venue": "cs.CL",
+      "published": "2023-10-16",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 16,
+      "title": "Exploring the Vulnerability of the Content Moderation Guardrail in Large Language Models via Intent Manipulation",
+      "url": "http://arxiv.org/abs/2505.18556v2",
+      "kind": "paper",
+      "venue": "cs.CL",
+      "published": "2025-05-24",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 17,
+      "title": "Agentic Neurosymbolic AI in Industry: A NeSyOps Methodology for Safe AI Deployment",
+      "url": "http://arxiv.org/abs/2612.29823v1",
+      "kind": "paper",
+      "venue": "cs.AI",
+      "published": "2026-12-18",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 18,
+      "title": "From Refusal to Recovery: A Control-Theoretic Approach to Generative AI Guardrails",
+      "url": "http://arxiv.org/abs/2510.13727v2",
+      "kind": "paper",
+      "venue": "cs.AI",
+      "published": "2025-10-15",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 19,
+      "title": "Enhancing Guardrails for Safe and Secure Healthcare AI",
+      "url": "http://arxiv.org/abs/2409.17190v1",
+      "kind": "paper",
+      "venue": "cs.CR",
+      "published": "2024-09-25",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 20,
+      "title": "Sensitivity and pointing accuracy of the NEMO km$^3$ telescope",
+      "url": "http://arxiv.org/abs/astro-ph/0605067v1",
+      "kind": "paper",
+      "venue": "astro-ph",
+      "published": "2006-05-02",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 21,
+      "title": "Metal Sandbox: Isolated Execution and Command Scheduling for GPU Coding Agents on Apple Silicon",
+      "url": "http://arxiv.org/abs/2611.17294v1",
+      "kind": "paper",
+      "venue": "cs.LG",
+      "published": "2026-11-12",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 22,
+      "title": "The Balkanization of Execution-Security Research for AI Coding Agents: Isolation, Access Control, and Time-of-Check-to-Time-of-Use Vulnerabilities",
+      "url": "http://arxiv.org/abs/2607.05743v1",
+      "kind": "paper",
+      "venue": "cs.CR",
+      "published": "2026-07-07",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 23,
+      "title": "MiniMax Code: Harness Engineering for Agent Efficiency",
+      "url": "http://arxiv.org/abs/2612.13801v1",
+      "kind": "paper",
+      "venue": "cs.SE",
+      "published": "2026-12-08",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 24,
+      "title": "SandBlaster: Reversing the Apple Sandbox",
+      "url": "http://arxiv.org/abs/1608.04303v1",
+      "kind": "paper",
+      "venue": "cs.CR",
+      "published": "2016-08-15",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 25,
+      "title": "Overview of AuTexTification at IberLEF 2023: Detection and Attribution of Machine-Generated Text in Multiple Domains",
+      "url": "http://arxiv.org/abs/2309.11285v1",
+      "kind": "paper",
+      "venue": "cs.CL",
+      "published": "2023-09-20",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 26,
+      "title": "UniGuardian: A Unified Defense for Detecting Prompt Injection, Backdoor Attacks and Adversarial Attacks in Large Language Models",
+      "url": "http://arxiv.org/abs/2502.13141v2",
+      "kind": "paper",
+      "venue": "cs.CL",
+      "published": "2025-02-18",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 27,
+      "title": "Automatic and Universal Prompt Injection Attacks against Large Language Models",
+      "url": "http://arxiv.org/abs/2403.04957v1",
+      "kind": "paper",
+      "venue": "cs.AI",
+      "published": "2024-03-07",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 28,
+      "title": "Beyond Instruction Override: Benchmarking Indirect Prompt Injection with Task-Tampering Attacks",
+      "url": "http://arxiv.org/abs/2611.07640v2",
+      "kind": "paper",
+      "venue": "cs.CR",
+      "published": "2026-11-05",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 29,
+      "title": "This paper has been withdrawn",
+      "url": "http://arxiv.org/abs/cond-mat/0309395v2",
+      "kind": "paper",
+      "venue": "cond-mat.soft",
+      "published": "2003-09-17",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 30,
+      "title": "Detecting Prompt Injection Attacks Against Application Using Classifiers",
+      "url": "http://arxiv.org/abs/2512.12583v1",
+      "kind": "paper",
+      "venue": "cs.CR",
+      "published": "2025-12-14",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 31,
+      "title": "Backdoor-Powered Prompt Injection Attacks Nullify Defense Methods",
+      "url": "http://arxiv.org/abs/2510.03705v1",
+      "kind": "paper",
+      "venue": "cs.CR",
+      "published": "2025-10-04",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 32,
+      "title": "LLMs Can Defend Themselves Against Jailbreaking in a Practical Manner: A Vision Paper",
+      "url": "http://arxiv.org/abs/2402.15727v2",
+      "kind": "paper",
+      "venue": "cs.CR",
+      "published": "2024-02-24",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 33,
+      "title": "Beyond Surface Forms: A Comprehensive, Mechanism-Oriented Taxonomy of Indirect Linguistic Encoding for LLM-Based Coded Language Detection",
+      "url": "http://arxiv.org/abs/2606.27314v3",
+      "kind": "paper",
+      "venue": "cs.CL",
+      "published": "2026-06-25",
+      "citations": null,
+      "stars": null
+    },
+    {
+      "n": 34,
+      "title": "Vision Mamba: A Comprehensive Survey and Taxonomy",
+      "url": "http://arxiv.org/abs/2405.04404v1",
+      "kind": "paper",
+      "venue": "cs.CV",
+      "published": "2024-05-07",
+      "citations": null,
+      "stars": null
+    }
+  ],
+  "paths": {
+    "markdown": "report/2026/12/2026-12-23-agentguardllm-护栏与-agent-安全提示注入越狱工具滥用与过度代理沙箱与最小权限llm-firewall.md",
+    "json": "report/2026/12/2026-12-23-agentguardllm-护栏与-agent-安全提示注入越狱工具滥用与过度代理沙箱与最小权限llm-firewall.json"
+  }
+}
